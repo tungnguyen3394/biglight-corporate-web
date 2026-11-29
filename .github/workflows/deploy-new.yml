@@ -62,6 +62,12 @@ jobs:
           else
             echo "::warning::Không đọc được /news/ trên VPS — dùng redesign/news.json đã lưu"
           fi
+          # lastmod sitemap (2026-11-29): mã băm từng trang của bản ĐANG CHẠY → trang không đổi giữ ngày cũ
+          if ssh -i ~/.ssh/vps -p "${PORT:-22}" -o StrictHostKeyChecking=no -o ConnectTimeout=20 "$USR@$HOST" 'cat /root/biglight-web-new/pagehash.json' > /tmp/pagehash.prev.json 2>/dev/null && [ -s /tmp/pagehash.prev.json ]; then
+            echo "PAGEHASH_PREV=/tmp/pagehash.prev.json" >> $GITHUB_ENV
+          else
+            echo "::warning::Chưa có pagehash.json trên VPS — mọi trang cố định lấy lastmod = hôm nay"
+          fi
           rm -f ~/.ssh/vps
 
       - name: Build
@@ -156,7 +162,7 @@ jobs:
           username: ${{ secrets.VPS_USER }}
           key: ${{ secrets.VPS_SSH_KEY }}
           port: ${{ secrets.VPS_PORT || 22 }}
-          source: "redesign/news.json,redesign/deploy.sha256,redesign/dist/,deploy/biglight-web-new/docker-compose.yml,deploy/biglight-web-new/nginx/,deploy/biglight-web/docker-compose.yml"
+          source: "redesign/news.json,redesign/deploy.sha256,redesign/pagehash.json,redesign/dist/,deploy/biglight-web-new/docker-compose.yml,deploy/biglight-web-new/nginx/,deploy/biglight-web/docker-compose.yml"
           target: /root/biglight-web-new/_incoming
           overwrite: true
 
@@ -202,6 +208,7 @@ jobs:
             [ "$fail" = 1 ] && rollback
             if [ -s $IN/redesign/deploy.sha256 ]; then cp $IN/redesign/deploy.sha256 /root/biglight-web-new/news.sha256
             else sha256sum $IN/redesign/news.json | cut -d" " -f1 > /root/biglight-web-new/news.sha256; fi
+            [ -s $IN/redesign/pagehash.json ] && cp $IN/redesign/pagehash.json /root/biglight-web-new/pagehash.json
             rm -rf $IN
             echo "✓ VPS OK"
 
@@ -226,6 +233,26 @@ jobs:
           curl -s https://biglight.jp/contact/ | grep -q 'id="cf"'
           [ "$(curl -s -o /dev/null -w '%{http_code}' https://biglight.jp/assets/biglight-company-profile.pdf)" = "200" ]
           [ "$(curl -s -o /dev/null -w '%{http_code}' https://biglight.jp/optout/)" = "200" ]
+
+      # 2026-11-29: báo Bing/Yandex… (IndexNow) các URL có lastmod = hôm nay. Khoá = redesign/src/<32 hex>.txt.
+      # Lỗi ở đây không làm đỏ lần deploy.
+      - name: IndexNow — báo URL vừa đổi
+        if: success() && (github.event_name != 'schedule' || steps.news.outputs.changed == '1')
+        continue-on-error: true
+        run: |
+          KEY=$(basename $(ls redesign/src/*.txt | grep -E '/[0-9a-f]{32}\.txt$' | head -1) .txt)
+          [ "$(curl -s https://biglight.jp/$KEY.txt)" = "$KEY" ] || { echo "::warning::khoá IndexNow chưa mở được"; exit 0; }
+          TODAY=$(TZ=Asia/Tokyo date +%F)
+          node -e '
+            const [k,t]=process.argv.slice(1);const x=require("fs").readFileSync("redesign/dist/sitemap.xml","utf8");
+            const u=[...x.matchAll(/<loc>([^<]+)<\/loc><lastmod>([^<]+)<\/lastmod>/g)].filter(m=>m[2]===t).map(m=>m[1]);
+            require("fs").writeFileSync("/tmp/indexnow.json",JSON.stringify({host:"biglight.jp",key:k,keyLocation:`https://biglight.jp/${k}.txt`,urlList:u}));
+            console.log("URL đổi hôm nay:",u.length);u.forEach(s=>console.log(" ",s));' "$KEY" "$TODAY"
+          n=$(node -e 'console.log(require("/tmp/indexnow.json").urlList.length)')
+          [ "$n" -gt 0 ] || { echo "không có URL mới"; exit 0; }
+          code=$(curl -s -o /tmp/in.txt -w '%{http_code}' -H 'Content-Type: application/json; charset=utf-8' --data @/tmp/indexnow.json https://api.indexnow.org/indexnow)
+          echo "IndexNow → HTTP $code"; cat /tmp/in.txt; echo
+          case "$code" in 200|202) ;; *) echo "::warning::IndexNow trả $code" ;; esac
 
       - name: Từ ngoài hỏng → trả biglight.jp về bản trước
         if: failure() && steps.ext.conclusion == 'failure'
