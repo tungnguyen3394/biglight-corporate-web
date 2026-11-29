@@ -23,7 +23,7 @@ const ORG = {
   ],
   subOrganization: { '@type': 'Organization', name: 'BIGLIGHT HR JOINT STOCK COMPANY', address: { '@type': 'PostalAddress', addressLocality: 'Ho Chi Minh City', addressCountry: 'VN' } },
 };
-const WEBSITE = { '@type': 'WebSite', '@id': 'https://biglight.jp/#website', url: 'https://biglight.jp/', name: 'BIGLIGHT株式会社', inLanguage: 'ja', publisher: { '@id': 'https://biglight.jp/#org' } };
+const WEBSITE = { '@type': 'WebSite', '@id': 'https://biglight.jp/#website', url: 'https://biglight.jp/', name: 'BIGLIGHT株式会社', alternateName: ['BIGLIGHT', 'ビッグライト', 'ビッグライト株式会社'], inLanguage: 'ja', publisher: { '@id': 'https://biglight.jp/#org' } };
 
 // tên hiển thị cho breadcrumb theo đoạn URL
 const CRUMB = {
@@ -87,6 +87,17 @@ module.exports = function seo(pages, { OUT, SITE, ARTICLES, WEBP = {}, DATED = {
   const ver = {};
   for (const f of ['css/site.css', 'js/site.js']) { const p = path.join(OUT, f); const c = webp(fs.readFileSync(p, 'utf8')); fs.writeFileSync(p, c); ver[f] = require('crypto').createHash('md5').update(c).digest('hex').slice(0, 8); }
   const urls = [];
+  // lastmod cho trang cố định (2026-11-29, Bing dựa nhiều vào lastmod): băm phần <main> của trang;
+  // giống bản đang chạy (PAGEHASH_PREV = pagehash.json lấy từ VPS lúc deploy) → giữ ngày cũ, khác → hôm nay (JST).
+  const today = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10);
+  let prev = {}; try { prev = JSON.parse(fs.readFileSync(process.env.PAGEHASH_PREV || path.join(__dirname, 'pagehash.prev.json'), 'utf8')); } catch (e) {}
+  const hashes = {};
+  const pageDate = (dir, html) => {
+    const m = html.match(/<main[\s\S]*<\/main>/); const body = (m ? m[0] : html).replace(/\?v=[0-9a-f]{8}/g, '');
+    const h = require('crypto').createHash('sha256').update(body).digest('hex').slice(0, 16);
+    const d = prev[dir] && prev[dir].h === h ? prev[dir].d : today;
+    hashes[dir] = { h, d }; return d;
+  };
   for (const [f, raw] of Object.entries(pages)) {
     let html = raw;
     if (f === '404.html' || f === 'optout/index.html') { html = webp(html).replace('<!--SEO-->', '<meta name="robots" content="noindex">' + (f === '404.html' ? '' : '<link rel="canonical" href="' + SITE + '/' + f.replace(/index\.html$/, '') + '">')).replace('__CSSV__', ver['css/site.css']).replace('__JSV__', ver['js/site.js']).replace(/<!--[\s\S]*?-->/g, ''); fs.writeFileSync(path.join(OUT, f), html); continue; }
@@ -157,12 +168,13 @@ module.exports = function seo(pages, { OUT, SITE, ARTICLES, WEBP = {}, DATED = {
 
     fs.mkdirSync(path.dirname(path.join(OUT, f)), { recursive: true });
     fs.writeFileSync(path.join(OUT, f), html);
-    if (!NOINDEX.has(dir)) urls.push({ loc: url, pri: dir === '' ? '1.0' : (segs.length === 1 ? '0.8' : '0.6'), lastmod: art ? (art.mod > art.date ? art.mod : art.date).replace(/\./g, '-') : (DATED[dir] || '') });
+    if (!NOINDEX.has(dir)) urls.push({ loc: url, pri: dir === '' ? '1.0' : (segs.length === 1 ? '0.8' : '0.6'), lastmod: art ? (art.mod > art.date ? art.mod : art.date).replace(/\./g, '-') : (DATED[dir] || pageDate(dir, html)) });
   }
 
   // 5) sitemap + robots (bản chính thức; bản xem trước bị chặn bằng X-Robots-Tag ở Caddy)
   fs.writeFileSync(path.join(OUT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
     urls.map((u) => `  <url><loc>${u.loc}</loc>${u.lastmod ? `<lastmod>${u.lastmod}</lastmod>` : ''}<priority>${u.pri}</priority></url>`).join('\n') + `\n</urlset>\n`);
+  fs.writeFileSync(path.join(__dirname, 'pagehash.json'), JSON.stringify(hashes, null, 1) + '\n');
   fs.writeFileSync(path.join(OUT, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`);
   return urls.length;
 };

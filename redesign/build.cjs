@@ -15,7 +15,7 @@ const copies = {
   'img/desk-academy.jpg':'img/desk-academy.jpg','img/desk-job.jpg':'img/desk-job.jpg','img/shot-portal-916.jpg':'img/shot-portal.jpg','img/shot-academy.jpg':'img/shot-academy.jpg','img/shot-job.jpg':'img/shot-job.jpg',
   'badges/apple-ja.svg':'img/badge-appstore.svg','badges/google-ja.png':'img/badge-googleplay.png',
 };
-Object.assign(copies,{'img/logo-s.webp':'img/logo-s.webp','img/hero-meeting5.jpg':'img/hero-meeting5.jpg','img/recruit-team.jpg':'img/recruit-team.jpg','img/svc-ssw2.jpg':'img/svc-ssw2.jpg','img/engineer-cad.jpg':'img/engineer-cad.jpg','img/field-kogyo.jpg':'img/field-kogyo.jpg','img/field-kensetsu.jpg':'img/field-kensetsu.jpg','img/field-inshoku.jpg':'img/field-inshoku.jpg','img/field-gaishoku.jpg':'img/field-gaishoku.jpg','img/field-unso.jpg':'img/field-unso.jpg','img/field-soko.jpg':'img/field-soko.jpg','img/case-welding.jpg':'img/case-welding.jpg','img/og-image.jpg':'img/og-image.jpg','img/ogp.jpg':'img/ogp.jpg','img/aichi-sdgs-partners.jpg':'img/aichi-sdgs-partners.jpg','img/qr-contact.svg':'img/qr-contact.svg','favicon.ico':'favicon.ico','apple-touch-icon.png':'apple-touch-icon.png','icon-96.png':'icon-96.png'});
+Object.assign(copies,{'img/logo-s.webp':'img/logo-s.webp','img/hero-meeting5.jpg':'img/hero-meeting5.jpg','img/recruit-team.jpg':'img/recruit-team.jpg','img/svc-ssw2.jpg':'img/svc-ssw2.jpg','img/engineer-cad.jpg':'img/engineer-cad.jpg','img/field-kogyo.jpg':'img/field-kogyo.jpg','img/field-kensetsu.jpg':'img/field-kensetsu.jpg','img/field-inshoku.jpg':'img/field-inshoku.jpg','img/field-gaishoku.jpg':'img/field-gaishoku.jpg','img/field-unso.jpg':'img/field-unso.jpg','img/field-soko.jpg':'img/field-soko.jpg','img/case-welding.jpg':'img/case-welding.jpg','img/og-image.jpg':'img/og-image.jpg','img/ogp.jpg':'img/ogp.jpg','img/aichi-sdgs-partners.jpg':'img/aichi-sdgs-partners.jpg','img/qr-contact.svg':'img/qr-contact.svg','favicon.ico':'favicon.ico','apple-touch-icon.png':'apple-touch-icon.png','icon-96.png':'icon-96.png','icon-48.png':'icon-48.png','icon-192.png':'icon-192.png','15fa251cf951639f3da79b4cc4db001c.txt':'15fa251cf951639f3da79b4cc4db001c.txt'});
 fs.mkdirSync(path.join(OUT,'img/sdg'),{recursive:true});for(const f of fs.readdirSync(path.join(__dirname,'src/img/sdg')).filter(f=>f.endsWith('.png')))fs.copyFileSync(path.join(__dirname,'src/img/sdg',f),path.join(OUT,'img/sdg',f));
 fs.mkdirSync(path.join(OUT,'img/people'),{recursive:true});for(const f of fs.readdirSync(path.join(__dirname,'src/img/people')).filter(f=>f.endsWith('.webp')))fs.copyFileSync(path.join(__dirname,'src/img/people',f),path.join(OUT,'img/people',f));
 { let out='';const N=34,S=80;const A=t=>330+110*Math.sin(t*Math.PI*1.9+0.2)-210*t, B=t=>330+110*Math.sin(t*Math.PI*1.9+2.9)-210*t+70*Math.sin(t*Math.PI);
@@ -1086,6 +1086,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible,[tabindex]:focus-visi
 @media (max-width:860px){.art h1.art-h{font-size:21px}.art .body h2{font-size:18px}}
 .phh{margin:0;font-size:inherit;font-weight:inherit;line-height:inherit}
 .phh span{display:block}
+.phh .vh{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 .ph .phh .ja-lb{margin-top:4px}
 .nm-en{display:block;font-family:var(--en);font-weight:700;letter-spacing:.06em;line-height:1.25}
 .row .nm small,.svc h2 small{font-family:var(--jp);font-size:14px;letter-spacing:.08em;color:var(--accent);margin-top:10px;font-weight:700}
@@ -1383,7 +1384,7 @@ function page({root, title, desc, body, active, home}) {
 <html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${title}</title><meta name="description" content="${desc}">
 <!--SEO-->
-<link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" href="/icon-96.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><meta name="theme-color" content="#0b3d91">
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48"><link rel="icon" type="image/png" sizes="48x48" href="/icon-48.png"><link rel="icon" type="image/png" sizes="96x96" href="/icon-96.png"><link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><meta name="theme-color" content="#0b3d91">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Roboto:wght@500;700&display=swap" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Roboto:wght@500;700&display=swap"></noscript>
 <link rel="stylesheet" href="${r}css/site.css?v=__CSSV__">
@@ -1428,9 +1429,10 @@ const docCta = (r, doc, img, name, desc) => `
   <div><div class="dcta-k">無料で受け取る</div><b>${name}</b><p>${desc}</p></div>
   <span class="circ">→</span>
 </a></div></section>`;
-const pageHead = (en, ja, tabs='') => `
+// sub: tên riêng của trang con (H1 khác nhau cho máy tìm kiếm / trình đọc màn hình, giao diện không đổi)
+const pageHead = (en, ja, tabs='', sub='') => `
 <section class="ph"><div class="wrap">
-  <h1 class="phh"><span class="en">${en}</span><span class="ja-lb">${ja}</span></h1>${dots}${tabs}
+  <h1 class="phh"><span class="en">${en}</span><span class="ja-lb">${ja}</span>${sub?`<span class="vh">｜${sub}</span>`:''}</h1>${dots}${tabs}
 </div></section>`;
 
 const aboutTabs = (r, on) => `<div class="tabs">
@@ -1571,7 +1573,7 @@ ${pageHead('We are','私たちについて',aboutTabs(r,'mission'))}
 `});}
 
 function message(){ const r='../../'; return page({root:r,title:'代表メッセージ｜BIGLIGHT株式会社',desc:'代表取締役 グエン・タン・トゥンからのメッセージ',body:`
-${pageHead('We are','私たちについて',aboutTabs(r,'message'))}
+${pageHead('We are','私たちについて',aboutTabs(r,'message'),'代表メッセージ')}
 <section><div class="wrap side">
   <h2 class="en">Message</h2>
   <div>
@@ -1592,7 +1594,7 @@ ${pageHead('We are','私たちについて',aboutTabs(r,'message'))}
 `});}
 
 function company(){ const r='../../'; return page({root:r,title:'会社概要｜BIGLIGHT株式会社',desc:'BIGLIGHT株式会社の会社概要・沿革',body:`
-${pageHead('We are','私たちについて',aboutTabs(r,'company'))}
+${pageHead('We are','私たちについて',aboutTabs(r,'company'),'会社概要・沿革')}
 <section><div class="wrap side">
   <h2 class="en">Company</h2>
   <dl class="dl">
@@ -1641,7 +1643,7 @@ const GATES = require('./gates.cjs');
 const AICHI_SDGS = { on:GATES.on('aichi-sdgs'), url:'https://aichi-sdgs-partners.jp/', since:'2026年10月16日', alt:'愛知県SDGs登録制度 あいちSDGsパートナーズ（AICHI SDGs PARTNERS）' };
 const SDG_NAME={ '04':'質の高い教育をみんなに','08':'働きがいも経済成長も','09':'産業と技術革新の基盤をつくろう','10':'人や国の不平等をなくそう','12':'つくる責任 つかう責任','13':'気候変動に具体的な対策を','16':'平和と公正をすべての人に' };
 function sdgs(){ const r='../../'; return page({root:r,title:'SDGsへの取り組み｜BIGLIGHT株式会社',desc:'BIGLIGHTのSDGsへの取り組み',body:`
-${pageHead('We are','私たちについて',aboutTabs(r,'sdgs'))}
+${pageHead('We are','私たちについて',aboutTabs(r,'sdgs'),'SDGsへの取り組み')}
 <section class="blk"><div class="wrap">
   <div class="lbl">SDGs</div>
   <div class="two"><h2 style="font-size:40px">事業を通じて、<br>持続可能な社会へ。</h2><div class="txt"><h3 class="sg-h">取組方針</h3><p>BIGLIGHT株式会社は、外国人材と受入企業をつなぐ人材紹介及び登録支援機関として、国籍や文化の違いを越えて、誰もが安心して働き、能力を発揮できる社会の実現を目指します。</p></div></div>
@@ -2423,7 +2425,7 @@ const homeStats = (r) => `
   <div class="more-r"><a href="${r}case/index.html">導入事例を見る <span class="ar">→</span></a></div>
 </div></section>`;
 function strength(){ const r='../../'; return page({root:r,title:'選ばれる理由｜BIGLIGHT株式会社',desc:'BIGLIGHTが選ばれる3つの理由と数字で見る実績',body:`
-${pageHead('We are','私たちについて',aboutTabs(r,'strength'))}
+${pageHead('We are','私たちについて',aboutTabs(r,'strength'),'選ばれる理由・実績')}
 <section class="blk"><div class="wrap">
   <div class="lbl">Strength</div>
   <div class="two" style="margin-top:24px"><h2 style="font-size:40px">BIGLIGHTが選ばれる、<br>3つの理由。</h2><div class="txt"><p>数多くの企業様に選ばれてきた、3つの理由があります。</p></div></div>
