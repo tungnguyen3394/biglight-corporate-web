@@ -1249,9 +1249,9 @@ const js = `
     var tx=0,ty=0,cx=0,cy=0,raf=null,on=false,cur=null;
     function place(el){var r=el.getBoundingClientRect(),w=hv.offsetWidth||420,h=hv.offsetHeight||280;tx=Math.min(innerWidth-24,innerWidth/2+620)-w/2;ty=Math.min(Math.max(r.top+r.height/2,69+h/2+12),innerHeight-h/2-12);}
     function build(el){var t=el.getAttribute('data-type')||'img',cap=el.getAttribute('data-cap')||'';var h='';
-      if(t==='dev'){h='<div class="dev"><div class="lap"><div class="scr"><img src="'+el.getAttribute('data-lap')+'" alt=""></div><div class="base"></div></div><div class="iph"><img src="'+el.getAttribute('data-ph')+'" alt=""></div></div>';hv.className='hv land';}
-      else if(t==='ph'){h='<div class="iph solo"><img src="'+el.getAttribute('data-ph')+'" alt=""></div>';hv.className='hv port';}
-      else {h='<img src="'+el.getAttribute('data-hv')+'" alt="">';hv.className='hv land';}
+      if(t==='dev'){h='<div class="dev"><div class="lap"><div class="scr"><img src="'+el.getAttribute('data-lap')+'" alt="'+(el.getAttribute('data-cap')||'')+'"></div><div class="base"></div></div><div class="iph"><img src="'+el.getAttribute('data-ph')+'" alt="'+(el.getAttribute('data-cap')||'')+'"></div></div>';hv.className='hv land';}
+      else if(t==='ph'){h='<div class="iph solo"><img src="'+el.getAttribute('data-ph')+'" alt="'+(el.getAttribute('data-cap')||'')+'"></div>';hv.className='hv port';}
+      else {h='<img src="'+el.getAttribute('data-hv')+'" alt="'+(el.getAttribute('data-cap')||'')+'">';hv.className='hv land';}
       hv.innerHTML=h+'<div class="cap">'+cap+'</div>';}
     function tick(){cx+=(tx-cx)*0.18;cy+=(ty-cy)*0.18;hv.style.left=cx+'px';hv.style.top=cy+'px';if(on||Math.abs(tx-cx)>0.5)raf=requestAnimationFrame(tick);else raf=null;}
     window.addEventListener('scroll',function(){if(cur){place(cur);if(!raf)tick();}},{passive:true});
@@ -1328,16 +1328,19 @@ const sdgMark = (r) => `<a class="sdgs-mark" href="${r}about/sdgs/index.html" ar
 const circ = (cls='circ40') => `<span class="${cls}"><i></i><i></i><i></i>→</span>`;
 const pill = (txt, href='#') => `<a class="pill" href="${href}">${txt}<span class="circ">→</span></a>`;
 const dots = `<div class="dots"><i></i><i></i><i></i><i></i></div>`;
-const heroDev = (r,lap,ph,alt) => `<div class="hd2"><div class="ph2"><div class="pf"><img src="${r}img/${ph}" alt=""></div></div><div class="lp2"><div class="sc2"><img src="${r}img/${lap}" alt="${alt}"></div></div><div class="bs2"><i class="sh"></i><i class="nt"></i><i class="ud"></i><i class="pt"><b></b><b></b><b></b></i></div></div>`;
-const dev = (r,lap,ph) => `<div class="dev"><div class="lap"><div class="scr"><img src="${r}img/${lap}" alt=""></div><div class="base"></div></div><div class="iph"><img src="${r}img/${ph}" alt=""></div></div>`;
+// alt ảnh (2026-11-30, Bing báo thiếu alt): tên app suy từ tên file
+const appName = (f) => /job/.test(f) ? 'BIGLIGHT JOB' : /academy/.test(f) ? 'BIGLIGHT アカデミー' : /portal/.test(f) ? 'BIGLIGHT ポータル' : 'BIGLIGHT アプリ';
+const PEOPLE_ALT = ['田植えをする人','厨房で調理する料理人','生コン車で作業する建設スタッフ','コンバインで稲刈りをする人','工場で部品を仕分けるスタッフ','通勤する会社員','夕日の田んぼで作業する人','レストランの厨房で働く料理人','夜間の道路工事','牛舎の乳牛','店先で荷物を運ぶ配送スタッフ','厨房で調理するスタッフ','果樹を収穫する人','金属部品を扱う工場スタッフ','ビルの外壁で作業する作業員','弁当を手に持つ料理人','田んぼで作業する人たち','漁港と漁船','炎を上げて調理する料理人たち','倉庫で資材を扱う作業員','夜間の道路工事現場','田植えをする女性','飲食店の厨房スタッフ','荷物を届ける配達員','田んぼで作業する農家','牛舎のジャージー牛','厨房で笑顔で働く料理人','倉庫でフォークリフトのそばに立つ作業員','建設中の鉄骨','茶畑で働く人たち','煙の中で調理する料理人','台車で荷物を運ぶ配送スタッフ','トラックで配送するスタッフ','調理場で働く女性'];
+const heroDev = (r,lap,ph,alt) => `<div class="hd2"><div class="ph2"><div class="pf"><img src="${r}img/${ph}" alt="${appName(ph)} のスマートフォン画面"></div></div><div class="lp2"><div class="sc2"><img src="${r}img/${lap}" alt="${alt}"></div></div><div class="bs2"><i class="sh"></i><i class="nt"></i><i class="ud"></i><i class="pt"><b></b><b></b><b></b></i></div></div>`;
+const dev = (r,lap,ph) => `<div class="dev"><div class="lap"><div class="scr"><img src="${r}img/${lap}" alt="${appName(lap)} のパソコン画面"></div><div class="base"></div></div><div class="iph"><img src="${r}img/${ph}" alt="${appName(ph)} のスマートフォン画面"></div></div>`;
 const heroSlide = (inner,on,cls) => `<div class="sl${on?' on':''}">${[0,1,2].map(()=>`<div class="strip"><div class="inner${cls==='devs'?' devs':''}">${inner}</div></div>`).join('')}</div>`;
-const phone = (r,ph) => `<div class="iph solo"><img src="${r}img/${ph}" alt=""></div>`;
+const phone = (r,ph) => `<div class="iph solo"><img src="${r}img/${ph}" alt="${appName(ph)} のスマートフォン画面"></div>`;
 
 function page({root, title, desc, body, active, home}) {
   const r = root;
   const nav = `
   <header class="hd">
-    <div class="brand"><a class="logo" href="${r}index.html"><img src="${r}img/logo-s.webp" alt="" width="44" height="44"><img class="wm" src="${r}img/wordmark.png" alt="BIGLIGHT株式会社"></a>${sdgMark(r)}</div>
+    <div class="brand"><a class="logo" href="${r}index.html"><img src="${r}img/logo-s.webp" alt="BIGLIGHT ロゴマーク" width="44" height="44"><img class="wm" src="${r}img/wordmark.png" alt="BIGLIGHT株式会社"></a>${sdgMark(r)}</div>
     <nav aria-label="メインメニュー">
       <div class="dd"><a href="${r}about/index.html">ABOUT <span class="chev"></span></a>
         <div class="menu"><div>
@@ -1367,7 +1370,7 @@ function page({root, title, desc, body, active, home}) {
   const footer = `
   <footer class="ft"><div class="wrap">
     <div class="top">
-      <div class="fb"><a class="logo" href="${r}index.html"><img src="${r}img/logo-s.webp" alt="" width="44" height="44"><img class="wm" src="${r}img/wordmark.png" alt="BIGLIGHT"></a>
+      <div class="fb"><a class="logo" href="${r}index.html"><img src="${r}img/logo-s.webp" alt="BIGLIGHT ロゴマーク" width="44" height="44"><img class="wm" src="${r}img/wordmark.png" alt="BIGLIGHT"></a>
         <p class="addr">〒462-0007 愛知県名古屋市北区如意一丁目112 A<span class="tel">　TEL <a class="telk" href="tel:0529087944">052-908-7944</a>　FAX 052-908-7267</span></p>
         ${snsHtml()}${glbHtml()}${AICHI_SDGS.on?`<a class="sdgp" href="${AICHI_SDGS.url}"><img src="${r}img/aichi-sdgs-partners.jpg" alt="${AICHI_SDGS.alt}" width="1195" height="219" loading="lazy"></a>`:''}</div>
       <nav class="fsite" aria-label="サイトマップ"><div><a class="h" href="${r}about/index.html">ABOUT</a><button class="tg" type="button" aria-label="開く" aria-expanded="false"></button><a href="${r}about/index.html#mission">Mission</a><a href="${r}about/message/index.html">Message</a><a href="${r}about/strength/index.html">Strength</a><a href="${r}about/company/index.html">Company</a><a href="${r}about/sdgs/index.html">SDGs</a></div><div><a class="h" href="${r}service/index.html">SERVICE</a><button class="tg" type="button" aria-label="開く" aria-expanded="false"></button><a href="${r}service/tokutei-ginou/index.html">Specified Skilled Worker</a><a href="${r}service/engineer/index.html">Engineer</a><a href="${r}service/field/kogyo/index.html">Manufacturing</a><a href="${r}service/field/kensetsu/index.html">Construction</a><a href="${r}service/field/inshoku/index.html">Food Manufacturing</a><a href="${r}service/field/gaishoku/index.html">Food Service</a><a href="${r}service/field/unso/index.html">Transportation</a><a href="${r}service/field/soko/index.html">Logistics Warehouse</a><a href="${r}logistics/index.html">Logistics</a><a href="${r}case/index.html">Case</a></div><div><a class="h" href="${r}product/index.html">PRODUCT</a><button class="tg" type="button" aria-label="開く" aria-expanded="false"></button><a href="${r}product/index.html#portal">Portal</a><a href="${r}product/index.html#academy">Academy</a><a href="${r}product/index.html#job">JOB</a></div><div><a class="h" href="${r}news/index.html">NEWS</a></div><div><a class="h" href="${r}recruit/index.html">RECRUIT</a><button class="tg" type="button" aria-label="開く" aria-expanded="false"></button><a href="${r}recruit/index.html#culture">Culture</a><a href="${r}recruit/index.html#voice">Interview</a><a href="${r}recruit/index.html#req">Requirements</a><a href="${r}recruit/hcmc/index.html">Ho Chi Minh</a></div><div><a class="h" href="${r}contact/index.html">CONTACT</a><button class="tg" type="button" aria-label="開く" aria-expanded="false"></button><a href="${r}contact/index.html">Contact</a><a href="${r}contact/index.html#request">Request</a></div></nav>
@@ -1425,7 +1428,7 @@ const contactBox = (r) => `
 /* 2026-11-01 lối vào 資料請求 từ trang dịch vụ: ?doc=<id> chọn sẵn tài liệu (bl-track.js) */
 const docCta = (r, doc, img, name, desc) => `
 <section class="dcta-wrap"><div class="wrap"><a class="dcta" href="${r}contact/?doc=${doc}#request">
-  <img src="${r}img/${img}" alt="" width="300" height="212" loading="lazy">
+  <img src="${r}img/${img}" alt="${name}（表紙）" width="300" height="212" loading="lazy">
   <div><div class="dcta-k">無料で受け取る</div><b>${name}</b><p>${desc}</p></div>
   <span class="circ">→</span>
 </a></div></section>`;
@@ -1450,22 +1453,22 @@ const NEWS = [...NEWS_LOCAL, ...JSON.parse(fs.readFileSync(path.join(__dirname,'
 const nimg = (img,r) => /^https?:\/\//.test(img) ? img : r+'img/'+img;
 const news = NEWS.map(n=>[n.date,n.cat,n.title,n.slug,n.img,!!n.pin]);
 const PIN = '<span class="pin"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true"><path fill="currentColor" d="M16 3l5 5-3.2 1.1-3.3 3.3.6 4.6-1.4 1.4-3.6-3.6L5 20l-1-1 5.2-5.1-3.6-3.6L7 8.9l4.6.6 3.3-3.3z"/></svg>固定</span>';
-const nitem = ([d,c,t,slug,img,pin],r='',th=false) => `<a class="nitem${th&&img?' has-th':''}" data-cat="${c}" href="${slug?r+'news/'+slug+'/index.html':'https://biglight.jp/news/'}">${th&&img?`<span class="th"><img src="${nimg(img,r)}" alt="" loading="lazy" decoding="async" width="160" height="84"></span>`:''}<div><div class="tt">${t}</div><div class="mt">${pin?PIN:''}${d}<b>${c}</b></div></div>${circ()}</a>`;
+const nitem = ([d,c,t,slug,img,pin],r='',th=false) => `<a class="nitem${th&&img?' has-th':''}" data-cat="${c}" href="${slug?r+'news/'+slug+'/index.html':'https://biglight.jp/news/'}">${th&&img?`<span class="th"><img src="${nimg(img,r)}" alt="${String(t).replace(/<[^>]+>/g,'').replace(/"/g,'&quot;')}" loading="lazy" decoding="async" width="160" height="84"></span>`:''}<div><div class="tt">${t}</div><div class="mt">${pin?PIN:''}${d}<b>${c}</b></div></div>${circ()}</a>`;
 
 const products = (r) => `
 <div class="rows" style="margin-top:60px">
   <div class="prow" data-hv="${r}img/shot-portal.jpg" data-type="dev" data-lap="${r}img/desk-portal.jpg" data-ph="${r}img/shot-portal.jpg" data-cap="BIGLIGHT Portal · Web / iPhone" data-href="${r}product/index.html#portal">
-    <div class="head"><img src="${r}img/icon-portal.png" alt=""><div class="nm">BIGLIGHT ポータル<small>Portal · for companies &amp; workers</small></div></div>
+    <div class="head"><img src="${r}img/icon-portal.png" alt="BIGLIGHT ポータル アプリアイコン"><div class="nm">BIGLIGHT ポータル<small>Portal · for companies &amp; workers</small></div></div>
     <div class="ds"><span class="for">企業様・外国人材向け</span>在留資格・提出書類・連絡・定期面談を、企業と本人がひとつの画面で。</div>
     <div class="store"><div class="badges"><a href="https://apps.apple.com/jp/app/biglight/id6804992207"><img src="${r}img/badge-appstore.svg" alt="App Storeからダウンロード"></a><a href="https://play.google.com/store/apps/details?id=jp.biglight.app"><img class="gp" src="${r}img/badge-googleplay.png" alt="Google Play で手に入れよう"></a></div></div>
   </div>
   <div class="prow" data-hv="${r}img/shot-academy.jpg" data-type="dev" data-lap="${r}img/desk-academy.jpg" data-ph="${r}img/shot-academy.jpg" data-cap="BIGLIGHT Academy · Web / iPhone" data-href="${r}product/index.html#academy">
-    <div class="head"><img src="${r}img/icon-academy.png" alt=""><div class="nm">BIGLIGHT アカデミー<small>Academy · for workers</small></div></div>
+    <div class="head"><img src="${r}img/icon-academy.png" alt="BIGLIGHT アカデミー アプリアイコン"><div class="nm">BIGLIGHT アカデミー<small>Academy · for workers</small></div></div>
     <div class="ds"><span class="for">外国人材向け</span>特定技能試験の対策を、ベトナム語・インドネシア語・ミャンマー語・ネパール語で。</div>
     <div class="store"><div class="badges"><a href="https://apps.apple.com/jp/app/id6816712170"><img src="${r}img/badge-appstore.svg" alt="App Storeからダウンロード"></a><a href="https://play.google.com/store/apps/details?id=jp.biglight.academy"><img class="gp" src="${r}img/badge-googleplay.png" alt="Google Play で手に入れよう"></a></div></div>
   </div>
   <div class="prow" data-hv="${r}img/shot-job.jpg" data-type="dev" data-lap="${r}img/desk-job.jpg" data-ph="${r}img/shot-job.jpg" data-cap="BIGLIGHT JOB · Web / iPhone" data-href="${r}product/index.html#job">
-    <div class="head"><img src="${r}img/icon-job.png" alt=""><div class="nm">BIGLIGHT JOB<small>Job · for job seekers</small></div></div>
+    <div class="head"><img src="${r}img/icon-job.png" alt="BIGLIGHT JOB アプリアイコン"><div class="nm">BIGLIGHT JOB<small>Job · for job seekers</small></div></div>
     <div class="ds"><span class="for">求職者・採用企業向け</span>特定技能専門の求人サイト。履歴書作成から面接、入社後フォローまで。</div>
     <div class="store"><div class="badges"><a href="https://apps.apple.com/jp/app/biglight-job/id6814082285"><img src="${r}img/badge-appstore.svg" alt="App Store からダウンロード"></a><a href="https://play.google.com/store/apps/details?id=jp.biglight.job"><img class="gp" src="${r}img/badge-googleplay.png" alt="Google Play で手に入れよう"></a></div></div>
   </div>
@@ -1531,7 +1534,7 @@ ${homeStats(r)}
     <div class="lead"><b>日本と世界をつなぐ仕事を、一緒に。</b>BIGLIGHTは「日本の成長を、もっとグローバルに。」というミッションのもと、ベトナム・インドネシア・ミャンマー・ネパールなど、さまざまな国の人材と企業の未来を本気で支える仲間を求めています。<div style="margin-top:40px">${pill('採用情報を見る', r+'recruit/index.html')}</div></div></div>
 </div></section>
 <div class="people" aria-label="日本の現場で働く人たち">
-  <div class="prow-s"><div class="ptrack">${Array.from({length:34},(_,k)=>'p'+String(k+1).padStart(2,'0')).concat(Array.from({length:34},(_,k)=>'p'+String(k+1).padStart(2,'0'))).map((p,j)=>`<img src="${r}img/people/${p}.webp" alt="${j<34?'日本の現場で働く人':''}" width="360" height="240">`).join('')}</div></div>
+  <div class="prow-s"><div class="ptrack">${Array.from({length:34},(_,k)=>'p'+String(k+1).padStart(2,'0')).concat(Array.from({length:34},(_,k)=>'p'+String(k+1).padStart(2,'0'))).map((p,j)=>`<img src="${r}img/people/${p}.webp" alt="${PEOPLE_ALT[j%34]}" width="360" height="240">`).join('')}</div></div>
 </div>
 
 <section class="band">
@@ -1718,7 +1721,7 @@ ${pageHead('Product','アプリ')}
 <section class="svc" id="portal"><div class="wrap">
   <div class="num">PRODUCT-01</div>
   <div class="g">
-    <div><div class="ic"><img src="${r}img/icon-portal.png" alt=""><h2>BIGLIGHT ポータル<small>Portal</small></h2></div>
+    <div><div class="ic"><img src="${r}img/icon-portal.png" alt="BIGLIGHT ポータル アプリアイコン"><h2>BIGLIGHT ポータル<small>Portal</small></h2></div>
       <p class="ds">在留資格・提出書類・連絡・定期面談・年末調整などの支援業務を、企業と本人がひとつの画面で。書類の期限管理、担当者とのメッセージ、在留カードのスキャン読み取りに対応。</p>
       <div class="acts"><div>企業様・外国人材向け${pill('ポータルを開く','https://portal.biglight.jp/')}</div></div><div class="badges pb"><a href="https://apps.apple.com/jp/app/biglight/id6804992207"><img src="${r}img/badge-appstore.svg" alt="App Store"></a><a href="https://play.google.com/store/apps/details?id=jp.biglight.app"><img class="gp" src="${r}img/badge-googleplay.png" alt="Google Play"></a></div></div>
     <div class="store" style="justify-content:flex-start;gap:40px;flex-wrap:wrap"><div class="devwrap">${dev(r,'desk-portal.jpg','shot-portal.jpg')}</div></div>
@@ -1728,7 +1731,7 @@ ${pageHead('Product','アプリ')}
 <section class="svc" id="academy"><div class="wrap">
   <div class="num">PRODUCT-02</div>
   <div class="g">
-    <div><div class="ic"><img src="${r}img/icon-academy.png" alt=""><h2>BIGLIGHT アカデミー<small>Academy</small></h2></div>
+    <div><div class="ic"><img src="${r}img/icon-academy.png" alt="BIGLIGHT アカデミー アプリアイコン"><h2>BIGLIGHT アカデミー<small>Academy</small></h2></div>
       <p class="ds">特定技能試験の対策アプリ。分野別の問題・単語・文法・模擬試験を、ベトナム語・インドネシア語・ミャンマー語・ネパール語で学べます。ふりがな付きで、スキマ時間に。</p>
       <div class="acts"><div>外国人材向け${pill('アカデミーを開く','https://academy.biglight.jp/')}</div></div><div class="badges pb"><a href="https://apps.apple.com/jp/app/id6816712170"><img src="${r}img/badge-appstore.svg" alt="App Store"></a><a href="https://play.google.com/store/apps/details?id=jp.biglight.academy"><img class="gp" src="${r}img/badge-googleplay.png" alt="Google Play"></a></div></div>
     <div class="store" style="justify-content:flex-start;gap:40px;flex-wrap:wrap"><div class="devwrap">${dev(r,'desk-academy.jpg','shot-academy.jpg')}</div></div>
@@ -1738,7 +1741,7 @@ ${pageHead('Product','アプリ')}
 <section class="svc" id="job"><div class="wrap">
   <div class="num">PRODUCT-03</div>
   <div class="g">
-    <div><div class="ic"><img src="${r}img/icon-job.png" alt=""><h2>BIGLIGHT JOB<small>Job</small></h2></div>
+    <div><div class="ic"><img src="${r}img/icon-job.png" alt="BIGLIGHT JOB アプリアイコン"><h2>BIGLIGHT JOB<small>Job</small></h2></div>
       <p class="ds">特定技能専門の求人サイト。製造・建設・外食など全国の求人検索から、多言語の履歴書作成、面接練習、ビザ申請、入社後フォローまで。企業様は求人掲載・応募管理に。</p>
       <div class="acts"><div>求職者・採用企業向け${pill('JOB を開く','https://job.biglight.jp/')}</div></div><div class="badges pb"><a href="https://apps.apple.com/jp/app/biglight-job/id6814082285"><img src="${r}img/badge-appstore.svg" alt="App Store からダウンロード"></a><a href="https://play.google.com/store/apps/details?id=jp.biglight.job"><img class="gp" src="${r}img/badge-googleplay.png" alt="Google Play"></a></div></div>
     <div class="store" style="justify-content:flex-start;gap:40px;flex-wrap:wrap"><div class="devwrap">${dev(r,'desk-job.jpg','shot-job.jpg')}</div></div>
@@ -1974,7 +1977,7 @@ ${pageHead('Contact','お問い合わせ・資料請求')}
   <form id="dlf" class="in" novalidate><div style="position:absolute;left:-9999px" aria-hidden="true"><label>Website<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
     <h2 class="mtr-h">ご希望の資料を選んでください</h2>
     <div class="mtr-list">${MATERIALS.filter(m=>m.live).map(m=>`<label class="mtc"><input type="checkbox" name="${m.group?'grp':'item'}" value="${m.id}" data-name="${m.name}"${m.group?' data-sub="dlf-fields"':''}>
-      <span class="mtc-im">${m.img?`<img src="${r}img/${m.img}?v=${m.ver().split('?v=')[1]}" alt="" width="300" height="212">`:'<i>¥</i>'}</span>
+      <span class="mtc-im">${m.img?`<img src="${r}img/${m.img}?v=${m.ver().split('?v=')[1]}" alt="${m.name}（表紙）" width="300" height="212">`:'<i>¥</i>'}</span>
       <span class="mtc-tx"><b>${m.name}</b><span>${m.desc}</span>${m.tag?`<em>${m.tag}</em>`:`<small>${m.meta}</small>`}</span>
       <span class="mtc-ck" aria-hidden="true"></span></label>${m.id==='price'?'<div class="mtf" id="dlf-prices" hidden><p>業種を選んでください（複数可）</p></div>':''}${m.group?`<div class="mtf" id="dlf-fields" hidden><p>分野を選んでください（複数可）</p>${SHIRYO.FIELDS.map(f=>`<label><input type="checkbox" name="item" value="field-${f.slug}" data-name="${f.name}ガイド"><span>${f.name.replace('分野','')}</span></label>`).join('')}</div>`:''}`).join('')}</div>
     <div class="mtr-form" id="dlf-more" hidden>
@@ -2002,7 +2005,7 @@ const serviceTabs = (r,on) => `<div class="tabs">
   <a href="${r}service/index.html#fields" class="${on==='field'?'on':''}">FIELDS <span class="ch">›</span></a>
   <a href="${r}case/index.html" class="${on==='case'?'on':''}">CASE <span class="ch">›</span></a>
 </div>`;
-const slant = (src,alt) => `<div class="slant"><div class="s"><img src="${src}" alt="${alt||''}"></div><div class="s"><img src="${src}" alt=""></div><div class="s"><img src="${src}" alt=""></div></div>`;
+const slant = (src,alt) => `<div class="slant"><div class="s"><img src="${src}" alt="${alt||''}"></div><div class="s"><img src="${src}" alt="${alt||''}"></div><div class="s"><img src="${src}" alt="${alt||''}"></div></div>`;
 // 主力4分野 = lưới ô ảnh; ngành mới (isNew) = 1 hàng kẻ ngang riêng bên dưới
 const fieldTiles = (r,all) => { const list = all.filter(f=>!f.isNew), nw = all.filter(f=>f.isNew);
   return `<div class="ftiles">${list.map(f=>`<a class="ftile" href="${r}service/field/${f.slug}/index.html"><div class="im"><img src="${fieldImg(r,f)}" alt="${f.ja}"></div><div class="nm"><span>${f.ja}</span><small>${f.en}</small></div>${circ()}</a>`).join('')}</div>`
@@ -2405,7 +2408,7 @@ const CASES = [
    after:['対応可能な現場数が増加','受注機会の損失を大幅に削減','工事スケジュールが安定','外国人材が事業拡大を支える重要な戦力に'],
    voice:'最初は外国人採用に不安がありましたが、実際に受け入れてみると非常に真面目で仕事への意欲も高く、現場にもすぐ馴染んでくれました。今では会社の成長に欠かせない存在です。人手不足で悩んでいる企業には、特定技能制度をぜひ検討してほしいと思います。'},
 ];
-const caseCard = (r,c) => `<a class="ccard" href="${r}case/index.html#${c.slug}"><div class="im"><img src="${r}img/${c.photo}" alt=""></div>
+const caseCard = (r,c) => `<a class="ccard" href="${r}case/index.html#${c.slug}"><div class="im"><img src="${r}img/${c.photo}" alt="${c.ind}・${c.area}の導入事例"></div>
   <div class="tags"><span>${c.ind}</span><span>${c.area}</span></div><h3>${c.h}</h3>
   <div class="kp">${c.kpi.slice(0,2).map(([n,u,l])=>`<div><b>${n}<i>${u}</i></b><small>${l}</small></div>`).join('')}</div>${circ()}</a>`;
 // trang chủ: dải số + khối 導入事例
@@ -2460,7 +2463,7 @@ ${pageHead('Case','導入事例',serviceTabs(r,'case'))}
 <section><div class="wrap lead-end"><p class="lead28">採用から定着まで、<br>BIGLIGHTがご支援した企業様の事例。</p></div></section>
 ${CASES.map((c,i)=>`<section class="blk case" id="${c.slug}"><div class="wrap">
   <div class="lbl">Case ${String(i+1).padStart(2,'0')}</div>
-  <div class="chead"><div><div class="tags"><span>${c.ind}</span><span>${c.area}</span><span>${c.size}</span></div><h2>${c.h}</h2></div><div class="im"><img src="${r}img/${c.photo}" alt=""></div></div>
+  <div class="chead"><div><div class="tags"><span>${c.ind}</span><span>${c.area}</span><span>${c.size}</span></div><h2>${c.h}</h2></div><div class="im"><img src="${r}img/${c.photo}" alt="${c.ind}・${c.area}の導入事例"></div></div>
   <div class="ckpi">${c.kpi.map(([n,u,l])=>`<div><b>${n}<i>${u}</i></b><span>${l}</span></div>`).join('')}</div>
   <dl class="dl cdl">
     <div><dt>導入前の課題</dt><dd>${c.before}</dd></div>

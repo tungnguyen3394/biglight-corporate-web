@@ -204,7 +204,7 @@ module.exports = function guide({ page, pageHead, pill, PDF_URL }) {
   const sheets = [
     // 表紙
     sheet('tg-cover', `
-      <div class="tg-logo"><img src="${r}img/mark.png" alt="" width="1014" height="971"><img class="tg-lw" src="${r}img/wordmark.png" alt="BIGLIGHT株式会社" width="1014" height="175"></div>
+      <div class="tg-logo"><img src="${r}img/mark.png" alt="BIGLIGHT ロゴマーク" width="1014" height="971"><img class="tg-lw" src="${r}img/wordmark.png" alt="BIGLIGHT株式会社" width="1014" height="175"></div>
       <h2 class="tg-big">特定技能ガイド</h2>
       <div class="tg-sub">はじめての外国人採用を、図でわかりやすく。</div>
       ${dots}
@@ -545,7 +545,7 @@ module.exports = function guide({ page, pageHead, pill, PDF_URL }) {
 
     // お問い合わせ
     sheet('', `
-      <div class="tg-logo tg-logo-s"><img src="${r}img/mark.png" alt="" width="1014" height="971"><img class="tg-lw" src="${r}img/wordmark.png" alt="BIGLIGHT株式会社" width="1014" height="175"></div>
+      <div class="tg-logo tg-logo-s"><img src="${r}img/mark.png" alt="BIGLIGHT ロゴマーク" width="1014" height="971"><img class="tg-lw" src="${r}img/wordmark.png" alt="BIGLIGHT株式会社" width="1014" height="175"></div>
       <div class="tg-cbox"><div><div class="tg-en">Contact</div><p>人数や時期が未定でも大丈夫です。まずはお気軽にご相談ください。</p></div><span class="tg-circ">→</span></div>
       <div class="tg-ctel">
         <div><div class="tg-tel">052-908-7944</div><p>平日 9:00–18:00<br><b>BIGLIGHT株式会社</b>　〒462-0007 愛知県名古屋市北区如意一丁目112 A</p></div>

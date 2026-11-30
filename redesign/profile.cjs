@@ -21,7 +21,7 @@ module.exports = function profile({ page, pageHead, aboutTabs, pill, AICHI_SDGS,
   const sheets = [
     // 01 表紙 — 3 dải xiên của hero trang chủ, màu phẳng thay ảnh
     sheet(N(), 'cp-cover', `
-      <div class="cp-logo"><img src="${r}img/mark.png" alt="" width="1014" height="971"><img class="cp-lw" src="${r}img/wordmark.png" alt="BIGLIGHT株式会社" width="1014" height="175"></div>
+      <div class="cp-logo"><img src="${r}img/mark.png" alt="BIGLIGHT ロゴマーク" width="1014" height="971"><img class="cp-lw" src="${r}img/wordmark.png" alt="BIGLIGHT株式会社" width="1014" height="175"></div>
       <div class="cp-big">外国人材の採用を、<br>紹介から定着まで。</div>
       <div class="cp-sub">BIGLIGHT株式会社 会社案内</div>
       ${dots}
@@ -139,9 +139,9 @@ module.exports = function profile({ page, pageHead, aboutTabs, pill, AICHI_SDGS,
     sheet(N(), '', `
       ${head('Product', '3つのアプリ', '採用・学習・定着の現場を、<br>自社開発のアプリで支えます。')}
       <div class="cp-prod">
-        <div class="w"><img src="${r}img/desk-portal.jpg" alt="BIGLIGHT ポータル（企業さま向け画面）" width="1600" height="1000"><div class="cp-pi"><img src="${r}img/icon-portal.png" alt="" width="44" height="44"><div><b>BIGLIGHT ポータル</b><p>在留期限・書類・連絡・定期面談・年末調整を、企業さまと本人がひとつの画面で。</p></div></div></div>
-        <div><img class="ph" src="${r}img/shot-academy.jpg" alt="BIGLIGHT アカデミー" width="446" height="760"><div class="cp-pi"><img src="${r}img/icon-academy.png" alt="" width="44" height="44"><div><b>アカデミー</b><p>特定技能試験の対策。問題・単語・模擬試験を4言語で。</p></div></div></div>
-        <div><img class="ph" src="${r}img/shot-job.jpg" alt="BIGLIGHT JOB" width="351" height="760"><div class="cp-pi"><img src="${r}img/icon-job.png" alt="" width="44" height="44"><div><b>JOB</b><p>特定技能専門の求人サイト。多言語の履歴書と面接練習。</p></div></div></div>
+        <div class="w"><img src="${r}img/desk-portal.jpg" alt="BIGLIGHT ポータル（企業さま向け画面）" width="1600" height="1000"><div class="cp-pi"><img src="${r}img/icon-portal.png" alt="BIGLIGHT ポータル アプリアイコン" width="44" height="44"><div><b>BIGLIGHT ポータル</b><p>在留期限・書類・連絡・定期面談・年末調整を、企業さまと本人がひとつの画面で。</p></div></div></div>
+        <div><img class="ph" src="${r}img/shot-academy.jpg" alt="BIGLIGHT アカデミー" width="446" height="760"><div class="cp-pi"><img src="${r}img/icon-academy.png" alt="BIGLIGHT アカデミー アプリアイコン" width="44" height="44"><div><b>アカデミー</b><p>特定技能試験の対策。問題・単語・模擬試験を4言語で。</p></div></div></div>
+        <div><img class="ph" src="${r}img/shot-job.jpg" alt="BIGLIGHT JOB" width="351" height="760"><div class="cp-pi"><img src="${r}img/icon-job.png" alt="BIGLIGHT JOB アプリアイコン" width="44" height="44"><div><b>JOB</b><p>特定技能専門の求人サイト。多言語の履歴書と面接練習。</p></div></div></div>
       </div>
       <p class="cp-note">3つとも App Store・Google Play で配信中です。</p>${pn(no, 'PRODUCT')}`),
 
@@ -230,7 +230,7 @@ module.exports = function profile({ page, pageHead, aboutTabs, pill, AICHI_SDGS,
 
     // 09 お問い合わせ
     sheet(N(), '', `
-      <div class="cp-logo cp-logo-s"><img src="${r}img/mark.png" alt="" width="1014" height="971"><img class="cp-lw" src="${r}img/wordmark.png" alt="BIGLIGHT株式会社" width="1014" height="175"></div>
+      <div class="cp-logo cp-logo-s"><img src="${r}img/mark.png" alt="BIGLIGHT ロゴマーク" width="1014" height="971"><img class="cp-lw" src="${r}img/wordmark.png" alt="BIGLIGHT株式会社" width="1014" height="175"></div>
       <div class="cp-cbox"><div><div class="cp-en cp-c50">Contact</div><div class="cp-jl">お問い合わせ・無料相談</div><p class="cp-ds">採用人数・職種・時期が未定でも構いません。まずはお気軽にご相談ください。</p></div><span class="cp-circ">→</span></div>
       <div class="cp-ctel">
         <div>
