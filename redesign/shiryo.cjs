@@ -47,13 +47,13 @@ function sheetsOf() { let no = 0; return {
   foot: (t) => `<div class="tg-pn"><span>${String(no + 1).padStart(2, '0')}</span>${dots}<span>${t}</span></div>`,
 }; }
 const cover = (S, title, sub, en) => S.sheet('tg-cover', `
-  <div class="tg-logo"><img src="${r}img/mark.png" alt="" width="1014" height="971"><img class="tg-lw" src="${r}img/wordmark.png" alt="BIGLIGHT株式会社" width="1014" height="175"></div>
+  <div class="tg-logo"><img src="${r}img/mark.png" alt="BIGLIGHT ロゴマーク" width="1014" height="971"><img class="tg-lw" src="${r}img/wordmark.png" alt="BIGLIGHT株式会社" width="1014" height="175"></div>
   <h2 class="tg-big" style="font-size:52px">${title}</h2>
   <div class="tg-sub">${sub}</div>${dots}
   <div class="tg-asof"><b>企業のご担当者さま向け</b>${AS_OF}　BIGLIGHT株式会社</div>
   <div class="tg-strips" aria-hidden="true"><i></i><i></i><i></i><span>${en}</span></div>`);
 const contact = (S, src) => S.sheet('', `
-  <div class="tg-logo tg-logo-s"><img src="${r}img/mark.png" alt="" width="1014" height="971"><img class="tg-lw" src="${r}img/wordmark.png" alt="BIGLIGHT株式会社" width="1014" height="175"></div>
+  <div class="tg-logo tg-logo-s"><img src="${r}img/mark.png" alt="BIGLIGHT ロゴマーク" width="1014" height="971"><img class="tg-lw" src="${r}img/wordmark.png" alt="BIGLIGHT株式会社" width="1014" height="175"></div>
   <div class="tg-cbox"><div><div class="tg-en">Contact</div><p>人数や時期が未定でも大丈夫です。まずはお気軽にご相談ください。</p></div><span class="tg-circ">→</span></div>
   <div class="tg-ctel"><div><div class="tg-tel">052-908-7944</div><p>平日 9:00–18:00<br><b>BIGLIGHT株式会社</b>　〒462-0007 愛知県名古屋市北区如意一丁目112 A</p></div>
     <div class="tg-qr"><img src="${r}img/qr-contact.svg" alt="QRコード（biglight.jp/contact/）" width="132" height="132"><p><b>WEB FORM</b>biglight.jp/contact/</p></div></div>
