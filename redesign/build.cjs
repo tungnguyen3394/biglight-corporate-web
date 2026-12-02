@@ -1085,7 +1085,8 @@ a:focus-visible,button:focus-visible,summary:focus-visible,[tabindex]:focus-visi
 .art .share a:hover{color:var(--accent)}
 @media (max-width:860px){.art h1.art-h{font-size:21px}.art .body h2{font-size:18px}}
 .phh{margin:0;font-size:inherit;font-weight:inherit;line-height:inherit}
-.phh span{display:block}
+.phh span,.phh h1{display:block}
+.phh h1{margin:0}
 .phh .vh{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 .ph .phh .ja-lb{margin-top:4px}
 .nm-en{display:block;font-family:var(--en);font-weight:700;letter-spacing:.06em;line-height:1.25}
@@ -1435,7 +1436,7 @@ const docCta = (r, doc, img, name, desc) => `
 // sub: tên riêng của trang con (H1 khác nhau cho máy tìm kiếm / trình đọc màn hình, giao diện không đổi)
 const pageHead = (en, ja, tabs='', sub='') => `
 <section class="ph"><div class="wrap">
-  <h1 class="phh"><span class="en">${en}</span><span class="ja-lb">${ja}</span>${sub?`<span class="vh">｜${sub}</span>`:''}</h1>${dots}${tabs}
+  <div class="phh"><span class="en" aria-hidden="true">${en}</span><h1 class="ja-lb">${ja}${sub?`<span class="vh">｜${sub}</span>`:''}</h1></div>${dots}${tabs}
 </div></section>`;
 
 const aboutTabs = (r, on) => `<div class="tabs">
@@ -1753,7 +1754,7 @@ ${contactBox(r)}
 // ---------- NEWS ----------
 function newsPage(){ const r='../'; return page({root:r,title:'お知らせ・HR Magazine｜BIGLIGHT株式会社',desc:'BIGLIGHTからのお知らせと採用お役立ち情報',body:`
 <section class="ph"><div class="wrap news-side">
-  <div><h1 class="phh"><span class="en">News</span><span class="ja-lb">お知らせ・HR Magazine</span></h1>${dots}
+  <div><div class="phh"><span class="en" aria-hidden="true">News</span><h1 class="ja-lb">お知らせ・HR Magazine</h1></div>${dots}
     <div class="filters" id="nf"><a class="on" href="#" data-f="">すべて</a><a href="#oshirase" data-f="お知らせ">お知らせ</a><a href="#magazine" data-f="HR Magazine">HR Magazine</a></div></div>
   <div><div class="nlist">${news.map(n=>nitem(n,r)).join('')}</div></div>
 </div></section>
@@ -2339,7 +2340,7 @@ function fieldPage(f,i){ const r='../../../'; const prev=FIELDS[(i+FIELDS.length
   return page({root:r,title:`${f.ja}の特定技能採用｜BIGLIGHT株式会社`,desc:`${f.ja}で特定技能外国人を採用するための課題・対象業務・要件・支援内容。`,body:`
 <section class="ph"><div class="wrap">
   <div class="crumb"><a href="${r}service/index.html">SERVICE</a><span>/</span><a href="${r}service/tokutei-ginou/index.html">SPECIFIED SKILLED WORKER</a><span>/</span>${f.en.toUpperCase()}</div>
-  <h1 class="phh"><span class="en">${f.en}</span><span class="ja-lb">${f.ja}の特定技能採用</span></h1>${dots}
+  <div class="phh"><span class="en" aria-hidden="true">${f.en}</span><h1 class="ja-lb">${f.ja}の特定技能採用</h1></div>${dots}
 </div></section>
 <section><div class="wrap" style="margin-top:60px">${slant(fieldImg(r,f),f.ja)}</div></section>
 <section class="blk" style="padding-top:140px"><div class="wrap side" style="margin-top:0">
@@ -2630,7 +2631,7 @@ ${contactBox(r)}
 
 // ---------- OPTOUT (配信停止: フォーム営業の手紙のリンク ?bl=BL-XXXXXX から。CRM formbot/optout に送る。noindex・サイトマップ外) ----------
 function optout(){ const r='../'; return page({root:r,title:'配信停止｜BIGLIGHT株式会社',desc:'BIGLIGHT株式会社からのご案内の配信停止を受け付けます。',body:`
-<section class="ph"><div class="wrap"><h1 class="phh"><span class="en">Unsubscribe</span><span class="ja-lb">ご案内の配信停止</span></h1>${dots}</div></section>
+<section class="ph"><div class="wrap"><div class="phh"><span class="en" aria-hidden="true">Unsubscribe</span><h1 class="ja-lb">ご案内の配信停止</h1></div>${dots}</div></section>
 <section><div class="wrap form" style="margin-top:0">
   <div class="info">BIGLIGHT株式会社からのご案内（メール・お問い合わせフォームでのご連絡）を停止します。<br><br>ご不明な点は<br><b>052-908-7944</b>平日 9:00–18:00</div>
   <div>
@@ -2710,7 +2711,7 @@ pages['guide/logistics/index.html']=SHIRYO.logistics({ page, pageHead, pill, PDF
 NEWS.forEach(n=>{pages['news/'+n.slug+'/index.html']=article(n.slug);});
 
 pages['404.html']=page({root:'/',title:'ページが見つかりません｜BIGLIGHT株式会社',desc:'お探しのページは見つかりませんでした。',body:`
-<section class="ph"><div class="wrap"><h1 class="phh"><span class="en">404</span><span class="ja-lb">ページが見つかりません</span></h1>${dots}</div></section>
+<section class="ph"><div class="wrap"><div class="phh"><span class="en" aria-hidden="true">404</span><h1 class="ja-lb">ページが見つかりません</h1></div>${dots}</div></section>
 <section><div class="wrap lead-end"><p class="lead16">お探しのページは移動または削除された可能性があります。</p><div style="margin-top:40px;display:flex;gap:20px;flex-wrap:wrap">${pill('トップページへ','/index.html')}${pill('お問い合わせ','/contact/index.html')}</div></div></section>`});
 SHIRYO.FIELDS.forEach(f=>{pages[`guide/field/${f.slug}/index.html`]=SHIRYO.field({ page, pageHead, pill, PDF_URL: FIELD_PDF(f.slug) }, f);});
 const nPages=require('./seo.cjs')(pages,{OUT,SITE,ARTICLES,WEBP,DATED:{'logistics/':LOGI.FACTS.updated,'logistics/check/':LOGI.FACTS.updated,'service/field/unso/':LOGI.FACTS.updated,'service/field/soko/':LOGI.FACTS.updated}});
