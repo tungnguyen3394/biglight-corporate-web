@@ -9,7 +9,7 @@
 const LANGS = {
   ja: { name: '日本語', short: 'JA', live: true, og: 'ja_JP', font: null, stack: null },
   en: {
-    name: 'English', short: 'EN', live: true, og: 'en_US',
+    name: 'English', short: 'EN', live: true, full: true, og: 'en_US',
     font: 'Noto+Sans:wght@400;500;700', stack: '"Noto Sans",Roboto',
     skip: 'Skip to content', menuOpen: 'MENU (open menu)', menuClose: 'MENU (close menu)',
     call: 'Call us', hours: 'Mon–Fri 9:00–18:00 (Japan time)', contact: 'Contact',
@@ -26,7 +26,8 @@ const LANGS = {
     totop: 'Back to top', open: 'Open', close: 'Close', langLabel: 'Language', ts: 'en',
   },
   vi: {
-    name: 'Tiếng Việt', short: 'VI', live: true, og: 'vi_VN',
+    name: 'Tiếng Việt', short: 'VI', live: true, full: true, og: 'vi_VN',
+    navSub: ['Về chúng tôi', 'Dịch vụ', 'Người lao động', 'Tuyển dụng'],
     font: 'Noto+Sans:wght@400;500;700', stack: '"Noto Sans",Roboto',
     skip: 'Bỏ qua, đến nội dung chính', menuOpen: 'MENU (mở menu)', menuClose: 'MENU (đóng menu)',
     call: 'Gọi điện', hours: 'Thứ Hai–Thứ Sáu 9:00–18:00 (giờ Nhật)', contact: 'Liên hệ',
@@ -149,17 +150,17 @@ const LANGS = {
 // Nhóm trang tương đương (hreflang qua lại + nút chọn tiếng). Khoá = đường dẫn tiếng Nhật (thư mục, '' = trang chủ).
 // Tiếng không có trang trong nhóm → nút chọn tiếng dẫn về trang gốc của tiếng đó (ROOT).
 const GROUPS = [
-  { ja: '', en: 'en/' },
-  { ja: 'about/', en: 'en/about/' },
-  { ja: 'about/message/', en: 'en/about/message/' },
-  { ja: 'about/company/', en: 'en/about/company/' },
-  { ja: 'service/', en: 'en/service/' },
-  { ja: 'service/tokutei-ginou/', en: 'en/service/tokutei-ginou/' },
-  { ja: 'service/engineer/', en: 'en/service/engineer/' },
-  { ja: 'recruit/', en: 'en/recruit/' },
-  { ja: 'contact/', en: 'en/contact/' },
-  // trang người lao động: cùng một khuôn ở 8 tiếng (x-default = tiếng Anh)
-  { en: 'en/workers/', vi: 'vi/', id: 'id/', my: 'my/', bn: 'bn/', si: 'si/', ne: 'ne/', km: 'km/', xdef: 'en' },
+  { ja: '', en: 'en/', vi: 'vi/' },
+  { ja: 'about/', en: 'en/about/', vi: 'vi/about/' },
+  { ja: 'about/message/', en: 'en/about/message/', vi: 'vi/about/message/' },
+  { ja: 'about/company/', en: 'en/about/company/', vi: 'vi/about/company/' },
+  { ja: 'service/', en: 'en/service/', vi: 'vi/service/' },
+  { ja: 'service/tokutei-ginou/', en: 'en/service/tokutei-ginou/', vi: 'vi/service/tokutei-ginou/' },
+  { ja: 'service/engineer/', en: 'en/service/engineer/', vi: 'vi/service/engineer/' },
+  { ja: 'recruit/', en: 'en/recruit/', vi: 'vi/recruit/' },
+  { ja: 'contact/', en: 'en/contact/', vi: 'vi/contact/' },
+  // trang người lao động: cùng một khuôn ở 8 tiếng (x-default = tiếng Anh). en/vi có bản đầy đủ → nằm ở /<tiếng>/workers/
+  { en: 'en/workers/', vi: 'vi/workers/', id: 'id/', my: 'my/', bn: 'bn/', si: 'si/', ne: 'ne/', km: 'km/', xdef: 'en' },
 ];
 const ROOT = { ja: '', en: 'en/', vi: 'vi/', id: 'id/', my: 'my/', bn: 'bn/', si: 'si/', ne: 'ne/', km: 'km/' };
 const ORDER = ['ja', 'en', 'vi', 'id', 'my', 'bn', 'si', 'ne', 'km'];
@@ -179,4 +180,7 @@ const alternates = (dir) => {
   return out;
 };
 
-module.exports = { LANGS, GROUPS, ROOT, ORDER, langOf, groupOf, isLive, hrefFor, alternates };
+/** đường dẫn trang người lao động của tiếng l */
+const workerDir = (l) => LANGS[l].full ? `${l}/workers/` : `${l}/`;
+
+module.exports = { workerDir, LANGS, GROUPS, ROOT, ORDER, langOf, groupOf, isLive, hrefFor, alternates };

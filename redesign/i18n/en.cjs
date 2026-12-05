@@ -2,7 +2,7 @@
 // Sửa câu chữ tiếng Nhật ở build.cjs → nhớ sửa câu tương ứng ở đây (seo: hreflang nối 2 bản).
 // KHÔNG có: tin tức, 導入事例, 資料請求, trang ホーチミン (công ty HCM đã huỷ 2026-11-20).
 module.exports = (H) => {
-  const { page, pageHead, pill, circ, slant, faq, heroSlide, HERO_FIT, FIELDS, fieldImg, GLB, LANGS, isLive, workerLangs } = H;
+  const { page, pageHead, pill, circ, slant, faq, heroSlide, HERO_FIT, FIELDS, fieldImg, GLB, LANGS, isLive, workerLangs, workerDir } = H;
   const r = '/';
   const L = (p) => '/en/' + p;           // đường dẫn trang tiếng Anh
   const pg = (o) => page(Object.assign({ lang: 'en', root: r }, o));
@@ -36,7 +36,7 @@ module.exports = (H) => {
   ${faq(list)}
 </div></section>`;
   const heroDev = (lap, ph, name) => `<div class="hd2"><div class="ph2"><div class="pf"><img src="${r}img/${ph}" alt="${name} on a smartphone"></div></div><div class="lp2"><div class="sc2"><img src="${r}img/${lap}" alt="${name} on a computer"></div></div><div class="bs2"><i class="sh"></i><i class="nt"></i><i class="ud"></i><i class="pt"><b></b><b></b><b></b></i></div></div>`;
-  const wkLinks = () => workerLangs().map((l) => `<a href="${l === 'en' ? L('workers/index.html') : '/' + l + '/'}" hreflang="${l}" lang="${l}"><span class="l">${LANGS[l].name}</span><span class="d">biglight.jp/${l === 'en' ? 'en/workers' : l}/</span><i aria-hidden="true">→</i></a>`).join('');
+  const wkLinks = () => workerLangs().map((l) => `<a href="/${workerDir(l)}" hreflang="${l}" lang="${l}"><span class="l">${LANGS[l].name}</span><span class="d">biglight.jp/${workerDir(l)}</span><i aria-hidden="true">→</i></a>`).join('');
 
   // ---------- HOME ----------
   const home = () => pg({ home: true, title: 'BIGLIGHT Co., Ltd. | Recruitment and support for foreign workers in Japan (Nagoya)', desc: 'BIGLIGHT Co., Ltd. is a Nagoya-based Registered Support Organization and licensed employment agency. We introduce Specified Skilled Workers and engineers to Japanese companies and support them from hiring to settling in.', body: `

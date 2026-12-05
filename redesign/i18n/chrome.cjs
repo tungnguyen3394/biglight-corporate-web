@@ -5,39 +5,42 @@ const { LANGS } = require('./langs.cjs');
 
 module.exports = ({ CONSENT_HEAD, snsHtml, sdgWheel, AICHI_SDGS }) => {
   const ADDR_EN = '1-112 A Nyoi, Kita-ku, Nagoya, Aichi 462-0007, Japan';
-  const workersHref = (lang) => lang === 'en' ? '/en/workers/' : `/${lang}/`;
-  const contactHref = (lang) => lang === 'en' ? '/en/contact/' : `/${lang}/#contact`;
+  // tiếng có bản đầy đủ (LANGS[x].full: en, vi) → menu trỏ về /<tiếng>/…; tiếng chỉ có trang người lao động → menu trỏ bản tiếng Anh
+  const baseOf = (lang) => LANGS[lang].full ? `/${lang}/` : '/en/';
+  const workersHref = (lang) => LANGS[lang].full ? `/${lang}/workers/` : `/${lang}/`;
+  const contactHref = (lang) => LANGS[lang].full ? `/${lang}/contact/` : `/${lang}/#contact`;
   // chữ JS dùng chung (consent.js, bl-track.js, site.js đọc window.BLL; trang Nhật không có → dùng chữ Nhật)
   const bll = (L) => JSON.stringify({ pp: '/privacy/', ck_tx: L.ck_tx, ck_ok: L.ck_ok, ck_no: L.ck_no, ck_set: L.ck_set, ck_req: L.ck_req, ck_a: L.ck_a, ck_m: L.ck_m, ck_save: L.ck_save, ck_aria: L.ck_aria, sending: L.sending, fail: L.fail, totop: L.totop, open: L.open, close: L.close, menuOpen: L.menuOpen, menuClose: L.menuClose, ts: L.ts }).replace(/</g, '\\u003c');
 
   function page({ lang, title, desc, body, home }) {
     const L = LANGS[lang];
-    const wk = workersHref(lang), ct = contactHref(lang);
+    const wk = workersHref(lang), ct = contactHref(lang), B = baseOf(lang);
+    const sub = L.navSub || ['About us', 'Our services', 'For workers', 'Careers'];
     const fonts = `https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Roboto:wght@500;700&family=${L.font}&display=swap`;
     const tg = `<button class="tg" type="button" aria-label="${L.open}" aria-expanded="false"></button>`;
     const nav = `
   <header class="hd">
-    <div class="brand"><a class="logo" href="/en/index.html"><img src="/img/logo-s.webp" alt="BIGLIGHT logo" width="44" height="44"><img class="wm" src="/img/wordmark.png" alt="BIGLIGHT Co., Ltd."></a><a class="sdgs-mark" href="/about/sdgs/index.html" aria-label="SDGs (Japanese)">${sdgWheel}<span>SUSTAINABLE<br>DEVELOPMENT<br>GOALS</span></a></div>
+    <div class="brand"><a class="logo" href="${B}index.html"><img src="/img/logo-s.webp" alt="BIGLIGHT logo" width="44" height="44"><img class="wm" src="/img/wordmark.png" alt="BIGLIGHT Co., Ltd."></a><a class="sdgs-mark" href="/about/sdgs/index.html" aria-label="SDGs (Japanese)">${sdgWheel}<span>SUSTAINABLE<br>DEVELOPMENT<br>GOALS</span></a></div>
     <nav aria-label="Main menu">
-      <div class="dd"><a href="/en/about/index.html">ABOUT <span class="chev"></span></a>
+      <div class="dd"><a href="${B}about/index.html">ABOUT <span class="chev"></span></a>
         <div class="menu"><div>
-          <a href="/en/about/index.html#mission">Mission</a>
-          <a href="/en/about/message/index.html">Message</a>
-          <a href="/en/about/company/index.html">Company</a>
+          <a href="${B}about/index.html#mission">Mission</a>
+          <a href="${B}about/message/index.html">Message</a>
+          <a href="${B}about/company/index.html">Company</a>
         </div></div>
       </div>
-      <a href="/en/service/index.html">SERVICE</a>
+      <a href="${B}service/index.html">SERVICE</a>
       <a href="${wk}">WORKERS</a>
-      <a href="/en/recruit/index.html">RECRUIT</a>
+      <a href="${B}recruit/index.html">RECRUIT</a>
       <!--LSW--><a class="cta" href="${ct}">CONTACT</a>
     </nav>
     <button class="burger" type="button" aria-label="${L.menuOpen}" aria-expanded="false" aria-controls="mnav"><span class="sq"><i></i><i></i><i></i><i></i></span><span class="mt">MENU</span></button>
   </header>
   <div class="mnav" id="mnav">
-    <details><summary><b>ABOUT</b><small>About us</small><i></i></summary><div class="sub"><a href="/en/about/index.html">Mission</a><a href="/en/about/message/index.html">Message</a><a href="/en/about/company/index.html">Company</a></div></details>
-    <details><summary><b>SERVICE</b><small>Our services</small><i></i></summary><div class="sub"><a href="/en/service/index.html">Overview</a><a href="/en/service/tokutei-ginou/index.html">Specified Skilled Worker</a><a href="/en/service/engineer/index.html">Engineer</a></div></details>
-    <a class="mi" href="${wk}"><b>WORKERS</b><small>For workers</small></a>
-    <a class="mi" href="/en/recruit/index.html"><b>RECRUIT</b><small>Careers</small></a>
+    <details><summary><b>ABOUT</b><small>${sub[0]}</small><i></i></summary><div class="sub"><a href="${B}about/index.html">Mission</a><a href="${B}about/message/index.html">Message</a><a href="${B}about/company/index.html">Company</a></div></details>
+    <details><summary><b>SERVICE</b><small>${sub[1]}</small><i></i></summary><div class="sub"><a href="${B}service/index.html">Overview</a><a href="${B}service/tokutei-ginou/index.html">Specified Skilled Worker</a><a href="${B}service/engineer/index.html">Engineer</a></div></details>
+    <a class="mi" href="${wk}"><b>WORKERS</b><small>${sub[2]}</small></a>
+    <a class="mi" href="${B}recruit/index.html"><b>RECRUIT</b><small>${sub[3]}</small></a>
     <div class="mbtn"><a class="cta" href="${ct}">CONTACT</a></div><!--LSWM-->
     <p class="mtel">${L.call}　<a class="telk" href="tel:+81529087944"><b>052-908-7944</b></a><br>${L.hours}</p>
   </div>`;
@@ -45,10 +48,10 @@ module.exports = ({ CONSENT_HEAD, snsHtml, sdgWheel, AICHI_SDGS }) => {
     const footer = `
   <footer class="ft"><div class="wrap">
     <div class="top">
-      <div class="fb"><a class="logo" href="/en/index.html"><img src="/img/logo-s.webp" alt="BIGLIGHT logo" width="44" height="44"><img class="wm" src="/img/wordmark.png" alt="BIGLIGHT"></a>
+      <div class="fb"><a class="logo" href="${B}index.html"><img src="/img/logo-s.webp" alt="BIGLIGHT logo" width="44" height="44"><img class="wm" src="/img/wordmark.png" alt="BIGLIGHT"></a>
         <p class="addr">BIGLIGHT Co., Ltd.（BIGLIGHT株式会社）<br>${ADDR_EN}<span class="tel">　TEL <a class="telk" href="tel:+81529087944">+81-52-908-7944</a></span></p>
         ${snsHtml()}<!--LSWF-->${aichi.on ? `<a class="sdgp" href="${aichi.url}"><img src="/img/aichi-sdgs-partners.jpg" alt="AICHI SDGs PARTNERS" width="1195" height="219" loading="lazy"></a>` : ''}</div>
-      <nav class="fsite" aria-label="Site map"><div><a class="h" href="/en/about/index.html">ABOUT</a>${tg}<a href="/en/about/index.html#mission">Mission</a><a href="/en/about/message/index.html">Message</a><a href="/en/about/company/index.html">Company</a></div><div><a class="h" href="/en/service/index.html">SERVICE</a>${tg}<a href="/en/service/tokutei-ginou/index.html">Specified Skilled Worker</a><a href="/en/service/engineer/index.html">Engineer</a><a href="/en/service/index.html#fields">Fields</a></div><div><a class="h" href="${wk}">WORKERS</a></div><div><a class="h" href="/en/recruit/index.html">RECRUIT</a></div><div><a class="h" href="${ct}">CONTACT</a></div></nav>
+      <nav class="fsite" aria-label="Site map"><div><a class="h" href="${B}about/index.html">ABOUT</a>${tg}<a href="${B}about/index.html#mission">Mission</a><a href="${B}about/message/index.html">Message</a><a href="${B}about/company/index.html">Company</a></div><div><a class="h" href="${B}service/index.html">SERVICE</a>${tg}<a href="${B}service/tokutei-ginou/index.html">Specified Skilled Worker</a><a href="${B}service/engineer/index.html">Engineer</a><a href="${B}service/index.html#fields">Fields</a></div><div><a class="h" href="${wk}">WORKERS</a></div><div><a class="h" href="${B}recruit/index.html">RECRUIT</a></div><div><a class="h" href="${ct}">CONTACT</a></div></nav>
       <div class="fmap"><div class="fmap-ph"><p>${L.mapNote}</p><button type="button" class="fmap-load">${L.mapShow}</button></div><iframe data-src="https://www.google.com/maps?q=BIGLIGHT%E6%A0%AA%E5%BC%8F%E4%BC%9A%E7%A4%BE%20%E5%90%8D%E5%8F%A4%E5%B1%8B%E5%B8%82%E5%8C%97%E5%8C%BA&hl=en&z=16&output=embed" title="Map: BIGLIGHT Co., Ltd. (${ADDR_EN})" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe><a href="https://www.google.com/maps/search/?api=1&query=BIGLIGHT%E6%A0%AA%E5%BC%8F%E4%BC%9A%E7%A4%BE%20%E5%90%8D%E5%8F%A4%E5%B1%8B%E5%B8%82%E5%8C%97%E5%8C%BA">${L.mapOpen}</a></div>
     </div>
     <div class="bot">
@@ -77,5 +80,5 @@ ${body}
 ${footer}
 </body></html>`;
   }
-  return { page, workersHref, contactHref, ADDR_EN };
+  return { page, baseOf, workersHref, contactHref, ADDR_EN };
 };
