@@ -5,6 +5,9 @@
    ・選んだら document に 'bl:consent' を流す → 解析（bl-track.js）と Google マップがそれを聞いて動く。 */
 (function(){
   var K='bl_consent', PP='/privacy/';
+  /* 2026-12-05 đa ngôn ngữ: trang không phải tiếng Nhật đặt window.BLL (chữ của tiếng đó); không có thì giữ chữ Nhật */
+  var L=window.BLL||null;
+  function e(t){return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;');}
   var box=null, panel=null;
   function g(c){return c?'granted':'denied';}
   function save(a,m){
@@ -21,8 +24,18 @@
   function build(){
     box=document.createElement('section');
     box.className='ckb';box.hidden=true;
-    box.setAttribute('role','region');box.setAttribute('aria-label','Cookieの設定');
-    box.innerHTML=
+    box.setAttribute('role','region');box.setAttribute('aria-label',L?L.ck_aria:'Cookieの設定');
+    box.innerHTML=L?
+      '<div class="ck-in">'+
+        '<p class="ck-tx">'+e(L.ck_tx[0])+'<a href="'+PP+'" hreflang="ja">'+e(L.ck_tx[1])+'</a>'+e(L.ck_tx[2])+'</p>'+
+        '<div class="ck-bt"><button type="button" class="ck-ok">'+e(L.ck_ok)+'</button><button type="button" class="ck-no">'+e(L.ck_no)+'</button><button type="button" class="ck-set" aria-expanded="false" aria-controls="ck-panel">'+e(L.ck_set)+'</button></div>'+
+      '</div>'+
+      '<div class="ck-panel" id="ck-panel" hidden>'+
+        '<label class="ck-row"><span><b>'+e(L.ck_req[0])+'</b><small>'+e(L.ck_req[1])+'</small></span><input type="checkbox" checked disabled><i aria-hidden="true"></i></label>'+
+        '<label class="ck-row"><span><b>'+e(L.ck_a[0])+'</b><small>'+e(L.ck_a[1])+'</small></span><input type="checkbox" class="ck-a"><i aria-hidden="true"></i></label>'+
+        '<label class="ck-row"><span><b>'+e(L.ck_m[0])+'</b><small>'+e(L.ck_m[1])+'</small></span><input type="checkbox" class="ck-m"><i aria-hidden="true"></i></label>'+
+        '<div class="ck-sv"><button type="button" class="ck-save">'+e(L.ck_save)+'</button></div>'+
+      '</div>':
       '<div class="ck-in">'+
         '<p class="ck-tx">当サイトでは、サービスの向上、アクセス解析および広告効果の測定等のためにCookieを使用しています。Cookieの使用については、<a href="'+PP+'">プライバシーポリシー</a>をご確認ください。</p>'+
         '<div class="ck-bt"><button type="button" class="ck-ok">すべて同意する</button><button type="button" class="ck-no">拒否する</button><button type="button" class="ck-set" aria-expanded="false" aria-controls="ck-panel">設定する</button></div>'+

@@ -1,0 +1,81 @@
+// Khung trang (header / menu điện thoại / footer / thanh dưới / <head>) cho trang KHÔNG phải tiếng Nhật.
+// Trang tiếng Nhật vẫn dùng page() trong build.cjs như cũ. Đường dẫn ở đây đều tuyệt đối ('/…').
+// Nút chọn tiếng (<!--LSW--> <!--LSWM--> <!--LSWF-->) do seo.cjs điền theo từng trang.
+const { LANGS } = require('./langs.cjs');
+
+module.exports = ({ CONSENT_HEAD, snsHtml, sdgWheel, AICHI_SDGS }) => {
+  const ADDR_EN = '1-112 A Nyoi, Kita-ku, Nagoya, Aichi 462-0007, Japan';
+  const workersHref = (lang) => lang === 'en' ? '/en/workers/' : `/${lang}/`;
+  const contactHref = (lang) => lang === 'en' ? '/en/contact/' : `/${lang}/#contact`;
+  // chữ JS dùng chung (consent.js, bl-track.js, site.js đọc window.BLL; trang Nhật không có → dùng chữ Nhật)
+  const bll = (L) => JSON.stringify({ pp: '/privacy/', ck_tx: L.ck_tx, ck_ok: L.ck_ok, ck_no: L.ck_no, ck_set: L.ck_set, ck_req: L.ck_req, ck_a: L.ck_a, ck_m: L.ck_m, ck_save: L.ck_save, ck_aria: L.ck_aria, sending: L.sending, fail: L.fail, totop: L.totop, open: L.open, close: L.close, menuOpen: L.menuOpen, menuClose: L.menuClose, ts: L.ts }).replace(/</g, '\\u003c');
+
+  function page({ lang, title, desc, body, home }) {
+    const L = LANGS[lang];
+    const wk = workersHref(lang), ct = contactHref(lang);
+    const fonts = `https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Roboto:wght@500;700&family=${L.font}&display=swap`;
+    const tg = `<button class="tg" type="button" aria-label="${L.open}" aria-expanded="false"></button>`;
+    const nav = `
+  <header class="hd">
+    <div class="brand"><a class="logo" href="/en/index.html"><img src="/img/logo-s.webp" alt="BIGLIGHT logo" width="44" height="44"><img class="wm" src="/img/wordmark.png" alt="BIGLIGHT Co., Ltd."></a><a class="sdgs-mark" href="/about/sdgs/index.html" aria-label="SDGs (Japanese)">${sdgWheel}<span>SUSTAINABLE<br>DEVELOPMENT<br>GOALS</span></a></div>
+    <nav aria-label="Main menu">
+      <div class="dd"><a href="/en/about/index.html">ABOUT <span class="chev"></span></a>
+        <div class="menu"><div>
+          <a href="/en/about/index.html#mission">Mission</a>
+          <a href="/en/about/message/index.html">Message</a>
+          <a href="/en/about/company/index.html">Company</a>
+        </div></div>
+      </div>
+      <a href="/en/service/index.html">SERVICE</a>
+      <a href="${wk}">WORKERS</a>
+      <a href="/en/recruit/index.html">RECRUIT</a>
+      <!--LSW--><a class="cta" href="${ct}">CONTACT</a>
+    </nav>
+    <button class="burger" type="button" aria-label="${L.menuOpen}" aria-expanded="false" aria-controls="mnav"><span class="sq"><i></i><i></i><i></i><i></i></span><span class="mt">MENU</span></button>
+  </header>
+  <div class="mnav" id="mnav">
+    <details><summary><b>ABOUT</b><small>About us</small><i></i></summary><div class="sub"><a href="/en/about/index.html">Mission</a><a href="/en/about/message/index.html">Message</a><a href="/en/about/company/index.html">Company</a></div></details>
+    <details><summary><b>SERVICE</b><small>Our services</small><i></i></summary><div class="sub"><a href="/en/service/index.html">Overview</a><a href="/en/service/tokutei-ginou/index.html">Specified Skilled Worker</a><a href="/en/service/engineer/index.html">Engineer</a></div></details>
+    <a class="mi" href="${wk}"><b>WORKERS</b><small>For workers</small></a>
+    <a class="mi" href="/en/recruit/index.html"><b>RECRUIT</b><small>Careers</small></a>
+    <div class="mbtn"><a class="cta" href="${ct}">CONTACT</a></div><!--LSWM-->
+    <p class="mtel">${L.call}　<a class="telk" href="tel:+81529087944"><b>052-908-7944</b></a><br>${L.hours}</p>
+  </div>`;
+    const aichi = AICHI_SDGS();
+    const footer = `
+  <footer class="ft"><div class="wrap">
+    <div class="top">
+      <div class="fb"><a class="logo" href="/en/index.html"><img src="/img/logo-s.webp" alt="BIGLIGHT logo" width="44" height="44"><img class="wm" src="/img/wordmark.png" alt="BIGLIGHT"></a>
+        <p class="addr">BIGLIGHT Co., Ltd.（BIGLIGHT株式会社）<br>${ADDR_EN}<span class="tel">　TEL <a class="telk" href="tel:+81529087944">+81-52-908-7944</a></span></p>
+        ${snsHtml()}<!--LSWF-->${aichi.on ? `<a class="sdgp" href="${aichi.url}"><img src="/img/aichi-sdgs-partners.jpg" alt="AICHI SDGs PARTNERS" width="1195" height="219" loading="lazy"></a>` : ''}</div>
+      <nav class="fsite" aria-label="Site map"><div><a class="h" href="/en/about/index.html">ABOUT</a>${tg}<a href="/en/about/index.html#mission">Mission</a><a href="/en/about/message/index.html">Message</a><a href="/en/about/company/index.html">Company</a></div><div><a class="h" href="/en/service/index.html">SERVICE</a>${tg}<a href="/en/service/tokutei-ginou/index.html">Specified Skilled Worker</a><a href="/en/service/engineer/index.html">Engineer</a><a href="/en/service/index.html#fields">Fields</a></div><div><a class="h" href="${wk}">WORKERS</a></div><div><a class="h" href="/en/recruit/index.html">RECRUIT</a></div><div><a class="h" href="${ct}">CONTACT</a></div></nav>
+      <div class="fmap"><div class="fmap-ph"><p>${L.mapNote}</p><button type="button" class="fmap-load">${L.mapShow}</button></div><iframe data-src="https://www.google.com/maps?q=BIGLIGHT%E6%A0%AA%E5%BC%8F%E4%BC%9A%E7%A4%BE%20%E5%90%8D%E5%8F%A4%E5%B1%8B%E5%B8%82%E5%8C%97%E5%8C%BA&hl=en&z=16&output=embed" title="Map: BIGLIGHT Co., Ltd. (${ADDR_EN})" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe><a href="https://www.google.com/maps/search/?api=1&query=BIGLIGHT%E6%A0%AA%E5%BC%8F%E4%BC%9A%E7%A4%BE%20%E5%90%8D%E5%8F%A4%E5%B1%8B%E5%B8%82%E5%8C%97%E5%8C%BA">${L.mapOpen}</a></div>
+    </div>
+    <div class="bot">
+      <div class="links"><a href="/privacy/index.html" hreflang="ja">${L.privacy} ${L.jaOnly}</a><a href="/terms/index.html" hreflang="ja">${L.terms} ${L.jaOnly}</a><button type="button" class="ck-link" data-cookie-settings>${L.cookie}</button></div>
+      <p class="copy">Copyright © BIGLIGHT Co., Ltd. All Rights Reserved.</p>
+    </div>
+  </div></footer>
+  <div class="mbar"><a class="mb-tel telk" href="tel:+81529087944"><b>052-908-7944</b><span>9:00–18:00 (JST)</span></a><a class="mb-form" href="${ct}"><b>${L.contact}</b><span>Form · WhatsApp</span></a></div>
+  <script src="/js/site.js?v=__JSV__" defer></script>`;
+    return `<!doctype html>
+<html lang="${lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>${title}</title><meta name="description" content="${desc}">
+<!--SEO-->
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48"><link rel="icon" type="image/png" sizes="48x48" href="/icon-48.png"><link rel="icon" type="image/png" sizes="96x96" href="/icon-96.png"><link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><meta name="theme-color" content="#0b3d91">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="${fonts}" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="${fonts}"></noscript>
+<link rel="stylesheet" href="/css/site.css?v=__CSSV__">
+<script>window.BLL=${bll(L)};</script>
+${CONSENT_HEAD(home)}
+</head><body>
+${nav}
+<a class="skip" href="#main">${L.skip}</a>
+<main id="main">
+${body}
+</main>
+${footer}
+</body></html>`;
+  }
+  return { page, workersHref, contactHref, ADDR_EN };
+};

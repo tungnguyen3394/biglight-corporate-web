@@ -133,7 +133,7 @@ var BLF=(function(){
       if(before&&before.parentNode) before.parentNode.insertBefore(st.box,before); else form.appendChild(st.box);
       loadTs().then(function(ts){
         if(!ts) return;
-        st.wid=ts.render(st.box,{sitekey:c.turnstileSiteKey,appearance:'interaction-only',language:'ja','refresh-expired':'auto',
+        st.wid=ts.render(st.box,{sitekey:c.turnstileSiteKey,appearance:'interaction-only',language:(window.BLL&&window.BLL.ts)||'ja','refresh-expired':'auto',
           callback:function(t){st.token=t;}, 'expired-callback':function(){st.token='';}, 'error-callback':function(){st.token='';}});
       });
     });
@@ -148,6 +148,7 @@ var BLF=(function(){
 /* ===== Form 問い合わせ / 資料ダウンロード → admin.biglight.jp (giống web cũ) ===== */
 (function(){
   var API='https://admin.biglight.jp/api/';
+  var L=window.BLL||null;   /* 2026-12-05: chữ theo ngôn ngữ của trang (trang Nhật: null) */
   function vals(f){var o={};[].forEach.call(f.querySelectorAll('input,textarea,select'),function(i){if(i.name&&i.type!=='checkbox')o[i.name]=i.value.trim();});return o;}
   function check(f){var ok=true,first=null;[].forEach.call(f.querySelectorAll('[required]'),function(i){var bad=!i.value.trim()||(i.type==='email'&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(i.value.trim()));var w=i.closest('.fld');if(w)w.classList.toggle('bad',bad);i.setAttribute('aria-invalid',bad);if(bad){ok=false;first=first||i;}});if(!ok)first.focus();return ok;}
   function done(f,d){f.hidden=true;d.hidden=false;d.scrollIntoView({block:'center',behavior:'smooth'});}
@@ -156,12 +157,12 @@ var BLF=(function(){
   if(cf){var cg=BLF.mount(cf,cf.querySelector('.send')),btn=cf.querySelector('button[type=submit]');
     cf.addEventListener('submit',function(e){e.preventDefault();if(!check(cf)||btn.disabled)return;
       var v=vals(cf),g=cg.fields(),msg=v.message||'';var src=BLT.src();if(src)msg+='\n\n――\n参照した記事: https://biglight.jp'+src;
-      var old=btn.innerHTML;btn.disabled=true;[].forEach.call(btn.querySelectorAll('.tx span'),function(x){x.textContent='送信中…';});if(!btn.querySelector('.tx'))btn.firstChild.nodeValue='送信中…';
+      var old=btn.innerHTML;btn.disabled=true;[].forEach.call(btn.querySelectorAll('.tx span'),function(x){x.textContent=L?L.sending:'送信中…';});if(!btn.querySelector('.tx'))btn.firstChild.nodeValue=L?L.sending:'送信中…';
       fetch(API+'inquiry',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({company:v.company||'',name:v.name||'',email:v.email||'',tel:v.tel||'',kind:v.type||'',message:msg,website:v.website||'',ft:g.ft,turnstile:g.turnstile})})
         .then(function(r){return r.json().catch(function(){return {};}).then(function(j){if(!r.ok){var er=new Error(j.error||'failed');er.code=j.code;er.msg=j.error;throw er;}return j;});})
         .then(function(){BLT.conv('form');done(cf,document.getElementById('cf-done'));})
         .catch(function(er){btn.disabled=false;btn.innerHTML=old;cg.reset();
-          alert((er&&er.msg&&er.msg!=='failed'?er.msg+'\n':'')+(er&&er.code==='turnstile'?'':'送信に失敗しました。お手数ですが、お電話（0120-300-832、通話無料）でもご連絡ください。'));});
+          alert((er&&er.msg&&er.msg!=='failed'?er.msg+'\n':'')+(er&&er.code==='turnstile'?'':(L?L.fail:'送信に失敗しました。お手数ですが、お電話（0120-300-832、通話無料）でもご連絡ください。')));});
     });}
   /* 資料請求（2026-11-01 CEO）: 資料を選ぶ → CRM がその場でリンクを作ってメールも送る → 画面に出す。
      担当者への通知と履歴は 今までどおり /api/inquiry。CRM が止まっていても 請求は 失われない（担当者から送る）。 */

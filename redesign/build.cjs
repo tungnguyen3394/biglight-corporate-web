@@ -1208,6 +1208,49 @@ a.telk{color:inherit;text-decoration:none}
   .svc .ic img{width:56px;height:56px}
   .blk{padding-top:100px}
 }
+/* ---------- 2026-12-05 đa ngôn ngữ: nút chọn tiếng + font từng chữ viết + trang người lao động ---------- */
+.hd nav .lsw-b{display:inline-flex;align-items:center;gap:6px;border:0;background:none;cursor:pointer;padding:6px 0;font-family:var(--en);font-size:13px;font-weight:700;letter-spacing:.1em;color:var(--ink)}
+.hd nav .lsw-b svg{color:var(--accent)}
+.hd nav .lsw-b:hover,.hd nav .lsw.open .lsw-b{color:var(--accent)}
+.hd nav .dd.open .menu{display:block}
+.hd nav .lsw .menu div{min-width:170px;gap:16px}
+.hd nav .lsw .menu a{font-family:var(--jp);font-weight:500;letter-spacing:.02em;font-size:14px}
+.hd nav .lsw .menu a.on{color:var(--accent);font-weight:700}
+.mlsw{margin-top:28px}
+.mlsw>span{display:flex;align-items:center;gap:8px;font-family:var(--en);font-size:12px;font-weight:700;letter-spacing:.1em;color:var(--grey)}
+.mlsw>span svg{color:var(--accent)}
+.mlsw>div{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.mlsw a{display:inline-flex;align-items:center;min-height:40px;padding:0 16px;border:1px solid var(--line);border-radius:20px;font-size:14px;font-weight:500;color:var(--ink)}
+.mlsw a.on{border-color:var(--accent);color:var(--accent);font-weight:700}
+.ft .glb.lng a.on{color:var(--accent);font-weight:700}
+html:not([lang=ja]) .lead28,html:not([lang=ja]) .blk h2,html:not([lang=ja]) .vslide h2,html:not([lang=ja]) .cul h2,html:not([lang=ja]) .ja-lb,html:not([lang=ja]) .message p{letter-spacing:.01em}
+html:not([lang=ja]) .lead28{line-height:1.6}
+html:not([lang=ja]) .two h2{white-space:normal}
+html:not([lang=ja]) .two .txt{font-weight:500;line-height:2}
+html:not([lang=ja]) .recruit .lead b{letter-spacing:.02em}
+html[lang=en] .hero h1{font-size:68px;line-height:1.2;letter-spacing:0}
+@media (max-width:860px){html[lang=en] .hero h1{font-size:min(10vw,52px)}}
+html[lang=my] *,html[lang=bn] *,html[lang=si] *,html[lang=ne] *,html[lang=km] *{letter-spacing:0!important}
+html[lang=my] h1,html[lang=my] h2,html[lang=my] h3,html[lang=km] h1,html[lang=km] h2,html[lang=km] h3,html[lang=si] h1,html[lang=si] h2,html[lang=si] h3{line-height:1.7}
+.wk-lead{max-width:880px}
+.wk-note{margin-top:18px;font-size:13px;color:var(--grey)}
+.wk-cards{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:48px}
+.wk-cards>div{border:1px solid var(--line);border-radius:14px;padding:30px 30px 26px}
+.wk-cards b{display:block;font-family:var(--en);font-size:13px;letter-spacing:.12em;color:var(--accent)}
+.wk-cards h3{margin:10px 0 0;font-size:21px;line-height:1.6}
+.wk-cards p{margin:12px 0 0;font-size:15px;line-height:1.9;color:var(--ink2)}
+.wk-cards .lk{display:inline-flex;align-items:center;gap:6px;margin-top:14px;font-weight:700;color:var(--accent)}
+.jao{font-size:.85em;color:var(--grey);font-weight:400}
+${Object.entries(require('./i18n/langs.cjs').LANGS).filter(([,L])=>L.stack).map(([k,L])=>`html[lang=${k}]{--jp:${L.stack},"Noto Sans JP",sans-serif}`).join('\n')}
+.wk-langs{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.wk-langs span{display:inline-flex;align-items:center;min-height:40px;padding:0 18px;border-radius:20px;background:#eaf1fb;color:var(--accent-d);font-weight:700;font-size:15px}
+.wk-ch{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:36px}
+.wk-ch a{display:flex;align-items:center;gap:14px;min-height:72px;padding:14px 20px;border:1px solid var(--line);border-radius:14px;font-weight:700;color:var(--ink);transition:border-color .15s}
+.wk-ch a:hover{border-color:var(--accent)}
+.wk-ch a svg{width:36px;height:36px;flex:none}
+.wk-ch a small{display:block;font-weight:400;font-size:13px;color:var(--grey)}
+.wk-dl{margin-top:36px}
+@media (max-width:860px){.wk-cards,.wk-ch{grid-template-columns:1fr}.wk-cards{gap:14px;margin-top:32px}.wk-cards>div{padding:22px 20px}.wk-cards h3{font-size:18px}}
 `;
 fs.writeFileSync(path.join(OUT,'css/site.css'), css.replace(/\/\*[\s\S]*?\*\//g,'').replace(/\s*\n\s*/g,'').replace(/\s*([{};:,>])\s*/g,'$1').replace(/;}/g,'}'));
 
@@ -1278,7 +1321,7 @@ const js = `
   var pars=[].slice.call(document.querySelectorAll('.cul .ph-col img, .pic .main img, .slant .s img, .msg-photo'));
   pars.forEach(function(e){e.classList.add('par');});
   var hdr=document.querySelector('.hd'),tt=document.createElement('button');
-  tt.className='totop';tt.setAttribute('aria-label','ページの先頭へ');tt.innerHTML='<svg viewBox="0 0 54 54" aria-hidden="true"><circle cx="27" cy="27" r="26"/></svg>↑';
+  tt.className='totop';tt.setAttribute('aria-label',window.BLL?window.BLL.totop:'ページの先頭へ');tt.innerHTML='<svg viewBox="0 0 54 54" aria-hidden="true"><circle cx="27" cy="27" r="26"/></svg>↑';
   document.body.appendChild(tt);tt.addEventListener('click',function(){window.scrollTo({top:0,behavior:RM?'auto':'smooth'});});
   var tk=false;function onScroll(){if(tk)return;tk=true;requestAnimationFrame(function(){tk=false;var y=window.scrollY,vh=window.innerHeight,H=document.documentElement.scrollHeight-vh;
     if(hdr)hdr.classList.toggle('scrolled',y>10);tt.classList.toggle('on',y>600);tt.style.setProperty('--pg',H>0?(y/H).toFixed(3):0);
@@ -1289,8 +1332,10 @@ const js = `
   if(nf){var fl=function(c){[].forEach.call(document.querySelectorAll('.nlist .nitem'),function(e){e.style.display=(!c||e.getAttribute('data-cat')===c)?'':'none';});[].forEach.call(nf.querySelectorAll('a'),function(a){a.classList.toggle('on',a.getAttribute('data-f')===c);});};
     nf.addEventListener('click',function(e){var a=e.target.closest('a');if(!a)return;e.preventDefault();fl(a.getAttribute('data-f'));history.replaceState(null,'',a.getAttribute('href')==='#'?location.pathname:a.getAttribute('href'));});
     var hh={'#oshirase':'お知らせ','#magazine':'HR Magazine'}[location.hash];if(hh)fl(hh);}
-  [].forEach.call(document.querySelectorAll('.ft .fsite .tg'),function(t){t.addEventListener('click',function(){var o=t.parentNode.classList.toggle('open');t.setAttribute('aria-expanded',o);t.setAttribute('aria-label',o?'閉じる':'開く');});});
-  var b=document.querySelector('.burger'); if(b){var lockY=0,hd0=document.querySelector('.hd'),setM=function(o){var de=document.documentElement,bd=document.body;if(o&&!de.classList.contains('menu-lock')){lockY=window.scrollY||0;bd.style.top=(-lockY)+'px';de.classList.add('menu-lock');}else if(!o&&de.classList.contains('menu-lock')){de.classList.remove('menu-lock');bd.style.top='';window.scrollTo({top:lockY,left:0,behavior:'instant'});}bd.classList.toggle('menu-open',o);b.setAttribute('aria-expanded',o);b.setAttribute('aria-label',o?'MENU（メニューを閉じる）':'MENU（メニューを開く）');};b.addEventListener('click',function(){setM(!document.body.classList.contains('menu-open'));});[].forEach.call(document.querySelectorAll('.mnav a'),function(a){a.addEventListener('click',function(){setM(false);});});document.addEventListener('keydown',function(e){if(e.key==='Escape')setM(false);});if(hd0)hd0.addEventListener('touchmove',function(e){if(document.body.classList.contains('menu-open'))e.preventDefault();},{passive:false});}
+  /* nút chọn tiếng (header): bấm để mở/đóng — iPad Safari không giữ focus cho button nên không dựa vào :focus-within */
+  var lsw=document.querySelector('.hd .lsw');if(lsw){var lb=lsw.querySelector('.lsw-b');lb.addEventListener('click',function(e){e.stopPropagation();var o=lsw.classList.toggle('open');lb.setAttribute('aria-expanded',o);});document.addEventListener('click',function(e){if(!lsw.contains(e.target)){lsw.classList.remove('open');lb.setAttribute('aria-expanded',false);}});document.addEventListener('keydown',function(e){if(e.key==='Escape'){lsw.classList.remove('open');lb.setAttribute('aria-expanded',false);}});}
+  [].forEach.call(document.querySelectorAll('.ft .fsite .tg'),function(t){t.addEventListener('click',function(){var o=t.parentNode.classList.toggle('open');t.setAttribute('aria-expanded',o);t.setAttribute('aria-label',window.BLL?(o?window.BLL.close:window.BLL.open):(o?'閉じる':'開く'));});});
+  var b=document.querySelector('.burger'); if(b){var lockY=0,hd0=document.querySelector('.hd'),setM=function(o){var de=document.documentElement,bd=document.body;if(o&&!de.classList.contains('menu-lock')){lockY=window.scrollY||0;bd.style.top=(-lockY)+'px';de.classList.add('menu-lock');}else if(!o&&de.classList.contains('menu-lock')){de.classList.remove('menu-lock');bd.style.top='';window.scrollTo({top:lockY,left:0,behavior:'instant'});}bd.classList.toggle('menu-open',o);b.setAttribute('aria-expanded',o);b.setAttribute('aria-label',window.BLL?(o?window.BLL.menuClose:window.BLL.menuOpen):(o?'MENU（メニューを閉じる）':'MENU（メニューを開く）'));};b.addEventListener('click',function(){setM(!document.body.classList.contains('menu-open'));});[].forEach.call(document.querySelectorAll('.mnav a'),function(a){a.addEventListener('click',function(){setM(false);});});document.addEventListener('keydown',function(e){if(e.key==='Escape')setM(false);});if(hd0)hd0.addEventListener('touchmove',function(e){if(document.body.classList.contains('menu-open'))e.preventDefault();},{passive:false});}
   /* sóng kẻ mảnh (band) */
   /* dải ruy-băng xoắn: hai đường biên A,B cắt nhau, N đường nội suy ở giữa */
   document.querySelectorAll('svg.wave').forEach(function(svg){
@@ -1337,7 +1382,9 @@ const dev = (r,lap,ph) => `<div class="dev"><div class="lap"><div class="scr"><i
 const heroSlide = (inner,on,cls) => `<div class="sl${on?' on':''}">${[0,1,2].map(()=>`<div class="strip"><div class="inner${cls==='devs'?' devs':''}">${inner}</div></div>`).join('')}</div>`;
 const phone = (r,ph) => `<div class="iph solo"><img src="${r}img/${ph}" alt="${appName(ph)} のスマートフォン画面"></div>`;
 
-function page({root, title, desc, body, active, home}) {
+const CONSENT_HEAD = (home) => `<script>document.documentElement.classList.add('js'${home?",'home'":''});(function(){var s=null;try{s=JSON.parse(localStorage.getItem('bl_consent')||'null')}catch(e){}if(s&&(s.v!==1||!(Date.now()-s.t<31536e6)))s=null;window.dataLayer=window.dataLayer||[];window.gtag=window.gtag||function(){dataLayer.push(arguments)};var g=function(c){return c?'granted':'denied'};gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',functionality_storage:'granted',security_storage:'granted',wait_for_update:500});if(s)gtag('consent','update',{analytics_storage:g(s.a),ad_storage:g(s.m),ad_user_data:g(s.m),ad_personalization:g(s.m)});window.BLC={s:s,has:function(k){return!!(this.s&&this.s[k])}}})();</script>`;
+function page(o) { if (o.lang && o.lang !== 'ja') return CHROME.page(o);
+  const {root, title, desc, body, active, home} = o;
   const r = root;
   const nav = `
   <header class="hd">
@@ -1355,7 +1402,7 @@ function page({root, title, desc, body, active, home}) {
       <a href="${r}product/index.html">PRODUCT</a>
       <a href="${r}news/index.html">NEWS</a>
       <a href="${r}recruit/index.html">RECRUIT</a>
-      <a class="cta" href="${r}contact/index.html">CONTACT</a>
+      <!--LSW--><a class="cta" href="${r}contact/index.html">CONTACT</a>
     </nav>
     <button class="burger" type="button" aria-label="MENU（メニューを開く）" aria-expanded="false" aria-controls="mnav"><span class="sq"><i></i><i></i><i></i><i></i></span><span class="mt">MENU</span></button>
   </header>
@@ -1365,7 +1412,7 @@ function page({root, title, desc, body, active, home}) {
     <a class="mi" href="${r}product/index.html"><b>PRODUCT</b><small>アプリ</small></a>
     <a class="mi" href="${r}news/index.html"><b>NEWS</b><small>お知らせ</small></a>
     <a class="mi" href="${r}recruit/index.html"><b>RECRUIT</b><small>採用情報</small></a>
-    <div class="mbtn"><a class="cta" href="${r}contact/index.html">CONTACT</a></div>
+    <div class="mbtn"><a class="cta" href="${r}contact/index.html">CONTACT</a></div><!--LSWM-->
     <p class="mtel">お電話でのご相談　<a class="telk" href="tel:0529087944"><b>052-908-7944</b></a><br>平日 9:00–18:00　FAX 052-908-7267</p>
   </div>`;
   const footer = `
@@ -1373,7 +1420,7 @@ function page({root, title, desc, body, active, home}) {
     <div class="top">
       <div class="fb"><a class="logo" href="${r}index.html"><img src="${r}img/logo-s.webp" alt="BIGLIGHT ロゴマーク" width="44" height="44"><img class="wm" src="${r}img/wordmark.png" alt="BIGLIGHT"></a>
         <p class="addr">〒462-0007 愛知県名古屋市北区如意一丁目112 A<span class="tel">　TEL <a class="telk" href="tel:0529087944">052-908-7944</a>　FAX 052-908-7267</span></p>
-        ${snsHtml()}${glbHtml()}${AICHI_SDGS.on?`<a class="sdgp" href="${AICHI_SDGS.url}"><img src="${r}img/aichi-sdgs-partners.jpg" alt="${AICHI_SDGS.alt}" width="1195" height="219" loading="lazy"></a>`:''}</div>
+        ${snsHtml()}${glbHtml()}<!--LSWF-->${AICHI_SDGS.on?`<a class="sdgp" href="${AICHI_SDGS.url}"><img src="${r}img/aichi-sdgs-partners.jpg" alt="${AICHI_SDGS.alt}" width="1195" height="219" loading="lazy"></a>`:''}</div>
       <nav class="fsite" aria-label="サイトマップ"><div><a class="h" href="${r}about/index.html">ABOUT</a><button class="tg" type="button" aria-label="開く" aria-expanded="false"></button><a href="${r}about/index.html#mission">Mission</a><a href="${r}about/message/index.html">Message</a><a href="${r}about/strength/index.html">Strength</a><a href="${r}about/company/index.html">Company</a><a href="${r}about/sdgs/index.html">SDGs</a></div><div><a class="h" href="${r}service/index.html">SERVICE</a><button class="tg" type="button" aria-label="開く" aria-expanded="false"></button><a href="${r}service/tokutei-ginou/index.html">Specified Skilled Worker</a><a href="${r}service/engineer/index.html">Engineer</a><a href="${r}service/field/kogyo/index.html">Manufacturing</a><a href="${r}service/field/kensetsu/index.html">Construction</a><a href="${r}service/field/inshoku/index.html">Food Manufacturing</a><a href="${r}service/field/gaishoku/index.html">Food Service</a><a href="${r}service/field/unso/index.html">Transportation</a><a href="${r}service/field/soko/index.html">Logistics Warehouse</a><a href="${r}logistics/index.html">Logistics</a><a href="${r}case/index.html">Case</a></div><div><a class="h" href="${r}product/index.html">PRODUCT</a><button class="tg" type="button" aria-label="開く" aria-expanded="false"></button><a href="${r}product/index.html#portal">Portal</a><a href="${r}product/index.html#academy">Academy</a><a href="${r}product/index.html#job">JOB</a></div><div><a class="h" href="${r}news/index.html">NEWS</a></div><div><a class="h" href="${r}recruit/index.html">RECRUIT</a><button class="tg" type="button" aria-label="開く" aria-expanded="false"></button><a href="${r}recruit/index.html#culture">Culture</a><a href="${r}recruit/index.html#voice">Interview</a><a href="${r}recruit/index.html#req">Requirements</a><a href="${r}recruit/hcmc/index.html">Ho Chi Minh</a></div><div><a class="h" href="${r}contact/index.html">CONTACT</a><button class="tg" type="button" aria-label="開く" aria-expanded="false"></button><a href="${r}contact/index.html">Contact</a><a href="${r}contact/index.html#request">Request</a></div></nav>
       <div class="fmap"><div class="fmap-ph"><p>地図を表示すると、Google社のCookieが使用される場合があります。</p><button type="button" class="fmap-load">地図を表示</button></div><iframe data-src="https://www.google.com/maps?q=BIGLIGHT%E6%A0%AA%E5%BC%8F%E4%BC%9A%E7%A4%BE%20%E5%90%8D%E5%8F%A4%E5%B1%8B%E5%B8%82%E5%8C%97%E5%8C%BA&hl=ja&z=16&output=embed" title="BIGLIGHT株式会社の地図（愛知県名古屋市北区如意一丁目112 A）" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe><a href="https://www.google.com/maps/search/?api=1&query=BIGLIGHT%E6%A0%AA%E5%BC%8F%E4%BC%9A%E7%A4%BE%20%E5%90%8D%E5%8F%A4%E5%B1%8B%E5%B8%82%E5%8C%97%E5%8C%BA">Google マップで開く →</a></div>
     </div>
@@ -1392,7 +1439,7 @@ function page({root, title, desc, body, active, home}) {
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Roboto:wght@500;700&display=swap" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Roboto:wght@500;700&display=swap"></noscript>
 <link rel="stylesheet" href="${r}css/site.css?v=__CSSV__">
-<script>document.documentElement.classList.add('js'${home?",'home'":''});(function(){var s=null;try{s=JSON.parse(localStorage.getItem('bl_consent')||'null')}catch(e){}if(s&&(s.v!==1||!(Date.now()-s.t<31536e6)))s=null;window.dataLayer=window.dataLayer||[];window.gtag=window.gtag||function(){dataLayer.push(arguments)};var g=function(c){return c?'granted':'denied'};gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',functionality_storage:'granted',security_storage:'granted',wait_for_update:500});if(s)gtag('consent','update',{analytics_storage:g(s.a),ad_storage:g(s.m),ad_user_data:g(s.m),ad_personalization:g(s.m)});window.BLC={s:s,has:function(k){return!!(this.s&&this.s[k])}}})();</script>
+${CONSENT_HEAD(home)}
 </head><body>
 ${nav}
 <a class="skip" href="#main">本文へスキップ</a>
@@ -1403,6 +1450,7 @@ ${footer}
 </body></html>`;
 }
 
+const CHROME = require('./i18n/chrome.cjs')({ CONSENT_HEAD, SNS, SNS_ICON, snsHtml, sdgWheel, AICHI_SDGS: () => AICHI_SDGS });
 const numBand = () => `
 <section class="nums"><div class="wrap"><div class="nb">
   <div class="nums-h"><div class="en">BIGLIGHT <span>in numbers</span></div><p>採用から定着まで、数字でみるBIGLIGHTの約束。</p></div>
@@ -1475,6 +1523,13 @@ const products = (r) => `
   </div>
 </div>`;
 
+const HERO_FIT = `  <script>(function(){var d=document.documentElement;function f(){var w=d.clientWidth;d.style.setProperty('--hs',Math.min(1,w/1120));
+  /* PC: như Guidable — cỡ thật từ 1440px, hẹp hơn thì thu theo w/1440 */
+  var g=w>860?Math.min(1,w/1440):1;d.style.setProperty('--gs',g.toFixed(4));
+  /* 10-17: đo từng chữ, 、。 chỉ tính nửa trái (phần có nét) */
+  /* 10-12: khung nới sang trái tới sát chữ (mép chéo cách chữ 28px) để thấy nhiều người hơn; thiết bị dời +174 nên vẫn đúng chỗ Guidable */
+  if(w>860){var hero=document.querySelector('.hero'),top=hero.getBoundingClientRect().top,L=w-1374*g;var tw=document.createTreeWalker(document.querySelector('.hero h1'),NodeFilter.SHOW_TEXT),r=document.createRange(),n,k,q,y;function e(q,x){y=q.top+q.height/2-top;L=Math.max(L,x+28-263*g+.3433*y);}while(n=tw.nextNode())for(k=0;k<n.length;k++){r.setStart(n,k);r.setEnd(n,k+1);q=r.getBoundingClientRect();if(q.width)e(q,/[、。]/.test(n.data[k])?q.left+q.width*.5:q.right);}r.selectNodeContents(document.querySelector('.hero .sub'));[].forEach.call(r.getClientRects(),function(q){e(q,q.right);});d.style.setProperty('--hx',L.toFixed(0)+'px');d.style.setProperty('--dx',Math.min(400,(w-816*g-L)/g).toFixed(0)+'px');}}
+  f();addEventListener('resize',f);if(document.fonts)document.fonts.ready.then(f);})();</script>`;
 // ---------- HOME ----------
 function home(){ const r='./'; return page({root:r,home:true,title:'BIGLIGHT株式会社｜特定技能・技人国の外国人材紹介・定着支援【名古屋】',desc:'BIGLIGHT株式会社は、特定技能・技人国の外国人材を採用から定着までワンストップでご支援する名古屋の登録支援機関です。',body:`
 <div class="opening" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
@@ -1490,13 +1545,7 @@ function home(){ const r='./'; return page({root:r,home:true,title:'BIGLIGHT株�
     ${heroSlide(heroDev(r,'desk-academy.jpg','shot-academy.jpg','BIGLIGHT Academy の画面'), false, 'devs')}
   </div>
   <div class="scrl"></div>
-  <script>(function(){var d=document.documentElement;function f(){var w=d.clientWidth;d.style.setProperty('--hs',Math.min(1,w/1120));
-  /* PC: như Guidable — cỡ thật từ 1440px, hẹp hơn thì thu theo w/1440 */
-  var g=w>860?Math.min(1,w/1440):1;d.style.setProperty('--gs',g.toFixed(4));
-  /* 10-17: đo từng chữ, 、。 chỉ tính nửa trái (phần có nét) */
-  /* 10-12: khung nới sang trái tới sát chữ (mép chéo cách chữ 28px) để thấy nhiều người hơn; thiết bị dời +174 nên vẫn đúng chỗ Guidable */
-  if(w>860){var hero=document.querySelector('.hero'),top=hero.getBoundingClientRect().top,L=w-1374*g;var tw=document.createTreeWalker(document.querySelector('.hero h1'),NodeFilter.SHOW_TEXT),r=document.createRange(),n,k,q,y;function e(q,x){y=q.top+q.height/2-top;L=Math.max(L,x+28-263*g+.3433*y);}while(n=tw.nextNode())for(k=0;k<n.length;k++){r.setStart(n,k);r.setEnd(n,k+1);q=r.getBoundingClientRect();if(q.width)e(q,/[、。]/.test(n.data[k])?q.left+q.width*.5:q.right);}r.selectNodeContents(document.querySelector('.hero .sub'));[].forEach.call(r.getClientRects(),function(q){e(q,q.right);});d.style.setProperty('--hx',L.toFixed(0)+'px');d.style.setProperty('--dx',Math.min(400,(w-816*g-L)/g).toFixed(0)+'px');}}
-  f();addEventListener('resize',f);if(document.fonts)document.fonts.ready.then(f);})();</script>
+${HERO_FIT}
 </section>
 
 <section class="message"><div class="wrap">
@@ -2714,6 +2763,10 @@ pages['404.html']=page({root:'/',title:'ページが見つかりません｜BIGL
 <section class="ph"><div class="wrap"><div class="phh"><span class="en" aria-hidden="true">404</span><h1 class="ja-lb">ページが見つかりません</h1></div>${dots}</div></section>
 <section><div class="wrap lead-end"><p class="lead16">お探しのページは移動または削除された可能性があります。</p><div style="margin-top:40px;display:flex;gap:20px;flex-wrap:wrap">${pill('トップページへ','/index.html')}${pill('お問い合わせ','/contact/index.html')}</div></div></section>`});
 SHIRYO.FIELDS.forEach(f=>{pages[`guide/field/${f.slug}/index.html`]=SHIRYO.field({ page, pageHead, pill, PDF_URL: FIELD_PDF(f.slug) }, f);});
+/* 2026-12-05 đa ngôn ngữ (phương án A): /en/ 9 trang + trang người lao động 8 tiếng — xem i18n/langs.cjs */
+{ const I18N = require('./i18n/langs.cjs');
+  Object.assign(pages, require('./i18n/en.cjs')({ page, pageHead, pill, circ, slant, faq, heroSlide, HERO_FIT, FIELDS, fieldImg, GLB, LANGS: I18N.LANGS, isLive: I18N.isLive, workerLangs: () => I18N.ORDER.filter((l) => l !== 'ja' && I18N.isLive(l)) }));
+  Object.assign(pages, require('./i18n/worker.cjs')({ page, pageHead, pill, LANGS: I18N.LANGS })); }
 const nPages=require('./seo.cjs')(pages,{OUT,SITE,ARTICLES,WEBP,DATED:{'logistics/':LOGI.FACTS.updated,'logistics/check/':LOGI.FACTS.updated,'service/field/unso/':LOGI.FACTS.updated,'service/field/soko/':LOGI.FACTS.updated}});
 /* 2026-11-01: admin.biglight.jp đọc danh sách này (資料一覧) để xem trực tiếp, kể cả tài liệu chưa hiện ở /contact/ */
 fs.writeFileSync(path.join(OUT,'materials.json'), JSON.stringify(MATERIALS.filter(m=>!m.manual&&!m.group).concat(SHIRYO.FIELDS.map(f=>({id:'field-'+f.slug,name:f.name+'ガイド',desc:f.sum,meta:`A4横 ${SHIRYO.fieldPages(f)}ページ　Web／PDF`,img:`material-field-${f.slug}.jpg`,url:`/guide/field/${f.slug}/`,ver:()=>FIELD_PDF(f.slug),live:true}))).map(m=>({id:m.id,name:m.name,desc:m.desc,meta:m.meta,live:!!m.live,url:SITE.replace(/\/$/,'')+m.url,pdf:SITE.replace(/\/$/,'')+m.ver(),thumb:SITE.replace(/\/$/,'')+'/img/'+m.img+'?v='+m.ver().split('?v=')[1]}))));
