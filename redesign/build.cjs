@@ -1228,8 +1228,8 @@ html:not([lang=ja]) .lead28{line-height:1.6}
 html:not([lang=ja]) .two h2{white-space:normal}
 html:not([lang=ja]) .two .txt{font-weight:500;line-height:2}
 html:not([lang=ja]) .recruit .lead b{letter-spacing:.02em}
-html[lang=en] .hero h1{font-size:68px;line-height:1.2;letter-spacing:0}
-@media (max-width:860px){html[lang=en] .hero h1{font-size:min(10vw,52px)}}
+html[lang=en] .hero h1,html[lang=vi] .hero h1{font-size:68px;line-height:1.2;letter-spacing:0}
+@media (max-width:860px){html[lang=en] .hero h1,html[lang=vi] .hero h1{font-size:min(10vw,52px)}}
 html[lang=my] *,html[lang=bn] *,html[lang=si] *,html[lang=ne] *,html[lang=km] *{letter-spacing:0!important}
 html[lang=my] h1,html[lang=my] h2,html[lang=my] h3,html[lang=km] h1,html[lang=km] h2,html[lang=km] h3,html[lang=si] h1,html[lang=si] h2,html[lang=si] h3{line-height:1.7}
 .wk-lead{max-width:880px}
@@ -2765,7 +2765,8 @@ pages['404.html']=page({root:'/',title:'ページが見つかりません｜BIGL
 SHIRYO.FIELDS.forEach(f=>{pages[`guide/field/${f.slug}/index.html`]=SHIRYO.field({ page, pageHead, pill, PDF_URL: FIELD_PDF(f.slug) }, f);});
 /* 2026-12-05 đa ngôn ngữ (phương án A): /en/ 9 trang + trang người lao động 8 tiếng — xem i18n/langs.cjs */
 { const I18N = require('./i18n/langs.cjs');
-  Object.assign(pages, require('./i18n/en.cjs')({ page, pageHead, pill, circ, slant, faq, heroSlide, HERO_FIT, FIELDS, fieldImg, GLB, LANGS: I18N.LANGS, isLive: I18N.isLive, workerLangs: () => I18N.ORDER.filter((l) => l !== 'ja' && I18N.isLive(l)) }));
+  Object.assign(pages, require('./i18n/en.cjs')({ page, pageHead, pill, circ, slant, faq, heroSlide, HERO_FIT, FIELDS, fieldImg, GLB, LANGS: I18N.LANGS, isLive: I18N.isLive, workerLangs: () => I18N.ORDER.filter((l) => l !== 'ja' && I18N.isLive(l)), workerDir: I18N.workerDir }));
+  Object.assign(pages, require('./i18n/vi.cjs')({ page, pageHead, pill, circ, slant, faq, heroSlide, HERO_FIT, FIELDS, fieldImg, GLB, LANGS: I18N.LANGS, isLive: I18N.isLive, workerLangs: () => I18N.ORDER.filter((l) => l !== 'ja' && I18N.isLive(l)), workerDir: I18N.workerDir }));
   Object.assign(pages, require('./i18n/worker.cjs')({ page, pageHead, pill, LANGS: I18N.LANGS })); }
 const nPages=require('./seo.cjs')(pages,{OUT,SITE,ARTICLES,WEBP,DATED:{'logistics/':LOGI.FACTS.updated,'logistics/check/':LOGI.FACTS.updated,'service/field/unso/':LOGI.FACTS.updated,'service/field/soko/':LOGI.FACTS.updated}});
 /* 2026-11-01: admin.biglight.jp đọc danh sách này (資料一覧) để xem trực tiếp, kể cả tài liệu chưa hiện ở /contact/ */

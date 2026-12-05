@@ -235,7 +235,7 @@ const ICON = {
 
 module.exports = ({ page, pageHead, pill, LANGS }) => {
   const one = (lang) => {
-    const t = T[lang], root = lang === 'en' ? '/en/workers/' : `/${lang}/`;
+    const t = T[lang];
     const req = `<small>${t.f[6]}</small>`;
     const consult = CONSULT.map(([c, n]) => `<span lang="${c}">${n}</span>`).join('');
     return page({ lang, root: '/', title: t.title, desc: t.desc, body: `
@@ -291,7 +291,7 @@ ${pageHead('For Workers', t.h1)}
 ` });
   };
   const out = {};
-  for (const l of Object.keys(T)) out[(l === 'en' ? 'en/workers/' : l + '/') + 'index.html'] = one(l);
+  for (const l of Object.keys(T)) out[(LANGS[l].full ? l + '/workers/' : l + '/') + 'index.html'] = one(l);
   return out;
 };
 module.exports.T = T;
