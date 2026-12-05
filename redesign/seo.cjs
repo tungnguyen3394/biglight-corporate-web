@@ -1,6 +1,7 @@
 // Bước SEO cho bản xuất: URL sạch, canonical, OGP, dữ liệu cấu trúc (JSON-LD), lazy-load ảnh, sitemap, robots, 404.
 // Gọi từ build.cjs: require('./seo.cjs')(pages, {OUT, SITE, news, ARTICLES})
 const fs = require('fs'); const path = require('path');
+const I18N = require('./i18n/langs.cjs');   // 2026-12-05 đa ngôn ngữ: /en/ /vi/ /my/ …
 
 const ORG = {
   // LocalBusiness ghi rõ (EmploymentAgency vốn là loại con của LocalBusiness) — 2026-11-30 theo Bing Webmaster
@@ -80,6 +81,18 @@ const JOBS = {
 };
 // Trang không công khai trên Google / sitemap (chỉ vào bằng nút trong trang): 会社案内 (CEO 2026-10-30), 特定技能ガイド (2026-11-01)
 const NOINDEX = new Set(['about/profile/', 'guide/tokutei-ginou/', 'guide/preparation/', 'guide/logistics/', ...['kensetsu', 'kogyo', 'inshoku', 'gaishoku', 'unso', 'soko'].map(f => `guide/field/${f}/`)]);
+// Nút chọn tiếng: header (máy tính), menu điện thoại, chân trang. Chỉ tiếng đã duyệt (live) + tiếng của chính trang.
+const GLOBE = '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9.2"/><path d="M2.8 12h18.4M12 2.8c2.6 2.7 3.9 5.8 3.9 9.2s-1.3 6.5-3.9 9.2M12 2.8C9.4 5.5 8.1 8.6 8.1 12s1.3 6.5 3.9 9.2"/></svg>';
+function langSwitch(dir, lang) {
+  const list = I18N.ORDER.filter((l) => I18N.isLive(l) || l === lang);
+  const items = list.map((l) => `<a href="${I18N.hrefFor(dir, l)}" hreflang="${l}" lang="${l}"${l === lang ? ' class="on" aria-current="page"' : ''}>${I18N.LANGS[l].name}</a>`).join('');
+  const cur = I18N.LANGS[lang];
+  return {
+    hd: `<div class="dd lsw"><button type="button" class="lsw-b" aria-haspopup="true" aria-expanded="false" aria-label="Language / 言語: ${cur.name}">${GLOBE}<span>${cur.short}</span></button><div class="menu"><div>${items}</div></div></div>`,
+    m: `<div class="mlsw"><span>${GLOBE}Language / 言語</span><div>${items}</div></div>`,
+    f: `<p class="glb lng"><span>Language / 言語</span>${items}</p>`,
+  };
+}
 const esc = (t) => String(t).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 const strip = (h) => h.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
 
@@ -105,9 +118,13 @@ module.exports = function seo(pages, { OUT, SITE, ARTICLES, WEBP = {}, DATED = {
     if (f === '404.html' || f === 'optout/index.html') { html = webp(html).replace('<!--SEO-->', '<meta name="robots" content="noindex">' + (f === '404.html' ? '' : '<link rel="canonical" href="' + SITE + '/' + f.replace(/index\.html$/, '') + '">')).replace('__CSSV__', ver['css/site.css']).replace('__JSV__', ver['js/site.js']).replace(/<!--[\s\S]*?-->/g, ''); fs.writeFileSync(path.join(OUT, f), html); continue; }
     const dir = f.replace(/index\.html$/, '');
     const url = SITE + '/' + dir;
+    const lang = I18N.langOf(dir), L = I18N.LANGS[lang], ja = lang === 'ja';
+    const noindex = NOINDEX.has(dir) || !I18N.isLive(lang);
+    let alts = I18N.alternates(dir).filter((a) => pages[a.dir + 'index.html']);   // chỉ trang thật sự có
+    if (alts.filter((a) => a.l !== 'x-default').length < 2) alts = [];
     let title = (html.match(/<title>([^<]*)<\/title>/) || [])[1] || 'BIGLIGHT株式会社';
     let desc = (html.match(/<meta name="description" content="([^"]*)"/) || [])[1] || '';
-    if (META[dir]) [title, desc] = META[dir];
+    if (ja && META[dir]) [title, desc] = META[dir];
     else if (desc.length < 70) { const lead = (html.match(/<p class="lead16">([\s\S]*?)<\/p>/) || [])[1]; if (lead) { const d = strip(lead); desc = d.length > 120 ? d.slice(0, 118) + '…' : d; } }
     html = html.replace(/<title>[^<]*<\/title>/, '<title>' + esc(title) + '</title>').replace(/<meta name="description" content="[^"]*">/, '<meta name="description" content="' + esc(desc) + '">');
     const slug = (dir.match(/^news\/([^/]+)\/$/) || [])[1];
@@ -115,6 +132,7 @@ module.exports = function seo(pages, { OUT, SITE, ARTICLES, WEBP = {}, DATED = {
     const ogImg = art ? (/^https?:\/\//.test(art.img) ? art.img : `${SITE}/img/${art.img}`) : `${SITE}/img/ogp.jpg`;
     // Link Preview (LINE / Slack / Facebook…): trang chủ dùng kiểu Guidable — tên công ty + câu giới thiệu
     const [ogT, ogD] = dir === '' ? [OG_HOME.title, OG_HOME.desc] : [title, desc];
+    { const sw = langSwitch(dir, lang); html = html.replace('<!--LSW-->', sw.hd).replace('<!--LSWM-->', sw.m).replace('<!--LSWF-->', sw.f); }
 
     html = html.replace(/<!--(?!SEO)[\s\S]*?-->/g, '').replace(/(<script>[^<]*?)\/\*[\s\S]*?\*\//g, '$1');
     html = webp(html).replace('__CSSV__', ver['css/site.css']).replace('__JSV__', ver['js/site.js']);
@@ -126,11 +144,13 @@ module.exports = function seo(pages, { OUT, SITE, ARTICLES, WEBP = {}, DATED = {
     // 2) JSON-LD
     const graph = [ORG, WEBSITE];
     const segs = dir.split('/').filter(Boolean);
-    const page = { '@type': art ? 'Article' : 'WebPage', '@id': url + '#page', url, name: title, description: desc, inLanguage: 'ja', isPartOf: { '@id': 'https://biglight.jp/#website' }, publisher: { '@id': 'https://biglight.jp/#org' } };
+    const page = { '@type': art ? 'Article' : 'WebPage', '@id': url + '#page', url, name: title, description: desc, inLanguage: lang, isPartOf: { '@id': 'https://biglight.jp/#website' }, publisher: { '@id': 'https://biglight.jp/#org' } };
     if (!art && DATED[dir]) Object.assign(page, { dateModified: DATED[dir], datePublished: '2026-11-03' });
     if (art) Object.assign(page, { headline: art.title, image: ogImg, datePublished: art.date.replace(/\./g, '-'), dateModified: (art.mod > art.date ? art.mod : art.date).replace(/\./g, '-'), author: { '@type': 'Organization', name: 'BIGLIGHT編集部' }, mainEntityOfPage: url });
     graph.push(page);
-    if (segs.length) {
+    if (!ja && segs.length > 1) {
+      graph.push({ '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Home', item: SITE + '/' + I18N.ROOT[lang] }, { '@type': 'ListItem', position: 2, name: title.split(/[｜|]/)[0].trim(), item: url }] });
+    } else if (ja && segs.length) {
       const items = [{ '@type': 'ListItem', position: 1, name: 'ホーム', item: SITE + '/' }];
       let acc = '';
       segs.forEach((s, i) => {
@@ -150,19 +170,21 @@ module.exports = function seo(pages, { OUT, SITE, ARTICLES, WEBP = {}, DATED = {
     // 3) thẻ head
     const head = [
       `<link rel="canonical" href="${url}">`,
-      `<meta property="og:site_name" content="BIGLIGHT株式会社">`,
+      ...alts.map((a) => `<link rel="alternate" hreflang="${a.l}" href="${SITE}/${a.dir}">`),
+      `<meta property="og:site_name" content="${ja ? 'BIGLIGHT株式会社' : 'BIGLIGHT Co., Ltd.'}">`,
       `<meta property="og:type" content="${art ? 'article' : (dir ? 'website' : 'website')}">`,
       `<meta property="og:title" content="${esc(ogT)}">`,
       `<meta property="og:description" content="${esc(ogD)}">`,
       `<meta property="og:url" content="${url}">`,
       `<meta property="og:image" content="${ogImg}">`,
       `<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">`,
-      `<meta property="og:locale" content="ja_JP">`,
+      `<meta property="og:locale" content="${L.og}">`,
+      ...alts.filter((a) => a.l !== lang && a.l !== 'x-default').map((a) => `<meta property="og:locale:alternate" content="${I18N.LANGS[a.l].og}">`),
       `<meta name="twitter:card" content="summary_large_image">`,
       `<meta name="format-detection" content="telephone=no">`,
       `<script type="application/ld+json">${ld.replace(/</g, '\\u003c')}</script>`,
     ].join('\n');
-    html = html.replace('<!--SEO-->', (NOINDEX.has(dir) ? '<meta name="robots" content="noindex">\n' : '') + head);
+    html = html.replace('<!--SEO-->', (noindex ? '<meta name="robots" content="noindex">\n' : '') + head);
 
     // 4) ảnh ngoài màn hình đầu: lazy-load + decode async (ảnh hero giữ tải ngay)
     const heroEnd = html.indexOf('</section>', html.indexOf('<section class="hero">'));
@@ -170,12 +192,12 @@ module.exports = function seo(pages, { OUT, SITE, ARTICLES, WEBP = {}, DATED = {
 
     fs.mkdirSync(path.dirname(path.join(OUT, f)), { recursive: true });
     fs.writeFileSync(path.join(OUT, f), html);
-    if (!NOINDEX.has(dir)) urls.push({ loc: url, pri: dir === '' ? '1.0' : (segs.length === 1 ? '0.8' : '0.6'), lastmod: art ? (art.mod > art.date ? art.mod : art.date).replace(/\./g, '-') : (DATED[dir] || pageDate(dir, html)) });
+    if (!noindex) urls.push({ alts, loc: url, pri: dir === '' ? '1.0' : (segs.length === 1 ? '0.8' : '0.6'), lastmod: art ? (art.mod > art.date ? art.mod : art.date).replace(/\./g, '-') : (DATED[dir] || pageDate(dir, html)) });
   }
 
   // 5) sitemap + robots (bản chính thức; bản xem trước bị chặn bằng X-Robots-Tag ở Caddy)
-  fs.writeFileSync(path.join(OUT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
-    urls.map((u) => `  <url><loc>${u.loc}</loc>${u.lastmod ? `<lastmod>${u.lastmod}</lastmod>` : ''}<priority>${u.pri}</priority></url>`).join('\n') + `\n</urlset>\n`);
+  fs.writeFileSync(path.join(OUT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n` +
+    urls.map((u) => `  <url><loc>${u.loc}</loc>${u.alts.map((a) => `<xhtml:link rel="alternate" hreflang="${a.l}" href="${SITE}/${a.dir}"/>`).join('')}${u.lastmod ? `<lastmod>${u.lastmod}</lastmod>` : ''}<priority>${u.pri}</priority></url>`).join('\n') + `\n</urlset>\n`);
   fs.writeFileSync(path.join(__dirname, 'pagehash.json'), JSON.stringify(hashes, null, 1) + '\n');
   fs.writeFileSync(path.join(OUT, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`);
   return urls.length;
