@@ -119,7 +119,8 @@ module.exports = function seo(pages, { OUT, SITE, ARTICLES, WEBP = {}, DATED = {
     const dir = f.replace(/index\.html$/, '');
     const url = SITE + '/' + dir;
     const lang = I18N.langOf(dir), L = I18N.LANGS[lang], ja = lang === 'ja';
-    const noindex = NOINDEX.has(dir) || !I18N.isLive(lang);
+    const moved = I18N.MOVED[dir];
+    const noindex = NOINDEX.has(dir) || !I18N.isLive(lang) || !!moved;
     let alts = I18N.alternates(dir).filter((a) => pages[a.dir + 'index.html']);   // chỉ trang thật sự có
     if (alts.filter((a) => a.l !== 'x-default').length < 2) alts = [];
     let title = (html.match(/<title>([^<]*)<\/title>/) || [])[1] || 'BIGLIGHT株式会社';
@@ -184,7 +185,7 @@ module.exports = function seo(pages, { OUT, SITE, ARTICLES, WEBP = {}, DATED = {
       `<meta name="format-detection" content="telephone=no">`,
       `<script type="application/ld+json">${ld.replace(/</g, '\\u003c')}</script>`,
     ].join('\n');
-    html = html.replace('<!--SEO-->', (noindex ? '<meta name="robots" content="noindex">\n' : '') + head);
+    html = html.replace('<!--SEO-->', (noindex ? '<meta name="robots" content="noindex">\n' : '') + (moved ? `<meta http-equiv="refresh" content="0;url=/${moved}">\n` : '') + head);
 
     // 4) ảnh ngoài màn hình đầu: lazy-load + decode async (ảnh hero giữ tải ngay)
     const heroEnd = html.indexOf('</section>', html.indexOf('<section class="hero">'));

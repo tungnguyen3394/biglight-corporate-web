@@ -1228,8 +1228,10 @@ html:not([lang=ja]) .lead28{line-height:1.6}
 html:not([lang=ja]) .two h2{white-space:normal}
 html:not([lang=ja]) .two .txt{font-weight:500;line-height:2}
 html:not([lang=ja]) .recruit .lead b{letter-spacing:.02em}
-html[lang=en] .hero h1,html[lang=vi] .hero h1{font-size:68px;line-height:1.2;letter-spacing:0}
-@media (max-width:860px){html[lang=en] .hero h1,html[lang=vi] .hero h1{font-size:min(10vw,52px)}}
+html:not([lang=ja]) .hero h1{font-size:68px;line-height:1.2;letter-spacing:0}
+@media (max-width:860px){html:not([lang=ja]) .hero h1{font-size:min(10vw,52px)}}
+:is(html[lang=my],html[lang=bn],html[lang=si],html[lang=ne],html[lang=km]) .hero h1{font-size:60px;line-height:1.45}
+@media (max-width:860px){:is(html[lang=my],html[lang=bn],html[lang=si],html[lang=ne],html[lang=km]) .hero h1{font-size:min(8.4vw,46px)}}
 html[lang=my] *,html[lang=bn] *,html[lang=si] *,html[lang=ne] *,html[lang=km] *{letter-spacing:0!important}
 html[lang=my] h1,html[lang=my] h2,html[lang=my] h3,html[lang=km] h1,html[lang=km] h2,html[lang=km] h3,html[lang=si] h1,html[lang=si] h2,html[lang=si] h3{line-height:1.7}
 .wk-lead{max-width:880px}
@@ -1274,7 +1276,9 @@ const js = `
     els.forEach(function(e){io.observe(e);});
   } else { els.forEach(function(e){e.classList.add('in');}); }
   /* tách chữ: hero + tiêu đề mission */
-  function split(el,base,step){var i=0;function chars(t,f){t.split('').forEach(function(ch){var sp=document.createElement('span');sp.className='ch';sp.textContent=ch===' '?'\u00a0':ch;sp.style.animationDelay=(base+i*step)+'ms';i++;f.appendChild(sp);});}
+  /* 2026-12-06 chữ Myanmar/Bengali/Sinhala/Nepal/Khmer: tách từng ký tự làm vỡ chữ ghép → giữ nguyên cả từ */
+  var CX=/^(my|bn|si|ne|km)$/.test(document.documentElement.lang);
+  function split(el,base,step){var i=0;function chars(t,f){(CX?[t]:t.split('')).forEach(function(ch){var sp=document.createElement('span');sp.className='ch';sp.textContent=ch===' '?'\u00a0':ch;sp.style.animationDelay=(base+i*step)+'ms';i++;f.appendChild(sp);});}
   function walk(n){[].slice.call(n.childNodes).forEach(function(c){if(c.nodeType===3){var f=document.createDocumentFragment();c.textContent.split(/( +)/).forEach(function(part){if(!part)return;if(/^ +$/.test(part)){chars(part,f);return;}var w=document.createElement('span');w.className='w';chars(part,w);f.appendChild(w);});n.replaceChild(f,c);}else if(c.nodeType===1&&c.tagName!=='BR'){walk(c);}});}walk(el);}
   var h=document.querySelector('.hero h1'); if(h) split(h,1000,45);
   document.querySelectorAll('.chars').forEach(function(e){split(e,0,40);});
@@ -2763,11 +2767,12 @@ pages['404.html']=page({root:'/',title:'ページが見つかりません｜BIGL
 <section class="ph"><div class="wrap"><div class="phh"><span class="en" aria-hidden="true">404</span><h1 class="ja-lb">ページが見つかりません</h1></div>${dots}</div></section>
 <section><div class="wrap lead-end"><p class="lead16">お探しのページは移動または削除された可能性があります。</p><div style="margin-top:40px;display:flex;gap:20px;flex-wrap:wrap">${pill('トップページへ','/index.html')}${pill('お問い合わせ','/contact/index.html')}</div></div></section>`});
 SHIRYO.FIELDS.forEach(f=>{pages[`guide/field/${f.slug}/index.html`]=SHIRYO.field({ page, pageHead, pill, PDF_URL: FIELD_PDF(f.slug) }, f);});
-/* 2026-12-05 đa ngôn ngữ (phương án A): /en/ 9 trang + trang người lao động 8 tiếng — xem i18n/langs.cjs */
+/* 2026-12-05 đa ngôn ngữ; 2026-12-06 cả 8 tiếng đủ 9 trang như nhau (i18n/<mã>.cjs) — xem i18n/langs.cjs */
 { const I18N = require('./i18n/langs.cjs');
-  Object.assign(pages, require('./i18n/en.cjs')({ page, pageHead, pill, circ, slant, faq, heroSlide, HERO_FIT, FIELDS, fieldImg, GLB, LANGS: I18N.LANGS, isLive: I18N.isLive, workerLangs: () => I18N.ORDER.filter((l) => l !== 'ja' && I18N.isLive(l)), workerDir: I18N.workerDir }));
-  Object.assign(pages, require('./i18n/vi.cjs')({ page, pageHead, pill, circ, slant, faq, heroSlide, HERO_FIT, FIELDS, fieldImg, GLB, LANGS: I18N.LANGS, isLive: I18N.isLive, workerLangs: () => I18N.ORDER.filter((l) => l !== 'ja' && I18N.isLive(l)), workerDir: I18N.workerDir }));
-  Object.assign(pages, require('./i18n/worker.cjs')({ page, pageHead, pill, LANGS: I18N.LANGS })); }
+  const H = { page, pageHead, pill, circ, slant, faq, heroSlide, HERO_FIT, FIELDS, fieldImg, GLB, LANGS: I18N.LANGS, isLive: I18N.isLive };
+  I18N.ORDER.filter((l) => l !== 'ja').forEach((l) => Object.assign(pages, require(`./i18n/${l}.cjs`)(H)));
+  for (const [from, to] of Object.entries(I18N.MOVED)) { const l = I18N.langOf(from);
+    pages[from + 'index.html'] = page({ lang: l, title: 'BIGLIGHT Co., Ltd.', desc: 'BIGLIGHT Co., Ltd.', body: `<section class="blk"><div class="wrap"><h1 class="ja-lb"><a href="/${to}">BIGLIGHT Co., Ltd.</a></h1><p><a href="/${to}">/${to}</a></p></div></section>` }); } }
 const nPages=require('./seo.cjs')(pages,{OUT,SITE,ARTICLES,WEBP,DATED:{'logistics/':LOGI.FACTS.updated,'logistics/check/':LOGI.FACTS.updated,'service/field/unso/':LOGI.FACTS.updated,'service/field/soko/':LOGI.FACTS.updated}});
 /* 2026-11-01: admin.biglight.jp đọc danh sách này (資料一覧) để xem trực tiếp, kể cả tài liệu chưa hiện ở /contact/ */
 fs.writeFileSync(path.join(OUT,'materials.json'), JSON.stringify(MATERIALS.filter(m=>!m.manual&&!m.group).concat(SHIRYO.FIELDS.map(f=>({id:'field-'+f.slug,name:f.name+'ガイド',desc:f.sum,meta:`A4横 ${SHIRYO.fieldPages(f)}ページ　Web／PDF`,img:`material-field-${f.slug}.jpg`,url:`/guide/field/${f.slug}/`,ver:()=>FIELD_PDF(f.slug),live:true}))).map(m=>({id:m.id,name:m.name,desc:m.desc,meta:m.meta,live:!!m.live,url:SITE.replace(/\/$/,'')+m.url,pdf:SITE.replace(/\/$/,'')+m.ver(),thumb:SITE.replace(/\/$/,'')+'/img/'+m.img+'?v='+m.ver().split('?v=')[1]}))));

@@ -2,7 +2,7 @@
 // Sửa câu chữ tiếng Nhật ở build.cjs → nhớ sửa câu tương ứng ở đây (seo: hreflang nối 2 bản).
 // KHÔNG có: tin tức, 導入事例, 資料請求, trang ホーチミン (công ty HCM đã huỷ 2026-11-20).
 module.exports = (H) => {
-  const { page, pageHead, pill, circ, slant, faq, heroSlide, HERO_FIT, FIELDS, fieldImg, GLB, LANGS, isLive, workerLangs, workerDir } = H;
+  const { page, pageHead, pill, circ, slant, faq, heroSlide, HERO_FIT, FIELDS, fieldImg, GLB, LANGS, isLive } = H;
   const r = '/';
   const L = (p) => '/en/' + p;           // đường dẫn trang tiếng Anh
   const pg = (o) => page(Object.assign({ lang: 'en', root: r }, o));
@@ -25,8 +25,8 @@ module.exports = (H) => {
       <div><div class="en">Contact</div><div class="ja-lb">Free consultation</div></div>
       <span class="circ">→</span>
     </a>
-    <a class="cbox" href="${L('workers/index.html')}">
-      <div><div class="en">Workers</div><div class="ja-lb">For foreign workers</div></div>
+    <a class="cbox" href="${L('service/index.html')}">
+      <div><div class="en">Service</div><div class="ja-lb">Our services</div></div>
       <span class="circ">→</span>
     </a>
   </div>
@@ -36,7 +36,6 @@ module.exports = (H) => {
   ${faq(list)}
 </div></section>`;
   const heroDev = (lap, ph, name) => `<div class="hd2"><div class="ph2"><div class="pf"><img src="${r}img/${ph}" alt="${name} on a smartphone"></div></div><div class="lp2"><div class="sc2"><img src="${r}img/${lap}" alt="${name} on a computer"></div></div><div class="bs2"><i class="sh"></i><i class="nt"></i><i class="ud"></i><i class="pt"><b></b><b></b><b></b></i></div></div>`;
-  const wkLinks = () => workerLangs().map((l) => `<a href="/${workerDir(l)}" hreflang="${l}" lang="${l}"><span class="l">${LANGS[l].name}</span><span class="d">biglight.jp/${workerDir(l)}</span><i aria-hidden="true">→</i></a>`).join('');
 
   // ---------- HOME ----------
   const home = () => pg({ home: true, title: 'BIGLIGHT Co., Ltd. | Recruitment and support for foreign workers in Japan (Nagoya)', desc: 'BIGLIGHT Co., Ltd. is a Nagoya-based Registered Support Organization and licensed employment agency. We introduce Specified Skilled Workers and engineers to Japanese companies and support them from hiring to settling in.', body: `
@@ -82,11 +81,6 @@ module.exports = (H) => {
   <div class="two" style="margin-top:24px"><h2 style="font-size:40px">For sending organizations<br>and schools overseas</h2><div class="txt"><p>We work with sending organizations, Japanese language schools and training centers that prepare candidates for the Specified Skilled Worker tests. We introduce candidates to Japanese companies, handle the visa procedures together with the employer and support each worker after arrival.</p><div style="margin-top:32px">${pill('Talk to us about partnership', L('contact/index.html') + '?t=partner')}</div></div></div>
 </div></section>
 
-<section class="blk" id="workers"><div class="wrap">
-  <div class="lbl">Workers</div>
-  <div class="two" style="margin-top:24px"><h2 style="font-size:40px">For foreign workers</h2><div class="txt"><p>Looking for a job in Japan, or already working here? Read about our free job introduction and life support in your language.</p></div></div>
-  <div class="chn">${wkLinks()}</div>
-</div></section>
 
 <section class="sec recruit"><div class="wrap">
   <div class="sec-head"><div><h2 class="en">Recruit</h2><div class="ja-lb">Careers at BIGLIGHT</div></div>
@@ -435,7 +429,7 @@ ${pageHead('Contact', 'Contact us')}
   <div class="info">
     <div class="tel0120"><span class="lb">Phone</span><a class="telk" href="tel:+81529087944"><b>+81-52-908-7944</b></a><span class="hr">Mon–Fri 9:00–18:00 (Japan time)</span></div>
     You can write to us in English or Japanese. We reply within 3 business days.
-    <p class="tel-sub">Foreign workers: please see the page <a href="${L('workers/index.html')}">For workers</a> (WhatsApp available).</p>
+    <p class="tel-sub">Foreign workers can also message us on <a href="https://wa.me/message/SUQMJ5KHTSQVA1">WhatsApp</a> or <a href="https://m.me/biglight0812">Messenger</a>.</p>
     BIGLIGHT Co., Ltd.<br>1-112 A Nyoi, Kita-ku, Nagoya, Aichi 462-0007, Japan</div>
   <form id="cf" novalidate><div style="position:absolute;left:-9999px" aria-hidden="true"><label>Website<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
     <label for="cf-type">Inquiry type<small>Required</small></label><select id="cf-type" name="type"><option value="英語サイト：採用の相談（企業）">Hiring foreign workers (for companies)</option><option value="英語サイト：提携（送り出し機関・学校）">Partnership (sending organization / school)</option><option value="英語サイト：求職者・外国人材">Job seeker / foreign worker</option><option value="英語サイト：採用応募（BIGLIGHT）">Applying for a job at BIGLIGHT</option><option value="英語サイト：その他">Other</option></select>

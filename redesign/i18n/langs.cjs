@@ -1,9 +1,9 @@
 // Đa ngôn ngữ biglight.jp (2026-12-05, phương án A):
 //   ja  = web chính (giữ nguyên ở gốc /)
-//   en  = ~10 trang chính ở /en/ (đối tác 送り出し機関, người đọc tiếng Anh) + /en/workers/
-//   vi id my bn si ne km = mỗi tiếng 1 trang cho người lao động ở /<mã>/
-// live:false = trang vẫn dựng (để người bản xứ duyệt) nhưng noindex, không vào sitemap / hreflang / nút chọn tiếng.
-// Duyệt xong tiếng nào → đổi live:true rồi push nhánh redesign.
+//   en vi id my bn si ne km = cùng 9 trang như nhau ở /<mã>/ (2026-12-06 CEO: "trang tiếng Nhật thế nào thì tiếng khác như vậy",
+//   bỏ trang/mục WORKERS chọn tiếng; /en/workers/ /vi/workers/ cũ → chuyển về /<mã>/ (MOVED)).
+//   Mỗi tiếng 1 file i18n/<mã>.cjs (bản dịch en.cjs). Sửa câu tiếng Nhật ở build.cjs → sửa cả 8 file.
+// live:false = trang vẫn dựng nhưng noindex, không vào sitemap / hreflang / nút chọn tiếng.
 // ck_tx = [trước link, chữ link プライバシーポリシー, sau link]; ck_req/ck_a/ck_m = [tên, mô tả].
 
 const LANGS = {
@@ -27,7 +27,7 @@ const LANGS = {
   },
   vi: {
     name: 'Tiếng Việt', short: 'VI', live: true, full: true, og: 'vi_VN',
-    navSub: ['Về chúng tôi', 'Dịch vụ', 'Người lao động', 'Tuyển dụng'],
+    navSub: ['Về chúng tôi', 'Dịch vụ', 'Tuyển dụng'],
     font: 'Noto+Sans:wght@400;500;700', stack: '"Noto Sans",Roboto',
     skip: 'Bỏ qua, đến nội dung chính', menuOpen: 'MENU (mở menu)', menuClose: 'MENU (đóng menu)',
     call: 'Gọi điện', hours: 'Thứ Hai–Thứ Sáu 9:00–18:00 (giờ Nhật)', contact: 'Liên hệ',
@@ -44,7 +44,8 @@ const LANGS = {
     totop: 'Lên đầu trang', open: 'Mở', close: 'Đóng', langLabel: 'Ngôn ngữ', ts: 'vi',
   },
   id: {
-    name: 'Bahasa Indonesia', short: 'ID', live: false, og: 'id_ID',
+    name: 'Bahasa Indonesia', short: 'ID', live: true, full: true, og: 'id_ID',
+    navSub: ['Tentang kami', 'Layanan kami', 'Karier'],
     font: 'Noto+Sans:wght@400;500;700', stack: '"Noto Sans",Roboto',
     skip: 'Langsung ke konten', menuOpen: 'MENU (buka menu)', menuClose: 'MENU (tutup menu)',
     call: 'Telepon', hours: 'Senin–Jumat 09.00–18.00 (waktu Jepang)', contact: 'Hubungi kami',
@@ -61,7 +62,8 @@ const LANGS = {
     totop: 'Kembali ke atas', open: 'Buka', close: 'Tutup', langLabel: 'Bahasa', ts: 'id',
   },
   my: {
-    name: 'မြန်မာ', short: 'MY', live: false, og: 'my_MM', script: true,
+    name: 'မြန်မာ', short: 'MY', live: true, full: true, og: 'my_MM', script: true,
+    navSub: ['ကျွန်ုပ်တို့အကြောင်း', 'ဝန်ဆောင်မှုများ', 'အလုပ်ခေါ်ယူခြင်း'],
     font: 'Noto+Sans+Myanmar:wght@400;500;700', stack: '"Noto Sans Myanmar","Noto Sans",Roboto',
     skip: 'အဓိကအကြောင်းအရာသို့ သွားရန်', menuOpen: 'MENU (မီနူးဖွင့်ရန်)', menuClose: 'MENU (မီနူးပိတ်ရန်)',
     call: 'ဖုန်းခေါ်ရန်', hours: 'တနင်္လာ–သောကြာ 9:00–18:00 (ဂျပန်စံတော်ချိန်)', contact: 'ဆက်သွယ်ရန်',
@@ -78,7 +80,8 @@ const LANGS = {
     totop: 'အပေါ်ဆုံးသို့', open: 'ဖွင့်ရန်', close: 'ပိတ်ရန်', langLabel: 'ဘာသာစကား', ts: 'auto',
   },
   bn: {
-    name: 'বাংলা', short: 'BN', live: false, og: 'bn_BD', script: true,
+    name: 'বাংলা', short: 'BN', live: true, full: true, og: 'bn_BD', script: true,
+    navSub: ['আমাদের সম্পর্কে', 'আমাদের সেবা', 'ক্যারিয়ার'],
     font: 'Noto+Sans+Bengali:wght@400;500;700', stack: '"Noto Sans Bengali","Noto Sans",Roboto',
     skip: 'মূল বিষয়বস্তুতে যান', menuOpen: 'MENU (মেনু খুলুন)', menuClose: 'MENU (মেনু বন্ধ করুন)',
     call: 'ফোন করুন', hours: 'সোম–শুক্র 9:00–18:00 (জাপানের সময়)', contact: 'যোগাযোগ',
@@ -95,7 +98,8 @@ const LANGS = {
     totop: 'উপরে যান', open: 'খুলুন', close: 'বন্ধ করুন', langLabel: 'ভাষা', ts: 'auto',
   },
   si: {
-    name: 'සිංහල', short: 'SI', live: false, og: 'si_LK', script: true,
+    name: 'සිංහල', short: 'SI', live: true, full: true, og: 'si_LK', script: true,
+    navSub: ['අප ගැන', 'අපගේ සේවා', 'රැකියා අවස්ථා'],
     font: 'Noto+Sans+Sinhala:wght@400;500;700', stack: '"Noto Sans Sinhala","Noto Sans",Roboto',
     skip: 'ප්‍රධාන අන්තර්ගතයට යන්න', menuOpen: 'MENU (මෙනුව විවෘත කරන්න)', menuClose: 'MENU (මෙනුව වසන්න)',
     call: 'දුරකථනයෙන් අමතන්න', hours: 'සඳුදා–සිකුරාදා 9:00–18:00 (ජපාන වේලාව)', contact: 'අප අමතන්න',
@@ -112,7 +116,8 @@ const LANGS = {
     totop: 'ඉහළට', open: 'විවෘත කරන්න', close: 'වසන්න', langLabel: 'භාෂාව', ts: 'auto',
   },
   ne: {
-    name: 'नेपाली', short: 'NE', live: false, og: 'ne_NP', script: true,
+    name: 'नेपाली', short: 'NE', live: true, full: true, og: 'ne_NP', script: true,
+    navSub: ['हाम्रो बारेमा', 'हाम्रा सेवाहरू', 'रोजगारी'],
     font: 'Noto+Sans+Devanagari:wght@400;500;700', stack: '"Noto Sans Devanagari","Noto Sans",Roboto',
     skip: 'मुख्य सामग्रीमा जानुहोस्', menuOpen: 'MENU (मेनु खोल्नुहोस्)', menuClose: 'MENU (मेनु बन्द गर्नुहोस्)',
     call: 'फोन गर्नुहोस्', hours: 'सोमबार–शुक्रबार 9:00–18:00 (जापानी समय)', contact: 'सम्पर्क',
@@ -129,7 +134,8 @@ const LANGS = {
     totop: 'माथि जानुहोस्', open: 'खोल्नुहोस्', close: 'बन्द गर्नुहोस्', langLabel: 'भाषा', ts: 'auto',
   },
   km: {
-    name: 'ខ្មែរ', short: 'KM', live: false, og: 'km_KH', script: true,
+    name: 'ខ្មែរ', short: 'KM', live: true, full: true, og: 'km_KH', script: true,
+    navSub: ['អំពីយើង', 'សេវាកម្មរបស់យើង', 'ឱកាសការងារ'],
     font: 'Noto+Sans+Khmer:wght@400;500;700', stack: '"Noto Sans Khmer","Noto Sans",Roboto',
     skip: 'ទៅកាន់ខ្លឹមសារសំខាន់', menuOpen: 'MENU (បើកម៉ឺនុយ)', menuClose: 'MENU (បិទម៉ឺនុយ)',
     call: 'ហៅទូរស័ព្ទ', hours: 'ច័ន្ទ–សុក្រ 9:00–18:00 (ម៉ោងជប៉ុន)', contact: 'ទំនាក់ទំនង',
@@ -149,19 +155,10 @@ const LANGS = {
 
 // Nhóm trang tương đương (hreflang qua lại + nút chọn tiếng). Khoá = đường dẫn tiếng Nhật (thư mục, '' = trang chủ).
 // Tiếng không có trang trong nhóm → nút chọn tiếng dẫn về trang gốc của tiếng đó (ROOT).
-const GROUPS = [
-  { ja: '', en: 'en/', vi: 'vi/' },
-  { ja: 'about/', en: 'en/about/', vi: 'vi/about/' },
-  { ja: 'about/message/', en: 'en/about/message/', vi: 'vi/about/message/' },
-  { ja: 'about/company/', en: 'en/about/company/', vi: 'vi/about/company/' },
-  { ja: 'service/', en: 'en/service/', vi: 'vi/service/' },
-  { ja: 'service/tokutei-ginou/', en: 'en/service/tokutei-ginou/', vi: 'vi/service/tokutei-ginou/' },
-  { ja: 'service/engineer/', en: 'en/service/engineer/', vi: 'vi/service/engineer/' },
-  { ja: 'recruit/', en: 'en/recruit/', vi: 'vi/recruit/' },
-  { ja: 'contact/', en: 'en/contact/', vi: 'vi/contact/' },
-  // trang người lao động: cùng một khuôn ở 8 tiếng (x-default = tiếng Anh). en/vi có bản đầy đủ → nằm ở /<tiếng>/workers/
-  { en: 'en/workers/', vi: 'vi/workers/', id: 'id/', my: 'my/', bn: 'bn/', si: 'si/', ne: 'ne/', km: 'km/', xdef: 'en' },
-];
+const PAGES = ['', 'about/', 'about/message/', 'about/company/', 'service/', 'service/tokutei-ginou/', 'service/engineer/', 'recruit/', 'contact/'];
+const GROUPS = PAGES.map((d) => Object.fromEntries(Object.keys(LANGS).map((l) => [l, l === 'ja' ? d : `${l}/${d}`])));
+// đường dẫn cũ (12-05 – 12-06) → trang mới: trang dựng noindex + chuyển ngay (seo.cjs)
+const MOVED = { 'en/workers/': 'en/', 'vi/workers/': 'vi/' };
 const ROOT = { ja: '', en: 'en/', vi: 'vi/', id: 'id/', my: 'my/', bn: 'bn/', si: 'si/', ne: 'ne/', km: 'km/' };
 const ORDER = ['ja', 'en', 'vi', 'id', 'my', 'bn', 'si', 'ne', 'km'];
 
@@ -180,7 +177,4 @@ const alternates = (dir) => {
   return out;
 };
 
-/** đường dẫn trang người lao động của tiếng l */
-const workerDir = (l) => LANGS[l].full ? `${l}/workers/` : `${l}/`;
-
-module.exports = { workerDir, LANGS, GROUPS, ROOT, ORDER, langOf, groupOf, isLive, hrefFor, alternates };
+module.exports = { MOVED, LANGS, GROUPS, ROOT, ORDER, langOf, groupOf, isLive, hrefFor, alternates };
