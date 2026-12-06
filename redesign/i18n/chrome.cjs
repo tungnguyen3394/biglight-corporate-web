@@ -14,8 +14,8 @@ module.exports = ({ CONSENT_HEAD, snsHtml, sdgWheel, AICHI_SDGS }) => {
 
   function page({ lang, title, desc, body, home }) {
     const L = LANGS[lang];
-    const wk = workersHref(lang), ct = contactHref(lang), B = baseOf(lang);
-    const sub = L.navSub || ['About us', 'Our services', 'For workers', 'Careers'];
+    const ct = contactHref(lang), B = baseOf(lang);
+    const sub = L.navSub || ['About us', 'Our services', 'Careers'];
     const fonts = `https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Roboto:wght@500;700&family=${L.font}&display=swap`;
     const tg = `<button class="tg" type="button" aria-label="${L.open}" aria-expanded="false"></button>`;
     const nav = `
@@ -30,7 +30,6 @@ module.exports = ({ CONSENT_HEAD, snsHtml, sdgWheel, AICHI_SDGS }) => {
         </div></div>
       </div>
       <a href="${B}service/index.html">SERVICE</a>
-      <a href="${wk}">WORKERS</a>
       <a href="${B}recruit/index.html">RECRUIT</a>
       <!--LSW--><a class="cta" href="${ct}">CONTACT</a>
     </nav>
@@ -39,8 +38,7 @@ module.exports = ({ CONSENT_HEAD, snsHtml, sdgWheel, AICHI_SDGS }) => {
   <div class="mnav" id="mnav">
     <details><summary><b>ABOUT</b><small>${sub[0]}</small><i></i></summary><div class="sub"><a href="${B}about/index.html">Mission</a><a href="${B}about/message/index.html">Message</a><a href="${B}about/company/index.html">Company</a></div></details>
     <details><summary><b>SERVICE</b><small>${sub[1]}</small><i></i></summary><div class="sub"><a href="${B}service/index.html">Overview</a><a href="${B}service/tokutei-ginou/index.html">Specified Skilled Worker</a><a href="${B}service/engineer/index.html">Engineer</a></div></details>
-    <a class="mi" href="${wk}"><b>WORKERS</b><small>${sub[2]}</small></a>
-    <a class="mi" href="${B}recruit/index.html"><b>RECRUIT</b><small>${sub[3]}</small></a>
+    <a class="mi" href="${B}recruit/index.html"><b>RECRUIT</b><small>${sub[2]}</small></a>
     <div class="mbtn"><a class="cta" href="${ct}">CONTACT</a></div><!--LSWM-->
     <p class="mtel">${L.call}　<a class="telk" href="tel:+81529087944"><b>052-908-7944</b></a><br>${L.hours}</p>
   </div>`;
@@ -51,7 +49,7 @@ module.exports = ({ CONSENT_HEAD, snsHtml, sdgWheel, AICHI_SDGS }) => {
       <div class="fb"><a class="logo" href="${B}index.html"><img src="/img/logo-s.webp" alt="BIGLIGHT logo" width="44" height="44"><img class="wm" src="/img/wordmark.png" alt="BIGLIGHT"></a>
         <p class="addr">BIGLIGHT Co., Ltd.（BIGLIGHT株式会社）<br>${ADDR_EN}<span class="tel">　TEL <a class="telk" href="tel:+81529087944">+81-52-908-7944</a></span></p>
         ${snsHtml()}<!--LSWF-->${aichi.on ? `<a class="sdgp" href="${aichi.url}"><img src="/img/aichi-sdgs-partners.jpg" alt="AICHI SDGs PARTNERS" width="1195" height="219" loading="lazy"></a>` : ''}</div>
-      <nav class="fsite" aria-label="Site map"><div><a class="h" href="${B}about/index.html">ABOUT</a>${tg}<a href="${B}about/index.html#mission">Mission</a><a href="${B}about/message/index.html">Message</a><a href="${B}about/company/index.html">Company</a></div><div><a class="h" href="${B}service/index.html">SERVICE</a>${tg}<a href="${B}service/tokutei-ginou/index.html">Specified Skilled Worker</a><a href="${B}service/engineer/index.html">Engineer</a><a href="${B}service/index.html#fields">Fields</a></div><div><a class="h" href="${wk}">WORKERS</a></div><div><a class="h" href="${B}recruit/index.html">RECRUIT</a></div><div><a class="h" href="${ct}">CONTACT</a></div></nav>
+      <nav class="fsite" aria-label="Site map"><div><a class="h" href="${B}about/index.html">ABOUT</a>${tg}<a href="${B}about/index.html#mission">Mission</a><a href="${B}about/message/index.html">Message</a><a href="${B}about/company/index.html">Company</a></div><div><a class="h" href="${B}service/index.html">SERVICE</a>${tg}<a href="${B}service/tokutei-ginou/index.html">Specified Skilled Worker</a><a href="${B}service/engineer/index.html">Engineer</a><a href="${B}service/index.html#fields">Fields</a></div><div><a class="h" href="${B}recruit/index.html">RECRUIT</a></div><div><a class="h" href="${ct}">CONTACT</a></div></nav>
       <div class="fmap"><div class="fmap-ph"><p>${L.mapNote}</p><button type="button" class="fmap-load">${L.mapShow}</button></div><iframe data-src="https://www.google.com/maps?q=BIGLIGHT%E6%A0%AA%E5%BC%8F%E4%BC%9A%E7%A4%BE%20%E5%90%8D%E5%8F%A4%E5%B1%8B%E5%B8%82%E5%8C%97%E5%8C%BA&hl=en&z=16&output=embed" title="Map: BIGLIGHT Co., Ltd. (${ADDR_EN})" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe><a href="https://www.google.com/maps/search/?api=1&query=BIGLIGHT%E6%A0%AA%E5%BC%8F%E4%BC%9A%E7%A4%BE%20%E5%90%8D%E5%8F%A4%E5%B1%8B%E5%B8%82%E5%8C%97%E5%8C%BA">${L.mapOpen}</a></div>
     </div>
     <div class="bot">

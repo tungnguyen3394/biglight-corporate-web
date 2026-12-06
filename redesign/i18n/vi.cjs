@@ -2,7 +2,7 @@
 // Dịch từ trang Nhật cùng tên; bố cục + class giống en.cjs. Sửa câu tiếng Nhật ở build.cjs → sửa cả en.cjs và vi.cjs.
 // KHÔNG có: tin tức, 導入事例, 資料請求, trang ホーチミン (công ty HCM đã huỷ 2026-11-20).
 module.exports = (H) => {
-  const { page, pageHead, pill, circ, slant, faq, heroSlide, HERO_FIT, FIELDS, fieldImg, GLB, LANGS, workerLangs, workerDir } = H;
+  const { page, pageHead, pill, circ, slant, faq, heroSlide, HERO_FIT, FIELDS, fieldImg, GLB, LANGS } = H;
   const r = '/';
   const L = (p) => '/vi/' + p;
   const pg = (o) => page(Object.assign({ lang: 'vi', root: r }, o));
@@ -25,8 +25,8 @@ module.exports = (H) => {
       <div><div class="en">Contact</div><div class="ja-lb">Tư vấn miễn phí</div></div>
       <span class="circ">→</span>
     </a>
-    <a class="cbox" href="${L('workers/index.html')}">
-      <div><div class="en">Workers</div><div class="ja-lb">Dành cho người lao động</div></div>
+    <a class="cbox" href="${L('service/index.html')}">
+      <div><div class="en">Service</div><div class="ja-lb">Dịch vụ</div></div>
       <span class="circ">→</span>
     </a>
   </div>
@@ -36,7 +36,6 @@ module.exports = (H) => {
   ${faq(list)}
 </div></section>`;
   const heroDev = (lap, ph, name) => `<div class="hd2"><div class="ph2"><div class="pf"><img src="${r}img/${ph}" alt="${name} trên điện thoại"></div></div><div class="lp2"><div class="sc2"><img src="${r}img/${lap}" alt="${name} trên máy tính"></div></div><div class="bs2"><i class="sh"></i><i class="nt"></i><i class="ud"></i><i class="pt"><b></b><b></b><b></b></i></div></div>`;
-  const wkLinks = () => ['vi', ...workerLangs().filter((l) => l !== 'vi')].map((l) => `<a href="/${workerDir(l)}" hreflang="${l}" lang="${l}"><span class="l">${LANGS[l].name}</span><span class="d">biglight.jp/${workerDir(l)}</span><i aria-hidden="true">→</i></a>`).join('');
 
   // ---------- TRANG CHỦ ----------
   const home = () => pg({ home: true, title: 'BIGLIGHT Co., Ltd. | Tuyển dụng và hỗ trợ lao động nước ngoài tại Nhật Bản (Nagoya)', desc: 'BIGLIGHT là tổ chức hỗ trợ đăng ký và doanh nghiệp giới thiệu việc làm có giấy phép tại Nagoya. Chúng tôi giới thiệu lao động Kỹ năng đặc định và kỹ sư cho doanh nghiệp Nhật, hỗ trợ từ tuyển dụng đến khi ổn định lâu dài.', body: `
@@ -82,11 +81,6 @@ module.exports = (H) => {
   <div class="two" style="margin-top:24px"><h2 style="font-size:40px">Dành cho công ty phái cử<br>và trường học ở nước ngoài</h2><div class="txt"><p>Chúng tôi hợp tác với các công ty phái cử, trường tiếng Nhật và trung tâm đào tạo chuẩn bị ứng viên cho kỳ thi Kỹ năng đặc định. Chúng tôi giới thiệu ứng viên cho doanh nghiệp Nhật, cùng doanh nghiệp làm thủ tục visa và hỗ trợ từng người lao động sau khi sang Nhật.</p><div style="margin-top:32px">${pill('Trao đổi về hợp tác', L('contact/') + '?t=partner')}</div></div></div>
 </div></section>
 
-<section class="blk" id="workers"><div class="wrap">
-  <div class="lbl">Workers</div>
-  <div class="two" style="margin-top:24px"><h2 style="font-size:40px">Dành cho người lao động nước ngoài</h2><div class="txt"><p>Bạn đang tìm việc tại Nhật, hoặc đã đang làm việc ở Nhật? Hãy xem thông tin về giới thiệu việc làm miễn phí và hỗ trợ cuộc sống bằng ngôn ngữ của bạn.</p></div></div>
-  <div class="chn">${wkLinks()}</div>
-</div></section>
 
 <section class="sec recruit"><div class="wrap">
   <div class="sec-head"><div><h2 class="en">Recruit</h2><div class="ja-lb">Tuyển dụng tại BIGLIGHT</div></div>
@@ -435,7 +429,7 @@ ${pageHead('Contact', 'Liên hệ')}
   <div class="info">
     <div class="tel0120"><span class="lb">Điện thoại</span><a class="telk" href="tel:+81529087944"><b>052-908-7944</b></a><span class="hr">Thứ Hai–Thứ Sáu 9:00–18:00 (giờ Nhật)</span></div>
     Có thể liên hệ bằng tiếng Việt hoặc tiếng Nhật. Chúng tôi trả lời trong vòng 3 ngày làm việc.
-    <p class="tel-sub">Người lao động: xem trang <a href="${L('workers/index.html')}">Dành cho người lao động</a> (có WhatsApp).</p>
+    <p class="tel-sub">Người lao động có thể nhắn tin qua <a href="https://wa.me/message/SUQMJ5KHTSQVA1">WhatsApp</a> hoặc <a href="https://m.me/biglight0812">Messenger</a>.</p>
     BIGLIGHT Co., Ltd.<br>1-112 A Nyoi, Kita-ku, Nagoya, Aichi 462-0007, Nhật Bản</div>
   <form id="cf" novalidate><div style="position:absolute;left:-9999px" aria-hidden="true"><label>Website<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
     <label for="cf-type">Nội dung liên hệ<small>Bắt buộc</small></label><select id="cf-type" name="type"><option value="ベトナム語サイト：採用の相談（企業）">Tuyển dụng lao động nước ngoài (doanh nghiệp)</option><option value="ベトナム語サイト：提携（送り出し機関・学校）">Hợp tác (công ty phái cử, trường học)</option><option value="ベトナム語サイト：求職者・外国人材">Người tìm việc, người lao động</option><option value="ベトナム語サイト：採用応募（BIGLIGHT）">Ứng tuyển vào BIGLIGHT</option><option value="ベトナム語サイト：その他">Khác</option></select>

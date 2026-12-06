@@ -20,10 +20,10 @@
 - 2026-11-03 **物流人材ガイド** `/guide/logistics/` + `/assets/biglight-logistics.pdf` (A4 ngang 17 trang, `shiryo.cjs` exports.logistics, số liệu đọc từ `facts.json` → sửa facts là PDF đổi ở lần deploy sau; URL ?v= = md5(shiryo.cjs+facts.json)). 資料請求 id `logistics` (MATERIALS) — CRM MATERIALS/DOC_KINDS + sales chip 物流ガイド.
 
 ## Đa ngôn ngữ (2026-12-05, phương án A)
-- `i18n/langs.cjs`: danh sách tiếng + chữ giao diện (menu, footer, cookie, lỗi form) + nhóm trang tương đương (hreflang). **`live: false` = trang vẫn dựng nhưng `noindex`, không vào sitemap / hreflang / nút chọn tiếng** — đổi `true` khi người bản xứ đã duyệt.
-- `i18n/en.cjs`: 9 trang tiếng Anh ở `/en/` (trang chủ, about, message, company, service, 特定技能, 技人国, recruit, contact). Sửa câu tiếng Nhật ở build.cjs → sửa câu tương ứng ở đây.
-- `i18n/vi.cjs` (2026-12-06): 9 trang tiếng Việt ở `/vi/`, cùng bố cục với en.cjs. Tiếng có `full: true` trong langs.cjs (en, vi) → menu/logo/liên hệ trỏ về `/<tiếng>/…` và trang người lao động nằm ở `/<tiếng>/workers/`.
-- `i18n/worker.cjs`: trang người lao động, một khuôn × 8 tiếng: `/en/workers/ /vi/workers/ /id/ /my/ /bn/ /si/ /ne/ /km/`. Ngôn ngữ tư vấn ghi trên trang = 日本語 + 4 tiếng web Nhật đang ghi (ベトナム・インドネシア・ミャンマー・ネパール).
+- `i18n/langs.cjs`: danh sách tiếng + chữ giao diện (menu, footer, cookie, lỗi form) + nhóm trang tương đương (hreflang, tự sinh từ PAGES). **`live: false` = trang vẫn dựng nhưng `noindex`, không vào sitemap / hreflang / nút chọn tiếng.** `MOVED` = đường dẫn cũ → trang noindex + chuyển ngay.
+- `i18n/<mã>.cjs` (en vi id my bn si ne km, 2026-12-06): mỗi tiếng 9 trang giống nhau ở `/<mã>/` (trang chủ, about, message, company, service, 特定技能, 技人国, recruit, contact), bản dịch của en.cjs. Không còn trang/mục WORKERS chọn tiếng (CEO: trang Nhật thế nào thì tiếng khác như vậy). Sửa câu tiếng Nhật ở build.cjs → sửa cả 8 file.
+- Chữ Myanmar/Bengali/Sinhala/Nepal/Khmer: hiệu ứng tiêu đề không tách từng ký tự (biến `CX` trong site.js), tránh vỡ chữ ghép.
+- `i18n/worker.cjs`: trang người lao động cũ (12-05), không còn dùng.
 - `i18n/chrome.cjs`: header/footer/head cho trang không phải tiếng Nhật. Trang Nhật vẫn dùng `page()` cũ; `page({lang:'en',…})` chuyển sang khung này.
 - Nút chọn tiếng: build để `<!--LSW--> <!--LSWM--> <!--LSWF-->`, seo.cjs điền theo trang. JS (cookie, form, menu) đọc `window.BLL`; trang Nhật không có → chữ Nhật như cũ.
 - Form gửi `/api/inquiry` như trang Nhật; `kind` = 「英語サイト：…」 hoặc 「求職者・外国人材（〇〇語ページ）」. Mail tự trả lời của admin vẫn là tiếng Nhật.
