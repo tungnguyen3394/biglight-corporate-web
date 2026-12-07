@@ -32,7 +32,7 @@ const WEBSITE = { '@type': 'WebSite', '@id': 'https://biglight.jp/#website', url
 const CRUMB = {
   about: '私たちについて', message: '代表メッセージ', company: '会社概要', profile: '会社案内', sdgs: 'SDGsへの取り組み', strength: '選ばれる理由',
   service: '事業内容', 'tokutei-ginou': '特定技能 採用支援', engineer: '技人国 人材紹介', field: '対応分野',
-  kogyo: '工業製品製造業', kensetsu: '建設業', inshoku: '飲食料品製造業', gaishoku: '外食業', unso: '自動車運送業', soko: '物流倉庫', logistics: '物流人材（運送・倉庫）', check: '受入れ診断',
+  kogyo: '工業製品製造業', kensetsu: '建設業', inshoku: '飲食料品製造業', gaishoku: '外食業', unso: '自動車運送業', soko: '物流倉庫', logistics: '物流人材（運送・倉庫）', kaigo: '特定技能「介護」受入れガイド', check: '受入れ診断',
   product: 'アプリ', news: 'お知らせ', recruit: '採用情報', hcmc: 'ホーチミン拠点 採用スタッフ', contact: 'お問い合わせ', download: '資料ダウンロード', case: '導入事例',
 };
 
@@ -80,7 +80,7 @@ const JOBS = {
   },
 };
 // Trang không công khai trên Google / sitemap (chỉ vào bằng nút trong trang): 会社案内 (CEO 2026-10-30), 特定技能ガイド (2026-11-01)
-const NOINDEX = new Set(['about/profile/', 'guide/tokutei-ginou/', 'guide/preparation/', 'guide/logistics/', ...['kensetsu', 'kogyo', 'inshoku', 'gaishoku', 'unso', 'soko'].map(f => `guide/field/${f}/`)]);
+const NOINDEX = new Set(['about/profile/', 'guide/tokutei-ginou/', 'guide/preparation/', 'guide/logistics/', 'guide/kaigo/', ...['kensetsu', 'kogyo', 'inshoku', 'gaishoku', 'unso', 'soko'].map(f => `guide/field/${f}/`)]);
 // Nút chọn tiếng: header (máy tính), menu điện thoại, chân trang. Chỉ tiếng đã duyệt (live) + tiếng của chính trang.
 const GLOBE = '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9.2"/><path d="M2.8 12h18.4M12 2.8c2.6 2.7 3.9 5.8 3.9 9.2s-1.3 6.5-3.9 9.2M12 2.8C9.4 5.5 8.1 8.6 8.1 12s1.3 6.5 3.9 9.2"/></svg>';
 function langSwitch(dir, lang) {

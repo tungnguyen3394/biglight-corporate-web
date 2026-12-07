@@ -2646,11 +2646,19 @@ ${pageHead('Privacy Policy','プライバシーポリシー')}
 
 /* 2026-11-01 資料請求: danh sách tài liệu ở /contact/ tab 2. Thêm tài liệu = thêm 1 dòng. img = bìa, deploy-new.yml sinh từ trang 1 PDF.
    live:false = chưa hiện cho khách. CEO 11-01: hiện 特定技能ガイド, ẩn 料金. manual = nhân viên gửi, không tự tạo link. */
+/* 2026-12-07 特定技能「介護」受入れガイド: A4縦 12ページ の 出来上がった PDF（src/kaigo/。作る 元 は 社内の _assets/corporate-web/kaigo-guide-2026-12-07）。
+   ほかの 資料 と ちがい Web から 作らない: PDF・各ページの 画像・表紙 を そのまま 配る。差し替え = src/kaigo/ の ファイル を 入れ替える */
+const KAIGO_DIR=path.join(__dirname,'src/kaigo'), KAIGO_N=fs.readdirSync(KAIGO_DIR).filter(f=>/^p\d\d\.webp$/.test(f)).length;
+const KAIGO_PDF_URL='/assets/biglight-kaigo.pdf?v='+require('crypto').createHash('md5').update(fs.readFileSync(path.join(KAIGO_DIR,'biglight-kaigo.pdf'))).digest('hex').slice(0,8);
+fs.mkdirSync(path.join(OUT,'assets'),{recursive:true});fs.mkdirSync(path.join(OUT,'img/kaigo'),{recursive:true});
+fs.copyFileSync(path.join(KAIGO_DIR,'biglight-kaigo.pdf'),path.join(OUT,'assets/biglight-kaigo.pdf'));fs.copyFileSync(path.join(KAIGO_DIR,'material-kaigo.jpg'),path.join(OUT,'img/material-kaigo.jpg'));
+for(let i=1;i<=KAIGO_N;i++){const f='p'+String(i).padStart(2,'0')+'.webp';fs.copyFileSync(path.join(KAIGO_DIR,f),path.join(OUT,'img/kaigo',f));}
 const MATERIALS=[
   {id:'profile',name:'会社案内',desc:'会社概要・サービス・支援の体制・導入事例・ご相談の流れ',meta:'A4横 17ページ　Web／PDF',img:'material-profile.jpg',ver:()=>PDF_URL,url:'/about/profile/',live:true},
   {id:'guide',name:'特定技能ガイド',desc:'制度・最新の数字・採用の流れ・支援を図でわかりやすく',meta:'A4横 33ページ　Web／PDF',img:'material-guide.jpg',ver:()=>GUIDE_PDF_URL,url:'/guide/tokutei-ginou/',live:true},
   {id:'preparation',name:'受入れ準備ガイド',desc:'チェックリスト・住まい・入社の週・届出・記入シート',meta:'A4横 19ページ　Web／PDF',img:'material-preparation.jpg',ver:()=>PREP_PDF_URL,url:'/guide/preparation/',live:true},
   {id:'logistics',name:'物流人材ガイド',desc:'ドライバーと倉庫スタッフ。自動車運送業・物流倉庫の制度と受入れ条件',meta:'A4横 17ページ　Web／PDF',img:'material-logistics.jpg',ver:()=>LOGI_PDF_URL,url:'/guide/logistics/',live:true},
+  {id:'kaigo',name:'特定技能「介護」受入れガイド',desc:'対象の施設・施設の条件・任せる仕事・試験・採用の流れ・入社後の支援',meta:`A4縦 ${KAIGO_N}ページ　Web／PDF`,img:'material-kaigo.jpg',ver:()=>KAIGO_PDF_URL,url:'/guide/kaigo/',live:true},
   {id:'field',name:'分野別ガイド',desc:'分野ごとの数字・仕事・試験・手続き・事例',meta:'A4横 各13〜17ページ　Web／PDF',img:'material-field-kensetsu.jpg',ver:()=>FIELD_PDF('kensetsu'),live:true,group:true},
   {id:'price',name:'料金シミュレーション',desc:'業種を選び、人数を入れると 費用がわかります',meta:'Web　30日間ご覧いただけます',manual:true,live:false},
 ];
@@ -2760,6 +2768,13 @@ FIELDS.forEach((f,i)=>{pages['service/field/'+f.slug+'/index.html']=fieldPage(f,
 const LOGI_O = { page, pageHead, pill, contactBox, docCta, faqSec, fieldImg, FIELDS, SHIRYO_V, LOGI_PDF_URL };
 pages['logistics/index.html']=LOGI.hub(LOGI_O);
 pages['logistics/check/index.html']=LOGI.check(LOGI_O);
+pages['guide/kaigo/index.html']=page({root:'../../',title:'特定技能「介護」受入れガイド｜BIGLIGHT株式会社',desc:'介護施設・事業所さま向け。特定技能「介護」の対象施設、施設の条件、任せられる仕事、試験、海外・国内からの採用の流れ、入社後の支援をまとめました。',body:`
+${pageHead('Care Worker Guide','特定技能「介護」受入れガイド')}
+<style>.kg-root{padding:56px 0 120px}.kg-bar{padding-bottom:40px;border-bottom:1px solid var(--ln);margin-bottom:40px}.kg-stack{display:grid;gap:32px;max-width:860px;margin:0 auto}.kg-stack img{display:block;width:100%;height:auto;border:1px solid var(--ln);background:#fff}@media (max-width:700px){.kg-root{padding:32px 0 80px}.kg-stack{gap:16px}}</style>
+<section class="kg-root"><div class="wrap">
+  <div class="kg-bar">${pill('PDFをダウンロード',KAIGO_PDF_URL)}</div>
+  <div class="kg-stack">${Array.from({length:KAIGO_N},(_,i)=>`<img src="../../img/kaigo/p${String(i+1).padStart(2,'0')}.webp?v=${KAIGO_PDF_URL.split('?v=')[1]}" alt="特定技能「介護」受入れガイド ${i+1}ページ" width="1270" height="1798"${i?' loading="lazy"':''}>`).join('')}</div>
+</div></section>`});
 pages['guide/logistics/index.html']=SHIRYO.logistics({ page, pageHead, pill, PDF_URL: LOGI_PDF_URL });
 NEWS.forEach(n=>{pages['news/'+n.slug+'/index.html']=article(n.slug);});
 
