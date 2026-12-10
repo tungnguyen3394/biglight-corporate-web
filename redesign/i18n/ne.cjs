@@ -355,40 +355,112 @@ ${contactBox()}
 
   // ---------- RECRUIT ----------
   const recruit = () => pg({ title: 'रोजगारी: विदेशी जनशक्ति र जापानी कम्पनीलाई जोड्ने काम | BIGLIGHT Co., Ltd. (नागोया)', desc: 'नागोयामा BIGLIGHT मा सामेल हुनुहोस्। हामी कर्पोरेट बिक्री, ग्राहक बिक्री र विदेशी कर्मचारी सहयोगका सदस्यहरू भर्ना गर्दैछौं। इन्डोनेसिया, नेपाल र अन्य देशका मानिससहित जुनसुकै राष्ट्रियताका मानिसलाई स्वागत छ।', body: `
-${pageHead('Recruit', 'रोजगारी')}
-<section><div class="wrap lead-end">
-  <p class="lead28">हामीसँगै जापान र विश्वलाई<br>जोडौं।</p>
-  <p class="lead16">BIGLIGHT मा, तपाईंले भियतनाम, इन्डोनेसिया, म्यानमार, नेपाल र अन्य धेरै देशका मानिसहरूलाई कम्पनीहरूसँग जोड्नुहुन्छ। यो तपाईं आफू पनि अघि बढ्न सक्ने युवा र अन्तर्राष्ट्रिय टोली हो। हामी कर्पोरेट बिक्री, ग्राहक बिक्री र विदेशी कर्मचारी सहयोगका सदस्यहरू भर्ना गर्दैछौं।<br><b>जुनसुकै राष्ट्रियतालाई स्वागत छ — जापानी, भियतनामी, इन्डोनेसियाली, नेपाली र अन्य।</b></p>
-  <div style="margin-top:40px;display:flex;gap:20px;flex-wrap:wrap">${pill('कामको विवरण', '#req')}${pill('हाम्रो टोलीका आवाज', '#voice')}</div>
-</div></section>
+<div class="rc">
+<section class="rc-hero">
+  <div class="rc-hero-in">
+    <div class="rc-hero-tx">
+      <nav class="rc-bc" aria-label="Breadcrumb"><a href="${L('index.html')}">TOP</a><span aria-hidden="true">›</span><span aria-current="page">रोजगारी</span></nav>
+      <div class="rc-ttl"><span aria-hidden="true">RECRUIT</span><h1>रोजगारी</h1></div>
+      <div class="rc-kw"><b>चुनौती</b><i aria-hidden="true">×</i><b>टोली भावना</b><i aria-hidden="true">×</i><b>नवप्रवर्तन</b></div>
+      <div class="rc-eq" aria-hidden="true"><i></i><i></i></div>
+      <p class="rc-catch">हामीसँगै जापान र विश्वलाई<br>जोडौं।</p>
+    </div>
+    <div class="rc-hero-ph"><img src="${r}img/recruit-team.jpg" width="2000" height="1333" alt="BIGLIGHT टोलीको सामूहिक तस्बिर" loading="eager" fetchpriority="high"></div>
+  </div>
+  <div class="rc-mq" aria-hidden="true"><div><span>Powering Japan's Growth, Globally.</span><span>Powering Japan's Growth, Globally.</span><span>Powering Japan's Growth, Globally.</span><span>Powering Japan's Growth, Globally.</span></div></div>
+</section>
 
-<section class="blk" id="culture"><div class="wrap">
-  <div class="lbl">Culture</div>
-  <div class="two" style="margin-top:24px"><h2 style="font-size:40px">हाम्रो टोलीले सबैभन्दा<br>महत्त्व दिने तीन कुरा।</h2><div class="txt"><p>नागोयाको मुख्य कार्यालय र कान्तो कार्यालय हरेक दिन मिलेर काम गर्छन्।</p></div></div>
-  <div class="cul"><div><div class="num">CULTURE-01</div><h2>चुनौती<small>Challenge</small></h2><p>परिवर्तनसँग नडराई हामी निरन्तर नयाँ चुनौती लिन्छौं। असफलतालाई सिकाइमा बदलेर अघि बढिरहन्छौं। युवा कम्पनी भएकाले, हरेक व्यक्तिको विचार छिट्टै वास्तविकतामा बदलिन्छ।</p></div><div class="illu cul-illu"><img src="${r}img/illu-culture-1.svg" alt="सिँढी चढ्दै गरेको व्यक्तिको चित्र"><i class="fl a"></i><i class="fl b"></i><i class="fl d"></i></div></div>
-  <div class="cul rev"><div><div class="num">CULTURE-02</div><h2>टोली भावना<small>Teamwork</small></h2><p>ठूलो नतिजा ल्याउन हामी मिलेर काम गर्छौं। हामी एक्लै होइन, टोलीको रूपमा जित्छौं। कठिन बेलामा एकअर्कालाई सहयोग गर्छौं, र मेहनत तथा नतिजाको उचित कदर हुन्छ।</p></div><div class="illu cul-illu"><img src="${r}img/illu-culture-2.svg" alt="ह्वाइटबोर्डमा लेखिरहेका दुई जना मानिसको चित्र"><i class="fl a"></i><i class="fl c"></i><i class="fl d"></i></div></div>
-  <div class="cul"><div><div class="num">CULTURE-03</div><h2>नवप्रवर्तन<small>Innovation</small></h2><p>हामी वर्तमान अवस्थामा कहिल्यै सन्तुष्ट हुँदैनौं। आज, हामी हिजोभन्दा राम्रो तरिका बनाउँछौं।</p></div><div class="illu cul-illu"><img src="${r}img/illu-culture-3.svg" alt="ठूलो बत्तीको बल्बतर्फ हेरिरहेको व्यक्तिको चित्र"><i class="fl a"></i><i class="fl b"></i><i class="fl c"></i></div></div>
-</div></section>
-
-<section class="teamph-s"><div class="wrap">
-  <figure class="teamph"><div class="tp"><img src="${r}img/recruit-team.jpg" width="2000" height="1333" alt="BIGLIGHT टोलीको सामूहिक तस्बिर" loading="lazy"></div></figure>
-</div></section>
-
-<section class="blk" id="voice"><div class="wrap">
-  <div class="lbl">Interview</div>
-  <div class="two" style="margin-top:24px"><h2 style="font-size:40px">हाम्रो टोलीका आवाज</h2><div class="txt"><p>BIGLIGHT का सदस्यहरू आफ्नो कामबारे बताउँछन्।</p></div></div>
-  <div class="voices">
-    <div class="voice"><div class="vph"><img src="${r}img/staff-2.jpg" alt="Nong Thanh Hung"></div>
-      <div class="vtx"><div class="num">INTERVIEW-01<span>5 औं वर्ष</span></div><h3>Nong Thanh Hung<small>Manager</small></h3><p class="ld">म कम्पनीहरूलाई प्रस्ताव, रोजगारी परिचय र काममा लागेपछिको फलोअप सम्हाल्छु।</p><p class="q">यो कामको मलाई मन पर्ने कुरा भनेको विभिन्न प्रकारका काम गर्न पाइन्छ र आफू अघि बढेको महसुस हुन्छ। टोली युवा र ऊर्जावान छ, र कठिन बेलामा हामी एकअर्कालाई सहयोग गर्छौं। मेहनत र नतिजाको उचित कदर हुने भएकाले काम सन्तोषजनक छ। नयाँ कुरा गर्न र जिम्मेवारी लिन चाहनेहरूका लागि यो उत्कृष्ट कम्पनी हो। सँगै अघि बढौं र BIGLIGHT को भविष्य निर्माण गरौं।</p></div></div>
-    <div class="voice rev"><div class="vph"><img src="${r}img/staff-1.jpg" alt="Mai Lan Linh"></div>
-      <div class="vtx"><div class="num">INTERVIEW-02<span>6 औं वर्ष</span></div><h3>Mai Lan Linh<small>Sales</small></h3><p class="ld">म कम्पनीहरूलाई उम्मेदवारको प्रस्ताव, भर्ना सहयोग र काममा लागेपछिको फलोअप सम्हाल्छु।</p><p class="q">कम्पनी र रोजगार खोज्ने दुवैबाट धन्यवाद पाउँदा निकै सन्तोष लाग्छ। BIGLIGHT मा, म आफ्नो अनुभव प्रयोग गर्न र नयाँ काम पनि गर्न पाउँछु। प्रश्न सोध्न सजिलो छ, र मिलेर काम गर्दै हामी अघि बढ्छौं। मानिसहरूलाई भेट्न र उनीहरूका लागि काम गर्न रमाउनेहरूलाई यो काम उपयुक्त छ। सँगै अनुभव बटुलौं र नयाँ कदम चाल्ने धेरै मानिसहरूलाई सहयोग गरौं।</p></div></div>
-    <div class="voice"><div class="vph"><img src="${r}img/staff-3.jpg" alt="Le The Quang"></div>
-      <div class="vtx"><div class="num">INTERVIEW-03<span>2 औं वर्ष, नयाँ स्नातक</span></div><h3>Le The Quang<small>Sales</small></h3><p class="ld">म विशिष्ट सीपयुक्त कामदार र इन्जिनियरहरूको दैनिक जीवनमा सहयोग गर्छु, र कम्पनीहरूसँग समन्वय गर्छु।</p><p class="q">विदेशी कामदारहरू ढुक्कसँग जापानमा काम गरिरहेको देख्दा, मलाई यो कामको अर्थ महसुस हुन्छ। वरिष्ठ सहकर्मीहरूले ध्यान दिएर सिकाउनुभयो, त्यसैले मैले चिन्ता नगरी काम सिक्न सकें। धेरै युवा सदस्यहरू छन्, र विचार राख्न सजिलो हुने उज्यालो कार्यस्थल हो। अरूलाई सहयोग गर्न मन पराउने वा जापानी भाषा प्रयोग गरेर अघि बढ्न चाहनेहरूलाई म यो सिफारिस गर्छु। सँगै सिकौं र सक्रिय रूपमा नयाँ कुरा गरौं।</p></div></div>
+<section class="rc-msg"><div class="rc-wrap">
+  <div class="rc-msg-tx">
+    <p>BIGLIGHT मा, तपाईंले भियतनाम, इन्डोनेसिया, म्यानमार, नेपाल र अन्य धेरै देशका मानिसहरूलाई कम्पनीहरूसँग जोड्नुहुन्छ। यो तपाईं आफू पनि अघि बढ्न सक्ने युवा र अन्तर्राष्ट्रिय टोली हो। हामी कर्पोरेट बिक्री, ग्राहक बिक्री र विदेशी कर्मचारी सहयोगका सदस्यहरू भर्ना गर्दैछौं।</p>
+    <div class="rc-nat"><span><strong>जुनसुकै राष्ट्रियतालाई स्वागत छ — जापानी, भियतनामी, इन्डोनेसियाली, नेपाली र अन्य।</strong></span></div>
+  </div>
+  <div class="rc-msg-bt">
+    <a class="rc-btn w" href="#req"><span>कामको विवरण</span><i aria-hidden="true">→</i></a>
+    <a class="rc-btn o" href="#voice"><span>हाम्रो टोलीका आवाज</span><i aria-hidden="true">→</i></a>
   </div>
 </div></section>
 
-<section class="blk" id="req"><div class="wrap side" style="margin-top:0">
-  <h2 class="en long">Requirements<small style="display:block;font-family:var(--jp);font-size:14px;letter-spacing:.02em;color:var(--accent);margin-top:14px;text-transform:none">कामको विवरण</small></h2>
+<section class="rc-sec" id="culture">
+  <div class="rc-wm" aria-hidden="true">CULTURE</div>
+  <div class="rc-wrap">
+    <div class="rc-cul-head">
+      <div><span class="rc-lbl">CULTURE</span><h2 class="rc-h2" style="margin-top:10px">हाम्रो टोलीले सबैभन्दा<br>महत्त्व दिने तीन कुरा।</h2></div>
+      <p>नागोयाको मुख्य कार्यालय र कान्तो कार्यालय हरेक दिन मिलेर काम गर्छन्।</p>
+    </div>
+    <div class="rc-cx rc-in">
+      <div class="rc-cx-p on">
+        <button type="button" class="rc-cx-c" aria-label="चुनौती"><span class="n">01</span><span class="v">चुनौती</span><span class="pl" aria-hidden="true">＋</span></button>
+        <div class="rc-cx-o"><div class="n" aria-hidden="true">01</div>
+          <div class="rc-row"><div class="t"><em>CHALLENGE</em><h3>चुनौती</h3><p>परिवर्तनसँग नडराई हामी निरन्तर नयाँ चुनौती लिन्छौं। असफलतालाई सिकाइमा बदलेर अघि बढिरहन्छौं। युवा कम्पनी भएकाले, हरेक व्यक्तिको विचार छिट्टै वास्तविकतामा बदलिन्छ।</p></div>
+            <div class="rc-mo bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div></div></div>
+      </div>
+      <div class="rc-cx-p">
+        <button type="button" class="rc-cx-c" aria-label="टोली भावना"><span class="n">02</span><span class="v">टोली भावना</span><span class="pl" aria-hidden="true">＋</span></button>
+        <div class="rc-cx-o"><div class="n" aria-hidden="true">02</div>
+          <div class="rc-row"><div class="t"><em>TEAMWORK</em><h3>टोली भावना</h3><p>ठूलो नतिजा ल्याउन हामी मिलेर काम गर्छौं। हामी एक्लै होइन, टोलीको रूपमा जित्छौं। कठिन बेलामा एकअर्कालाई सहयोग गर्छौं, र मेहनत तथा नतिजाको उचित कदर हुन्छ।</p></div>
+            <div class="rc-mo" aria-hidden="true"><div class="ring"><i></i><i></i><i></i></div><div class="ring2"></div><span class="core"></span></div></div></div>
+      </div>
+      <div class="rc-cx-p">
+        <button type="button" class="rc-cx-c" aria-label="नवप्रवर्तन"><span class="n">03</span><span class="v">नवप्रवर्तन</span><span class="pl" aria-hidden="true">＋</span></button>
+        <div class="rc-cx-o"><div class="n" aria-hidden="true">03</div>
+          <div class="rc-row"><div class="t"><em>INNOVATION</em><h3>नवप्रवर्तन</h3><p>हामी वर्तमान अवस्थामा कहिल्यै सन्तुष्ट हुँदैनौं। आज, हामी हिजोभन्दा राम्रो तरिका बनाउँछौं।</p></div>
+            <div class="rc-mo" aria-hidden="true"><span class="rp"></span><span class="rp"></span><span class="rp"></span><span class="core g"></span></div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="rc-sec rc-iv" id="voice">
+  <div class="rc-wm" aria-hidden="true">INTERVIEW</div>
+  <div class="rc-wrap">
+    <div class="rc-head"><span class="rc-lbl">INTERVIEW</span><h2 class="rc-h2">हाम्रो टोलीका आवाज</h2><p>BIGLIGHT का सदस्यहरू आफ्नो कामबारे बताउँछन्।</p></div>
+    <div class="rc-sls" aria-live="polite">
+      <article class="rc-sl">
+        <div class="ph"><img src="${r}img/staff-2.jpg" width="653" height="860" alt="Nong Thanh Hung" loading="lazy"></div>
+        <div class="tx"><h3>म कम्पनीहरूलाई प्रस्ताव, रोजगारी परिचय र काममा लागेपछिको फलोअप सम्हाल्छु।</h3>
+          <div class="mt"><b>5 औं वर्ष</b><span>Manager</span></div><div class="nm">Nong Thanh Hung</div>
+          <p>यो कामको मलाई मन पर्ने कुरा भनेको विभिन्न प्रकारका काम गर्न पाइन्छ र आफू अघि बढेको महसुस हुन्छ। टोली युवा र ऊर्जावान छ, र कठिन बेलामा हामी एकअर्कालाई सहयोग गर्छौं। मेहनत र नतिजाको उचित कदर हुने भएकाले काम सन्तोषजनक छ। नयाँ कुरा गर्न र जिम्मेवारी लिन चाहनेहरूका लागि यो उत्कृष्ट कम्पनी हो। सँगै अघि बढौं र BIGLIGHT को भविष्य निर्माण गरौं।</p></div>
+      </article>
+      <article class="rc-sl">
+        <div class="ph"><img src="${r}img/staff-1.jpg" width="641" height="860" alt="Mai Lan Linh" loading="lazy"></div>
+        <div class="tx"><h3>म कम्पनीहरूलाई उम्मेदवारको प्रस्ताव, भर्ना सहयोग र काममा लागेपछिको फलोअप सम्हाल्छु।</h3>
+          <div class="mt"><b>6 औं वर्ष</b><span>Sales</span></div><div class="nm">Mai Lan Linh</div>
+          <p>कम्पनी र रोजगार खोज्ने दुवैबाट धन्यवाद पाउँदा निकै सन्तोष लाग्छ। BIGLIGHT मा, म आफ्नो अनुभव प्रयोग गर्न र नयाँ काम पनि गर्न पाउँछु। प्रश्न सोध्न सजिलो छ, र मिलेर काम गर्दै हामी अघि बढ्छौं। मानिसहरूलाई भेट्न र उनीहरूका लागि काम गर्न रमाउनेहरूलाई यो काम उपयुक्त छ। सँगै अनुभव बटुलौं र नयाँ कदम चाल्ने धेरै मानिसहरूलाई सहयोग गरौं।</p></div>
+      </article>
+      <article class="rc-sl">
+        <div class="ph"><img src="${r}img/staff-3.jpg" width="860" height="842" alt="Le The Quang" loading="lazy"></div>
+        <div class="tx"><h3>म विशिष्ट सीपयुक्त कामदार र इन्जिनियरहरूको दैनिक जीवनमा सहयोग गर्छु, र कम्पनीहरूसँग समन्वय गर्छु।</h3>
+          <div class="mt"><b>2 औं वर्ष, नयाँ स्नातक</b><span>Sales</span></div><div class="nm">Le The Quang</div>
+          <p>विदेशी कामदारहरू ढुक्कसँग जापानमा काम गरिरहेको देख्दा, मलाई यो कामको अर्थ महसुस हुन्छ। वरिष्ठ सहकर्मीहरूले ध्यान दिएर सिकाउनुभयो, त्यसैले मैले चिन्ता नगरी काम सिक्न सकें। धेरै युवा सदस्यहरू छन्, र विचार राख्न सजिलो हुने उज्यालो कार्यस्थल हो। अरूलाई सहयोग गर्न मन पराउने वा जापानी भाषा प्रयोग गरेर अघि बढ्न चाहनेहरूलाई म यो सिफारिस गर्छु। सँगै सिकौं र सक्रिय रूपमा नयाँ कुरा गरौं।</p></div>
+      </article>
+    </div>
+    <div class="rc-nav"><button type="button" data-d="-1" aria-label="अघिल्लो">‹</button><span><b>1</b> / 3</span><button type="button" data-d="1" aria-label="अर्को">›</button></div>
+  </div>
+</section>
+
+<section class="rc-sec rc-cp" id="career">
+  <div class="rc-wm" aria-hidden="true">CAREER PATH</div>
+  <div class="rc-wrap">
+    <div class="rc-head"><span class="rc-lbl">CAREER PATH</span><h2 class="rc-h2">करियर मार्ग</h2><p>कम्पनीमा आएपछि हरेक वर्ष तपाईंको भूमिका फराकिलो हुँदै जान्छ: सुरुमा भर्नाको आधारभूत कुरा, त्यसपछि ग्राहकको मुख्य जिम्मेवार, अनि नयाँ ग्राहक विस्तार र मार्केटिङ।</p></div>
+    <div class="rc-cp-g">
+      <div class="rc-in"><div class="rc-cp-y"><b>पहिलो वर्ष</b></div><h3>भर्नाको आधार सिक्ने</h3><p>कर्मचारी भर्नाको काम सम्हाल्दै आवेदन र कम्पनी प्रवेशका लागि चाहिने कागजात सुरुदेखि सिक्नुहुन्छ।</p></div>
+      <div class="rc-in"><div class="rc-cp-y"><b>दोस्रो वर्ष</b></div><h3>ग्राहकको मुख्य जिम्मेवार</h3><p>व्यवसाय व्यवस्थापन सिकेर ग्राहक कम्पनीको मुख्य जिम्मेवारका रूपमा काम सम्हाल्नुहुन्छ।</p></div>
+      <div class="rc-in"><div class="rc-cp-y"><b>तेस्रो वर्ष</b></div><h3>नयाँ ग्राहक र मार्केटिङ</h3><p>नयाँ ग्राहक विस्तार र मार्केटिङमा चुनौती लिनुहुन्छ।</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="rc-data"><div class="rc-wrap">
+  <div class="rc-data-h"><h2>अंकमा BIGLIGHT</h2><small>* परिचय गराइएका कामदार र ग्राहक कम्पनीको संख्या जुन 2026 सम्मको</small></div>
+  <div class="rc-data-g"><div class="rc-in"><span>स्थापना</span><b>2021<i></i></b></div><div class="rc-in"><span>परिचय गराइएका कामदार</span><b>500<i>+</i></b></div><div class="rc-in"><span>ग्राहक कम्पनी</span><b>80<i>+</i></b></div></div>
+</div></section>
+
+<section class="rc-sec rc-req" id="req">
+  <div class="rc-wm" aria-hidden="true">REQUIREMENTS</div>
+  <div class="rc-wrap">
+    <div class="rc-head"><span class="rc-lbl">REQUIREMENTS</span><h2 class="rc-h2">कामको विवरण</h2></div>
+    <div class="rc-panel">
   <dl class="dl req">
     <div><dt>पदहरू</dt><dd class="pos"><span><b>① कर्पोरेट बिक्री (B2B)</b><small>जापानी कम्पनीहरूलाई मानव संसाधन सेवाको प्रस्ताव</small></span><span><b>② ग्राहक बिक्री</b><small>हालका ग्राहकहरूसँग फलोअप र सम्बन्ध निर्माण</small></span><span><b>③ विदेशी कर्मचारी सहयोग</b><small>विदेशी कर्मचारीको जीवन र काममा सहयोग</small></span></dd></div>
     <div><dt>रोजगारीको प्रकार</dt><dd>पूर्णकालीन, स्थायी<br>सम्झौता अवधि: निश्चित अवधि छैन</dd></div>
@@ -406,20 +478,30 @@ ${pageHead('Recruit', 'रोजगारी')}
     <div><dt>सुविधाहरू</dt><dd><ul><li>सामाजिक बीमा, रोजगार बीमा र कामदार दुर्घटना बीमा</li><li>पदोन्नति र करियर विकासका अवसर</li></ul></dd></div>
     <div><dt>आवेदन कसरी दिने</dt><dd>कृपया फोन वा सम्पर्क फारममार्फत सम्पर्क गर्नुहोस्।<br><a class="telk" href="tel:+81529087944"><b style="font-family:var(--en);font-size:20px;letter-spacing:.04em">+81-52-908-7944</b></a><br><small style="display:block;margin-top:10px;font-size:13px;color:var(--grey)">यो नेपाली अनुवाद हो। <a href="${r}recruit/index.html#req" hreflang="ja" style="color:var(--accent);text-decoration:underline">जापानी भाषाको कामको विवरण</a> नै आधिकारिक संस्करण हो। तपाईंले दिनुभएको व्यक्तिगत जानकारी हाम्रो <a href="${r}privacy/index.html" hreflang="ja" style="color:var(--accent);text-decoration:underline">गोपनीयता नीति (जापानी भाषामा)</a> अनुसार भर्नाका लागि मात्र प्रयोग गरिन्छ।</small></dd></div>
   </dl>
-</div></section>
-
-<section class="blk"><div class="wrap">
-  <div class="lbl">Flow</div>
-  <div class="two" style="margin-top:24px"><h2 style="font-size:40px">छनोट प्रक्रिया</h2><div class="txt"><p>आवेदनदेखि काममा प्रवेशसम्म करिब 2–4 हप्ता।</p></div></div>
-  <div class="steps">
-    <div><b>STEP 01</b><h3>आवेदन</h3><p>फोन वा फारममार्फत सम्पर्क गर्नुहोस्।</p></div>
-    <div><b>STEP 02</b><h3>अन्तर्वार्ता</h3><p>नागोया कार्यालयमा वा अनलाइन 1–2 पटक अन्तर्वार्ता।</p></div>
-    <div><b>STEP 03</b><h3>नियुक्ति प्रस्ताव</h3><p>सर्तहरू बताई काम सुरु गर्ने मिति तय गर्छौं।</p></div>
-    <div><b>STEP 04</b><h3>काममा प्रवेश</h3><p>एक जना वरिष्ठ सहकर्मीले तपाईंलाई व्यक्तिगत रूपमा काम सिकाउनुहुन्छ।</p></div>
+    </div>
   </div>
-  <div style="margin-top:60px">${pill('आवेदन / सम्पर्क', L('contact/index.html') + '?t=job')}</div>
+</section>
+
+<section class="rc-sec" id="flow">
+  <div class="rc-wm" aria-hidden="true">FLOW</div>
+  <div class="rc-wrap">
+    <div class="rc-head"><span class="rc-lbl">FLOW</span><h2 class="rc-h2">छनोट प्रक्रिया</h2><p>आवेदनदेखि काममा प्रवेशसम्म करिब 2–4 हप्ता।</p></div>
+    <ol class="rc-steps">
+      <li class="rc-in"><b><i>01</i>STEP</b><h3>आवेदन</h3><p>फोन वा फारममार्फत सम्पर्क गर्नुहोस्।</p></li>
+      <li class="rc-in"><b><i>02</i>STEP</b><h3>अन्तर्वार्ता</h3><p>नागोया कार्यालयमा वा अनलाइन 1–2 पटक अन्तर्वार्ता।</p></li>
+      <li class="rc-in"><b><i>03</i>STEP</b><h3>नियुक्ति प्रस्ताव</h3><p>सर्तहरू बताई काम सुरु गर्ने मिति तय गर्छौं।</p></li>
+      <li class="rc-in"><b><i>04</i>STEP</b><h3>काममा प्रवेश</h3><p>एक जना वरिष्ठ सहकर्मीले तपाईंलाई व्यक्तिगत रूपमा काम सिकाउनुहुन्छ।</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="rc-entry" id="entry"><div class="rc-wrap">
+  <span class="rc-lbl">ENTRY</span>
+  <h2 class="rc-h2">आवेदन / सम्पर्क</h2>
+  <p>कृपया फोन वा सम्पर्क फारममार्फत सम्पर्क गर्नुहोस्।</p>
+  <div class="rc-entry-a"><a class="tel telk" href="tel:+81529087944">+81-52-908-7944</a><a class="rc-btn g" href="${L('contact/index.html') + '?t=job'}"><span>आवेदन / सम्पर्क</span><i aria-hidden="true">→</i></a></div>
 </div></section>
-${contactBox()}
+</div>
 ` });
 
   // ---------- CONTACT ----------

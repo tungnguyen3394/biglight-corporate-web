@@ -355,40 +355,112 @@ ${contactBox()}
 
   // ---------- RECRUIT ----------
   const recruit = () => pg({ title: 'ឱកាសការងារ៖ ភ្ជាប់ធនធានមនុស្សបរទេស និងក្រុមហ៊ុនជប៉ុន | BIGLIGHT Co., Ltd. (Nagoya)', desc: 'មកធ្វើការជាមួយ BIGLIGHT នៅទីក្រុង Nagoya។ យើងកំពុងជ្រើសរើសបុគ្គលិកលក់សម្រាប់ក្រុមហ៊ុន បុគ្គលិកថែរក្សាអតិថិជន និងបុគ្គលិកគាំទ្របុគ្គលិកបរទេស។ ស្វាគមន៍គ្រប់សញ្ជាតិ រួមទាំងមនុស្សមកពីឥណ្ឌូណេស៊ី នេប៉ាល់ និងប្រទេសផ្សេងទៀត។', body: `
-${pageHead('Recruit', 'ឱកាសការងារ')}
-<section><div class="wrap lead-end">
-  <p class="lead28">មកភ្ជាប់ប្រទេសជប៉ុន<br>ជាមួយពិភពលោក<br>ជាមួយយើង។</p>
-  <p class="lead16">នៅ BIGLIGHT អ្នកនឹងភ្ជាប់ក្រុមហ៊ុនជាមួយមនុស្សមកពីវៀតណាម ឥណ្ឌូណេស៊ី មីយ៉ាន់ម៉ា នេប៉ាល់ និងប្រទេសជាច្រើនទៀត។ នេះគឺជាក្រុមការងារវ័យក្មេង និងអន្តរជាតិ ដែលអ្នកអាចរីកចម្រើនបាន។ យើងកំពុងជ្រើសរើសបុគ្គលិកលក់សម្រាប់ក្រុមហ៊ុន បុគ្គលិកថែរក្សាអតិថិជន និងបុគ្គលិកគាំទ្របុគ្គលិកបរទេស។<br><b>ស្វាគមន៍គ្រប់សញ្ជាតិ — ជប៉ុន វៀតណាម ឥណ្ឌូណេស៊ី នេប៉ាល់ និងប្រទេសផ្សេងទៀត។</b></p>
-  <div style="margin-top:40px;display:flex;gap:20px;flex-wrap:wrap">${pill('ការពិពណ៌នាការងារ', '#req')}${pill('សំឡេងពីក្រុមការងារ', '#voice')}</div>
-</div></section>
+<div class="rc">
+<section class="rc-hero">
+  <div class="rc-hero-in">
+    <div class="rc-hero-tx">
+      <nav class="rc-bc" aria-label="Breadcrumb"><a href="${L('index.html')}">TOP</a><span aria-hidden="true">›</span><span aria-current="page">ឱកាសការងារ</span></nav>
+      <div class="rc-ttl"><span aria-hidden="true">RECRUIT</span><h1>ឱកាសការងារ</h1></div>
+      <div class="rc-kw"><b>ការប្រឈម</b><i aria-hidden="true">×</i><b>ការងារជាក្រុម</b><i aria-hidden="true">×</i><b>ការច្នៃប្រឌិត</b></div>
+      <div class="rc-eq" aria-hidden="true"><i></i><i></i></div>
+      <p class="rc-catch">មកភ្ជាប់ប្រទេសជប៉ុន<br>ជាមួយពិភពលោក<br>ជាមួយយើង។</p>
+    </div>
+    <div class="rc-hero-ph"><img src="${r}img/recruit-team.jpg" width="2000" height="1333" alt="រូបថតជាក្រុមរបស់ក្រុមការងារ BIGLIGHT" loading="eager" fetchpriority="high"></div>
+  </div>
+  <div class="rc-mq" aria-hidden="true"><div><span>Powering Japan's Growth, Globally.</span><span>Powering Japan's Growth, Globally.</span><span>Powering Japan's Growth, Globally.</span><span>Powering Japan's Growth, Globally.</span></div></div>
+</section>
 
-<section class="blk" id="culture"><div class="wrap">
-  <div class="lbl">Culture</div>
-  <div class="two" style="margin-top:24px"><h2 style="font-size:40px">រឿងបីយ៉ាង<br>ដែលក្រុមការងាររបស់យើង<br>ឱ្យតម្លៃបំផុត។</h2><div class="txt"><p>ការិយាល័យកណ្តាលនៅ Nagoya និងការិយាល័យ Kanto ធ្វើការរួមគ្នារាល់ថ្ងៃ។</p></div></div>
-  <div class="cul"><div><div class="num">CULTURE-01</div><h2>ការប្រឈម<small>Challenge</small></h2><p>យើងបន្តប្រឈមមុខនឹងបញ្ហាថ្មីៗ ដោយមិនខ្លាចការផ្លាស់ប្តូរ។ យើងប្តូរការបរាជ័យទៅជាមេរៀន ហើយបន្តឈានទៅមុខ។ ដោយសារយើងជាក្រុមហ៊ុនវ័យក្មេង គំនិតរបស់មនុស្សម្នាក់ៗក្លាយជាការពិតបានយ៉ាងឆាប់រហ័ស។</p></div><div class="illu cul-illu"><img src="${r}img/illu-culture-1.svg" alt="រូបគំនូរមនុស្សកំពុងឡើងជណ្តើរ"><i class="fl a"></i><i class="fl b"></i><i class="fl d"></i></div></div>
-  <div class="cul rev"><div><div class="num">CULTURE-02</div><h2>ការងារជាក្រុម<small>Teamwork</small></h2><p>យើងធ្វើការរួមគ្នា ដើម្បីបង្កើតលទ្ធផលធំជាងមុន។ យើងឈ្នះជាក្រុម មិនមែនតែម្នាក់ឯងទេ។ យើងជួយគ្នាទៅវិញទៅមកនៅពេលមានការលំបាក ហើយការខិតខំ និងលទ្ធផលត្រូវបានទទួលស្គាល់យ៉ាងត្រឹមត្រូវ។</p></div><div class="illu cul-illu"><img src="${r}img/illu-culture-2.svg" alt="រូបគំនូរមនុស្សពីរនាក់កំពុងសរសេរលើក្តារខៀន"><i class="fl a"></i><i class="fl c"></i><i class="fl d"></i></div></div>
-  <div class="cul"><div><div class="num">CULTURE-03</div><h2>ការច្នៃប្រឌិត<small>Innovation</small></h2><p>យើងមិនដែលពេញចិត្តនឹងស្ថានភាពបច្ចុប្បន្នទេ។ ថ្ងៃនេះ យើងបង្កើតវិធីដែលល្អជាងម្សិលមិញ។</p></div><div class="illu cul-illu"><img src="${r}img/illu-culture-3.svg" alt="រូបគំនូរមនុស្សកំពុងសម្លឹងមើលអំពូលភ្លើងធំមួយ"><i class="fl a"></i><i class="fl b"></i><i class="fl c"></i></div></div>
-</div></section>
-
-<section class="teamph-s"><div class="wrap">
-  <figure class="teamph"><div class="tp"><img src="${r}img/recruit-team.jpg" width="2000" height="1333" alt="រូបថតជាក្រុមរបស់ក្រុមការងារ BIGLIGHT" loading="lazy"></div></figure>
-</div></section>
-
-<section class="blk" id="voice"><div class="wrap">
-  <div class="lbl">Interview</div>
-  <div class="two" style="margin-top:24px"><h2 style="font-size:40px">សំឡេងពីក្រុមការងារ</h2><div class="txt"><p>សមាជិក BIGLIGHT និយាយអំពីការងាររបស់ពួកគេ។</p></div></div>
-  <div class="voices">
-    <div class="voice"><div class="vph"><img src="${r}img/staff-2.jpg" alt="Nong Thanh Hung"></div>
-      <div class="vtx"><div class="num">INTERVIEW-01<span>ឆ្នាំទី 5</span></div><h3>Nong Thanh Hung<small>Manager</small></h3><p class="ld">ខ្ញុំទទួលបន្ទុកការស្នើទៅក្រុមហ៊ុន ការណែនាំការងារ និងការតាមដានបន្ទាប់ពីចូលធ្វើការ។</p><p class="q">អ្វីដែលខ្ញុំចូលចិត្តក្នុងការងារនេះ គឺខ្ញុំអាចធ្វើការងារជាច្រើនប្រភេទ ហើយមានអារម្មណ៍ថាខ្លួនឯងកំពុងរីកចម្រើន។ ក្រុមការងារមានវ័យក្មេង និងសកម្ម ហើយយើងជួយគ្នាទៅវិញទៅមកនៅពេលមានការលំបាក។ ការខិតខំ និងលទ្ធផលត្រូវបានទទួលស្គាល់យ៉ាងត្រឹមត្រូវ ដូច្នេះការងារមានន័យណាស់។ នេះជាក្រុមហ៊ុនដ៏ល្អសម្រាប់អ្នកដែលចង់សាកល្បងរឿងថ្មីៗ និងទទួលខុសត្រូវ។ តោះរីកចម្រើនជាមួយគ្នា និងកសាងអនាគតរបស់ BIGLIGHT។</p></div></div>
-    <div class="voice rev"><div class="vph"><img src="${r}img/staff-1.jpg" alt="Mai Lan Linh"></div>
-      <div class="vtx"><div class="num">INTERVIEW-02<span>ឆ្នាំទី 6</span></div><h3>Mai Lan Linh<small>Sales</small></h3><p class="ld">ខ្ញុំទទួលបន្ទុកការស្នើបេក្ខជនទៅក្រុមហ៊ុន ការគាំទ្រការជ្រើសរើស និងការតាមដានបន្ទាប់ពីចូលធ្វើការ។</p><p class="q">ការទទួលបានការអរគុណពីទាំងក្រុមហ៊ុន និងអ្នកស្វែងរកការងារ គឺជារឿងដែលមានន័យខ្លាំងណាស់។ នៅ BIGLIGHT ខ្ញុំអាចប្រើបទពិសោធន៍របស់ខ្ញុំ ហើយក៏អាចធ្វើការងារថ្មីៗផងដែរ។ វាងាយស្រួលក្នុងការសួរសំណួរ ហើយយើងរីកចម្រើនតាមរយៈការធ្វើការជាមួយគ្នា។ ការងារនេះសមស្របសម្រាប់អ្នកដែលចូលចិត្តជួបមនុស្ស និងធ្វើសកម្មភាពដើម្បីអ្នកដទៃ។ តោះប្រមូលបទពិសោធន៍ជាមួយគ្នា ហើយគាំទ្រមនុស្សជាច្រើនដែលកំពុងបោះជំហានថ្មី។</p></div></div>
-    <div class="voice"><div class="vph"><img src="${r}img/staff-3.jpg" alt="Le The Quang"></div>
-      <div class="vtx"><div class="num">INTERVIEW-03<span>ឆ្នាំទី 2 និស្សិតទើបបញ្ចប់ការសិក្សា</span></div><h3>Le The Quang<small>Sales</small></h3><p class="ld">ខ្ញុំគាំទ្រជីវភាពប្រចាំថ្ងៃរបស់កម្មករជំនាញជាក់លាក់ និងវិស្វករ ហើយសម្របសម្រួលជាមួយក្រុមហ៊ុន។</p><p class="q">នៅពេលខ្ញុំឃើញកម្មករបរទេសធ្វើការនៅប្រទេសជប៉ុនដោយចិត្តស្ងប់ ខ្ញុំមានអារម្មណ៍ថាការងារនេះមានអត្ថន័យ។ សហការីជាន់ខ្ពស់បានបង្រៀនខ្ញុំយ៉ាងយកចិត្តទុកដាក់ ដូច្នេះខ្ញុំអាចរៀនការងារដោយមិនបារម្ភ។ មានសមាជិកវ័យក្មេងច្រើន ហើយជាកន្លែងធ្វើការដ៏រីករាយ ដែលងាយស្រួលចែករំលែកមតិ។ ខ្ញុំសូមណែនាំការងារនេះដល់អ្នកដែលចូលចិត្តគាំទ្រអ្នកដទៃ ឬចង់រីកចម្រើនដោយប្រើភាសាជប៉ុន។ តោះរៀនជាមួយគ្នា ហើយសាកល្បងរឿងថ្មីៗយ៉ាងសកម្ម។</p></div></div>
+<section class="rc-msg"><div class="rc-wrap">
+  <div class="rc-msg-tx">
+    <p>នៅ BIGLIGHT អ្នកនឹងភ្ជាប់ក្រុមហ៊ុនជាមួយមនុស្សមកពីវៀតណាម ឥណ្ឌូណេស៊ី មីយ៉ាន់ម៉ា នេប៉ាល់ និងប្រទេសជាច្រើនទៀត។ នេះគឺជាក្រុមការងារវ័យក្មេង និងអន្តរជាតិ ដែលអ្នកអាចរីកចម្រើនបាន។ យើងកំពុងជ្រើសរើសបុគ្គលិកលក់សម្រាប់ក្រុមហ៊ុន បុគ្គលិកថែរក្សាអតិថិជន និងបុគ្គលិកគាំទ្របុគ្គលិកបរទេស។</p>
+    <div class="rc-nat"><span><strong>ស្វាគមន៍គ្រប់សញ្ជាតិ — ជប៉ុន វៀតណាម ឥណ្ឌូណេស៊ី នេប៉ាល់ និងប្រទេសផ្សេងទៀត។</strong></span></div>
+  </div>
+  <div class="rc-msg-bt">
+    <a class="rc-btn w" href="#req"><span>ការពិពណ៌នាការងារ</span><i aria-hidden="true">→</i></a>
+    <a class="rc-btn o" href="#voice"><span>សំឡេងពីក្រុមការងារ</span><i aria-hidden="true">→</i></a>
   </div>
 </div></section>
 
-<section class="blk" id="req"><div class="wrap side" style="margin-top:0">
-  <h2 class="en long">Requirements<small style="display:block;font-family:var(--jp);font-size:14px;letter-spacing:.02em;color:var(--accent);margin-top:14px;text-transform:none">ការពិពណ៌នាការងារ</small></h2>
+<section class="rc-sec" id="culture">
+  <div class="rc-wm" aria-hidden="true">CULTURE</div>
+  <div class="rc-wrap">
+    <div class="rc-cul-head">
+      <div><span class="rc-lbl">CULTURE</span><h2 class="rc-h2" style="margin-top:10px">រឿងបីយ៉ាង<br>ដែលក្រុមការងាររបស់យើង<br>ឱ្យតម្លៃបំផុត។</h2></div>
+      <p>ការិយាល័យកណ្តាលនៅ Nagoya និងការិយាល័យ Kanto ធ្វើការរួមគ្នារាល់ថ្ងៃ។</p>
+    </div>
+    <div class="rc-cx rc-in">
+      <div class="rc-cx-p on">
+        <button type="button" class="rc-cx-c" aria-label="ការប្រឈម"><span class="n">01</span><span class="v">ការប្រឈម</span><span class="pl" aria-hidden="true">＋</span></button>
+        <div class="rc-cx-o"><div class="n" aria-hidden="true">01</div>
+          <div class="rc-row"><div class="t"><em>CHALLENGE</em><h3>ការប្រឈម</h3><p>យើងបន្តប្រឈមមុខនឹងបញ្ហាថ្មីៗ ដោយមិនខ្លាចការផ្លាស់ប្តូរ។ យើងប្តូរការបរាជ័យទៅជាមេរៀន ហើយបន្តឈានទៅមុខ។ ដោយសារយើងជាក្រុមហ៊ុនវ័យក្មេង គំនិតរបស់មនុស្សម្នាក់ៗក្លាយជាការពិតបានយ៉ាងឆាប់រហ័ស។</p></div>
+            <div class="rc-mo bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div></div></div>
+      </div>
+      <div class="rc-cx-p">
+        <button type="button" class="rc-cx-c" aria-label="ការងារជាក្រុម"><span class="n">02</span><span class="v">ការងារជាក្រុម</span><span class="pl" aria-hidden="true">＋</span></button>
+        <div class="rc-cx-o"><div class="n" aria-hidden="true">02</div>
+          <div class="rc-row"><div class="t"><em>TEAMWORK</em><h3>ការងារជាក្រុម</h3><p>យើងធ្វើការរួមគ្នា ដើម្បីបង្កើតលទ្ធផលធំជាងមុន។ យើងឈ្នះជាក្រុម មិនមែនតែម្នាក់ឯងទេ។ យើងជួយគ្នាទៅវិញទៅមកនៅពេលមានការលំបាក ហើយការខិតខំ និងលទ្ធផលត្រូវបានទទួលស្គាល់យ៉ាងត្រឹមត្រូវ។</p></div>
+            <div class="rc-mo" aria-hidden="true"><div class="ring"><i></i><i></i><i></i></div><div class="ring2"></div><span class="core"></span></div></div></div>
+      </div>
+      <div class="rc-cx-p">
+        <button type="button" class="rc-cx-c" aria-label="ការច្នៃប្រឌិត"><span class="n">03</span><span class="v">ការច្នៃប្រឌិត</span><span class="pl" aria-hidden="true">＋</span></button>
+        <div class="rc-cx-o"><div class="n" aria-hidden="true">03</div>
+          <div class="rc-row"><div class="t"><em>INNOVATION</em><h3>ការច្នៃប្រឌិត</h3><p>យើងមិនដែលពេញចិត្តនឹងស្ថានភាពបច្ចុប្បន្នទេ។ ថ្ងៃនេះ យើងបង្កើតវិធីដែលល្អជាងម្សិលមិញ។</p></div>
+            <div class="rc-mo" aria-hidden="true"><span class="rp"></span><span class="rp"></span><span class="rp"></span><span class="core g"></span></div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="rc-sec rc-iv" id="voice">
+  <div class="rc-wm" aria-hidden="true">INTERVIEW</div>
+  <div class="rc-wrap">
+    <div class="rc-head"><span class="rc-lbl">INTERVIEW</span><h2 class="rc-h2">សំឡេងពីក្រុមការងារ</h2><p>សមាជិក BIGLIGHT និយាយអំពីការងាររបស់ពួកគេ។</p></div>
+    <div class="rc-sls" aria-live="polite">
+      <article class="rc-sl">
+        <div class="ph"><img src="${r}img/staff-2.jpg" width="653" height="860" alt="Nong Thanh Hung" loading="lazy"></div>
+        <div class="tx"><h3>ខ្ញុំទទួលបន្ទុកការស្នើទៅក្រុមហ៊ុន ការណែនាំការងារ និងការតាមដានបន្ទាប់ពីចូលធ្វើការ។</h3>
+          <div class="mt"><b>ឆ្នាំទី 5</b><span>Manager</span></div><div class="nm">Nong Thanh Hung</div>
+          <p>អ្វីដែលខ្ញុំចូលចិត្តក្នុងការងារនេះ គឺខ្ញុំអាចធ្វើការងារជាច្រើនប្រភេទ ហើយមានអារម្មណ៍ថាខ្លួនឯងកំពុងរីកចម្រើន។ ក្រុមការងារមានវ័យក្មេង និងសកម្ម ហើយយើងជួយគ្នាទៅវិញទៅមកនៅពេលមានការលំបាក។ ការខិតខំ និងលទ្ធផលត្រូវបានទទួលស្គាល់យ៉ាងត្រឹមត្រូវ ដូច្នេះការងារមានន័យណាស់។ នេះជាក្រុមហ៊ុនដ៏ល្អសម្រាប់អ្នកដែលចង់សាកល្បងរឿងថ្មីៗ និងទទួលខុសត្រូវ។ តោះរីកចម្រើនជាមួយគ្នា និងកសាងអនាគតរបស់ BIGLIGHT។</p></div>
+      </article>
+      <article class="rc-sl">
+        <div class="ph"><img src="${r}img/staff-1.jpg" width="641" height="860" alt="Mai Lan Linh" loading="lazy"></div>
+        <div class="tx"><h3>ខ្ញុំទទួលបន្ទុកការស្នើបេក្ខជនទៅក្រុមហ៊ុន ការគាំទ្រការជ្រើសរើស និងការតាមដានបន្ទាប់ពីចូលធ្វើការ។</h3>
+          <div class="mt"><b>ឆ្នាំទី 6</b><span>Sales</span></div><div class="nm">Mai Lan Linh</div>
+          <p>ការទទួលបានការអរគុណពីទាំងក្រុមហ៊ុន និងអ្នកស្វែងរកការងារ គឺជារឿងដែលមានន័យខ្លាំងណាស់។ នៅ BIGLIGHT ខ្ញុំអាចប្រើបទពិសោធន៍របស់ខ្ញុំ ហើយក៏អាចធ្វើការងារថ្មីៗផងដែរ។ វាងាយស្រួលក្នុងការសួរសំណួរ ហើយយើងរីកចម្រើនតាមរយៈការធ្វើការជាមួយគ្នា។ ការងារនេះសមស្របសម្រាប់អ្នកដែលចូលចិត្តជួបមនុស្ស និងធ្វើសកម្មភាពដើម្បីអ្នកដទៃ។ តោះប្រមូលបទពិសោធន៍ជាមួយគ្នា ហើយគាំទ្រមនុស្សជាច្រើនដែលកំពុងបោះជំហានថ្មី។</p></div>
+      </article>
+      <article class="rc-sl">
+        <div class="ph"><img src="${r}img/staff-3.jpg" width="860" height="842" alt="Le The Quang" loading="lazy"></div>
+        <div class="tx"><h3>ខ្ញុំគាំទ្រជីវភាពប្រចាំថ្ងៃរបស់កម្មករជំនាញជាក់លាក់ និងវិស្វករ ហើយសម្របសម្រួលជាមួយក្រុមហ៊ុន។</h3>
+          <div class="mt"><b>ឆ្នាំទី 2 និស្សិតទើបបញ្ចប់ការសិក្សា</b><span>Sales</span></div><div class="nm">Le The Quang</div>
+          <p>នៅពេលខ្ញុំឃើញកម្មករបរទេសធ្វើការនៅប្រទេសជប៉ុនដោយចិត្តស្ងប់ ខ្ញុំមានអារម្មណ៍ថាការងារនេះមានអត្ថន័យ។ សហការីជាន់ខ្ពស់បានបង្រៀនខ្ញុំយ៉ាងយកចិត្តទុកដាក់ ដូច្នេះខ្ញុំអាចរៀនការងារដោយមិនបារម្ភ។ មានសមាជិកវ័យក្មេងច្រើន ហើយជាកន្លែងធ្វើការដ៏រីករាយ ដែលងាយស្រួលចែករំលែកមតិ។ ខ្ញុំសូមណែនាំការងារនេះដល់អ្នកដែលចូលចិត្តគាំទ្រអ្នកដទៃ ឬចង់រីកចម្រើនដោយប្រើភាសាជប៉ុន។ តោះរៀនជាមួយគ្នា ហើយសាកល្បងរឿងថ្មីៗយ៉ាងសកម្ម។</p></div>
+      </article>
+    </div>
+    <div class="rc-nav"><button type="button" data-d="-1" aria-label="មុន">‹</button><span><b>1</b> / 3</span><button type="button" data-d="1" aria-label="បន្ទាប់">›</button></div>
+  </div>
+</section>
+
+<section class="rc-sec rc-cp" id="career">
+  <div class="rc-wm" aria-hidden="true">CAREER PATH</div>
+  <div class="rc-wrap">
+    <div class="rc-head"><span class="rc-lbl">CAREER PATH</span><h2 class="rc-h2">ផ្លូវអាជីព</h2><p>បន្ទាប់ពីចូលក្រុមហ៊ុន រៀងរាល់ឆ្នាំតួនាទីរបស់អ្នកនឹងកាន់តែទូលំទូលាយ៖ ចាប់ផ្តើមពីមូលដ្ឋាននៃការជ្រើសរើសបុគ្គលិក បន្ទាប់មកជាអ្នកទទួលបន្ទុកចម្បងរបស់អតិថិជន រួចបន្តទៅការស្វែងរកអតិថិជនថ្មី និងទីផ្សារ។</p></div>
+    <div class="rc-cp-g">
+      <div class="rc-in"><div class="rc-cp-y"><b>ឆ្នាំទី១</b></div><h3>រៀនមូលដ្ឋាននៃការជ្រើសរើសបុគ្គលិក</h3><p>អ្នកទទួលបន្ទុកការងារជ្រើសរើសបុគ្គលិក ព្រមទាំងរៀនពីដំបូងអំពីឯកសារដែលត្រូវការសម្រាប់ការដាក់ពាក្យ និងការចូលក្រុមហ៊ុន។</p></div>
+      <div class="rc-in"><div class="rc-cp-y"><b>ឆ្នាំទី២</b></div><h3>ក្លាយជាអ្នកទទួលបន្ទុកចម្បងរបស់អតិថិជន</h3><p>អ្នករៀនអំពីការគ្រប់គ្រងអាជីវកម្ម ហើយត្រូវបានប្រគល់ឱ្យទទួលបន្ទុកចម្បងលើក្រុមហ៊ុនអតិថិជន។</p></div>
+      <div class="rc-in"><div class="rc-cp-y"><b>ឆ្នាំទី៣</b></div><h3>អតិថិជនថ្មី និងទីផ្សារ</h3><p>អ្នកសាកល្បងស្វែងរកអតិថិជនថ្មី និងការងារទីផ្សារ។</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="rc-data"><div class="rc-wrap">
+  <div class="rc-data-h"><h2>BIGLIGHT តាមរយៈតួលេខ</h2><small>* ចំនួនកម្មករដែលបានណែនាំ និងក្រុមហ៊ុនដៃគូ គិតត្រឹមខែមិថុនា ឆ្នាំ 2026</small></div>
+  <div class="rc-data-g"><div class="rc-in"><span>ឆ្នាំបង្កើត</span><b>2021<i></i></b></div><div class="rc-in"><span>កម្មករដែលបានណែនាំ</span><b>500<i>+</i></b></div><div class="rc-in"><span>ក្រុមហ៊ុនដៃគូ</span><b>80<i>+</i></b></div></div>
+</div></section>
+
+<section class="rc-sec rc-req" id="req">
+  <div class="rc-wm" aria-hidden="true">REQUIREMENTS</div>
+  <div class="rc-wrap">
+    <div class="rc-head"><span class="rc-lbl">REQUIREMENTS</span><h2 class="rc-h2">ការពិពណ៌នាការងារ</h2></div>
+    <div class="rc-panel">
   <dl class="dl req">
     <div><dt>មុខតំណែង</dt><dd class="pos"><span><b>① បុគ្គលិកលក់សម្រាប់ក្រុមហ៊ុន (B2B)</b><small>ស្នើសេវាកម្មធនធានមនុស្សទៅក្រុមហ៊ុនជប៉ុន</small></span><span><b>② បុគ្គលិកថែរក្សាអតិថិជន</b><small>តាមដាន និងកសាងទំនាក់ទំនងជាមួយអតិថិជនបច្ចុប្បន្ន</small></span><span><b>③ បុគ្គលិកគាំទ្របុគ្គលិកបរទេស</b><small>គាំទ្រជីវភាព និងការងាររបស់បុគ្គលិកបរទេស</small></span></dd></div>
     <div><dt>ប្រភេទការងារ</dt><dd>ពេញម៉ោង បុគ្គលិកអចិន្ត្រៃយ៍<br>រយៈពេលកិច្ចសន្យា៖ គ្មានកំណត់ពេល</dd></div>
@@ -406,20 +478,30 @@ ${pageHead('Recruit', 'ឱកាសការងារ')}
     <div><dt>អត្ថប្រយោជន៍</dt><dd><ul><li>ធានារ៉ាប់រងសង្គម ធានារ៉ាប់រងការងារ និងធានារ៉ាប់រងគ្រោះថ្នាក់ការងារ</li><li>ឱកាសដំឡើងតំណែង និងអភិវឌ្ឍអាជីព</li></ul></dd></div>
     <div><dt>របៀបដាក់ពាក្យ</dt><dd>សូមទាក់ទងមកយើងតាមទូរស័ព្ទ ឬទម្រង់ទំនាក់ទំនង។<br><a class="telk" href="tel:+81529087944"><b style="font-family:var(--en);font-size:20px;letter-spacing:.04em">+81-52-908-7944</b></a><br><small style="display:block;margin-top:10px;font-size:13px;color:var(--grey)">នេះគឺជាការបកប្រែជាភាសាខ្មែរ។ <a href="${r}recruit/index.html#req" hreflang="ja" style="color:var(--accent);text-decoration:underline">ការពិពណ៌នាការងារជាភាសាជប៉ុន</a> គឺជាកំណែផ្លូវការ។ ព័ត៌មានផ្ទាល់ខ្លួនដែលអ្នកផ្តល់ឱ្យ ត្រូវបានប្រើសម្រាប់តែការជ្រើសរើសបុគ្គលិកប៉ុណ្ណោះ ស្របតាម <a href="${r}privacy/index.html" hreflang="ja" style="color:var(--accent);text-decoration:underline">គោលការណ៍ឯកជនភាព (ភាសាជប៉ុន)</a> របស់យើង។</small></dd></div>
   </dl>
-</div></section>
-
-<section class="blk"><div class="wrap">
-  <div class="lbl">Flow</div>
-  <div class="two" style="margin-top:24px"><h2 style="font-size:40px">ដំណើរការជ្រើសរើស</h2><div class="txt"><p>ប្រហែល 2–4 សប្តាហ៍ ចាប់ពីការដាក់ពាក្យរហូតដល់ចូលធ្វើការ។</p></div></div>
-  <div class="steps">
-    <div><b>STEP 01</b><h3>ដាក់ពាក្យ</h3><p>ទាក់ទងមកយើងតាមទូរស័ព្ទ ឬទម្រង់។</p></div>
-    <div><b>STEP 02</b><h3>សម្ភាសន៍</h3><p>សម្ភាសន៍ 1–2 ដង នៅការិយាល័យ Nagoya ឬតាមអនឡាញ។</p></div>
-    <div><b>STEP 03</b><h3>ការផ្តល់ការងារ</h3><p>យើងពន្យល់លក្ខខណ្ឌ និងព្រមព្រៀងលើថ្ងៃចាប់ផ្តើមធ្វើការ។</p></div>
-    <div><b>STEP 04</b><h3>ចូលធ្វើការ</h3><p>សហការីជាន់ខ្ពស់បង្រៀនការងារដល់អ្នកផ្ទាល់មួយទល់មួយ។</p></div>
+    </div>
   </div>
-  <div style="margin-top:60px">${pill('ដាក់ពាក្យ / ទាក់ទងមកយើង', L('contact/index.html') + '?t=job')}</div>
+</section>
+
+<section class="rc-sec" id="flow">
+  <div class="rc-wm" aria-hidden="true">FLOW</div>
+  <div class="rc-wrap">
+    <div class="rc-head"><span class="rc-lbl">FLOW</span><h2 class="rc-h2">ដំណើរការជ្រើសរើស</h2><p>ប្រហែល 2–4 សប្តាហ៍ ចាប់ពីការដាក់ពាក្យរហូតដល់ចូលធ្វើការ។</p></div>
+    <ol class="rc-steps">
+      <li class="rc-in"><b><i>01</i>STEP</b><h3>ដាក់ពាក្យ</h3><p>ទាក់ទងមកយើងតាមទូរស័ព្ទ ឬទម្រង់។</p></li>
+      <li class="rc-in"><b><i>02</i>STEP</b><h3>សម្ភាសន៍</h3><p>សម្ភាសន៍ 1–2 ដង នៅការិយាល័យ Nagoya ឬតាមអនឡាញ។</p></li>
+      <li class="rc-in"><b><i>03</i>STEP</b><h3>ការផ្តល់ការងារ</h3><p>យើងពន្យល់លក្ខខណ្ឌ និងព្រមព្រៀងលើថ្ងៃចាប់ផ្តើមធ្វើការ។</p></li>
+      <li class="rc-in"><b><i>04</i>STEP</b><h3>ចូលធ្វើការ</h3><p>សហការីជាន់ខ្ពស់បង្រៀនការងារដល់អ្នកផ្ទាល់មួយទល់មួយ។</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="rc-entry" id="entry"><div class="rc-wrap">
+  <span class="rc-lbl">ENTRY</span>
+  <h2 class="rc-h2">ដាក់ពាក្យ / ទាក់ទងមកយើង</h2>
+  <p>សូមទាក់ទងមកយើងតាមទូរស័ព្ទ ឬទម្រង់ទំនាក់ទំនង។</p>
+  <div class="rc-entry-a"><a class="tel telk" href="tel:+81529087944">+81-52-908-7944</a><a class="rc-btn g" href="${L('contact/index.html') + '?t=job'}"><span>ដាក់ពាក្យ / ទាក់ទងមកយើង</span><i aria-hidden="true">→</i></a></div>
 </div></section>
-${contactBox()}
+</div>
 ` });
 
   // ---------- CONTACT ----------

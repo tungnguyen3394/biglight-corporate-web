@@ -355,40 +355,112 @@ ${contactBox()}
 
   // ---------- RECRUIT ----------
   const recruit = () => pg({ title: 'Careers: connecting foreign talent and Japanese companies | BIGLIGHT Co., Ltd. (Nagoya)', desc: 'Join BIGLIGHT in Nagoya. We are hiring corporate sales, account sales and foreign staff support members. Any nationality is welcome, including people from Indonesia, Nepal and other countries.', body: `
-${pageHead('Recruit', 'Careers')}
-<section><div class="wrap lead-end">
-  <p class="lead28">Connect Japan and the world,<br>together with us.</p>
-  <p class="lead16">At BIGLIGHT, you connect companies with people from Vietnam, Indonesia, Myanmar, Nepal and many other countries. It is a young, international team where you can grow. We are hiring corporate sales, account sales and foreign staff support members.<br><b>Any nationality is welcome — Japanese, Vietnamese, Indonesian, Nepali and more.</b></p>
-  <div style="margin-top:40px;display:flex;gap:20px;flex-wrap:wrap">${pill('Job description', '#req')}${pill('Voices of our team', '#voice')}</div>
-</div></section>
+<div class="rc">
+<section class="rc-hero">
+  <div class="rc-hero-in">
+    <div class="rc-hero-tx">
+      <nav class="rc-bc" aria-label="Breadcrumb"><a href="${L('index.html')}">TOP</a><span aria-hidden="true">›</span><span aria-current="page">Careers</span></nav>
+      <div class="rc-ttl"><span aria-hidden="true">RECRUIT</span><h1>Careers</h1></div>
+      <div class="rc-kw"><b>Challenge</b><i aria-hidden="true">×</i><b>Teamwork</b><i aria-hidden="true">×</i><b>Innovation</b></div>
+      <div class="rc-eq" aria-hidden="true"><i></i><i></i></div>
+      <p class="rc-catch">Connect Japan and the world,<br>together with us.</p>
+    </div>
+    <div class="rc-hero-ph"><img src="${r}img/recruit-team.jpg" width="2000" height="1333" alt="Group photo of the BIGLIGHT team" loading="eager" fetchpriority="high"></div>
+  </div>
+  <div class="rc-mq" aria-hidden="true"><div><span>Powering Japan's Growth, Globally.</span><span>Powering Japan's Growth, Globally.</span><span>Powering Japan's Growth, Globally.</span><span>Powering Japan's Growth, Globally.</span></div></div>
+</section>
 
-<section class="blk" id="culture"><div class="wrap">
-  <div class="lbl">Culture</div>
-  <div class="two" style="margin-top:24px"><h2 style="font-size:40px">Three things our team<br>values most.</h2><div class="txt"><p>Our Nagoya head office and Kanto office work together every day.</p></div></div>
-  <div class="cul"><div><div class="num">CULTURE-01</div><h2>Challenge</h2><p>We keep taking on new challenges without fear of change. We turn failure into learning and keep moving forward. Because we are a young company, each person’s ideas quickly become reality.</p></div><div class="illu cul-illu"><img src="${r}img/illu-culture-1.svg" alt="Illustration of a person climbing steps"><i class="fl a"></i><i class="fl b"></i><i class="fl d"></i></div></div>
-  <div class="cul rev"><div><div class="num">CULTURE-02</div><h2>Teamwork</h2><p>We work together to create bigger results. We win as a team, not alone. We help each other when things are hard, and effort and results are properly recognized.</p></div><div class="illu cul-illu"><img src="${r}img/illu-culture-2.svg" alt="Illustration of two people writing on a whiteboard"><i class="fl a"></i><i class="fl c"></i><i class="fl d"></i></div></div>
-  <div class="cul"><div><div class="num">CULTURE-03</div><h2>Innovation</h2><p>We are never satisfied with the status quo. Today, we build a better way than yesterday.</p></div><div class="illu cul-illu"><img src="${r}img/illu-culture-3.svg" alt="Illustration of a person looking up at a large light bulb"><i class="fl a"></i><i class="fl b"></i><i class="fl c"></i></div></div>
-</div></section>
-
-<section class="teamph-s"><div class="wrap">
-  <figure class="teamph"><div class="tp"><img src="${r}img/recruit-team.jpg" width="2000" height="1333" alt="Group photo of the BIGLIGHT team" loading="lazy"></div></figure>
-</div></section>
-
-<section class="blk" id="voice"><div class="wrap">
-  <div class="lbl">Interview</div>
-  <div class="two" style="margin-top:24px"><h2 style="font-size:40px">Voices of our team</h2><div class="txt"><p>Members of BIGLIGHT talk about their work.</p></div></div>
-  <div class="voices">
-    <div class="voice"><div class="vph"><img src="${r}img/staff-2.jpg" alt="Nong Thanh Hung"></div>
-      <div class="vtx"><div class="num">INTERVIEW-01<span>5th year</span></div><h3>Nong Thanh Hung<small>Manager</small></h3><p class="ld">I handle proposals to companies, job introductions and follow-up after joining.</p><p class="q">What I like about this job is that I can take on a wide range of work and feel myself growing. The team is young and energetic, and we help each other when things are hard. Effort and results are properly recognized, so the work is rewarding. It is a great company for people who want to try new things and take responsibility. Let’s grow together and build the future of BIGLIGHT.</p></div></div>
-    <div class="voice rev"><div class="vph"><img src="${r}img/staff-1.jpg" alt="Mai Lan Linh"></div>
-      <div class="vtx"><div class="num">INTERVIEW-02<span>6th year</span></div><h3>Mai Lan Linh<small>Sales</small></h3><p class="ld">I handle candidate proposals to companies, hiring support and follow-up after joining.</p><p class="q">Being thanked by both companies and job seekers is very rewarding. At BIGLIGHT, I can use my experience and also take on new work. It is easy to ask questions, and we grow by working together. This job suits people who enjoy meeting others and acting for them. Let’s gain experience together and support many people taking a new step.</p></div></div>
-    <div class="voice"><div class="vph"><img src="${r}img/staff-3.jpg" alt="Le The Quang"></div>
-      <div class="vtx"><div class="num">INTERVIEW-03<span>2nd year, new graduate</span></div><h3>Le The Quang<small>Sales</small></h3><p class="ld">I support the daily lives of Specified Skilled Workers and engineers, and coordinate with companies.</p><p class="q">When I see foreign workers working in Japan with peace of mind, I feel the meaning of this job. Senior colleagues taught me carefully, so I could learn the work without worry. There are many young members, and it is a bright workplace where it is easy to share opinions. I recommend it to people who like supporting others or want to grow using Japanese. Let’s learn together and actively take on new things.</p></div></div>
+<section class="rc-msg"><div class="rc-wrap">
+  <div class="rc-msg-tx">
+    <p>At BIGLIGHT, you connect companies with people from Vietnam, Indonesia, Myanmar, Nepal and many other countries. It is a young, international team where you can grow. We are hiring corporate sales, account sales and foreign staff support members.</p>
+    <div class="rc-nat"><span><strong>Any nationality is welcome — Japanese, Vietnamese, Indonesian, Nepali and more.</strong></span></div>
+  </div>
+  <div class="rc-msg-bt">
+    <a class="rc-btn w" href="#req"><span>Job description</span><i aria-hidden="true">→</i></a>
+    <a class="rc-btn o" href="#voice"><span>Voices of our team</span><i aria-hidden="true">→</i></a>
   </div>
 </div></section>
 
-<section class="blk" id="req"><div class="wrap side" style="margin-top:0">
-  <h2 class="en long">Requirements<small style="display:block;font-family:var(--jp);font-size:14px;letter-spacing:.02em;color:var(--accent);margin-top:14px;text-transform:none">Job description</small></h2>
+<section class="rc-sec" id="culture">
+  <div class="rc-wm" aria-hidden="true">CULTURE</div>
+  <div class="rc-wrap">
+    <div class="rc-cul-head">
+      <div><span class="rc-lbl">CULTURE</span><h2 class="rc-h2" style="margin-top:10px">Three things our team<br>values most.</h2></div>
+      <p>Our Nagoya head office and Kanto office work together every day.</p>
+    </div>
+    <div class="rc-cx rc-in">
+      <div class="rc-cx-p on">
+        <button type="button" class="rc-cx-c" aria-label="Challenge"><span class="n">01</span><span class="v">Challenge</span><span class="pl" aria-hidden="true">＋</span></button>
+        <div class="rc-cx-o"><div class="n" aria-hidden="true">01</div>
+          <div class="rc-row"><div class="t"><em>CHALLENGE</em><h3>Challenge</h3><p>We keep taking on new challenges without fear of change. We turn failure into learning and keep moving forward. Because we are a young company, each person’s ideas quickly become reality.</p></div>
+            <div class="rc-mo bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div></div></div>
+      </div>
+      <div class="rc-cx-p">
+        <button type="button" class="rc-cx-c" aria-label="Teamwork"><span class="n">02</span><span class="v">Teamwork</span><span class="pl" aria-hidden="true">＋</span></button>
+        <div class="rc-cx-o"><div class="n" aria-hidden="true">02</div>
+          <div class="rc-row"><div class="t"><em>TEAMWORK</em><h3>Teamwork</h3><p>We work together to create bigger results. We win as a team, not alone. We help each other when things are hard, and effort and results are properly recognized.</p></div>
+            <div class="rc-mo" aria-hidden="true"><div class="ring"><i></i><i></i><i></i></div><div class="ring2"></div><span class="core"></span></div></div></div>
+      </div>
+      <div class="rc-cx-p">
+        <button type="button" class="rc-cx-c" aria-label="Innovation"><span class="n">03</span><span class="v">Innovation</span><span class="pl" aria-hidden="true">＋</span></button>
+        <div class="rc-cx-o"><div class="n" aria-hidden="true">03</div>
+          <div class="rc-row"><div class="t"><em>INNOVATION</em><h3>Innovation</h3><p>We are never satisfied with the status quo. Today, we build a better way than yesterday.</p></div>
+            <div class="rc-mo" aria-hidden="true"><span class="rp"></span><span class="rp"></span><span class="rp"></span><span class="core g"></span></div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="rc-sec rc-iv" id="voice">
+  <div class="rc-wm" aria-hidden="true">INTERVIEW</div>
+  <div class="rc-wrap">
+    <div class="rc-head"><span class="rc-lbl">INTERVIEW</span><h2 class="rc-h2">Voices of our team</h2><p>Members of BIGLIGHT talk about their work.</p></div>
+    <div class="rc-sls" aria-live="polite">
+      <article class="rc-sl">
+        <div class="ph"><img src="${r}img/staff-2.jpg" width="653" height="860" alt="Nong Thanh Hung" loading="lazy"></div>
+        <div class="tx"><h3>I handle proposals to companies, job introductions and follow-up after joining.</h3>
+          <div class="mt"><b>5th year</b><span>Manager</span></div><div class="nm">Nong Thanh Hung</div>
+          <p>What I like about this job is that I can take on a wide range of work and feel myself growing. The team is young and energetic, and we help each other when things are hard. Effort and results are properly recognized, so the work is rewarding. It is a great company for people who want to try new things and take responsibility. Let’s grow together and build the future of BIGLIGHT.</p></div>
+      </article>
+      <article class="rc-sl">
+        <div class="ph"><img src="${r}img/staff-1.jpg" width="641" height="860" alt="Mai Lan Linh" loading="lazy"></div>
+        <div class="tx"><h3>I handle candidate proposals to companies, hiring support and follow-up after joining.</h3>
+          <div class="mt"><b>6th year</b><span>Sales</span></div><div class="nm">Mai Lan Linh</div>
+          <p>Being thanked by both companies and job seekers is very rewarding. At BIGLIGHT, I can use my experience and also take on new work. It is easy to ask questions, and we grow by working together. This job suits people who enjoy meeting others and acting for them. Let’s gain experience together and support many people taking a new step.</p></div>
+      </article>
+      <article class="rc-sl">
+        <div class="ph"><img src="${r}img/staff-3.jpg" width="860" height="842" alt="Le The Quang" loading="lazy"></div>
+        <div class="tx"><h3>I support the daily lives of Specified Skilled Workers and engineers, and coordinate with companies.</h3>
+          <div class="mt"><b>2nd year, new graduate</b><span>Sales</span></div><div class="nm">Le The Quang</div>
+          <p>When I see foreign workers working in Japan with peace of mind, I feel the meaning of this job. Senior colleagues taught me carefully, so I could learn the work without worry. There are many young members, and it is a bright workplace where it is easy to share opinions. I recommend it to people who like supporting others or want to grow using Japanese. Let’s learn together and actively take on new things.</p></div>
+      </article>
+    </div>
+    <div class="rc-nav"><button type="button" data-d="-1" aria-label="Previous">‹</button><span><b>1</b> / 3</span><button type="button" data-d="1" aria-label="Next">›</button></div>
+  </div>
+</section>
+
+<section class="rc-sec rc-cp" id="career">
+  <div class="rc-wm" aria-hidden="true">CAREER PATH</div>
+  <div class="rc-wrap">
+    <div class="rc-head"><span class="rc-lbl">CAREER PATH</span><h2 class="rc-h2">Career path</h2><p>After joining, you grow by taking on a wider role each year: first the basics of recruiting, then becoming the main contact for clients, then new business development and marketing.</p></div>
+    <div class="rc-cp-g">
+      <div class="rc-in"><div class="rc-cp-y"><b>Year 1</b></div><h3>Learn the basics of recruiting</h3><p>You work on recruiting talent while learning, from scratch, the documents needed for applications and onboarding.</p></div>
+      <div class="rc-in"><div class="rc-cp-y"><b>Year 2</b></div><h3>Become the main contact for clients</h3><p>You study business management and are entrusted with client companies as their main contact.</p></div>
+      <div class="rc-in"><div class="rc-cp-y"><b>Year 3</b></div><h3>New business and marketing</h3><p>You take on developing new clients and marketing.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="rc-data"><div class="rc-wrap">
+  <div class="rc-data-h"><h2>BIGLIGHT in numbers</h2><small>* Workers placed and client companies as of June 2026</small></div>
+  <div class="rc-data-g"><div class="rc-in"><span>Founded</span><b>2021<i></i></b></div><div class="rc-in"><span>Workers placed</span><b>500<i>+</i></b></div><div class="rc-in"><span>Client companies</span><b>80<i>+</i></b></div></div>
+</div></section>
+
+<section class="rc-sec rc-req" id="req">
+  <div class="rc-wm" aria-hidden="true">REQUIREMENTS</div>
+  <div class="rc-wrap">
+    <div class="rc-head"><span class="rc-lbl">REQUIREMENTS</span><h2 class="rc-h2">Job description</h2></div>
+    <div class="rc-panel">
   <dl class="dl req">
     <div><dt>Positions</dt><dd class="pos"><span><b>① Corporate sales (B2B)</b><small>Proposing HR services to Japanese companies</small></span><span><b>② Account sales</b><small>Follow-up and relationship building with existing clients</small></span><span><b>③ Foreign staff support</b><small>Supporting the life and work of foreign staff</small></span></dd></div>
     <div><dt>Employment type</dt><dd>Full-time, permanent<br>Contract period: no fixed term</dd></div>
@@ -406,20 +478,30 @@ ${pageHead('Recruit', 'Careers')}
     <div><dt>Benefits</dt><dd><ul><li>Social insurance, employment insurance and workers’ accident insurance</li><li>Chances for promotion and career development</li></ul></dd></div>
     <div><dt>How to apply</dt><dd>Please contact us by phone or the contact form.<br><a class="telk" href="tel:+81529087944"><b style="font-family:var(--en);font-size:20px;letter-spacing:.04em">+81-52-908-7944</b></a><br><small style="display:block;margin-top:10px;font-size:13px;color:var(--grey)">This is an English translation. The <a href="${r}recruit/index.html#req" hreflang="ja" style="color:var(--accent);text-decoration:underline">Japanese job description</a> is the official version. Personal information you provide is used only for recruitment, in line with our <a href="${r}privacy/index.html" hreflang="ja" style="color:var(--accent);text-decoration:underline">Privacy Policy (Japanese)</a>.</small></dd></div>
   </dl>
-</div></section>
-
-<section class="blk"><div class="wrap">
-  <div class="lbl">Flow</div>
-  <div class="two" style="margin-top:24px"><h2 style="font-size:40px">Selection process</h2><div class="txt"><p>About 2–4 weeks from application to joining.</p></div></div>
-  <div class="steps">
-    <div><b>STEP 01</b><h3>Apply</h3><p>Contact us by phone or form.</p></div>
-    <div><b>STEP 02</b><h3>Interview</h3><p>1–2 interviews at our Nagoya office or online.</p></div>
-    <div><b>STEP 03</b><h3>Offer</h3><p>We explain the conditions and agree on a start date.</p></div>
-    <div><b>STEP 04</b><h3>Join</h3><p>A senior colleague teaches you the work one-on-one.</p></div>
+    </div>
   </div>
-  <div style="margin-top:60px">${pill('Apply / contact us', L('contact/index.html') + '?t=job')}</div>
+</section>
+
+<section class="rc-sec" id="flow">
+  <div class="rc-wm" aria-hidden="true">FLOW</div>
+  <div class="rc-wrap">
+    <div class="rc-head"><span class="rc-lbl">FLOW</span><h2 class="rc-h2">Selection process</h2><p>About 2–4 weeks from application to joining.</p></div>
+    <ol class="rc-steps">
+      <li class="rc-in"><b><i>01</i>STEP</b><h3>Apply</h3><p>Contact us by phone or form.</p></li>
+      <li class="rc-in"><b><i>02</i>STEP</b><h3>Interview</h3><p>1–2 interviews at our Nagoya office or online.</p></li>
+      <li class="rc-in"><b><i>03</i>STEP</b><h3>Offer</h3><p>We explain the conditions and agree on a start date.</p></li>
+      <li class="rc-in"><b><i>04</i>STEP</b><h3>Join</h3><p>A senior colleague teaches you the work one-on-one.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="rc-entry" id="entry"><div class="rc-wrap">
+  <span class="rc-lbl">ENTRY</span>
+  <h2 class="rc-h2">Apply / contact us</h2>
+  <p>Please contact us by phone or the contact form.</p>
+  <div class="rc-entry-a"><a class="tel telk" href="tel:+81529087944">+81-52-908-7944</a><a class="rc-btn g" href="${L('contact/index.html') + '?t=job'}"><span>Apply / contact us</span><i aria-hidden="true">→</i></a></div>
 </div></section>
-${contactBox()}
+</div>
 ` });
 
   // ---------- CONTACT ----------

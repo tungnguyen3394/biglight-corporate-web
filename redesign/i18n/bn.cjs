@@ -355,40 +355,112 @@ ${contactBox()}
 
   // ---------- RECRUIT ----------
   const recruit = () => pg({ title: 'ক্যারিয়ার: বিদেশি জনবল ও জাপানি কোম্পানিকে যুক্ত করার কাজ | BIGLIGHT Co., Ltd. (নাগোয়া)', desc: 'নাগোয়ায় BIGLIGHT-এ যোগ দিন। আমরা কর্পোরেট বিক্রয়, অ্যাকাউন্ট বিক্রয় এবং বিদেশি কর্মী সহায়তা পদে লোক নিচ্ছি। ইন্দোনেশিয়া, নেপাল ও অন্যান্য দেশসহ যেকোনো দেশের নাগরিককে স্বাগত জানাই।', body: `
-${pageHead('Recruit', 'ক্যারিয়ার')}
-<section><div class="wrap lead-end">
-  <p class="lead28">আমাদের সঙ্গে<br>জাপান ও বিশ্বকে যুক্ত করুন।</p>
-  <p class="lead16">BIGLIGHT-এ আপনি কোম্পানিগুলোকে ভিয়েতনাম, ইন্দোনেশিয়া, মিয়ানমার, নেপালসহ বিভিন্ন দেশের মানুষের সঙ্গে যুক্ত করবেন। এটি একটি তরুণ, আন্তর্জাতিক টিম, যেখানে আপনি নিজেকে বিকশিত করতে পারবেন। আমরা কর্পোরেট বিক্রয়, অ্যাকাউন্ট বিক্রয় এবং বিদেশি কর্মী সহায়তা পদে লোক নিচ্ছি।<br><b>যেকোনো দেশের নাগরিককে স্বাগত — জাপানি, ভিয়েতনামি, ইন্দোনেশীয়, নেপালি এবং আরও অনেকে।</b></p>
-  <div style="margin-top:40px;display:flex;gap:20px;flex-wrap:wrap">${pill('কাজের বিবরণ', '#req')}${pill('আমাদের টিমের কথা', '#voice')}</div>
-</div></section>
+<div class="rc">
+<section class="rc-hero">
+  <div class="rc-hero-in">
+    <div class="rc-hero-tx">
+      <nav class="rc-bc" aria-label="Breadcrumb"><a href="${L('index.html')}">TOP</a><span aria-hidden="true">›</span><span aria-current="page">ক্যারিয়ার</span></nav>
+      <div class="rc-ttl"><span aria-hidden="true">RECRUIT</span><h1>ক্যারিয়ার</h1></div>
+      <div class="rc-kw"><b>চ্যালেঞ্জ</b><i aria-hidden="true">×</i><b>টিমওয়ার্ক</b><i aria-hidden="true">×</i><b>উদ্ভাবন</b></div>
+      <div class="rc-eq" aria-hidden="true"><i></i><i></i></div>
+      <p class="rc-catch">আমাদের সঙ্গে<br>জাপান ও বিশ্বকে যুক্ত করুন।</p>
+    </div>
+    <div class="rc-hero-ph"><img src="${r}img/recruit-team.jpg" width="2000" height="1333" alt="BIGLIGHT টিমের গ্রুপ ছবি" loading="eager" fetchpriority="high"></div>
+  </div>
+  <div class="rc-mq" aria-hidden="true"><div><span>Powering Japan's Growth, Globally.</span><span>Powering Japan's Growth, Globally.</span><span>Powering Japan's Growth, Globally.</span><span>Powering Japan's Growth, Globally.</span></div></div>
+</section>
 
-<section class="blk" id="culture"><div class="wrap">
-  <div class="lbl">Culture</div>
-  <div class="two" style="margin-top:24px"><h2 style="font-size:40px">আমাদের টিম যে তিনটি বিষয়কে<br>সবচেয়ে বেশি গুরুত্ব দেয়।</h2><div class="txt"><p>আমাদের নাগোয়া প্রধান কার্যালয় ও কান্তো অফিস প্রতিদিন একসঙ্গে কাজ করে।</p></div></div>
-  <div class="cul"><div><div class="num">CULTURE-01</div><h2>চ্যালেঞ্জ<small>Challenge</small></h2><p>পরিবর্তনকে ভয় না পেয়ে আমরা নতুন চ্যালেঞ্জ নিতে থাকি। ব্যর্থতাকে শিক্ষায় পরিণত করে এগিয়ে যাই। তরুণ কোম্পানি বলে প্রত্যেকের ধারণা দ্রুত বাস্তবে রূপ নেয়।</p></div><div class="illu cul-illu"><img src="${r}img/illu-culture-1.svg" alt="সিঁড়ি বেয়ে উঠছেন একজন মানুষ, এমন চিত্র"><i class="fl a"></i><i class="fl b"></i><i class="fl d"></i></div></div>
-  <div class="cul rev"><div><div class="num">CULTURE-02</div><h2>টিমওয়ার্ক<small>Teamwork</small></h2><p>বড় ফলাফল অর্জনে আমরা একসঙ্গে কাজ করি। আমরা একা নয়, টিম হিসেবে জিতি। কঠিন সময়ে একে অপরকে সাহায্য করি, এবং প্রচেষ্টা ও ফলাফলের যথাযথ স্বীকৃতি দেওয়া হয়।</p></div><div class="illu cul-illu"><img src="${r}img/illu-culture-2.svg" alt="হোয়াইটবোর্ডে লিখছেন দুজন মানুষ, এমন চিত্র"><i class="fl a"></i><i class="fl c"></i><i class="fl d"></i></div></div>
-  <div class="cul"><div><div class="num">CULTURE-03</div><h2>উদ্ভাবন<small>Innovation</small></h2><p>বর্তমান অবস্থায় আমরা কখনো সন্তুষ্ট নই। আজ আমরা গতকালের চেয়ে ভালো পদ্ধতি তৈরি করি।</p></div><div class="illu cul-illu"><img src="${r}img/illu-culture-3.svg" alt="একটি বড় বাল্বের দিকে তাকিয়ে আছেন একজন মানুষ, এমন চিত্র"><i class="fl a"></i><i class="fl b"></i><i class="fl c"></i></div></div>
-</div></section>
-
-<section class="teamph-s"><div class="wrap">
-  <figure class="teamph"><div class="tp"><img src="${r}img/recruit-team.jpg" width="2000" height="1333" alt="BIGLIGHT টিমের গ্রুপ ছবি" loading="lazy"></div></figure>
-</div></section>
-
-<section class="blk" id="voice"><div class="wrap">
-  <div class="lbl">Interview</div>
-  <div class="two" style="margin-top:24px"><h2 style="font-size:40px">আমাদের টিমের কথা</h2><div class="txt"><p>BIGLIGHT-এর সদস্যরা তাদের কাজ নিয়ে বলছেন।</p></div></div>
-  <div class="voices">
-    <div class="voice"><div class="vph"><img src="${r}img/staff-2.jpg" alt="Nong Thanh Hung"></div>
-      <div class="vtx"><div class="num">INTERVIEW-01<span>5ম বছর</span></div><h3>Nong Thanh Hung<small>Manager</small></h3><p class="ld">আমি কোম্পানিগুলোর কাছে প্রস্তাব, কর্মী পরিচয় করিয়ে দেওয়া এবং যোগদানের পরের খোঁজখবরের দায়িত্বে আছি।</p><p class="q">এই কাজের যে দিকটি আমার ভালো লাগে তা হলো, নানা ধরনের কাজ করার সুযোগ পাই এবং নিজের উন্নতি অনুভব করি। টিমটি তরুণ ও প্রাণবন্ত, কঠিন সময়ে আমরা একে অপরকে সাহায্য করি। প্রচেষ্টা ও ফলাফলের যথাযথ মূল্যায়ন হয়, তাই কাজটি খুবই অর্থবহ। নতুন কিছু করতে ও দায়িত্ব নিতে আগ্রহী মানুষদের জন্য এটি দারুণ একটি কোম্পানি। আসুন, একসঙ্গে বেড়ে উঠি এবং BIGLIGHT-এর ভবিষ্যৎ গড়ি।</p></div></div>
-    <div class="voice rev"><div class="vph"><img src="${r}img/staff-1.jpg" alt="Mai Lan Linh"></div>
-      <div class="vtx"><div class="num">INTERVIEW-02<span>6ষ্ঠ বছর</span></div><h3>Mai Lan Linh<small>Sales</small></h3><p class="ld">আমি কোম্পানির কাছে প্রার্থী প্রস্তাব, নিয়োগ সহায়তা এবং যোগদানের পরের খোঁজখবরের দায়িত্বে আছি।</p><p class="q">কোম্পানি ও চাকরিপ্রার্থী দুই পক্ষের কাছ থেকেই ধন্যবাদ পাওয়া খুব আনন্দের। BIGLIGHT-এ আমি নিজের অভিজ্ঞতা কাজে লাগাতে পারি, আবার নতুন কাজও করতে পারি। প্রশ্ন করা সহজ, এবং একসঙ্গে কাজ করে আমরা এগিয়ে যাই। যারা মানুষের সঙ্গে মিশতে ও অন্যের জন্য কাজ করতে ভালোবাসেন, তাদের জন্য এই কাজটি উপযুক্ত। আসুন, একসঙ্গে অভিজ্ঞতা অর্জন করি এবং নতুন পথে পা রাখা অনেক মানুষের পাশে দাঁড়াই।</p></div></div>
-    <div class="voice"><div class="vph"><img src="${r}img/staff-3.jpg" alt="Le The Quang"></div>
-      <div class="vtx"><div class="num">INTERVIEW-03<span>2য় বছর, নতুন স্নাতক</span></div><h3>Le The Quang<small>Sales</small></h3><p class="ld">আমি নির্দিষ্ট দক্ষ কর্মী ও ইঞ্জিনিয়ারদের দৈনন্দিন জীবনে সহায়তা করি এবং কোম্পানির সঙ্গে সমন্বয় করি।</p><p class="q">বিদেশি কর্মীদের নিশ্চিন্তে জাপানে কাজ করতে দেখলে এই কাজের অর্থ অনুভব করি। সিনিয়র সহকর্মীরা যত্ন নিয়ে শিখিয়েছেন, তাই দুশ্চিন্তা ছাড়াই কাজ শিখতে পেরেছি। অনেক তরুণ সদস্য আছেন, এবং এটি এমন একটি প্রাণবন্ত কর্মস্থল যেখানে মতামত দেওয়া সহজ। যারা অন্যকে সহায়তা করতে ভালোবাসেন বা জাপানি ভাষা কাজে লাগিয়ে বেড়ে উঠতে চান, তাদের আমি এই কাজটি সুপারিশ করি। আসুন, একসঙ্গে শিখি এবং সক্রিয়ভাবে নতুন কিছু করি।</p></div></div>
+<section class="rc-msg"><div class="rc-wrap">
+  <div class="rc-msg-tx">
+    <p>BIGLIGHT-এ আপনি কোম্পানিগুলোকে ভিয়েতনাম, ইন্দোনেশিয়া, মিয়ানমার, নেপালসহ বিভিন্ন দেশের মানুষের সঙ্গে যুক্ত করবেন। এটি একটি তরুণ, আন্তর্জাতিক টিম, যেখানে আপনি নিজেকে বিকশিত করতে পারবেন। আমরা কর্পোরেট বিক্রয়, অ্যাকাউন্ট বিক্রয় এবং বিদেশি কর্মী সহায়তা পদে লোক নিচ্ছি।</p>
+    <div class="rc-nat"><span><strong>যেকোনো দেশের নাগরিককে স্বাগত — জাপানি, ভিয়েতনামি, ইন্দোনেশীয়, নেপালি এবং আরও অনেকে।</strong></span></div>
+  </div>
+  <div class="rc-msg-bt">
+    <a class="rc-btn w" href="#req"><span>কাজের বিবরণ</span><i aria-hidden="true">→</i></a>
+    <a class="rc-btn o" href="#voice"><span>আমাদের টিমের কথা</span><i aria-hidden="true">→</i></a>
   </div>
 </div></section>
 
-<section class="blk" id="req"><div class="wrap side" style="margin-top:0">
-  <h2 class="en long">Requirements<small style="display:block;font-family:var(--jp);font-size:14px;letter-spacing:.02em;color:var(--accent);margin-top:14px;text-transform:none">কাজের বিবরণ</small></h2>
+<section class="rc-sec" id="culture">
+  <div class="rc-wm" aria-hidden="true">CULTURE</div>
+  <div class="rc-wrap">
+    <div class="rc-cul-head">
+      <div><span class="rc-lbl">CULTURE</span><h2 class="rc-h2" style="margin-top:10px">আমাদের টিম যে তিনটি বিষয়কে<br>সবচেয়ে বেশি গুরুত্ব দেয়।</h2></div>
+      <p>আমাদের নাগোয়া প্রধান কার্যালয় ও কান্তো অফিস প্রতিদিন একসঙ্গে কাজ করে।</p>
+    </div>
+    <div class="rc-cx rc-in">
+      <div class="rc-cx-p on">
+        <button type="button" class="rc-cx-c" aria-label="চ্যালেঞ্জ"><span class="n">01</span><span class="v">চ্যালেঞ্জ</span><span class="pl" aria-hidden="true">＋</span></button>
+        <div class="rc-cx-o"><div class="n" aria-hidden="true">01</div>
+          <div class="rc-row"><div class="t"><em>CHALLENGE</em><h3>চ্যালেঞ্জ</h3><p>পরিবর্তনকে ভয় না পেয়ে আমরা নতুন চ্যালেঞ্জ নিতে থাকি। ব্যর্থতাকে শিক্ষায় পরিণত করে এগিয়ে যাই। তরুণ কোম্পানি বলে প্রত্যেকের ধারণা দ্রুত বাস্তবে রূপ নেয়।</p></div>
+            <div class="rc-mo bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div></div></div>
+      </div>
+      <div class="rc-cx-p">
+        <button type="button" class="rc-cx-c" aria-label="টিমওয়ার্ক"><span class="n">02</span><span class="v">টিমওয়ার্ক</span><span class="pl" aria-hidden="true">＋</span></button>
+        <div class="rc-cx-o"><div class="n" aria-hidden="true">02</div>
+          <div class="rc-row"><div class="t"><em>TEAMWORK</em><h3>টিমওয়ার্ক</h3><p>বড় ফলাফল অর্জনে আমরা একসঙ্গে কাজ করি। আমরা একা নয়, টিম হিসেবে জিতি। কঠিন সময়ে একে অপরকে সাহায্য করি, এবং প্রচেষ্টা ও ফলাফলের যথাযথ স্বীকৃতি দেওয়া হয়।</p></div>
+            <div class="rc-mo" aria-hidden="true"><div class="ring"><i></i><i></i><i></i></div><div class="ring2"></div><span class="core"></span></div></div></div>
+      </div>
+      <div class="rc-cx-p">
+        <button type="button" class="rc-cx-c" aria-label="উদ্ভাবন"><span class="n">03</span><span class="v">উদ্ভাবন</span><span class="pl" aria-hidden="true">＋</span></button>
+        <div class="rc-cx-o"><div class="n" aria-hidden="true">03</div>
+          <div class="rc-row"><div class="t"><em>INNOVATION</em><h3>উদ্ভাবন</h3><p>বর্তমান অবস্থায় আমরা কখনো সন্তুষ্ট নই। আজ আমরা গতকালের চেয়ে ভালো পদ্ধতি তৈরি করি।</p></div>
+            <div class="rc-mo" aria-hidden="true"><span class="rp"></span><span class="rp"></span><span class="rp"></span><span class="core g"></span></div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="rc-sec rc-iv" id="voice">
+  <div class="rc-wm" aria-hidden="true">INTERVIEW</div>
+  <div class="rc-wrap">
+    <div class="rc-head"><span class="rc-lbl">INTERVIEW</span><h2 class="rc-h2">আমাদের টিমের কথা</h2><p>BIGLIGHT-এর সদস্যরা তাদের কাজ নিয়ে বলছেন।</p></div>
+    <div class="rc-sls" aria-live="polite">
+      <article class="rc-sl">
+        <div class="ph"><img src="${r}img/staff-2.jpg" width="653" height="860" alt="Nong Thanh Hung" loading="lazy"></div>
+        <div class="tx"><h3>আমি কোম্পানিগুলোর কাছে প্রস্তাব, কর্মী পরিচয় করিয়ে দেওয়া এবং যোগদানের পরের খোঁজখবরের দায়িত্বে আছি।</h3>
+          <div class="mt"><b>5ম বছর</b><span>Manager</span></div><div class="nm">Nong Thanh Hung</div>
+          <p>এই কাজের যে দিকটি আমার ভালো লাগে তা হলো, নানা ধরনের কাজ করার সুযোগ পাই এবং নিজের উন্নতি অনুভব করি। টিমটি তরুণ ও প্রাণবন্ত, কঠিন সময়ে আমরা একে অপরকে সাহায্য করি। প্রচেষ্টা ও ফলাফলের যথাযথ মূল্যায়ন হয়, তাই কাজটি খুবই অর্থবহ। নতুন কিছু করতে ও দায়িত্ব নিতে আগ্রহী মানুষদের জন্য এটি দারুণ একটি কোম্পানি। আসুন, একসঙ্গে বেড়ে উঠি এবং BIGLIGHT-এর ভবিষ্যৎ গড়ি।</p></div>
+      </article>
+      <article class="rc-sl">
+        <div class="ph"><img src="${r}img/staff-1.jpg" width="641" height="860" alt="Mai Lan Linh" loading="lazy"></div>
+        <div class="tx"><h3>আমি কোম্পানির কাছে প্রার্থী প্রস্তাব, নিয়োগ সহায়তা এবং যোগদানের পরের খোঁজখবরের দায়িত্বে আছি।</h3>
+          <div class="mt"><b>6ষ্ঠ বছর</b><span>Sales</span></div><div class="nm">Mai Lan Linh</div>
+          <p>কোম্পানি ও চাকরিপ্রার্থী দুই পক্ষের কাছ থেকেই ধন্যবাদ পাওয়া খুব আনন্দের। BIGLIGHT-এ আমি নিজের অভিজ্ঞতা কাজে লাগাতে পারি, আবার নতুন কাজও করতে পারি। প্রশ্ন করা সহজ, এবং একসঙ্গে কাজ করে আমরা এগিয়ে যাই। যারা মানুষের সঙ্গে মিশতে ও অন্যের জন্য কাজ করতে ভালোবাসেন, তাদের জন্য এই কাজটি উপযুক্ত। আসুন, একসঙ্গে অভিজ্ঞতা অর্জন করি এবং নতুন পথে পা রাখা অনেক মানুষের পাশে দাঁড়াই।</p></div>
+      </article>
+      <article class="rc-sl">
+        <div class="ph"><img src="${r}img/staff-3.jpg" width="860" height="842" alt="Le The Quang" loading="lazy"></div>
+        <div class="tx"><h3>আমি নির্দিষ্ট দক্ষ কর্মী ও ইঞ্জিনিয়ারদের দৈনন্দিন জীবনে সহায়তা করি এবং কোম্পানির সঙ্গে সমন্বয় করি।</h3>
+          <div class="mt"><b>2য় বছর, নতুন স্নাতক</b><span>Sales</span></div><div class="nm">Le The Quang</div>
+          <p>বিদেশি কর্মীদের নিশ্চিন্তে জাপানে কাজ করতে দেখলে এই কাজের অর্থ অনুভব করি। সিনিয়র সহকর্মীরা যত্ন নিয়ে শিখিয়েছেন, তাই দুশ্চিন্তা ছাড়াই কাজ শিখতে পেরেছি। অনেক তরুণ সদস্য আছেন, এবং এটি এমন একটি প্রাণবন্ত কর্মস্থল যেখানে মতামত দেওয়া সহজ। যারা অন্যকে সহায়তা করতে ভালোবাসেন বা জাপানি ভাষা কাজে লাগিয়ে বেড়ে উঠতে চান, তাদের আমি এই কাজটি সুপারিশ করি। আসুন, একসঙ্গে শিখি এবং সক্রিয়ভাবে নতুন কিছু করি।</p></div>
+      </article>
+    </div>
+    <div class="rc-nav"><button type="button" data-d="-1" aria-label="আগের">‹</button><span><b>1</b> / 3</span><button type="button" data-d="1" aria-label="পরের">›</button></div>
+  </div>
+</section>
+
+<section class="rc-sec rc-cp" id="career">
+  <div class="rc-wm" aria-hidden="true">CAREER PATH</div>
+  <div class="rc-wrap">
+    <div class="rc-head"><span class="rc-lbl">CAREER PATH</span><h2 class="rc-h2">ক্যারিয়ার পথ</h2><p>যোগদানের পর প্রতি বছর আপনার দায়িত্ব আরও বিস্তৃত হবে: প্রথমে নিয়োগের মূল বিষয়, তারপর গ্রাহকের প্রধান দায়িত্বপ্রাপ্ত ব্যক্তি, এরপর নতুন গ্রাহক তৈরি ও মার্কেটিং।</p></div>
+    <div class="rc-cp-g">
+      <div class="rc-in"><div class="rc-cp-y"><b>১ম বছর</b></div><h3>নিয়োগের মূল বিষয় শেখা</h3><p>কর্মী নিয়োগের কাজ করার পাশাপাশি আবেদন ও যোগদানের জন্য প্রয়োজনীয় নথিপত্র শুরু থেকে শিখবেন।</p></div>
+      <div class="rc-in"><div class="rc-cp-y"><b>২য় বছর</b></div><h3>গ্রাহকের প্রধান দায়িত্বে</h3><p>ব্যবসা ব্যবস্থাপনা শিখবেন এবং গ্রাহক প্রতিষ্ঠানের প্রধান দায়িত্বপ্রাপ্ত ব্যক্তি হিসেবে দায়িত্ব পাবেন।</p></div>
+      <div class="rc-in"><div class="rc-cp-y"><b>৩য় বছর</b></div><h3>নতুন গ্রাহক ও মার্কেটিং</h3><p>নতুন গ্রাহক তৈরি এবং মার্কেটিংয়ের চ্যালেঞ্জ নেবেন।</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="rc-data"><div class="rc-wrap">
+  <div class="rc-data-h"><h2>সংখ্যায় BIGLIGHT</h2><small>* নিয়োগপ্রাপ্ত কর্মী ও ক্লায়েন্ট কোম্পানির সংখ্যা জুন 2026 পর্যন্ত</small></div>
+  <div class="rc-data-g"><div class="rc-in"><span>প্রতিষ্ঠার বছর</span><b>2021<i></i></b></div><div class="rc-in"><span>নিয়োগপ্রাপ্ত কর্মী</span><b>500<i>+</i></b></div><div class="rc-in"><span>ক্লায়েন্ট কোম্পানি</span><b>80<i>+</i></b></div></div>
+</div></section>
+
+<section class="rc-sec rc-req" id="req">
+  <div class="rc-wm" aria-hidden="true">REQUIREMENTS</div>
+  <div class="rc-wrap">
+    <div class="rc-head"><span class="rc-lbl">REQUIREMENTS</span><h2 class="rc-h2">কাজের বিবরণ</h2></div>
+    <div class="rc-panel">
   <dl class="dl req">
     <div><dt>পদসমূহ</dt><dd class="pos"><span><b>① কর্পোরেট বিক্রয় (B2B)</b><small>জাপানি কোম্পানির কাছে এইচআর সেবা প্রস্তাব</small></span><span><b>② অ্যাকাউন্ট বিক্রয়</b><small>বিদ্যমান ক্লায়েন্টদের খোঁজখবর ও সম্পর্ক উন্নয়ন</small></span><span><b>③ বিদেশি কর্মী সহায়তা</b><small>বিদেশি কর্মীদের জীবন ও কাজে সহায়তা</small></span></dd></div>
     <div><dt>চাকরির ধরন</dt><dd>পূর্ণকালীন, স্থায়ী<br>চুক্তির মেয়াদ: নির্দিষ্ট মেয়াদ নেই</dd></div>
@@ -406,20 +478,30 @@ ${pageHead('Recruit', 'ক্যারিয়ার')}
     <div><dt>সুবিধাসমূহ</dt><dd><ul><li>সামাজিক বিমা, কর্মসংস্থান বিমা ও কর্মক্ষেত্রে দুর্ঘটনা বিমা</li><li>পদোন্নতি ও ক্যারিয়ার উন্নয়নের সুযোগ</li></ul></dd></div>
     <div><dt>আবেদনের পদ্ধতি</dt><dd>অনুগ্রহ করে ফোনে বা যোগাযোগ ফর্মের মাধ্যমে আমাদের সঙ্গে যোগাযোগ করুন।<br><a class="telk" href="tel:+81529087944"><b style="font-family:var(--en);font-size:20px;letter-spacing:.04em">+81-52-908-7944</b></a><br><small style="display:block;margin-top:10px;font-size:13px;color:var(--grey)">এটি একটি বাংলা অনুবাদ। <a href="${r}recruit/index.html#req" hreflang="ja" style="color:var(--accent);text-decoration:underline">জাপানি ভাষার কাজের বিবরণ</a>-ই আনুষ্ঠানিক সংস্করণ। আপনার দেওয়া ব্যক্তিগত তথ্য শুধু নিয়োগের কাজে, আমাদের <a href="${r}privacy/index.html" hreflang="ja" style="color:var(--accent);text-decoration:underline">গোপনীয়তা নীতি (জাপানি ভাষায়)</a> অনুযায়ী ব্যবহার করা হয়।</small></dd></div>
   </dl>
-</div></section>
-
-<section class="blk"><div class="wrap">
-  <div class="lbl">Flow</div>
-  <div class="two" style="margin-top:24px"><h2 style="font-size:40px">নির্বাচন প্রক্রিয়া</h2><div class="txt"><p>আবেদন থেকে যোগদান পর্যন্ত প্রায় 2–4 সপ্তাহ।</p></div></div>
-  <div class="steps">
-    <div><b>STEP 01</b><h3>আবেদন</h3><p>ফোনে বা ফর্মের মাধ্যমে যোগাযোগ করুন।</p></div>
-    <div><b>STEP 02</b><h3>সাক্ষাৎকার</h3><p>আমাদের নাগোয়া অফিসে বা অনলাইনে 1–2টি সাক্ষাৎকার।</p></div>
-    <div><b>STEP 03</b><h3>নিয়োগ প্রস্তাব</h3><p>শর্তাবলি ব্যাখ্যা করি এবং যোগদানের তারিখ ঠিক করি।</p></div>
-    <div><b>STEP 04</b><h3>যোগদান</h3><p>একজন সিনিয়র সহকর্মী আপনাকে সরাসরি কাজ শেখাবেন।</p></div>
+    </div>
   </div>
-  <div style="margin-top:60px">${pill('আবেদন / যোগাযোগ করুন', L('contact/index.html') + '?t=job')}</div>
+</section>
+
+<section class="rc-sec" id="flow">
+  <div class="rc-wm" aria-hidden="true">FLOW</div>
+  <div class="rc-wrap">
+    <div class="rc-head"><span class="rc-lbl">FLOW</span><h2 class="rc-h2">নির্বাচন প্রক্রিয়া</h2><p>আবেদন থেকে যোগদান পর্যন্ত প্রায় 2–4 সপ্তাহ।</p></div>
+    <ol class="rc-steps">
+      <li class="rc-in"><b><i>01</i>STEP</b><h3>আবেদন</h3><p>ফোনে বা ফর্মের মাধ্যমে যোগাযোগ করুন।</p></li>
+      <li class="rc-in"><b><i>02</i>STEP</b><h3>সাক্ষাৎকার</h3><p>আমাদের নাগোয়া অফিসে বা অনলাইনে 1–2টি সাক্ষাৎকার।</p></li>
+      <li class="rc-in"><b><i>03</i>STEP</b><h3>নিয়োগ প্রস্তাব</h3><p>শর্তাবলি ব্যাখ্যা করি এবং যোগদানের তারিখ ঠিক করি।</p></li>
+      <li class="rc-in"><b><i>04</i>STEP</b><h3>যোগদান</h3><p>একজন সিনিয়র সহকর্মী আপনাকে সরাসরি কাজ শেখাবেন।</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="rc-entry" id="entry"><div class="rc-wrap">
+  <span class="rc-lbl">ENTRY</span>
+  <h2 class="rc-h2">আবেদন / যোগাযোগ করুন</h2>
+  <p>অনুগ্রহ করে ফোনে বা যোগাযোগ ফর্মের মাধ্যমে আমাদের সঙ্গে যোগাযোগ করুন।</p>
+  <div class="rc-entry-a"><a class="tel telk" href="tel:+81529087944">+81-52-908-7944</a><a class="rc-btn g" href="${L('contact/index.html') + '?t=job'}"><span>আবেদন / যোগাযোগ করুন</span><i aria-hidden="true">→</i></a></div>
 </div></section>
-${contactBox()}
+</div>
 ` });
 
   // ---------- CONTACT ----------
