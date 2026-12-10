@@ -20,6 +20,11 @@ on:
       - 'deploy/biglight-web/docker-compose.yml'
       - '.github/workflows/deploy-new.yml'
   workflow_dispatch:
+    inputs:
+      indexnow_all:
+        description: 'IndexNow: gửi TOÀN BỘ URL trong sitemap (không chỉ URL đổi hôm nay)'
+        type: boolean
+        default: false
   schedule:
     # 2026-10-13: marketing の「公開する」から 10 分以内に一覧へ（新しい記事が無ければ 20 秒で終わる）
     - cron: '*/10 * * * *'
@@ -236,16 +241,22 @@ jobs:
 
       # 2026-11-29: báo Bing/Yandex… (IndexNow) các URL có lastmod = hôm nay. Khoá = redesign/src/<32 hex>.txt.
       # Lỗi ở đây không làm đỏ lần deploy.
+      # 2026-12-11: sửa — từ khi sitemap có <xhtml:link hreflang> (05/12) regex cũ không bắt được URL nào → không gửi gì từ 02/12.
+      # Gửi TOÀN BỘ sitemap: Run workflow với indexnow_all = true, hoặc commit có chữ [indexnow-all].
       - name: IndexNow — báo URL vừa đổi
         if: success() && (github.event_name != 'schedule' || steps.news.outputs.changed == '1')
         continue-on-error: true
+        env:
+          ALL: ${{ github.event.inputs.indexnow_all == 'true' || contains(github.event.head_commit.message, '[indexnow-all]') }}
         run: |
           KEY=$(basename $(ls redesign/src/*.txt | grep -E '/[0-9a-f]{32}\.txt$' | head -1) .txt)
           [ "$(curl -s https://biglight.jp/$KEY.txt)" = "$KEY" ] || { echo "::warning::khoá IndexNow chưa mở được"; exit 0; }
           TODAY=$(TZ=Asia/Tokyo date +%F)
           node -e '
             const [k,t]=process.argv.slice(1);const x=require("fs").readFileSync("redesign/dist/sitemap.xml","utf8");
-            const u=[...x.matchAll(/<loc>([^<]+)<\/loc><lastmod>([^<]+)<\/lastmod>/g)].filter(m=>m[2]===t).map(m=>m[1]);
+            const all=[...x.matchAll(/<url><loc>([^<]+)<\/loc>(?:<xhtml:link [^>]*\/>)*(?:<lastmod>([^<]+)<\/lastmod>)?/g)];
+            const u=(process.env.ALL==="true"?all:all.filter(m=>m[2]===t)).map(m=>m[1]);
+            console.log("sitemap:",all.length,"URL; chế độ:",process.env.ALL==="true"?"TOÀN BỘ":"đổi hôm nay");
             require("fs").writeFileSync("/tmp/indexnow.json",JSON.stringify({host:"biglight.jp",key:k,keyLocation:`https://biglight.jp/${k}.txt`,urlList:u}));
             console.log("URL đổi hôm nay:",u.length);u.forEach(s=>console.log(" ",s));' "$KEY" "$TODAY"
           n=$(node -e 'console.log(require("/tmp/indexnow.json").urlList.length)')
