@@ -3080,8 +3080,10 @@ pages['404.html']=page({root:'/',title:'ページが見つかりません｜BIGL
 SHIRYO.FIELDS.forEach(f=>{pages[`guide/field/${f.slug}/index.html`]=SHIRYO.field({ page, pageHead, pill, PDF_URL: FIELD_PDF(f.slug) }, f);});
 /* 2026-12-05 đa ngôn ngữ; 2026-12-06 cả 8 tiếng đủ 9 trang như nhau (i18n/<mã>.cjs) — xem i18n/langs.cjs */
 { const I18N = require('./i18n/langs.cjs');
-  const H = { page, pageHead, pill, circ, slant, faq, heroSlide, HERO_FIT, FIELDS, fieldImg, GLB, LANGS: I18N.LANGS, isLive: I18N.isLive };
+  const H = { page, pageHead, pill, circ, slant, faq, heroSlide, HERO_FIT, FIELDS, fieldImg, GLB, LANGS: I18N.LANGS, isLive: I18N.isLive, NEWS_LIST: news };
   I18N.ORDER.filter((l) => l !== 'ja').forEach((l) => Object.assign(pages, require(`./i18n/${l}.cjs`)(H)));
+  /* 2026-12-10 PRODUCT + NEWS cho 8 tiếng: một khuôn + bảng chữ (i18n/extra.cjs) */
+  Object.assign(pages, require('./i18n/extra.cjs')(H));
   for (const [from, to] of Object.entries(I18N.MOVED)) { const l = I18N.langOf(from);
     pages[from + 'index.html'] = page({ lang: l, title: 'BIGLIGHT Co., Ltd.', desc: 'BIGLIGHT Co., Ltd.', body: `<section class="blk"><div class="wrap"><h1 class="ja-lb"><a href="/${to}">BIGLIGHT Co., Ltd.</a></h1><p><a href="/${to}">/${to}</a></p></div></section>` }); } }
 const nPages=require('./seo.cjs')(pages,{OUT,SITE,ARTICLES,WEBP,DATED:{'logistics/':LOGI.FACTS.updated,'logistics/check/':LOGI.FACTS.updated,'service/field/unso/':LOGI.FACTS.updated,'service/field/soko/':LOGI.FACTS.updated}});
