@@ -160,7 +160,7 @@ ${pageHead('We are', 'Profil perusahaan', aboutTabs('company'))}
     <div><dt>Modal</dt><dd>5.000.000 JPY</dd></div>
     <div><dt>Bidang usaha</dt><dd>Dukungan bagi Pekerja Berketerampilan Spesifik (Tokutei Ginou)<br>Penempatan tenaga profesional asing berkeahlian tinggi<br>Aplikasi pendukung (BIGLIGHT Portal / Academy / JOB)</dd></div>
     <div><dt>Izin</dt><dd>Izin usaha penempatan kerja berbayar No. 23-ユ-302414<br>Lembaga Pendukung Terdaftar No. 21登-006596</dd></div>
-    <div><dt>Bank</dt><dd>Sumitomo Mitsui Banking Corporation<br>The Aichi Bank</dd></div>
+    <div><dt>Bank</dt><dd>Sumitomo Mitsui Banking Corporation<br>The Aichi Bank<br>The Chunichi Shinkin Bank</dd></div>
   </dl>
 </div></section>
 <section class="blk"><div class="wrap side" style="margin-top:0">

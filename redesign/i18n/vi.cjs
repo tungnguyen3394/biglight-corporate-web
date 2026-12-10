@@ -160,7 +160,7 @@ ${pageHead('We are', 'Thông tin công ty', aboutTabs('company'))}
     <div><dt>Vốn điều lệ</dt><dd>5.000.000 yên</dd></div>
     <div><dt>Lĩnh vực kinh doanh</dt><dd>Hỗ trợ lao động Kỹ năng đặc định<br>Giới thiệu nhân lực nước ngoài trình độ cao<br>Cung cấp ứng dụng hỗ trợ (BIGLIGHT Portal / Academy / JOB)</dd></div>
     <div><dt>Giấy phép</dt><dd>Giấy phép kinh doanh giới thiệu việc làm có thu phí số 23-ユ-302414<br>Số đăng ký tổ chức hỗ trợ đăng ký 21登-006596</dd></div>
-    <div><dt>Ngân hàng giao dịch</dt><dd>Ngân hàng Sumitomo Mitsui<br>Ngân hàng Aichi</dd></div>
+    <div><dt>Ngân hàng giao dịch</dt><dd>Ngân hàng Sumitomo Mitsui<br>Ngân hàng Aichi<br>Ngân hàng Chunichi Shinkin</dd></div>
   </dl>
 </div></section>
 <section class="blk"><div class="wrap side" style="margin-top:0">

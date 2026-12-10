@@ -160,7 +160,7 @@ ${pageHead('We are', 'কোম্পানি পরিচিতি', aboutTabs
     <div><dt>মূলধন</dt><dd>5,000,000 জাপানি ইয়েন</dd></div>
     <div><dt>ব্যবসার ধরন</dt><dd>নির্দিষ্ট দক্ষ কর্মীদের সহায়তা<br>উচ্চ দক্ষ বিদেশি পেশাজীবী নিয়োগ<br>সহায়তা অ্যাপ (BIGLIGHT Portal / Academy / JOB)</dd></div>
     <div><dt>লাইসেন্স</dt><dd>ফি-ভিত্তিক কর্মসংস্থান এজেন্সি লাইসেন্স নং 23-ユ-302414<br>নিবন্ধিত সহায়তা প্রতিষ্ঠান নিবন্ধন নং 21登-006596</dd></div>
-    <div><dt>ব্যাংক</dt><dd>Sumitomo Mitsui Banking Corporation<br>The Aichi Bank</dd></div>
+    <div><dt>ব্যাংক</dt><dd>Sumitomo Mitsui Banking Corporation<br>The Aichi Bank<br>The Chunichi Shinkin Bank</dd></div>
   </dl>
 </div></section>
 <section class="blk"><div class="wrap side" style="margin-top:0">

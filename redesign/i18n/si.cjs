@@ -160,7 +160,7 @@ ${pageHead('We are', 'සමාගම් තොරතුරු', aboutTabs('comp
     <div><dt>ප්‍රාග්ධනය</dt><dd>යෙන් 5,000,000</dd></div>
     <div><dt>ව්‍යාපාරය</dt><dd>නිශ්චිත නිපුණ සේවකයින් සඳහා සහාය<br>ඉහළ නිපුණතා සහිත විදේශීය වෘත්තිකයින් හඳුන්වා දීම<br>සහාය යෙදුම් (BIGLIGHT Portal / Academy / JOB)</dd></div>
     <div><dt>බලපත්‍ර</dt><dd>ගාස්තු අය කරන රැකියා ස්ථානගත කිරීමේ ව්‍යාපාර බලපත්‍ර අංක 23-ユ-302414<br>ලියාපදිංචි සහාය සංවිධාන අංක 21登-006596</dd></div>
-    <div><dt>බැංකු</dt><dd>Sumitomo Mitsui Banking Corporation<br>The Aichi Bank</dd></div>
+    <div><dt>බැංකු</dt><dd>Sumitomo Mitsui Banking Corporation<br>The Aichi Bank<br>The Chunichi Shinkin Bank</dd></div>
   </dl>
 </div></section>
 <section class="blk"><div class="wrap side" style="margin-top:0">
