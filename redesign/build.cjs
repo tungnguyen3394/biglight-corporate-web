@@ -8,7 +8,7 @@ for (const d of ['terms','antisocial','optout','css','js','img','about','about/m
 // ---------- assets ----------
 const copies = {
   'img/logo-mark.png':'img/logo.png','img/wordmark.png':'img/wordmark.png','img/engineer.jpg':'img/engineer.jpg','img/desk-portal.jpg':'img/desk-portal.jpg','img/news-kokunai.jpg':'img/news-kokunai.jpg','img/news-renewal.jpg':'img/news-renewal.jpg','img/news-nhk-kojima.jpg':'img/news-nhk-kojima.jpg','img/news-nhk-kojima-1.jpg':'img/news-nhk-kojima-1.jpg','img/news-nhk-kojima-2.jpg':'img/news-nhk-kojima-2.jpg','img/news-nhk-kojima-3.jpg':'img/news-nhk-kojima-3.jpg','img/news-nhk-kojima-4.jpg':'img/news-nhk-kojima-4.jpg','img/illu-culture-1.svg':'img/illu-culture-1.svg','img/illu-culture-2.svg':'img/illu-culture-2.svg','img/illu-culture-3.svg':'img/illu-culture-3.svg','img/illu-mission.svg':'img/illu-mission.svg','img/illu-vision.svg':'img/illu-vision.svg','img/mark-alpha.png':'img/mark.png','img/icon-portal.png':'img/icon-portal.png','img/icon-academy.png':'img/icon-academy.png','img/icon-job.png':'img/icon-job.png',
-  'img/recruit-1.jpg':'img/team.jpg','img/hero-team.jpg':'img/hero-team.jpg','img/ceo-full.jpg':'img/ceo.jpg',
+  'img/recruit-1.jpg':'img/team.jpg','img/hero-team.jpg':'img/hero-team.jpg','img/ceo-full.jpg':'img/ceo.jpg','img/ceo-ogp.jpg':'img/ceo-ogp.jpg',
   'img/hero-kensetsu.jpg':'img/svc-kensetsu.jpg','img/hero-gaishoku.jpg':'img/svc-gaishoku.jpg','img/hero-inshokuryohin.jpg':'img/svc-seizo.jpg',
   'img/staff-1.jpg':'img/staff-1.jpg','img/staff-2.jpg':'img/staff-2.jpg','img/staff-3.jpg':'img/staff-3.jpg',
   'img/recruit-bg.jpg':'img/field/kogyo.jpg','img/recruit-3.jpg':'img/office-hcm.jpg','img/recruit-2.jpg':'img/office-nagoya.jpg',
@@ -1863,7 +1863,7 @@ ${pageHead('We are','私たちについて',aboutTabs(r,'message'),'代表メッ
 <section><div class="wrap side">
   <h2 class="en">Message</h2>
   <div>
-    <div class="msg-ph"><img class="msg-photo" data-par="0.08" src="${r}img/ceo.jpg" alt="代表取締役 グエン・タン・トゥン"></div>
+    <div class="msg-ph"><img class="msg-photo" data-par="0.08" src="${r}img/ceo.jpg" width="1092" height="1200" loading="eager" fetchpriority="high" alt="代表取締役 グエン・タン・トゥン"></div>
     <div class="msg-body">
       <p>この度はBIGLIGHT株式会社のホームページをご覧いただき、誠にありがとうございます。</p>
       <p>私はベトナム出身で、日本で生活し、仕事をする中で、多くの外国人材と企業様の課題を見てきました。</p>

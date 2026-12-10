@@ -24,8 +24,15 @@ const ORG = {
     { '@type': 'EducationalOccupationalCredential', name: '有料職業紹介事業許可番号 23-ユ-302414' },
     { '@type': 'EducationalOccupationalCredential', name: '登録支援機関登録番号 21登-006596' },
   ],
+  // 2026-12-10 代表取締役（/about/message/ に Person 本体。ここは参照だけ — 写真は他ページに出さない）
+  founder: { '@type': 'Person', '@id': 'https://biglight.jp/about/message/#person', name: 'グエン・タン・トゥン', jobTitle: '代表取締役' },
+  employee: [{ '@type': 'Person', '@id': 'https://biglight.jp/about/message/#person', name: 'グエン・タン・トゥン', jobTitle: '代表取締役' }],
   subOrganization: { '@type': 'Organization', name: 'BIGLIGHT HR JOINT STOCK COMPANY', address: { '@type': 'PostalAddress', addressLocality: 'Ho Chi Minh City', addressCountry: 'VN' } },
 };
+// 代表取締役（/about/message/ の本文・署名にある情報だけ）
+const PERSON = { '@type': 'Person', '@id': 'https://biglight.jp/about/message/#person', name: 'グエン・タン・トゥン', alternateName: 'Nguyen Thanh Tung', jobTitle: '代表取締役', image: 'https://biglight.jp/img/ceo-ogp.jpg', url: 'https://biglight.jp/about/message/', worksFor: { '@id': 'https://biglight.jp/#org' } };
+// og:image riêng từng trang (mặc định /img/ogp.jpg 1200×630). Ảnh giám đốc CHỈ ở trang tiếng Nhật /about/message/.
+const OG_IMG = { 'about/message/': ['/img/ceo-ogp.jpg', 1092, 1200] };
 const WEBSITE = { '@type': 'WebSite', '@id': 'https://biglight.jp/#website', url: 'https://biglight.jp/', name: 'BIGLIGHT株式会社', alternateName: ['BIGLIGHT', 'ビッグライト', 'ビッグライト株式会社'], inLanguage: 'ja', publisher: { '@id': 'https://biglight.jp/#org' } };
 
 // tên hiển thị cho breadcrumb theo đoạn URL
@@ -44,29 +51,31 @@ const OG_HOME = {
 };
 const META = {
   '': ['BIGLIGHT株式会社｜特定技能・技人国の外国人材紹介・登録支援機関【名古屋】', 'BIGLIGHT株式会社は、特定技能・技人国の外国人材を採用から定着までワンストップで支援する名古屋の登録支援機関です。完全成功報酬。製造・建設・食品・外食分野の採用に強みがあり、自動車運送業（トラックドライバー）にも対応します。'],
-  'about/': ['私たちについて（ミッション・ビジョン・バリュー）｜BIGLIGHT株式会社', '「日本の成長を、もっとグローバルに。」をミッションに、名古屋から外国人材と日本企業をつなぐBIGLIGHTの理念と、全員が大切にする5つの価値観 F.I.R.S.T. をご紹介します。'],
+  'about/': ['私たちについて｜BIGLIGHT株式会社', 'BIGLIGHTのミッション・ビジョン・バリュー。「日本の成長を、もっとグローバルに。」をミッションに、名古屋から外国人材と日本企業をつなぐ理念と、全員が大切にする5つの価値観 F.I.R.S.T. をご紹介します。'],
   'about/message/': ['代表メッセージ｜BIGLIGHT株式会社', '代表取締役 グエン・タン・トゥンからのご挨拶。ベトナム出身の代表が、外国人材と日本企業の架け橋として、採用前のご相談から入社後の定着まで伴走するBIGLIGHTの想いをお伝えします。'],
-  'about/company/': ['会社概要・沿革｜BIGLIGHT株式会社（名古屋市北区）', 'BIGLIGHT株式会社の会社概要と沿革。愛知県名古屋市北区の有料職業紹介事業者（23-ユ-302414）・登録支援機関（21登-006596）です。ベトナム・ホーチミン市に子会社があります。'],
+  'about/company/': ['会社概要｜BIGLIGHT株式会社', 'BIGLIGHT株式会社の会社概要と沿革。愛知県名古屋市北区の有料職業紹介事業者（23-ユ-302414）・登録支援機関（21登-006596）です。ベトナム・ホーチミン市に子会社があります。'],
   'about/profile/': ['会社案内｜BIGLIGHT株式会社（特定技能・技人国の外国人材紹介）', 'BIGLIGHT株式会社の会社案内（A4横・17ページ、PDFあり）。会社概要・沿革、ミッション、特定技能・技人国のサービス、支援の体制、アプリ、数字、導入事例、ご相談の流れ、対応分野、よくあるご質問をまとめています。'],
   'about/sdgs/': ['SDGsへの取り組み｜BIGLIGHT株式会社', '外国人材と企業をつなぐ事業を通じて、働きがいと経済成長、不平等の是正、デジタル化による環境負荷の低減に取り組む、BIGLIGHT株式会社のSDGsへの取り組みをご紹介します。'],
   'about/strength/': ['選ばれる理由・実績｜BIGLIGHT株式会社', '高精度マッチング、完全成功報酬、採用から定着まで自社で一貫対応。人材紹介実績500名以上・取引企業80社以上（2026年6月時点）。BIGLIGHTが選ばれる3つの理由です。'],
-  'service/': ['事業内容｜特定技能・技人国の外国人材紹介｜BIGLIGHT株式会社', '名古屋の登録支援機関BIGLIGHTの事業内容。特定技能外国人の採用支援と、技術・人文知識・国際業務（技人国）の人材紹介を、完全成功報酬でご提供します。'],
-  'service/tokutei-ginou/': ['特定技能の採用支援・登録支援機関｜BIGLIGHT株式会社（名古屋）', '特定技能とは？1号・2号の違いや技能実習・育成就労との制度比較から、採用、在留資格の手続き、義務的支援10項目の代行まで。名古屋の登録支援機関BIGLIGHTが一貫してご支援します。'],
+  'service/': ['サービス｜BIGLIGHT株式会社', '特定技能・技人国の外国人材紹介。名古屋の登録支援機関BIGLIGHTの事業内容として、特定技能外国人の採用支援と、技術・人文知識・国際業務（技人国）の人材紹介を、完全成功報酬でご提供します。'],
+  'service/tokutei-ginou/': ['特定技能｜BIGLIGHT株式会社', '特定技能の採用支援・登録支援機関（名古屋）。1号・2号の違いや技能実習・育成就労との制度比較から、採用、在留資格の手続き、義務的支援10項目の代行まで、BIGLIGHTが一貫してご支援します。'],
   'service/field/unso/': ['自動車運送業（トラックドライバー）の特定技能採用｜BIGLIGHT株式会社（名古屋）', '特定技能「自動車運送業」でトラックドライバーを採用。評価試験・日本語の要件、外免切替と「特定活動」の期間、協議会・働きやすい職場認証などの受入れ要件から乗務開始まで、名古屋の登録支援機関BIGLIGHTが解説・支援します。'],
   'service/field/soko/': ['物流倉庫（倉庫スタッフ）の特定技能採用｜BIGLIGHT株式会社（名古屋）', '2026年1月に特定技能の対象となった「物流倉庫」分野。対象業務、受入れ企業の3つの類型（倉庫業者・倉庫作業会社・貨物自動車運送事業者）、倉庫管理システムや協議会などの要件、試験と受入れ開始の見込みを、名古屋の登録支援機関BIGLIGHTが出典つきで解説します。'],
   'logistics/': ['物流人材（自動車運送業・物流倉庫）の特定技能採用｜BIGLIGHT株式会社', 'トラックドライバーと倉庫スタッフを特定技能で採用するための制度比較。受入れ見込数・日本語要件・試験・協議会の状況を国の公表資料から確認日つきでまとめ、受入れ企業の条件チェックリストと受入れ診断をご用意しています。'],
   'logistics/check/': ['受入れ可能か診断｜特定技能のドライバー・倉庫スタッフ｜BIGLIGHT株式会社', '8つの質問に答えるだけで、特定技能の自動車運送業・物流倉庫分野で外国人材を受け入れられるかを診断。直接雇用、認証、倉庫管理システム、協議会など会社側の条件を確認し、結果からそのまま無料相談できます。'],
   'service/engineer/': ['技人国（技術・人文知識・国際業務）の人材紹介｜BIGLIGHT株式会社', '技術・人文知識・国際業務（技人国）ビザの要件・在留期間・特定技能との違いを解説。エンジニア、機械設計、通訳・翻訳、貿易事務などの専門人材を完全成功報酬でご紹介します。'],
-  'case/': ['導入事例｜特定技能の採用・定着支援の事例｜BIGLIGHT株式会社', '愛知県の溶接・鉄骨加工会社、東京都の内装仕上げ工事会社など、特定技能外国人の採用から定着までをBIGLIGHTがご支援した企業様の事例と、ご担当者様の声をご紹介します。'],
+  'case/': ['導入事例｜BIGLIGHT株式会社', '特定技能の採用・定着支援の事例。愛知県の溶接・鉄骨加工会社、東京都の内装仕上げ工事会社など、特定技能外国人の採用から定着までをBIGLIGHTがご支援した企業様の事例と、ご担当者様の声をご紹介します。'],
   'product/': ['アプリ（BIGLIGHT ポータル・アカデミー・JOB）｜BIGLIGHT株式会社', '企業と外国人材の手続き・連絡をひとつにまとめる「BIGLIGHT ポータル」、特定技能試験対策の「アカデミー」、特定技能専門の求人サイト「JOB」。App Store・Google Playで配信中です。'],
   'news/': ['お知らせ・HR Magazine｜外国人採用コラム｜BIGLIGHT株式会社', 'BIGLIGHTからのお知らせと、特定技能・外国人採用に役立つHR Magazine。制度改正の最新情報、分野別の採用ノウハウ、定着支援の実務をわかりやすく解説します。'],
-  'recruit/': ['採用情報｜外国人材と企業をつなぐ仕事｜BIGLIGHT株式会社（名古屋）', '外国人材と日本企業をつなぐ仕事を、BIGLIGHTで。法人営業・ルート営業・外国人管理支援スタッフを名古屋本社で募集しています。国籍不問、インドネシア・ネパールなど多国籍の方を歓迎。会社文化、先輩の声、募集要項をご紹介します。'],
+  'recruit/': ['採用情報｜BIGLIGHT株式会社', '外国人材と日本企業をつなぐ仕事を、BIGLIGHTで。法人営業・ルート営業・外国人管理支援スタッフを名古屋本社で募集しています。国籍不問、インドネシア・ネパールなど多国籍の方を歓迎。会社文化、先輩の声、募集要項をご紹介します。'],
   'recruit/hcmc/': ['ホーチミン拠点 採用スタッフ募集（日本語N2以上）｜BIGLIGHT株式会社', 'ホーチミンから、日本で働く特定技能人材の採用を支える仕事。日本語N2以上・大学卒の方を募集。月給20,000,000 VND、毎年4月昇給、リーダーは最大50,000,000 VND、賞与年2回、社会保険完備。'],
-  'contact/': ['お問い合わせ・無料相談｜BIGLIGHT株式会社', '特定技能・技人国の外国人材採用、登録支援機関への支援委託のご相談はこちら。採用人数や時期が未定でも無料でご相談いただけます。TEL 0120-300-832（通話無料・平日9:00〜18:00）'],
+  'contact/': ['お問い合わせ｜BIGLIGHT株式会社', 'お問い合わせ・無料相談。特定技能・技人国の外国人材採用、登録支援機関への支援委託のご相談はこちら。採用人数や時期が未定でも無料でご相談いただけます。TEL 0120-300-832（通話無料・平日9:00〜18:00）'],
   'terms/': ['サイトご利用にあたって（利用規約）｜BIGLIGHT株式会社', 'BIGLIGHT株式会社のウェブサイトの利用条件です。著作権・商標、掲載情報の免責事項、リンク、禁止事項、Cookie、推奨環境、準拠法・管轄裁判所について定めています。'],
   'antisocial/': ['反社会的勢力に対する基本方針｜BIGLIGHT株式会社', 'BIGLIGHT株式会社は、反社会的勢力との取引を含めた一切の関係を遮断し、不当要求には組織として毅然と対応します。警察・弁護士等と連携し、裏取引や資金提供は一切行いません。'],
   'privacy/': ['プライバシーポリシー（個人情報保護方針）｜BIGLIGHT株式会社', 'BIGLIGHT株式会社の個人情報保護方針です。お問い合わせ・資料請求・採用応募・サービス提供で取得する個人情報の利用目的、第三者提供、安全管理、開示請求の窓口について定めています。'],
 };
+// Trang chính dùng tiêu đề ngắn ở 8 tiếng (đường dẫn sau /<lang>/)
+const SHORT = new Set(['about/', 'about/message/', 'about/company/', 'service/', 'service/tokutei-ginou/', 'recruit/', 'contact/', 'case/']);
 // Google しごと検索（JobPosting）
 const JOBS = {
   'recruit/hcmc/': {
@@ -126,11 +135,28 @@ module.exports = function seo(pages, { OUT, SITE, ARTICLES, WEBP = {}, DATED = {
     let title = (html.match(/<title>([^<]*)<\/title>/) || [])[1] || 'BIGLIGHT株式会社';
     let desc = (html.match(/<meta name="description" content="([^"]*)"/) || [])[1] || '';
     if (ja && META[dir]) [title, desc] = META[dir];
+    // 2026-12-10 tiêu đề ngắn cho các trang chính 8 tiếng: "<tên trang = H1> | BIGLIGHT Co., Ltd."; phần giải thích bỏ ra → đầu description
+    const base = dir.slice(I18N.ROOT[lang].length);
+    if (!ja && SHORT.has(base)) {
+      const h1 = strip((html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/) || [])[1] || '');
+      const mm = title.match(/^(.*?)\s*\|\s*(BIGLIGHT Co\., Ltd\.)\s*(?:\((.*)\))?\s*$/);
+      if (h1 && mm) {
+        const head = mm[1].trim();
+        const sep = head.startsWith(h1) && head.slice(h1.length).match(/^\s*[:：៖\-–—]\s*/);
+        const expl = head === h1 ? '' : sep ? head.slice(h1.length + sep[0].length).trim() : head;
+        let add = [expl, mm[3]].filter(Boolean).filter((x) => !desc.includes(x)).join(' · ');
+        add = add.charAt(0).toUpperCase() + add.slice(1);
+        title = `${h1} | ${mm[2]}`;
+        if (add) desc = `${add}. ${desc}`;
+      }
+    }
     else if (desc.length < 70) { const lead = (html.match(/<p class="lead16">([\s\S]*?)<\/p>/) || [])[1]; if (lead) { const d = strip(lead); desc = d.length > 120 ? d.slice(0, 118) + '…' : d; } }
     html = html.replace(/<title>[^<]*<\/title>/, '<title>' + esc(title) + '</title>').replace(/<meta name="description" content="[^"]*">/, '<meta name="description" content="' + esc(desc) + '">');
     const slug = (dir.match(/^news\/([^/]+)\/$/) || [])[1];
     const art = slug && ARTICLES[slug];
-    const ogImg = art ? (/^https?:\/\//.test(art.img) ? art.img : `${SITE}/img/${art.img}`) : `${SITE}/img/ogp.jpg`;
+    const ogX = ja && OG_IMG[dir];
+    const ogImg = art ? (/^https?:\/\//.test(art.img) ? art.img : `${SITE}/img/${art.img}`) : ogX ? SITE + ogX[0] : `${SITE}/img/ogp.jpg`;
+    const [ogW, ogH] = ogX ? [ogX[1], ogX[2]] : [1200, 630];
     // Link Preview (LINE / Slack / Facebook…): trang chủ dùng kiểu Guidable — tên công ty + câu giới thiệu
     const [ogT, ogD] = dir === '' ? [OG_HOME.title, OG_HOME.desc] : [title, desc];
     { const sw = langSwitch(dir, lang); html = html.replace('<!--LSW-->', sw.hd).replace('<!--LSWM-->', sw.m).replace('<!--LSWF-->', sw.f); }
@@ -166,6 +192,7 @@ module.exports = function seo(pages, { OUT, SITE, ARTICLES, WEBP = {}, DATED = {
     const qa = [...html.matchAll(/<details><summary><b>Q<\/b><span>([\s\S]*?)<\/span><i><\/i><\/summary><div class="ans"><b>A<\/b><div>([\s\S]*?)<\/div><\/div><\/details>/g)];
     if (qa.length) graph.push({ '@type': 'FAQPage', mainEntity: qa.map(([, q, a]) => ({ '@type': 'Question', name: strip(q), acceptedAnswer: { '@type': 'Answer', text: strip(a) } })) });
     if (JOBS[dir]) graph.push(JOBS[dir]);
+    if (ja && dir === 'about/message/') { graph.push(PERSON); page.about = { '@id': PERSON['@id'] }; page.primaryImageOfPage = { '@type': 'ImageObject', url: PERSON.image, width: 1092, height: 1200 }; }
     const ld = JSON.stringify({ '@context': 'https://schema.org', '@graph': graph });
 
     // 3) thẻ head
@@ -178,10 +205,11 @@ module.exports = function seo(pages, { OUT, SITE, ARTICLES, WEBP = {}, DATED = {
       `<meta property="og:description" content="${esc(ogD)}">`,
       `<meta property="og:url" content="${url}">`,
       `<meta property="og:image" content="${ogImg}">`,
-      `<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">`,
+      `<meta property="og:image:width" content="${ogW}"><meta property="og:image:height" content="${ogH}">`,
       `<meta property="og:locale" content="${L.og}">`,
       ...alts.filter((a) => a.l !== lang && a.l !== 'x-default').map((a) => `<meta property="og:locale:alternate" content="${I18N.LANGS[a.l].og}">`),
       `<meta name="twitter:card" content="summary_large_image">`,
+      ...(ogX ? [`<meta name="twitter:image" content="${ogImg}">`] : []),
       `<meta name="format-detection" content="telephone=no">`,
       `<script type="application/ld+json">${ld.replace(/</g, '\\u003c')}</script>`,
     ].join('\n');
