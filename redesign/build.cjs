@@ -1253,6 +1253,221 @@ ${Object.entries(require('./i18n/langs.cjs').LANGS).filter(([,L])=>L.stack).map(
 .wk-ch a small{display:block;font-weight:400;font-size:13px;color:var(--grey)}
 .wk-dl{margin-top:36px}
 @media (max-width:860px){.wk-cards,.wk-ch{grid-template-columns:1fr}.wk-cards{gap:14px;margin-top:32px}.wk-cards>div{padding:22px 20px}.wk-cards h3{font-size:18px}}
+/* ===== RECRUIT 2026-12-10: bản «dải xanh» (CEO duyệt mẫu C). Chỉ trang tiếng Nhật dùng .rc-*; 8 tiếng khác vẫn dùng .cul/.voice/.steps cũ ===== */
+.rc{--rc-g:linear-gradient(105deg,#1a9bdc 0%,#1565d5 58%,#0b3d91 100%);--rc-b:#1560c8;--rc-pale:#f2f7fd;--rc-line:#d6e4f7;--rc-ink:#0a1e3f;--rc-ink2:#3a4a63;color:var(--rc-ink)}
+.rc section[id]{scroll-margin-top:84px}
+.rc-wrap{max-width:1184px;margin:0 auto;padding-inline:32px;position:relative}
+.rc-sec{position:relative;overflow:clip;padding:112px 0}
+.rc-wm{position:absolute;top:44px;right:-8px;font-family:var(--en);font-weight:300;font-size:clamp(64px,10.4vw,150px);line-height:1;color:rgba(21,96,200,.08);pointer-events:none;white-space:nowrap}
+.rc-lbl{display:block;font-family:var(--en);font-size:13px;font-weight:700;letter-spacing:.22em;color:var(--rc-b)}
+.rc-h2{font-size:clamp(28px,3.2vw,38px);line-height:1.5;font-weight:700;color:var(--rc-ink)}
+.rc-head{display:flex;flex-direction:column;gap:12px;margin-bottom:56px;max-width:640px;position:relative}
+.rc-head p{font-size:16px;line-height:2;color:var(--rc-ink2)}
+.rc-btn{display:inline-flex;align-items:stretch;min-height:56px;border-radius:6px;overflow:hidden;font-size:15px;font-weight:700;line-height:1.4;background:var(--accent);color:#fff;transition:background .25s}
+.rc-btn span{display:flex;align-items:center;padding:0 26px}
+.rc-btn i{font-style:normal;display:flex;align-items:center;justify-content:center;width:56px;border-left:1px solid rgba(255,255,255,.4)}
+.rc-btn:hover{background:#1560c8}
+.rc-btn.w{background:#fff;color:var(--accent)}.rc-btn.w i{border-left-color:var(--rc-line)}.rc-btn.w:hover{background:#e6f0fd}
+.rc-btn.o{background:none;color:#fff;box-shadow:inset 0 0 0 1px #fff}.rc-btn.o:hover{background:rgba(255,255,255,.16)}
+.rc-btn.g{background:var(--gold);color:var(--accent-d)}.rc-btn.g i{border-left-color:rgba(7,42,102,.35)}.rc-btn.g:hover{background:#ffb93f}
+.rc a:focus-visible,.rc button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+/* đầu trang */
+.rc-hero{background:var(--rc-g);color:#fff;position:relative;overflow:clip}
+.rc-hero-in{max-width:1440px;margin:0 auto;padding-left:clamp(20px,8vw,120px);display:flex;flex-wrap:wrap;align-items:center}
+.rc-hero-tx{flex:1.25 1 460px;min-width:0;padding:56px 24px 72px 0;display:flex;flex-direction:column;align-items:flex-start;gap:22px}
+.rc-bc{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:700;line-height:1.5;color:#051b45}
+.rc-bc a{display:inline-flex;align-items:center;min-height:44px;padding-right:4px}
+.rc-ttl{display:flex;align-items:center;gap:14px;margin-bottom:6px;color:#051b45}
+.rc-ttl span{font-family:var(--en);font-size:14px;font-weight:700;letter-spacing:.2em;line-height:1.5}
+.rc-ttl h1{font-size:15px;font-weight:700;letter-spacing:.1em;line-height:1.5}
+.rc-kw{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px}
+.rc-kw b{font-size:clamp(22px,2.7vw,38px);line-height:1.3;font-weight:700;letter-spacing:.06em;border:1px solid #fff;padding:2px 12px}
+.rc-kw i{font-style:normal;font-size:24px;line-height:1}
+.rc-eq{display:flex;gap:12px;margin-left:clamp(60px,15vw,220px)}
+.rc-eq i{width:5px;height:52px;background:#fff;display:block}
+.rc-catch{font-size:clamp(40px,6.1vw,88px);line-height:1.24;font-weight:700;letter-spacing:.02em;color:#fff}
+.rc-catch small{font-size:.4em;letter-spacing:.04em}
+.rc-hero-ph{flex:1 1 340px;min-width:0;position:relative;display:flex;justify-content:flex-end;padding:32px 0 56px}
+.rc-hero-ph::before{content:"";position:absolute;top:8px;left:5%;width:clamp(96px,12.5vw,180px);aspect-ratio:1;border-radius:50%;background:var(--gold)}
+.rc-hero-ph img{position:relative;width:min(700px,108%);max-width:none;height:auto;aspect-ratio:1;object-fit:cover;object-position:center 62%;border-radius:50%;margin-right:-110px}
+.rc-mq{position:relative;margin-top:clamp(-120px,-8vw,-40px);overflow:hidden;white-space:nowrap;pointer-events:none}
+.rc-mq div{display:inline-flex;gap:.5em;font-family:var(--en);font-weight:300;font-size:clamp(64px,9.2vw,132px);line-height:1.2;color:rgba(255,255,255,.55);padding-bottom:16px;animation:rc-mq 38s linear infinite}
+@keyframes rc-mq{to{transform:translateX(-50%)}}
+.rc-hero-tx>*{animation:rc-rise .9s cubic-bezier(.2,.7,.2,1) both}
+.rc-hero-tx>:nth-child(2){animation-delay:.08s}.rc-hero-tx>:nth-child(3){animation-delay:.16s}.rc-hero-tx>:nth-child(4){animation-delay:.24s}.rc-hero-tx>:nth-child(5){animation-delay:.32s}
+.rc-hero-ph img{animation:rc-ph 1.1s cubic-bezier(.2,.7,.2,1) .3s both}
+@keyframes rc-rise{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
+@keyframes rc-ph{from{opacity:0;transform:translateY(40px) scale(.97)}to{opacity:1;transform:none}}
+/* lời mở */
+.rc-msg{background:var(--accent);color:#fff;padding:88px 0}
+.rc-msg .rc-wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:40px 64px}
+.rc-msg-tx{flex:1 1 520px;min-width:0}
+.rc-msg-tx p{font-size:clamp(16px,1.35vw,19px);line-height:2.2;font-weight:500}
+.rc-nat{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-top:22px;font-size:15px;line-height:1.8;font-weight:500}
+.rc-nat b{font-size:14px;color:var(--accent-d);background:var(--gold);padding:4px 14px;border-radius:6px;line-height:1.6}
+.rc-msg-bt{display:flex;flex-direction:column;gap:14px}
+.rc-msg-bt .rc-btn{min-width:280px;min-height:64px;justify-content:space-between;font-size:16px}
+.rc-msg-bt .rc-btn i{width:64px}
+/* 3つの文化 */
+.rc-cul-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:24px 56px;margin-bottom:56px;position:relative}
+.rc-cul-h{margin-top:10px;font-weight:700;color:var(--rc-ink);display:flex;flex-direction:column;gap:2px}
+.rc-cul-h span{font-size:clamp(18px,2vw,26px);line-height:1.6}
+.rc-cul-h strong{display:flex;align-items:baseline;gap:6px;font-size:clamp(40px,4.6vw,60px);line-height:1.15;color:var(--rc-b)}
+.rc-cul-h strong b{font-family:var(--en);font-size:1.73em;line-height:.9}
+.rc-cul-head p{margin-bottom:12px;font-size:16px;line-height:2;color:var(--rc-ink2);max-width:440px}
+.rc-cx{display:flex;gap:16px;height:520px}
+.rc-cx-p{position:relative;flex:1 1 0;min-width:0;border-radius:24px;overflow:hidden;background:var(--rc-pale);transition:flex-grow .7s cubic-bezier(.2,.7,.2,1),background-color .3s}
+.rc-cx-p::before{content:"";position:absolute;inset:0;background:linear-gradient(135deg,#1a9bdc 0%,#1565d5 55%,#0b3d91 100%);opacity:0;transition:opacity .5s}
+.rc-cx-p.on{flex-grow:3.3}
+.rc-cx-p.on::before{opacity:1}
+.rc-cx-p:not(.on):hover{background:#dce9fa}
+.rc-cx-c{position:absolute;inset:0;width:100%;border:0;background:none;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:36px 0 32px;font:inherit;color:inherit;transition:opacity .3s}
+.rc-cx-c .n{font-family:var(--en);font-weight:300;font-size:56px;line-height:1;color:var(--rc-b)}
+.rc-cx-c .v{writing-mode:vertical-rl;font-size:30px;font-weight:700;letter-spacing:.3em;line-height:1.2;color:var(--rc-ink)}
+.rc-cx-c .pl{width:44px;height:44px;border-radius:50%;background:var(--rc-b);color:#fff;display:flex;align-items:center;justify-content:center;font-size:20px;line-height:1;transition:transform .35s}
+.rc-cx-p:not(.on):hover .pl{transform:rotate(90deg)}
+.rc-cx-p.on .rc-cx-c{opacity:0;visibility:hidden;pointer-events:none}
+.rc-cx-o{position:absolute;top:0;bottom:0;left:0;width:100%;min-width:560px;padding:36px 40px 40px;display:flex;flex-direction:column;justify-content:space-between;opacity:0;visibility:hidden;transition:opacity .25s}
+.rc-cx-p.on .rc-cx-o{opacity:1;visibility:visible;transition:opacity .5s .3s}
+.rc-cx-o>.n{font-family:var(--en);font-weight:300;font-size:128px;line-height:1;color:rgba(255,255,255,.38)}
+.rc-row{display:flex;align-items:flex-end;justify-content:space-between;gap:24px}
+.rc-row .t{display:flex;flex-direction:column;gap:12px;width:min(330px,100%);flex:none}
+.rc-row em{font-style:normal;font-family:var(--en);font-size:13px;font-weight:700;letter-spacing:.22em;line-height:1.5;color:#fff}
+.rc-row h3{font-size:clamp(34px,3.6vw,48px);line-height:1.3;font-weight:700;letter-spacing:.04em;color:#fff}
+.rc-row p{font-size:16px;line-height:2;font-weight:500;color:#fff}
+.rc-mo{width:190px;height:190px;flex:none;position:relative;display:flex;align-items:center;justify-content:center}
+.rc-mo.bars{align-items:flex-end;gap:10px}
+.rc-mo.bars i{display:block;width:26px;border-radius:6px 6px 0 0;transform-origin:bottom;animation:rc-grow 3.6s ease-in-out infinite}
+.rc-mo.bars i:nth-child(1){height:44px;background:rgba(255,255,255,.4)}
+.rc-mo.bars i:nth-child(2){height:76px;background:rgba(255,255,255,.55);animation-delay:.18s}
+.rc-mo.bars i:nth-child(3){height:108px;background:rgba(255,255,255,.7);animation-delay:.36s}
+.rc-mo.bars i:nth-child(4){height:144px;background:rgba(255,255,255,.86);animation-delay:.54s}
+.rc-mo.bars i:nth-child(5){height:184px;background:var(--gold);animation-delay:.72s}
+.rc-mo .ring{position:relative;width:160px;height:160px;border-radius:50%;border:1.5px solid rgba(255,255,255,.6);animation:rc-spin 16s linear infinite}
+.rc-mo .ring i{position:absolute;width:28px;height:28px;border-radius:50%;background:#fff}
+.rc-mo .ring i:nth-child(1){top:-14px;left:65px}.rc-mo .ring i:nth-child(2){bottom:12px;left:-6px}.rc-mo .ring i:nth-child(3){bottom:12px;right:-6px;background:var(--gold)}
+.rc-mo .ring2{position:absolute;width:96px;height:96px;border-radius:50%;border:1.5px dashed rgba(255,255,255,.65);animation:rc-spin 22s linear infinite reverse}
+.rc-mo .core{position:absolute;width:24px;height:24px;border-radius:50%;background:#fff;animation:rc-beat 2.4s ease-in-out infinite}
+.rc-mo .rp{position:absolute;width:180px;height:180px;border-radius:50%;border:1.5px solid #fff;opacity:0;animation:rc-ripple 3.6s ease-out infinite}
+.rc-mo .rp:nth-child(2){animation-delay:1.2s}.rc-mo .rp:nth-child(3){animation-delay:2.4s}
+.rc-mo .core.g{position:relative;width:44px;height:44px;background:var(--gold)}
+@keyframes rc-grow{0%,100%{transform:scaleY(.4)}35%,70%{transform:scaleY(1)}}
+@keyframes rc-spin{to{transform:rotate(360deg)}}
+@keyframes rc-beat{0%,100%{transform:scale(1)}50%{transform:scale(1.18)}}
+@keyframes rc-ripple{0%{transform:scale(.25);opacity:.9}100%{transform:scale(1.15);opacity:0}}
+html:not(.js) .rc-cx{flex-direction:column;height:auto}
+html:not(.js) .rc-cx-p{flex:none}html:not(.js) .rc-cx-p::before{opacity:1}html:not(.js) .rc-cx-c{display:none}
+html:not(.js) .rc-cx-o{position:relative;min-width:0;opacity:1;visibility:visible;gap:24px}
+/* 先輩の声 */
+.rc-iv{background:#1565d5;color:#fff}
+.rc-iv .rc-wm{color:rgba(255,255,255,.1)}
+.rc-iv .rc-lbl,.rc-iv .rc-h2,.rc-iv .rc-head p{color:#fff}
+.rc-iv .rc-head p{font-weight:500}
+.rc-sl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(360px,100%),1fr));gap:48px 72px;align-items:center;animation:rc-iv .55s cubic-bezier(.2,.7,.2,1) both}
+.rc-sl[hidden]{display:none}
+.rc-sl+.rc-sl{margin-top:64px}
+html.js .rc-sl+.rc-sl{margin-top:0}
+.rc-sl .ph{display:flex;justify-content:center;padding:24px 0}
+.rc-sl .ph img{width:min(380px,84%);height:auto;aspect-ratio:4/5;object-fit:cover;object-position:center top;transform:rotate(-4deg);box-shadow:0 28px 56px rgba(5,27,69,.35)}
+.rc-sl .tx{display:flex;flex-direction:column;gap:16px;align-items:flex-start}
+.rc-sl h3{font-size:clamp(20px,2vw,26px);line-height:1.6;font-weight:700;color:#fff}
+.rc-sl .mt{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px}
+.rc-sl .mt b{font-size:13px;line-height:1.7;border:1px dashed #fff;padding:2px 12px}
+.rc-sl .mt span{font-family:var(--en);font-size:14px;font-weight:500;line-height:1.5}
+.rc-sl .nm{font-size:28px;line-height:1.4;font-weight:700;letter-spacing:.06em}
+.rc-sl p{font-size:15px;line-height:1.9;font-weight:500}
+@keyframes rc-iv{from{opacity:0;transform:translateX(36px)}to{opacity:1;transform:none}}
+.rc-nav{display:flex;align-items:center;justify-content:center;gap:24px;margin-top:48px}
+.rc-nav button{width:56px;height:56px;border-radius:50%;border:0;background:#fff;color:var(--accent);font:700 22px/1 var(--en);cursor:pointer;display:flex;align-items:center;justify-content:center;transition:transform .25s}
+.rc-nav button:hover{transform:scale(1.08)}
+.rc-nav span{font-family:var(--en);font-size:16px;font-weight:700;letter-spacing:.1em;min-width:64px;text-align:center}
+html:not(.js) .rc-nav{display:none}
+/* キャリアパス */
+.rc-cp{background:var(--rc-pale)}
+.rc-cp .rc-h2{color:var(--rc-b)}
+.rc-cp .rc-head p{color:var(--rc-ink)}
+.rc-cp-g{display:grid;grid-template-columns:repeat(3,1fr);gap:24px 36px;position:relative}
+.rc-cp-g>div{position:relative;background:#fff;padding:36px 26px;display:flex;flex-direction:column;gap:14px}
+.rc-cp-g>div:not(:last-child)::after{content:"";position:absolute;right:-27px;top:50%;margin-top:-11px;border-top:11px solid transparent;border-bottom:11px solid transparent;border-left:16px solid var(--blue)}
+.rc-cp-y{display:flex;flex-direction:column;align-items:center;text-align:center;font-size:18px;font-weight:700;line-height:1.6}
+.rc-cp-y b{font-size:26px;line-height:1.3;color:var(--rc-b)}
+.rc-cp-g h3{margin-top:4px;font-size:17px;line-height:1.6;font-weight:700}
+.rc-cp-g p{font-size:15px;line-height:1.9}
+/* 数字 */
+.rc-data{background:linear-gradient(115deg,#0b3d91 0%,#1565d5 100%);color:#fff;padding:88px 0}
+.rc-data-h{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 24px;margin-bottom:36px}
+.rc-data-h h2{font-size:clamp(26px,2.9vw,34px);line-height:1.5;font-weight:700}
+.rc-data-h small{font-size:13px}
+.rc-data-g{display:grid;grid-template-columns:repeat(3,1fr)}
+.rc-data-g>div{padding:8px 32px;border-left:1px solid rgba(255,255,255,.4)}
+.rc-data-g>div:first-child{padding-left:0;border-left:0}
+.rc-data-g span{display:block;font-size:15px;font-weight:700;line-height:1.6}
+.rc-data-g b{display:block;font-family:var(--en);font-weight:700;font-size:clamp(34px,5.3vw,76px);line-height:1.1}
+.rc-data-g b i{font-style:normal;color:var(--gold)}
+/* 募集要項 */
+.rc-req{background:var(--rc-pale)}
+.rc-panel{background:#fff;border-radius:24px;padding:8px 48px;position:relative}
+.rc-panel .dl{border-top:0}
+.rc-panel .dl>div:last-child{border-bottom:0}
+.rc-panel .dl dt{color:var(--accent);font-weight:700}
+.rc-panel .dl>div{border-bottom-color:var(--rc-line)}
+.rc-grp{margin-top:32px;background:#fff;border-radius:24px;padding:36px 48px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px 40px;position:relative}
+.rc-grp .gl{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;font-size:13px;font-weight:700;color:var(--rc-ink2)}
+.rc-grp .gl b{font-family:var(--en);font-size:12px;letter-spacing:.2em;color:var(--accent)}
+.rc-grp h3{margin:8px 0;font-size:22px;line-height:1.5;font-weight:700}
+.rc-grp p{font-size:14px;line-height:1.8;color:var(--rc-ink2)}
+/* 選考の流れ */
+.rc-steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:24px;position:relative}
+.rc-steps li{background:var(--rc-pale);border-radius:20px;padding:28px;display:flex;flex-direction:column;gap:10px}
+.rc-steps li>b{display:flex;align-items:center;gap:12px;font-family:var(--en);font-size:12px;letter-spacing:.2em;color:var(--rc-b)}
+.rc-steps li>b i{font-style:normal;width:44px;height:44px;border-radius:50%;background:var(--rc-b);color:#fff;font-size:16px;letter-spacing:0;display:flex;align-items:center;justify-content:center}
+.rc-steps h3{margin-top:6px;font-size:20px;line-height:1.4;font-weight:700}
+.rc-steps p{font-size:14px;line-height:1.8;color:var(--rc-ink2)}
+/* 応募 */
+.rc-entry{background:linear-gradient(115deg,#0b3d91 0%,#1565d5 100%);color:#fff;padding:104px 0;text-align:center}
+.rc-entry .rc-wrap{display:flex;flex-direction:column;align-items:center;gap:20px}
+.rc-entry .rc-lbl,.rc-entry .rc-h2{color:#fff}
+.rc-entry p{font-size:16px;font-weight:500}
+.rc-entry-a{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:16px 32px;margin-top:8px}
+.rc-entry-a .tel{font-family:var(--en);font-weight:700;font-size:clamp(30px,3.4vw,38px);line-height:1.2;color:#fff;min-height:48px;display:inline-flex;align-items:center}
+.rc-entry-a .rc-btn{min-height:60px;font-size:16px}
+.rc-entry-a .rc-btn i{width:60px}
+@media (max-width:1100px){.rc-cx-o{min-width:0}.rc-row .t{width:auto;flex:1 1 0;min-width:0}.rc-mo{transform:scale(.8);transform-origin:right bottom;margin-left:-38px}}
+@media (max-width:860px){
+  .rc-wrap{padding-inline:20px}
+  .rc-sec{padding:72px 0}
+  .rc-head,.rc-cul-head{margin-bottom:36px}
+  .rc-hero-tx{padding:36px 20px 28px 0;gap:18px}
+  .rc-hero-ph{justify-content:center;padding:8px 20px 40px 0}
+  .rc-hero-ph img{width:min(420px,92%);margin-right:0}
+  .rc-msg{padding:60px 0}
+  .rc-msg-tx p br{display:none}
+  .rc-msg-bt{width:100%}.rc-msg-bt .rc-btn{min-width:0}
+  .rc-cx,html.js .rc-cx{flex-direction:column;height:auto}
+  .rc-cx-p,.rc-cx-p.on{flex:none}
+  .rc-cx-p::before{opacity:1}
+  .rc-cx-c{display:none}
+  .rc-cx-o,.rc-cx-p.on .rc-cx-o{position:relative;min-width:0;opacity:1;visibility:visible;gap:20px;padding:28px 24px 30px}
+  .rc-cx-o>.n{font-size:84px}
+  .rc-row{flex-wrap:wrap}
+  .rc-mo{width:150px;height:150px;margin-left:auto;transform:scale(.8);transform-origin:right bottom}
+  .rc-sl{gap:20px}
+  .rc-sl .ph{padding:12px 0 20px}
+  .rc-sl .nm{font-size:24px}
+  .rc-nav{margin-top:32px}
+  .rc-cp-g{grid-template-columns:1fr;gap:40px}
+  .rc-cp-g>div:not(:last-child)::after{right:auto;left:50%;top:auto;bottom:-29px;margin:0 0 0 -11px;border-left:11px solid transparent;border-right:11px solid transparent;border-top:16px solid var(--blue);border-bottom:0}
+  .rc-data{padding:60px 0}
+  .rc-data-g>div{padding:6px 12px}
+  .rc-data-g span{font-size:12px}
+  .rc-panel{padding:4px 20px;border-radius:16px}
+  .rc-grp{padding:28px 20px;border-radius:16px}
+  .rc-steps{grid-template-columns:1fr 1fr;gap:14px}
+  .rc-steps li{padding:22px 18px}
+  .rc-entry{padding:72px 0}
+}
+@media (max-width:520px){.rc-steps{grid-template-columns:1fr}.rc-entry-a .rc-btn span{padding:0 18px}}
+@media (prefers-reduced-motion:reduce){.rc-mq div,.rc-hero-tx>*,.rc-hero-ph img,.rc-mo *,.rc-sl{animation:none!important}.rc-mo .rp{opacity:.5}.rc-cx-p,.rc-cx-p::before,.rc-cx-o,.rc-cx-c,.rc-cx-c .pl,.rc-nav button{transition:none!important}}
 `;
 fs.writeFileSync(path.join(OUT,'css/site.css'), css.replace(/\/\*[\s\S]*?\*\//g,'').replace(/\s*\n\s*/g,'').replace(/\s*([{};:,>])\s*/g,'$1').replace(/;}/g,'}'));
 
@@ -1261,6 +1476,12 @@ const js = `
 (function(){
   /* v8: đánh dấu trước khi quan sát */
   var RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  /* RECRUIT 2026-12-10: 3つの文化 (bấm để mở tấm) + 先輩の声 (lật từng người) */
+  var cxs=[].slice.call(document.querySelectorAll('.rc-cx-p'));
+  cxs.forEach(function(p){var b=p.querySelector('.rc-cx-c');if(b)b.addEventListener('click',function(){cxs.forEach(function(q){q.classList.toggle('on',q===p);});});});
+  var sls=[].slice.call(document.querySelectorAll('.rc-sl')),rnav=document.querySelector('.rc-nav');
+  if(sls.length&&rnav){var si=0,sn=rnav.querySelector('b');var sgo=function(n){si=(n+sls.length)%sls.length;sls.forEach(function(e,i){e.hidden=i!==si;});if(sn)sn.textContent=si+1;};
+    sgo(0);[].forEach.call(rnav.querySelectorAll('button'),function(b){b.addEventListener('click',function(){sgo(si+(+b.getAttribute('data-d')));});});}
   [].forEach.call(document.querySelectorAll('.sec-head .en, .side>.en, .ph .phh .en, .cbox .en'),function(e){e.classList.add('chars');});
   /* ảnh hé mở: phần tử bị clip-path che kín thì IntersectionObserver không thấy → quan sát phần tử cha */
   var wipes=[].slice.call(document.querySelectorAll('.cul .ph-col, .msg-ph, .svc img.photo, .voice .vph, .teamph .tp'));
@@ -1268,7 +1489,7 @@ const js = `
   if('IntersectionObserver' in window){var wio=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){x.target._wipe.classList.add('in');wio.unobserve(x.target);}});},{rootMargin:'0px 0px -10% 0px'});
     wipes.forEach(function(e){e.parentNode._wipe=e;wio.observe(e.parentNode);});} else wipes.forEach(function(e){e.classList.add('in');});
   /* fade-in khi cuộn */
-  var sel='.crow, .art>*, .reasons .rs, .sysck li, .vcat>div, .ctable-wrap, .kstats>div, .ccard, .ckpi>div, .chead>*, .cvoice, .illu, .sec-head>*, .fstats>div, .froutes>div, .fwork>div, .frules>div, .fcareer>div, .fnotice, .fnew, .froad .ln, .fnote,.row, .prow, .nitem, .blk .lbl, .two>*, .vals>div, .flow>div, .sdg>div, .svc .num, .svc .g>*, .dl>div, .cbox, .ph .en, .ph .ja-lb, .ph .dots, .tabs, .lead28, .lead16, .message>.wrap>*, .band, .msg-body, .form>*, .filters, .pager, .more-r, .vs, .vlbl, .chars, .slant, .ftile, .sup10>div, .jobs4>div, .faq, .fnav, .pic, .cul>*, .voice>*, .steps>div, .strip img, .req>div';
+  var sel='.crow, .art>*, .reasons .rs, .sysck li, .vcat>div, .ctable-wrap, .kstats>div, .ccard, .ckpi>div, .chead>*, .cvoice, .illu, .sec-head>*, .fstats>div, .froutes>div, .fwork>div, .frules>div, .fcareer>div, .fnotice, .fnew, .froad .ln, .fnote,.row, .prow, .nitem, .blk .lbl, .two>*, .vals>div, .flow>div, .sdg>div, .svc .num, .svc .g>*, .dl>div, .cbox, .ph .en, .ph .ja-lb, .ph .dots, .tabs, .lead28, .lead16, .message>.wrap>*, .band, .msg-body, .form>*, .filters, .pager, .more-r, .vs, .vlbl, .chars, .slant, .ftile, .sup10>div, .jobs4>div, .faq, .fnav, .pic, .cul>*, .voice>*, .steps>div, .strip img, .req>div, .rc-in';
   var els=[].slice.call(document.querySelectorAll(sel));
   els.forEach(function(e){e.classList.add('fx');});
   if('IntersectionObserver' in window){
@@ -1441,7 +1662,7 @@ function page(o) { if (o.lang && o.lang !== 'ja') return CHROME.page(o);
 <!--SEO-->
 <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48"><link rel="icon" type="image/png" sizes="48x48" href="/icon-48.png"><link rel="icon" type="image/png" sizes="96x96" href="/icon-96.png"><link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><meta name="theme-color" content="#0b3d91">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Roboto:wght@500;700&display=swap" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Roboto:wght@500;700&display=swap"></noscript>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Roboto:wght@300;500;700&display=swap" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Roboto:wght@300;500;700&display=swap"></noscript>
 <link rel="stylesheet" href="${r}css/site.css?v=__CSSV__">
 ${CONSENT_HEAD(home)}
 </head><body>
@@ -1815,40 +2036,113 @@ function newsPage(){ const r='../'; return page({root:r,title:'お知らせ・HR
 
 // ---------- RECRUIT ----------
 function recruit(){ const r='../'; return page({root:r,title:'採用情報｜BIGLIGHT株式会社',desc:'BIGLIGHTで一緒に働く仲間を募集しています。会社文化・先輩の声・募集要項。',body:`
-${pageHead('Recruit','採用情報')}
-<section><div class="wrap lead-end">
-  <p class="lead28">日本と世界をつなぐ仕事を、<br>一緒に。</p>
-  <p class="lead16">ベトナム・インドネシア・ミャンマー・ネパールなど、さまざまな国の人材と企業をつなぐ仕事を、BIGLIGHTで。若く、国際的なチームで成長できる環境です。法人営業・ルート営業・外国人管理支援スタッフを募集しています。<br><b>国籍不問。日本・ベトナムに加え、インドネシア・ネパールなど、さまざまな国籍の方を歓迎します。</b></p>
-  <div style="margin-top:40px;display:flex;gap:20px;flex-wrap:wrap">${pill('募集要項を見る','#req')}${pill('先輩の声を見る','#voice')}</div>
-</div></section>
+<div class="rc">
+<section class="rc-hero">
+  <div class="rc-hero-in">
+    <div class="rc-hero-tx">
+      <nav class="rc-bc" aria-label="パンくずリスト"><a href="${r}index.html">TOP</a><span aria-hidden="true">›</span><span aria-current="page">採用情報</span></nav>
+      <div class="rc-ttl"><span aria-hidden="true">RECRUIT</span><h1>採用情報</h1></div>
+      <div class="rc-kw"><b>挑戦</b><i aria-hidden="true">×</i><b>チームワーク</b><i aria-hidden="true">×</i><b>革新</b></div>
+      <div class="rc-eq" aria-hidden="true"><i></i><i></i></div>
+      <p class="rc-catch">日本と世界を<br>つなぐ仕事<small>を、一緒に。</small></p>
+    </div>
+    <div class="rc-hero-ph"><img src="${r}img/recruit-team.jpg" width="2000" height="1333" alt="BIGLIGHTのメンバー集合写真" loading="eager" fetchpriority="high"></div>
+  </div>
+  <div class="rc-mq" aria-hidden="true"><div><span>Powering Japan's Growth, Globally.</span><span>Powering Japan's Growth, Globally.</span><span>Powering Japan's Growth, Globally.</span><span>Powering Japan's Growth, Globally.</span></div></div>
+</section>
 
-<section class="blk" id="culture"><div class="wrap">
-  <div class="lbl">Culture</div>
-  <div class="two" style="margin-top:24px"><h2 style="font-size:40px">BIGLIGHTのチームが<br>大切にしている、3つの文化。</h2><div class="txt"><p>名古屋・関東・ホーチミンの拠点が、毎日つながって働いています。</p></div></div>
-  <div class="cul"><div><div class="num">CULTURE-01</div><h2>挑戦<small>Challenge</small></h2><p>変化を恐れず、新しい挑戦を続ける。失敗を学びに変え、一歩先へ進み続けます。若い会社だからこそ、一人ひとりの提案がすぐにかたちになります。</p></div><div class="illu cul-illu"><img src="${r}img/illu-culture-1.svg" alt="一段ずつ上へ登る人のイラスト"><i class="fl a"></i><i class="fl b"></i><i class="fl d"></i></div></div>
-  <div class="cul rev"><div><div class="num">CULTURE-02</div><h2>チームワーク<small>Teamwork</small></h2><p>仲間と協力し、より大きな成果を創る。一人ではなく、チームで勝つ組織です。困ったときはお互いに助け合い、努力と成果をきちんと評価します。</p></div><div class="illu cul-illu"><img src="${r}img/illu-culture-2.svg" alt="ホワイトボードに一緒に書き込む二人のイラスト"><i class="fl a"></i><i class="fl c"></i><i class="fl d"></i></div></div>
-  <div class="cul"><div><div class="num">CULTURE-03</div><h2>革新<small>Innovation</small></h2><p>現状に満足せず、常に改善を追求する。昨日より良い仕組みを、今日つくります。</p></div><div class="illu cul-illu"><img src="${r}img/illu-culture-3.svg" alt="大きな電球を見上げる人のイラスト"><i class="fl a"></i><i class="fl b"></i><i class="fl c"></i></div></div>
-</div></section>
-
-<section class="teamph-s"><div class="wrap">
-  <figure class="teamph"><div class="tp"><img src="${r}img/recruit-team.jpg" width="2000" height="1333" alt="BIGLIGHTのメンバー集合写真" loading="lazy"></div></figure>
-</div></section>
-
-<section class="blk" id="voice"><div class="wrap">
-  <div class="lbl">Interview</div>
-  <div class="two" style="margin-top:24px"><h2 style="font-size:40px">先輩の声</h2><div class="txt"><p>BIGLIGHTで働くメンバーが、仕事への想いをお話しします。</p></div></div>
-  <div class="voices">
-    <div class="voice"><div class="vph"><img src="${r}img/staff-2.jpg" alt="ノン タン フン"></div>
-      <div class="vtx"><div class="num">INTERVIEW-01<span>入社5年目</span></div><h3>ノン タン フン<small>Manager</small></h3><p class="ld">BIGLIGHTでは、企業様への提案や人材紹介、入社後のフォローを担当しています。</p><p class="q">幅広い業務に挑戦でき、自分の成長を実感できることがこの仕事の魅力です。社内は若く活気があり、困ったときにはお互いに助け合える環境があります。努力や成果をきちんと評価してもらえるため、やりがいを持って働けます。新しいことに挑戦したい方、責任を持って仕事に取り組める方にぴったりの会社です。私たちと一緒に成長し、BIGLIGHTの未来をつくっていきましょう。</p></div></div>
-    <div class="voice rev"><div class="vph"><img src="${r}img/staff-1.jpg" alt="マイ ラン リン"></div>
-      <div class="vtx"><div class="num">INTERVIEW-02<span>入社6年目</span></div><h3>マイ ラン リン<small>Sales</small></h3><p class="ld">企業様への人材提案や採用支援、入社後のフォローなどを担当しています。</p><p class="q">企業様と求職者の双方から感謝の言葉をいただけることが、大きなやりがいです。BIGLIGHTでは、自分の経験を活かしながら新しい仕事にも挑戦できます。分からないことがあっても相談しやすく、仲間と協力しながら成長できる環境です。人と接することが好きで、相手のために行動できる方に向いている仕事だと思います。一緒に経験を積み、多くの方の新しい一歩を支えていきましょう。</p></div></div>
-    <div class="voice"><div class="vph"><img src="${r}img/staff-3.jpg" alt="レ テ クアン"></div>
-      <div class="vtx"><div class="num">INTERVIEW-03<span>新卒入社2年目</span></div><h3>レ テ クアン<small>Sales</small></h3><p class="ld">特定技能人材やエンジニアの生活支援、企業様との連絡・調整を担当しています。</p><p class="q">外国人の方が日本で安心して働く姿を見ると、この仕事の意義を実感します。入社後は先輩から丁寧に教えてもらえるため、安心して仕事を覚えられました。若い社員が多く、意見や相談を伝えやすい明るい職場です。人を支えることが好きな方や、日本語を活かして成長したい方におすすめです。私たちと一緒に学びながら、新しいことへ積極的に挑戦していきましょう。</p></div></div>
+<section class="rc-msg"><div class="rc-wrap">
+  <div class="rc-msg-tx">
+    <p>ベトナム・インドネシア・ミャンマー・ネパールなど、<br>さまざまな国の人材と企業をつなぐ仕事を、BIGLIGHTで。<br>若く、国際的なチームで成長できる環境です。<br>法人営業・ルート営業・外国人管理支援スタッフを募集しています。</p>
+    <div class="rc-nat"><b>国籍不問</b><span>日本・ベトナムに加え、インドネシア・ネパールなど、さまざまな国籍の方を歓迎します。</span></div>
+  </div>
+  <div class="rc-msg-bt">
+    <a class="rc-btn w" href="#req"><span>募集要項を見る</span><i aria-hidden="true">→</i></a>
+    <a class="rc-btn o" href="#voice"><span>先輩の声を見る</span><i aria-hidden="true">→</i></a>
   </div>
 </div></section>
 
-<section class="blk" id="req"><div class="wrap side" style="margin-top:0">
-  <h2 class="en long">Requirements<small style="display:block;font-family:var(--jp);font-size:14px;letter-spacing:.1em;color:var(--accent);margin-top:14px;text-transform:none">募集要項</small></h2>
+<section class="rc-sec" id="culture">
+  <div class="rc-wm" aria-hidden="true">CULTURE</div>
+  <div class="rc-wrap">
+    <div class="rc-cul-head">
+      <div><span class="rc-lbl">CULTURE</span>
+        <h2 class="rc-cul-h"><span>BIGLIGHTのチームが大切にしている、</span><strong><b>3</b>つの文化。</strong></h2></div>
+      <p>名古屋・関東・ホーチミンの拠点が、毎日つながって働いています。</p>
+    </div>
+    <div class="rc-cx rc-in">
+      <div class="rc-cx-p on">
+        <button type="button" class="rc-cx-c" aria-label="挑戦を開く"><span class="n">01</span><span class="v">挑戦</span><span class="pl" aria-hidden="true">＋</span></button>
+        <div class="rc-cx-o"><div class="n" aria-hidden="true">01</div>
+          <div class="rc-row"><div class="t"><em>CHALLENGE</em><h3>挑戦</h3><p>変化を恐れず、新しい挑戦を続ける。失敗を学びに変え、一歩先へ進み続けます。若い会社だからこそ、一人ひとりの提案がすぐにかたちになります。</p></div>
+            <div class="rc-mo bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div></div></div>
+      </div>
+      <div class="rc-cx-p">
+        <button type="button" class="rc-cx-c" aria-label="チームワークを開く"><span class="n">02</span><span class="v">チームワーク</span><span class="pl" aria-hidden="true">＋</span></button>
+        <div class="rc-cx-o"><div class="n" aria-hidden="true">02</div>
+          <div class="rc-row"><div class="t"><em>TEAMWORK</em><h3>チームワーク</h3><p>仲間と協力し、より大きな成果を創る。一人ではなく、チームで勝つ組織です。困ったときはお互いに助け合い、努力と成果をきちんと評価します。</p></div>
+            <div class="rc-mo" aria-hidden="true"><div class="ring"><i></i><i></i><i></i></div><div class="ring2"></div><span class="core"></span></div></div></div>
+      </div>
+      <div class="rc-cx-p">
+        <button type="button" class="rc-cx-c" aria-label="革新を開く"><span class="n">03</span><span class="v">革新</span><span class="pl" aria-hidden="true">＋</span></button>
+        <div class="rc-cx-o"><div class="n" aria-hidden="true">03</div>
+          <div class="rc-row"><div class="t"><em>INNOVATION</em><h3>革新</h3><p>現状に満足せず、常に改善を追求する。昨日より良い仕組みを、今日つくります。</p></div>
+            <div class="rc-mo" aria-hidden="true"><span class="rp"></span><span class="rp"></span><span class="rp"></span><span class="core g"></span></div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="rc-sec rc-iv" id="voice">
+  <div class="rc-wm" aria-hidden="true">INTERVIEW</div>
+  <div class="rc-wrap">
+    <div class="rc-head"><span class="rc-lbl">INTERVIEW</span><h2 class="rc-h2">先輩の声</h2><p>BIGLIGHTで働くメンバーが、仕事への想いをお話しします。</p></div>
+    <div class="rc-sls" aria-live="polite">
+      <article class="rc-sl">
+        <div class="ph"><img src="${r}img/staff-2.jpg" width="653" height="860" alt="ノン タン フン" loading="lazy"></div>
+        <div class="tx"><h3>幅広い業務に挑戦でき、自分の成長を実感できることがこの仕事の魅力です。</h3>
+          <div class="mt"><b>入社5年目</b><span>Manager</span></div><div class="nm">ノン タン フン</div>
+          <p>BIGLIGHTでは、企業様への提案や人材紹介、入社後のフォローを担当しています。社内は若く活気があり、困ったときにはお互いに助け合える環境があります。努力や成果をきちんと評価してもらえるため、やりがいを持って働けます。新しいことに挑戦したい方、責任を持って仕事に取り組める方にぴったりの会社です。私たちと一緒に成長し、BIGLIGHTの未来をつくっていきましょう。</p></div>
+      </article>
+      <article class="rc-sl">
+        <div class="ph"><img src="${r}img/staff-1.jpg" width="641" height="860" alt="マイ ラン リン" loading="lazy"></div>
+        <div class="tx"><h3>企業様と求職者の双方から感謝の言葉をいただけることが、大きなやりがいです。</h3>
+          <div class="mt"><b>入社6年目</b><span>Sales</span></div><div class="nm">マイ ラン リン</div>
+          <p>企業様への人材提案や採用支援、入社後のフォローなどを担当しています。BIGLIGHTでは、自分の経験を活かしながら新しい仕事にも挑戦できます。分からないことがあっても相談しやすく、仲間と協力しながら成長できる環境です。人と接することが好きで、相手のために行動できる方に向いている仕事だと思います。一緒に経験を積み、多くの方の新しい一歩を支えていきましょう。</p></div>
+      </article>
+      <article class="rc-sl">
+        <div class="ph"><img src="${r}img/staff-3.jpg" width="860" height="842" alt="レ テ クアン" loading="lazy"></div>
+        <div class="tx"><h3>外国人の方が日本で安心して働く姿を見ると、この仕事の意義を実感します。</h3>
+          <div class="mt"><b>新卒入社2年目</b><span>Sales</span></div><div class="nm">レ テ クアン</div>
+          <p>特定技能人材やエンジニアの生活支援、企業様との連絡・調整を担当しています。入社後は先輩から丁寧に教えてもらえるため、安心して仕事を覚えられました。若い社員が多く、意見や相談を伝えやすい明るい職場です。人を支えることが好きな方や、日本語を活かして成長したい方におすすめです。私たちと一緒に学びながら、新しいことへ積極的に挑戦していきましょう。</p></div>
+      </article>
+    </div>
+    <div class="rc-nav"><button type="button" data-d="-1" aria-label="前の先輩を見る">‹</button><span><b>1</b> / 3</span><button type="button" data-d="1" aria-label="次の先輩を見る">›</button></div>
+  </div>
+</section>
+
+<section class="rc-sec rc-cp" id="career">
+  <div class="rc-wm" aria-hidden="true">CAREER PATH</div>
+  <div class="rc-wrap">
+    <div class="rc-head"><span class="rc-lbl">CAREER PATH</span><h2 class="rc-h2">キャリアパス</h2><p>入社後は、1年ごとに役割を広げながら成長していきます。採用の基礎から始め、お客様のメイン担当、新規開拓・マーケティングへと進みます。</p></div>
+    <div class="rc-cp-g">
+      <div class="rc-in"><div class="rc-cp-y">入社<b>1年目</b></div><h3>採用の基礎を学ぶ</h3><p>人材の採用業務を担当しながら、申請や入社に必要な書類を一から学びます。</p></div>
+      <div class="rc-in"><div class="rc-cp-y">入社<b>2年目</b></div><h3>お客様のメイン担当へ</h3><p>ビジネスマネジメントを学び、企業様のメイン担当としてお客様を任されます。</p></div>
+      <div class="rc-in"><div class="rc-cp-y">入社<b>3年目</b></div><h3>新規開拓・マーケティング</h3><p>新しいお客様の開拓や、マーケティングに挑戦します。</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="rc-data"><div class="rc-wrap">
+  <div class="rc-data-h"><h2>数字で見るBIGLIGHT</h2><small>※人材紹介実績・取引企業数は2026年6月時点</small></div>
+  <div class="rc-data-g">${STATS.map(([n,u,l])=>`<div class="rc-in"><span>${l}</span><b>${n}<i>${u}</i></b></div>`).join('')}</div>
+</div></section>
+
+<section class="rc-sec rc-req" id="req">
+  <div class="rc-wm" aria-hidden="true">REQUIREMENTS</div>
+  <div class="rc-wrap">
+    <div class="rc-head"><span class="rc-lbl">REQUIREMENTS</span><h2 class="rc-h2">募集要項</h2></div>
+    <div class="rc-panel">
   <dl class="dl req">
     <div><dt>募集職種</dt><dd class="pos"><span><b>① 法人営業（BtoBセールス）</b><small>日本企業への人材サービス提案営業</small></span><span><b>② ルート営業（既存顧客フォロー）</b><small>既存取引先へのフォロー・関係構築</small></span><span><b>③ 外国人管理・支援スタッフ</b><small>外国人スタッフの生活・就労サポート</small></span></dd></div>
     <div><dt>雇用形態</dt><dd>正社員（フルタイム）<br>契約期間：期間の定めなし</dd></div>
@@ -1866,27 +2160,36 @@ ${pageHead('Recruit','採用情報')}
     <div><dt>福利厚生</dt><dd><ul><li>社会保険・雇用保険・労災保険完備</li><li>昇進・キャリアアップのチャンス</li></ul></dd></div>
     <div><dt>応募方法</dt><dd>お電話またはお問い合わせフォームよりご連絡ください。担当者が対応いたします。<br><a class="telk" href="tel:0529087944"><b style="font-family:var(--en);font-size:20px;letter-spacing:.04em">052-908-7944</b></a><br><small style="display:block;margin-top:10px;font-size:13px;color:var(--grey)">ご応募にあたりご提供いただいた個人情報は、<a href="${r}privacy/index.html" style="color:var(--accent);text-decoration:underline">プライバシーポリシー</a>に基づき、採用選考の目的にのみ利用します。</small></dd></div>
   </dl>
-</div></section>
-
-<section class="blk" id="group"><div class="wrap side" style="margin-top:0">
-  <h2 class="en long">Group<small style="display:block;font-family:var(--jp);font-size:14px;letter-spacing:.1em;color:var(--accent);margin-top:14px;text-transform:none">グループ会社の募集</small></h2>
-  <dl class="dl req">
-    <div><dt>BIGLIGHT HR JOINT STOCK COMPANY<br><small style="color:var(--grey);font-weight:400">ベトナム・ホーチミン</small></dt><dd><b>ホーチミン拠点 採用スタッフ</b><small style="display:block;color:var(--grey)">特定技能人材の採用支援・月給 20,000,000 VND〜</small><span style="display:block;margin-top:20px">${pill('募集要項を見る', r+'recruit/hcmc/index.html')}</span></dd></div>
-  </dl>
-</div></section>
-
-<section class="blk"><div class="wrap">
-  <div class="lbl">Flow</div>
-  <div class="two" style="margin-top:24px"><h2 style="font-size:40px">選考の流れ</h2><div class="txt"><p>ご応募から入社まで、約2〜4週間が目安です。</p></div></div>
-  <div class="steps">
-    <div><b>STEP 01</b><h3>ご応募</h3><p>電話またはフォームからご連絡ください。</p></div>
-    <div><b>STEP 02</b><h3>面接</h3><p>名古屋本社またはオンラインで1〜2回。</p></div>
-    <div><b>STEP 03</b><h3>内定</h3><p>条件のご案内と入社日のご相談。</p></div>
-    <div><b>STEP 04</b><h3>入社</h3><p>先輩がマンツーマンで業務をお教えします。</p></div>
+    </div>
+    <div class="rc-grp rc-in" id="group">
+      <div><div class="gl"><b>GROUP</b><span>グループ会社の募集</span></div>
+        <h3>ホーチミン拠点 採用スタッフ</h3>
+        <p>BIGLIGHT HR JOINT STOCK COMPANY（ベトナム・ホーチミン）<br>特定技能人材の採用支援・月給 20,000,000 VND〜</p></div>
+      <a class="rc-btn" href="${r}recruit/hcmc/index.html"><span>募集要項を見る</span><i aria-hidden="true">→</i></a>
+    </div>
   </div>
-  <div style="margin-top:60px">${pill('応募・お問い合わせ', r+'contact/index.html')}</div>
+</section>
+
+<section class="rc-sec" id="flow">
+  <div class="rc-wm" aria-hidden="true">FLOW</div>
+  <div class="rc-wrap">
+    <div class="rc-head"><span class="rc-lbl">FLOW</span><h2 class="rc-h2">選考の流れ</h2><p>ご応募から入社まで、約2〜4週間が目安です。</p></div>
+    <ol class="rc-steps">
+      <li class="rc-in"><b><i>01</i>STEP</b><h3>ご応募</h3><p>電話またはフォームからご連絡ください。</p></li>
+      <li class="rc-in"><b><i>02</i>STEP</b><h3>面接</h3><p>名古屋本社またはオンラインで1〜2回。</p></li>
+      <li class="rc-in"><b><i>03</i>STEP</b><h3>内定</h3><p>条件のご案内と入社日のご相談。</p></li>
+      <li class="rc-in"><b><i>04</i>STEP</b><h3>入社</h3><p>先輩がマンツーマンで業務をお教えします。</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="rc-entry" id="entry"><div class="rc-wrap">
+  <span class="rc-lbl">ENTRY</span>
+  <h2 class="rc-h2">応募・お問い合わせ</h2>
+  <p>お電話またはお問い合わせフォームよりご連絡ください。担当者が対応いたします。</p>
+  <div class="rc-entry-a"><a class="tel telk" href="tel:0529087944">052-908-7944</a><a class="rc-btn g" href="${r}contact/index.html"><span>応募・お問い合わせフォーム</span><i aria-hidden="true">→</i></a></div>
 </div></section>
-${contactBox(r)}
+</div>
 `});}
 
 // ---------- RECRUIT / HCMC（グループ会社 BIGLIGHT HR JSC の募集。雇用主はベトナム法人 → ベトナム労働法: 試用は最長60日・給与は本給の85%以上） ----------
