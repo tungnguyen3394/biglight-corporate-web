@@ -160,7 +160,7 @@ ${pageHead('We are', 'कम्पनी परिचय', aboutTabs('company'))
     <div><dt>पुँजी</dt><dd>5,000,000 येन</dd></div>
     <div><dt>व्यवसाय</dt><dd>विशिष्ट सीपयुक्त कामदारलाई सहयोग<br>उच्च सीपयुक्त विदेशी विशेषज्ञको परिचय<br>सहयोग एपहरू (BIGLIGHT Portal / Academy / JOB)</dd></div>
     <div><dt>इजाजतपत्र</dt><dd>शुल्क लिने रोजगार परिचय व्यवसाय इजाजतपत्र नं. 23-ユ-302414<br>दर्ता भएको सहयोग संस्था नं. 21登-006596</dd></div>
-    <div><dt>बैंक</dt><dd>Sumitomo Mitsui Banking Corporation<br>The Aichi Bank</dd></div>
+    <div><dt>बैंक</dt><dd>Sumitomo Mitsui Banking Corporation<br>The Aichi Bank<br>The Chunichi Shinkin Bank</dd></div>
   </dl>
 </div></section>
 <section class="blk"><div class="wrap side" style="margin-top:0">

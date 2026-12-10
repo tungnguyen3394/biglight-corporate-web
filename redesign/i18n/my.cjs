@@ -160,7 +160,7 @@ ${pageHead('We are', 'ကုမ္ပဏီအချက်အလက်', aboutTa
     <div><dt>မတည်ငွေရင်း</dt><dd>5,000,000 ယန်း</dd></div>
     <div><dt>လုပ်ငန်း</dt><dd>သတ်မှတ်ကျွမ်းကျင်လုပ်သားများအတွက် ထောက်ပံ့ကူညီခြင်း<br>အဆင့်မြင့် နိုင်ငံခြားသားကျွမ်းကျင်ပညာရှင်များ မိတ်ဆက်ခြင်း<br>ထောက်ပံ့ရေးအက်ပ်များ (BIGLIGHT Portal / Academy / JOB)</dd></div>
     <div><dt>လိုင်စင်</dt><dd>အခကြေးငွေယူ အလုပ်အကိုင်မိတ်ဆက်ရေးလုပ်ငန်း လိုင်စင်အမှတ် 23-ユ-302414<br>မှတ်ပုံတင်ထောက်ပံ့ရေးအဖွဲ့အစည်း မှတ်ပုံတင်အမှတ် 21登-006596</dd></div>
-    <div><dt>ဘဏ်များ</dt><dd>Sumitomo Mitsui Banking Corporation<br>The Aichi Bank</dd></div>
+    <div><dt>ဘဏ်များ</dt><dd>Sumitomo Mitsui Banking Corporation<br>The Aichi Bank<br>The Chunichi Shinkin Bank</dd></div>
   </dl>
 </div></section>
 <section class="blk"><div class="wrap side" style="margin-top:0">

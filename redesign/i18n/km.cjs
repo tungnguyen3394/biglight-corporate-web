@@ -160,7 +160,7 @@ ${pageHead('We are', 'ព័ត៌មានក្រុមហ៊ុន', aboutTa
     <div><dt>ដើមទុន</dt><dd>5,000,000 យេន</dd></div>
     <div><dt>អាជីវកម្ម</dt><dd>ការគាំទ្រកម្មករជំនាញជាក់លាក់ (Tokutei Ginou)<br>ការណែនាំអ្នកជំនាញបរទេសកម្រិតខ្ពស់<br>កម្មវិធីគាំទ្រ (BIGLIGHT Portal / Academy / JOB)</dd></div>
     <div><dt>អាជ្ញាប័ណ្ណ</dt><dd>អាជ្ញាប័ណ្ណអាជីវកម្មផ្គត់ផ្គង់ការងារដោយគិតថ្លៃ លេខ 23-ユ-302414<br>អង្គការគាំទ្រដែលបានចុះបញ្ជី លេខ 21登-006596</dd></div>
-    <div><dt>ធនាគារ</dt><dd>Sumitomo Mitsui Banking Corporation<br>The Aichi Bank</dd></div>
+    <div><dt>ធនាគារ</dt><dd>Sumitomo Mitsui Banking Corporation<br>The Aichi Bank<br>The Chunichi Shinkin Bank</dd></div>
   </dl>
 </div></section>
 <section class="blk"><div class="wrap side" style="margin-top:0">

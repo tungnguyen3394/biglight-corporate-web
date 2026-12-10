@@ -160,7 +160,7 @@ ${pageHead('We are', 'Company profile', aboutTabs('company'))}
     <div><dt>Capital</dt><dd>5,000,000 JPY</dd></div>
     <div><dt>Business</dt><dd>Support for Specified Skilled Workers<br>Placement of highly skilled foreign professionals<br>Support apps (BIGLIGHT Portal / Academy / JOB)</dd></div>
     <div><dt>Licenses</dt><dd>Fee-charging employment placement business license No. 23-ユ-302414<br>Registered Support Organization No. 21登-006596</dd></div>
-    <div><dt>Banks</dt><dd>Sumitomo Mitsui Banking Corporation<br>The Aichi Bank</dd></div>
+    <div><dt>Banks</dt><dd>Sumitomo Mitsui Banking Corporation<br>The Aichi Bank<br>The Chunichi Shinkin Bank</dd></div>
   </dl>
 </div></section>
 <section class="blk"><div class="wrap side" style="margin-top:0">

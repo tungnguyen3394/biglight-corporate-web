@@ -62,7 +62,7 @@ module.exports = function profile({ page, pageHead, aboutTabs, pill, AICHI_SDGS,
           <div><dt>事業内容</dt><dd>特定技能外国人支援事業／外国人高度人材紹介事業／支援アプリの導入・提供（BIGLIGHT ポータル・アカデミー・JOB）</dd></div>
           <div><dt>許可・登録</dt><dd>有料職業紹介事業　23-ユ-302414／登録支援機関　21登-006596</dd></div>
           ${sdg ? `<div><dt>認定</dt><dd>愛知県SDGs登録制度「あいちSDGsパートナーズ」登録（${AICHI_SDGS.since}）</dd></div>` : ''}
-          <div><dt>取引銀行</dt><dd>三井住友銀行／あいち銀行</dd></div>
+          <div><dt>取引銀行</dt><dd>三井住友銀行／あいち銀行／中日信用金庫</dd></div>
           <div><dt>関連会社</dt><dd>BIGLIGHT HR JOINT STOCK COMPANY（2nd Floor, THINH PHAT Building, 88 Bach Dang Street, Tan Son Hoa Ward, Ho Chi Minh City, Vietnam）</dd></div>
         </dl>
         <div>
