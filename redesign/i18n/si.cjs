@@ -355,40 +355,112 @@ ${contactBox()}
 
   // ---------- RECRUIT ----------
   const recruit = () => pg({ title: 'රැකියා අවස්ථා: විදේශීය දක්ෂයින් සහ ජපන් සමාගම් සම්බන්ධ කිරීම | BIGLIGHT Co., Ltd. (Nagoya)', desc: 'Nagoya හි BIGLIGHT හා එක්වන්න. අපි ආයතනික අලෙවි, පාරිභෝගික ගිණුම් අලෙවි සහ විදේශීය කාර්ය මණ්ඩල සහාය සාමාජිකයින් බඳවා ගනිමු. ඉන්දුනීසියාව, නේපාලය සහ වෙනත් රටවල අය ඇතුළුව ඕනෑම ජාතිකත්වයක අයව සාදරයෙන් පිළිගනිමු.', body: `
-${pageHead('Recruit', 'රැකියා අවස්ථා')}
-<section><div class="wrap lead-end">
-  <p class="lead28">අප සමඟ එක්ව<br>ජපානය සහ ලෝකය සම්බන්ධ කරමු.</p>
-  <p class="lead16">BIGLIGHT හිදී, ඔබ වියට්නාමය, ඉන්දුනීසියාව, මියන්මාරය, නේපාලය සහ තවත් බොහෝ රටවල අය සමාගම් සමඟ සම්බන්ධ කරයි. මෙය ඔබට වර්ධනය විය හැකි තරුණ, ජාත්‍යන්තර කණ්ඩායමකි. අපි ආයතනික අලෙවි, පාරිභෝගික ගිණුම් අලෙවි සහ විදේශීය කාර්ය මණ්ඩල සහාය සාමාජිකයින් බඳවා ගනිමු.<br><b>ඕනෑම ජාතිකත්වයක අයව සාදරයෙන් පිළිගනිමු — ජපන්, වියට්නාම, ඉන්දුනීසියානු, නේපාල සහ තවත් බොහෝ.</b></p>
-  <div style="margin-top:40px;display:flex;gap:20px;flex-wrap:wrap">${pill('රැකියා විස්තරය', '#req')}${pill('අපගේ කණ්ඩායමේ හඬ', '#voice')}</div>
-</div></section>
+<div class="rc">
+<section class="rc-hero">
+  <div class="rc-hero-in">
+    <div class="rc-hero-tx">
+      <nav class="rc-bc" aria-label="Breadcrumb"><a href="${L('index.html')}">TOP</a><span aria-hidden="true">›</span><span aria-current="page">රැකියා අවස්ථා</span></nav>
+      <div class="rc-ttl"><span aria-hidden="true">RECRUIT</span><h1>රැකියා අවස්ථා</h1></div>
+      <div class="rc-kw"><b>අභියෝගය</b><i aria-hidden="true">×</i><b>කණ්ඩායම් හැඟීම</b><i aria-hidden="true">×</i><b>නවෝත්පාදනය</b></div>
+      <div class="rc-eq" aria-hidden="true"><i></i><i></i></div>
+      <p class="rc-catch">අප සමඟ එක්ව<br>ජපානය සහ ලෝකය සම්බන්ධ කරමු.</p>
+    </div>
+    <div class="rc-hero-ph"><img src="${r}img/recruit-team.jpg" width="2000" height="1333" alt="BIGLIGHT කණ්ඩායමේ සමූහ ඡායාරූපය" loading="eager" fetchpriority="high"></div>
+  </div>
+  <div class="rc-mq" aria-hidden="true"><div><span>Powering Japan's Growth, Globally.</span><span>Powering Japan's Growth, Globally.</span><span>Powering Japan's Growth, Globally.</span><span>Powering Japan's Growth, Globally.</span></div></div>
+</section>
 
-<section class="blk" id="culture"><div class="wrap">
-  <div class="lbl">Culture</div>
-  <div class="two" style="margin-top:24px"><h2 style="font-size:40px">අපගේ කණ්ඩායම වඩාත්ම<br>අගය කරන කරුණු තුනක්.</h2><div class="txt"><p>අපගේ Nagoya ප්‍රධාන කාර්යාලය සහ Kanto කාර්යාලය සෑම දිනකම එක්ව වැඩ කරයි.</p></div></div>
-  <div class="cul"><div><div class="num">CULTURE-01</div><h2>අභියෝගය<small>Challenge</small></h2><p>වෙනස්වීමට බිය නොවී අපි නව අභියෝග දිගටම භාර ගනිමු. අසාර්ථකත්වය ඉගෙනීමක් බවට පත් කර ඉදිරියට යමු. අප තරුණ සමාගමක් නිසා, සෑම කෙනෙකුගේම අදහස් ඉක්මනින් යථාර්ථයක් වේ.</p></div><div class="illu cul-illu"><img src="${r}img/illu-culture-1.svg" alt="පඩිපෙළ නගින පුද්ගලයෙකුගේ නිදර්ශනය"><i class="fl a"></i><i class="fl b"></i><i class="fl d"></i></div></div>
-  <div class="cul rev"><div><div class="num">CULTURE-02</div><h2>කණ්ඩායම් හැඟීම<small>Teamwork</small></h2><p>විශාල ප්‍රතිඵල ලබා ගැනීමට අපි එක්ව වැඩ කරමු. අපි ජය ගන්නේ තනිව නොව, කණ්ඩායමක් ලෙසයි. දුෂ්කර අවස්ථාවලදී අපි එකිනෙකාට උදව් කරන අතර, උත්සාහය සහ ප්‍රතිඵල නිසි ලෙස ඇගයීමට ලක් වේ.</p></div><div class="illu cul-illu"><img src="${r}img/illu-culture-2.svg" alt="සුදු පුවරුවක ලියන පුද්ගලයින් දෙදෙනෙකුගේ නිදර්ශනය"><i class="fl a"></i><i class="fl c"></i><i class="fl d"></i></div></div>
-  <div class="cul"><div><div class="num">CULTURE-03</div><h2>නවෝත්පාදනය<small>Innovation</small></h2><p>අපි කිසි විටෙකත් පවතින තත්ත්වයෙන් සෑහීමකට පත් නොවෙමු. අද, අපි ඊයේට වඩා හොඳ ක්‍රමයක් ගොඩනඟමු.</p></div><div class="illu cul-illu"><img src="${r}img/illu-culture-3.svg" alt="විශාල විදුලි බුබුලක් දෙස ඉහළ බලන පුද්ගලයෙකුගේ නිදර්ශනය"><i class="fl a"></i><i class="fl b"></i><i class="fl c"></i></div></div>
-</div></section>
-
-<section class="teamph-s"><div class="wrap">
-  <figure class="teamph"><div class="tp"><img src="${r}img/recruit-team.jpg" width="2000" height="1333" alt="BIGLIGHT කණ්ඩායමේ සමූහ ඡායාරූපය" loading="lazy"></div></figure>
-</div></section>
-
-<section class="blk" id="voice"><div class="wrap">
-  <div class="lbl">Interview</div>
-  <div class="two" style="margin-top:24px"><h2 style="font-size:40px">අපගේ කණ්ඩායමේ හඬ</h2><div class="txt"><p>BIGLIGHT සාමාජිකයින් ඔවුන්ගේ රැකියාව ගැන කතා කරති.</p></div></div>
-  <div class="voices">
-    <div class="voice"><div class="vph"><img src="${r}img/staff-2.jpg" alt="Nong Thanh Hung"></div>
-      <div class="vtx"><div class="num">INTERVIEW-01<span>5 වන වසර</span></div><h3>Nong Thanh Hung<small>Manager</small></h3><p class="ld">සමාගම්වලට යෝජනා ඉදිරිපත් කිරීම, රැකියා හඳුන්වා දීම සහ සේවයට බැඳුණු පසු පසුවිපරම මා භාරයි.</p><p class="q">මෙම රැකියාවේ මා කැමතිම දෙය නම් විවිධ වැඩ රාශියක් භාර ගැනීමට සහ මගේම වර්ධනය දැනීමට හැකි වීමයි. කණ්ඩායම තරුණ හා ජවසම්පන්න වන අතර, දුෂ්කර අවස්ථාවලදී අපි එකිනෙකාට උදව් කරමු. උත්සාහය සහ ප්‍රතිඵල නිසි ලෙස ඇගයීමට ලක් වන නිසා මෙම වැඩය තෘප්තිමත් ය. නව දේ අත්හදා බැලීමට සහ වගකීම ගැනීමට කැමති අයට මෙය විශිෂ්ට සමාගමකි. අපි එක්ව වර්ධනය වී BIGLIGHT හි අනාගතය ගොඩනඟමු.</p></div></div>
-    <div class="voice rev"><div class="vph"><img src="${r}img/staff-1.jpg" alt="Mai Lan Linh"></div>
-      <div class="vtx"><div class="num">INTERVIEW-02<span>6 වන වසර</span></div><h3>Mai Lan Linh<small>Sales</small></h3><p class="ld">සමාගම්වලට අපේක්ෂකයින් යෝජනා කිරීම, බඳවා ගැනීමේ සහාය සහ සේවයට බැඳුණු පසු පසුවිපරම මා භාරයි.</p><p class="q">සමාගම් සහ රැකියා අපේක්ෂකයින් යන දෙපාර්ශ්වයෙන්ම ස්තූතිය ලැබීම ඉතා තෘප්තිමත් ය. BIGLIGHT හිදී, මට මගේ අත්දැකීම් භාවිතා කිරීමටත් නව වැඩ භාර ගැනීමටත් හැකිය. ප්‍රශ්න ඇසීම පහසු වන අතර, එක්ව වැඩ කිරීමෙන් අපි වර්ධනය වෙමු. මිනිසුන් හමුවීමට සහ අන් අය වෙනුවෙන් ක්‍රියා කිරීමට කැමති අයට මෙම රැකියාව ගැලපේ. අපි එක්ව අත්දැකීම් ලබමින්, නව පියවරක් තබන බොහෝ දෙනෙකුට සහාය වෙමු.</p></div></div>
-    <div class="voice"><div class="vph"><img src="${r}img/staff-3.jpg" alt="Le The Quang"></div>
-      <div class="vtx"><div class="num">INTERVIEW-03<span>2 වන වසර, නව උපාධිධාරී</span></div><h3>Le The Quang<small>Sales</small></h3><p class="ld">නිශ්චිත නිපුණ සේවකයින්ගේ සහ ඉංජිනේරුවන්ගේ දෛනික ජීවිතයට සහාය වීම සහ සමාගම් සමඟ සම්බන්ධීකරණය මා භාරයි.</p><p class="q">විදේශීය සේවකයින් ජපානයේ සිත් සැනසීමෙන් වැඩ කරන අයුරු දකින විට, මෙම රැකියාවේ අර්ථය මට දැනේ. ජ්‍යෙෂ්ඨ සගයින් මට ඉතා සැලකිල්ලෙන් ඉගැන්වූ නිසා, කිසිදු කනස්සල්ලකින් තොරව වැඩ ඉගෙන ගැනීමට මට හැකි විය. තරුණ සාමාජිකයින් බොහෝ සිටින අතර, අදහස් බෙදා ගැනීමට පහසු ප්‍රසන්න සේවා ස්ථානයකි. අන් අයට සහාය වීමට කැමති හෝ ජපන් භාෂාව භාවිතයෙන් වර්ධනය වීමට කැමති අයට මම මෙය නිර්දේශ කරමි. අපි එක්ව ඉගෙන ගනිමින් නව දේ සක්‍රීයව භාර ගනිමු.</p></div></div>
+<section class="rc-msg"><div class="rc-wrap">
+  <div class="rc-msg-tx">
+    <p>BIGLIGHT හිදී, ඔබ වියට්නාමය, ඉන්දුනීසියාව, මියන්මාරය, නේපාලය සහ තවත් බොහෝ රටවල අය සමාගම් සමඟ සම්බන්ධ කරයි. මෙය ඔබට වර්ධනය විය හැකි තරුණ, ජාත්‍යන්තර කණ්ඩායමකි. අපි ආයතනික අලෙවි, පාරිභෝගික ගිණුම් අලෙවි සහ විදේශීය කාර්ය මණ්ඩල සහාය සාමාජිකයින් බඳවා ගනිමු.</p>
+    <div class="rc-nat"><span><strong>ඕනෑම ජාතිකත්වයක අයව සාදරයෙන් පිළිගනිමු — ජපන්, වියට්නාම, ඉන්දුනීසියානු, නේපාල සහ තවත් බොහෝ.</strong></span></div>
+  </div>
+  <div class="rc-msg-bt">
+    <a class="rc-btn w" href="#req"><span>රැකියා විස්තරය</span><i aria-hidden="true">→</i></a>
+    <a class="rc-btn o" href="#voice"><span>අපගේ කණ්ඩායමේ හඬ</span><i aria-hidden="true">→</i></a>
   </div>
 </div></section>
 
-<section class="blk" id="req"><div class="wrap side" style="margin-top:0">
-  <h2 class="en long">Requirements<small style="display:block;font-family:var(--jp);font-size:14px;letter-spacing:.02em;color:var(--accent);margin-top:14px;text-transform:none">රැකියා විස්තරය</small></h2>
+<section class="rc-sec" id="culture">
+  <div class="rc-wm" aria-hidden="true">CULTURE</div>
+  <div class="rc-wrap">
+    <div class="rc-cul-head">
+      <div><span class="rc-lbl">CULTURE</span><h2 class="rc-h2" style="margin-top:10px">අපගේ කණ්ඩායම වඩාත්ම<br>අගය කරන කරුණු තුනක්.</h2></div>
+      <p>අපගේ Nagoya ප්‍රධාන කාර්යාලය සහ Kanto කාර්යාලය සෑම දිනකම එක්ව වැඩ කරයි.</p>
+    </div>
+    <div class="rc-cx rc-in">
+      <div class="rc-cx-p on">
+        <button type="button" class="rc-cx-c" aria-label="අභියෝගය"><span class="n">01</span><span class="v">අභියෝගය</span><span class="pl" aria-hidden="true">＋</span></button>
+        <div class="rc-cx-o"><div class="n" aria-hidden="true">01</div>
+          <div class="rc-row"><div class="t"><em>CHALLENGE</em><h3>අභියෝගය</h3><p>වෙනස්වීමට බිය නොවී අපි නව අභියෝග දිගටම භාර ගනිමු. අසාර්ථකත්වය ඉගෙනීමක් බවට පත් කර ඉදිරියට යමු. අප තරුණ සමාගමක් නිසා, සෑම කෙනෙකුගේම අදහස් ඉක්මනින් යථාර්ථයක් වේ.</p></div>
+            <div class="rc-mo bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div></div></div>
+      </div>
+      <div class="rc-cx-p">
+        <button type="button" class="rc-cx-c" aria-label="කණ්ඩායම් හැඟීම"><span class="n">02</span><span class="v">කණ්ඩායම් හැඟීම</span><span class="pl" aria-hidden="true">＋</span></button>
+        <div class="rc-cx-o"><div class="n" aria-hidden="true">02</div>
+          <div class="rc-row"><div class="t"><em>TEAMWORK</em><h3>කණ්ඩායම් හැඟීම</h3><p>විශාල ප්‍රතිඵල ලබා ගැනීමට අපි එක්ව වැඩ කරමු. අපි ජය ගන්නේ තනිව නොව, කණ්ඩායමක් ලෙසයි. දුෂ්කර අවස්ථාවලදී අපි එකිනෙකාට උදව් කරන අතර, උත්සාහය සහ ප්‍රතිඵල නිසි ලෙස ඇගයීමට ලක් වේ.</p></div>
+            <div class="rc-mo" aria-hidden="true"><div class="ring"><i></i><i></i><i></i></div><div class="ring2"></div><span class="core"></span></div></div></div>
+      </div>
+      <div class="rc-cx-p">
+        <button type="button" class="rc-cx-c" aria-label="නවෝත්පාදනය"><span class="n">03</span><span class="v">නවෝත්පාදනය</span><span class="pl" aria-hidden="true">＋</span></button>
+        <div class="rc-cx-o"><div class="n" aria-hidden="true">03</div>
+          <div class="rc-row"><div class="t"><em>INNOVATION</em><h3>නවෝත්පාදනය</h3><p>අපි කිසි විටෙකත් පවතින තත්ත්වයෙන් සෑහීමකට පත් නොවෙමු. අද, අපි ඊයේට වඩා හොඳ ක්‍රමයක් ගොඩනඟමු.</p></div>
+            <div class="rc-mo" aria-hidden="true"><span class="rp"></span><span class="rp"></span><span class="rp"></span><span class="core g"></span></div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="rc-sec rc-iv" id="voice">
+  <div class="rc-wm" aria-hidden="true">INTERVIEW</div>
+  <div class="rc-wrap">
+    <div class="rc-head"><span class="rc-lbl">INTERVIEW</span><h2 class="rc-h2">අපගේ කණ්ඩායමේ හඬ</h2><p>BIGLIGHT සාමාජිකයින් ඔවුන්ගේ රැකියාව ගැන කතා කරති.</p></div>
+    <div class="rc-sls" aria-live="polite">
+      <article class="rc-sl">
+        <div class="ph"><img src="${r}img/staff-2.jpg" width="653" height="860" alt="Nong Thanh Hung" loading="lazy"></div>
+        <div class="tx"><h3>සමාගම්වලට යෝජනා ඉදිරිපත් කිරීම, රැකියා හඳුන්වා දීම සහ සේවයට බැඳුණු පසු පසුවිපරම මා භාරයි.</h3>
+          <div class="mt"><b>5 වන වසර</b><span>Manager</span></div><div class="nm">Nong Thanh Hung</div>
+          <p>මෙම රැකියාවේ මා කැමතිම දෙය නම් විවිධ වැඩ රාශියක් භාර ගැනීමට සහ මගේම වර්ධනය දැනීමට හැකි වීමයි. කණ්ඩායම තරුණ හා ජවසම්පන්න වන අතර, දුෂ්කර අවස්ථාවලදී අපි එකිනෙකාට උදව් කරමු. උත්සාහය සහ ප්‍රතිඵල නිසි ලෙස ඇගයීමට ලක් වන නිසා මෙම වැඩය තෘප්තිමත් ය. නව දේ අත්හදා බැලීමට සහ වගකීම ගැනීමට කැමති අයට මෙය විශිෂ්ට සමාගමකි. අපි එක්ව වර්ධනය වී BIGLIGHT හි අනාගතය ගොඩනඟමු.</p></div>
+      </article>
+      <article class="rc-sl">
+        <div class="ph"><img src="${r}img/staff-1.jpg" width="641" height="860" alt="Mai Lan Linh" loading="lazy"></div>
+        <div class="tx"><h3>සමාගම්වලට අපේක්ෂකයින් යෝජනා කිරීම, බඳවා ගැනීමේ සහාය සහ සේවයට බැඳුණු පසු පසුවිපරම මා භාරයි.</h3>
+          <div class="mt"><b>6 වන වසර</b><span>Sales</span></div><div class="nm">Mai Lan Linh</div>
+          <p>සමාගම් සහ රැකියා අපේක්ෂකයින් යන දෙපාර්ශ්වයෙන්ම ස්තූතිය ලැබීම ඉතා තෘප්තිමත් ය. BIGLIGHT හිදී, මට මගේ අත්දැකීම් භාවිතා කිරීමටත් නව වැඩ භාර ගැනීමටත් හැකිය. ප්‍රශ්න ඇසීම පහසු වන අතර, එක්ව වැඩ කිරීමෙන් අපි වර්ධනය වෙමු. මිනිසුන් හමුවීමට සහ අන් අය වෙනුවෙන් ක්‍රියා කිරීමට කැමති අයට මෙම රැකියාව ගැලපේ. අපි එක්ව අත්දැකීම් ලබමින්, නව පියවරක් තබන බොහෝ දෙනෙකුට සහාය වෙමු.</p></div>
+      </article>
+      <article class="rc-sl">
+        <div class="ph"><img src="${r}img/staff-3.jpg" width="860" height="842" alt="Le The Quang" loading="lazy"></div>
+        <div class="tx"><h3>නිශ්චිත නිපුණ සේවකයින්ගේ සහ ඉංජිනේරුවන්ගේ දෛනික ජීවිතයට සහාය වීම සහ සමාගම් සමඟ සම්බන්ධීකරණය මා භාරයි.</h3>
+          <div class="mt"><b>2 වන වසර, නව උපාධිධාරී</b><span>Sales</span></div><div class="nm">Le The Quang</div>
+          <p>විදේශීය සේවකයින් ජපානයේ සිත් සැනසීමෙන් වැඩ කරන අයුරු දකින විට, මෙම රැකියාවේ අර්ථය මට දැනේ. ජ්‍යෙෂ්ඨ සගයින් මට ඉතා සැලකිල්ලෙන් ඉගැන්වූ නිසා, කිසිදු කනස්සල්ලකින් තොරව වැඩ ඉගෙන ගැනීමට මට හැකි විය. තරුණ සාමාජිකයින් බොහෝ සිටින අතර, අදහස් බෙදා ගැනීමට පහසු ප්‍රසන්න සේවා ස්ථානයකි. අන් අයට සහාය වීමට කැමති හෝ ජපන් භාෂාව භාවිතයෙන් වර්ධනය වීමට කැමති අයට මම මෙය නිර්දේශ කරමි. අපි එක්ව ඉගෙන ගනිමින් නව දේ සක්‍රීයව භාර ගනිමු.</p></div>
+      </article>
+    </div>
+    <div class="rc-nav"><button type="button" data-d="-1" aria-label="පෙර">‹</button><span><b>1</b> / 3</span><button type="button" data-d="1" aria-label="ඊළඟ">›</button></div>
+  </div>
+</section>
+
+<section class="rc-sec rc-cp" id="career">
+  <div class="rc-wm" aria-hidden="true">CAREER PATH</div>
+  <div class="rc-wrap">
+    <div class="rc-head"><span class="rc-lbl">CAREER PATH</span><h2 class="rc-h2">වෘත්තීය මාවත</h2><p>සමාගමට එක් වූ පසු සෑම වසරකම ඔබේ කාර්යභාරය පුළුල් වේ: පළමුව බඳවා ගැනීමේ මූලික කරුණු, ඉන්පසු ගනුදෙනුකරුවන්ගේ ප්‍රධාන භාරකරු, ඉන් අනතුරුව නව ගනුදෙනුකරුවන් සොයා ගැනීම සහ අලෙවිකරණය.</p></div>
+    <div class="rc-cp-g">
+      <div class="rc-in"><div class="rc-cp-y"><b>1 වන වසර</b></div><h3>බඳවා ගැනීමේ මූලික කරුණු ඉගෙනීම</h3><p>සේවකයින් බඳවා ගැනීමේ කටයුතු භාරව කරන අතරම, අයදුම් කිරීමට සහ සමාගමට එක්වීමට අවශ්‍ය ලේඛන මුල සිට ඉගෙන ගනී.</p></div>
+      <div class="rc-in"><div class="rc-cp-y"><b>2 වන වසර</b></div><h3>ගනුදෙනුකරුවන්ගේ ප්‍රධාන භාරකරු</h3><p>ව්‍යාපාර කළමනාකරණය ඉගෙන ගෙන, ගනුදෙනුකාර සමාගම්වල ප්‍රධාන භාරකරු ලෙස වගකීම දරයි.</p></div>
+      <div class="rc-in"><div class="rc-cp-y"><b>3 වන වසර</b></div><h3>නව ගනුදෙනුකරුවන් සහ අලෙවිකරණය</h3><p>නව ගනුදෙනුකරුවන් සොයා ගැනීමට සහ අලෙවිකරණයට අභියෝග කරයි.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="rc-data"><div class="rc-wrap">
+  <div class="rc-data-h"><h2>අංකවලින් BIGLIGHT</h2><small>* හඳුන්වා දුන් සේවකයින් සහ සේවාදායක සමාගම් ගණන 2026 ජූනි වන විට</small></div>
+  <div class="rc-data-g"><div class="rc-in"><span>ආරම්භ කළ වර්ෂය</span><b>2021<i></i></b></div><div class="rc-in"><span>හඳුන්වා දුන් සේවකයින්</span><b>500<i>+</i></b></div><div class="rc-in"><span>සේවාදායක සමාගම්</span><b>80<i>+</i></b></div></div>
+</div></section>
+
+<section class="rc-sec rc-req" id="req">
+  <div class="rc-wm" aria-hidden="true">REQUIREMENTS</div>
+  <div class="rc-wrap">
+    <div class="rc-head"><span class="rc-lbl">REQUIREMENTS</span><h2 class="rc-h2">රැකියා විස්තරය</h2></div>
+    <div class="rc-panel">
   <dl class="dl req">
     <div><dt>තනතුරු</dt><dd class="pos"><span><b>① ආයතනික අලෙවි (B2B)</b><small>ජපන් සමාගම්වලට මානව සම්පත් සේවා යෝජනා කිරීම</small></span><span><b>② පාරිභෝගික ගිණුම් අලෙවි</b><small>පවතින සේවාදායකයින් සමඟ පසුවිපරම සහ සබඳතා ගොඩනැගීම</small></span><span><b>③ විදේශීය කාර්ය මණ්ඩල සහාය</b><small>විදේශීය කාර්ය මණ්ඩලයේ ජීවිතයට සහ රැකියාවට සහාය වීම</small></span></dd></div>
     <div><dt>රැකියා වර්ගය</dt><dd>පූර්ණ කාලීන, ස්ථිර<br>ගිවිසුම් කාලය: නියමිත කාල සීමාවක් නැත</dd></div>
@@ -406,20 +478,30 @@ ${pageHead('Recruit', 'රැකියා අවස්ථා')}
     <div><dt>ප්‍රතිලාභ</dt><dd><ul><li>සමාජ රක්ෂණය, රැකියා රක්ෂණය සහ සේවක අනතුරු රක්ෂණය</li><li>උසස්වීම් සහ වෘත්තීය සංවර්ධන අවස්ථා</li></ul></dd></div>
     <div><dt>අයදුම් කරන ආකාරය</dt><dd>කරුණාකර දුරකථනයෙන් හෝ සම්බන්ධතා පෝරමයෙන් අප අමතන්න.<br><a class="telk" href="tel:+81529087944"><b style="font-family:var(--en);font-size:20px;letter-spacing:.04em">+81-52-908-7944</b></a><br><small style="display:block;margin-top:10px;font-size:13px;color:var(--grey)">මෙය සිංහල පරිවර්තනයකි. <a href="${r}recruit/index.html#req" hreflang="ja" style="color:var(--accent);text-decoration:underline">ජපන් භාෂාවෙන් ඇති රැකියා විස්තරය</a> නිල අනුවාදය වේ. ඔබ ලබා දෙන පුද්ගලික තොරතුරු අපගේ <a href="${r}privacy/index.html" hreflang="ja" style="color:var(--accent);text-decoration:underline">පෞද්ගලිකත්ව ප්‍රතිපත්තියට (ජපන් භාෂාවෙන්)</a> අනුකූලව, බඳවා ගැනීම සඳහා පමණක් භාවිතා කෙරේ.</small></dd></div>
   </dl>
-</div></section>
-
-<section class="blk"><div class="wrap">
-  <div class="lbl">Flow</div>
-  <div class="two" style="margin-top:24px"><h2 style="font-size:40px">තේරීමේ ක්‍රියාවලිය</h2><div class="txt"><p>අයදුම් කිරීමේ සිට සේවයට බැඳීම දක්වා සති 2–4 ක් පමණ.</p></div></div>
-  <div class="steps">
-    <div><b>STEP 01</b><h3>අයදුම් කිරීම</h3><p>දුරකථනයෙන් හෝ පෝරමයෙන් අප අමතන්න.</p></div>
-    <div><b>STEP 02</b><h3>සම්මුඛ පරීක්ෂණය</h3><p>අපගේ Nagoya කාර්යාලයේ හෝ මාර්ගගතව සම්මුඛ පරීක්ෂණ 1–2 ක්.</p></div>
-    <div><b>STEP 03</b><h3>රැකියා පිරිනැමීම</h3><p>අපි කොන්දේසි පැහැදිලි කර ආරම්භක දිනයක් එකඟ කර ගනිමු.</p></div>
-    <div><b>STEP 04</b><h3>සේවයට බැඳීම</h3><p>ජ්‍යෙෂ්ඨ සගයෙකු ඔබට එකින් එක වැඩ උගන්වයි.</p></div>
+    </div>
   </div>
-  <div style="margin-top:60px">${pill('අයදුම් කරන්න / අප අමතන්න', L('contact/index.html') + '?t=job')}</div>
+</section>
+
+<section class="rc-sec" id="flow">
+  <div class="rc-wm" aria-hidden="true">FLOW</div>
+  <div class="rc-wrap">
+    <div class="rc-head"><span class="rc-lbl">FLOW</span><h2 class="rc-h2">තේරීමේ ක්‍රියාවලිය</h2><p>අයදුම් කිරීමේ සිට සේවයට බැඳීම දක්වා සති 2–4 ක් පමණ.</p></div>
+    <ol class="rc-steps">
+      <li class="rc-in"><b><i>01</i>STEP</b><h3>අයදුම් කිරීම</h3><p>දුරකථනයෙන් හෝ පෝරමයෙන් අප අමතන්න.</p></li>
+      <li class="rc-in"><b><i>02</i>STEP</b><h3>සම්මුඛ පරීක්ෂණය</h3><p>අපගේ Nagoya කාර්යාලයේ හෝ මාර්ගගතව සම්මුඛ පරීක්ෂණ 1–2 ක්.</p></li>
+      <li class="rc-in"><b><i>03</i>STEP</b><h3>රැකියා පිරිනැමීම</h3><p>අපි කොන්දේසි පැහැදිලි කර ආරම්භක දිනයක් එකඟ කර ගනිමු.</p></li>
+      <li class="rc-in"><b><i>04</i>STEP</b><h3>සේවයට බැඳීම</h3><p>ජ්‍යෙෂ්ඨ සගයෙකු ඔබට එකින් එක වැඩ උගන්වයි.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="rc-entry" id="entry"><div class="rc-wrap">
+  <span class="rc-lbl">ENTRY</span>
+  <h2 class="rc-h2">අයදුම් කරන්න / අප අමතන්න</h2>
+  <p>කරුණාකර දුරකථනයෙන් හෝ සම්බන්ධතා පෝරමයෙන් අප අමතන්න.</p>
+  <div class="rc-entry-a"><a class="tel telk" href="tel:+81529087944">+81-52-908-7944</a><a class="rc-btn g" href="${L('contact/index.html') + '?t=job'}"><span>අයදුම් කරන්න / අප අමතන්න</span><i aria-hidden="true">→</i></a></div>
 </div></section>
-${contactBox()}
+</div>
 ` });
 
   // ---------- CONTACT ----------

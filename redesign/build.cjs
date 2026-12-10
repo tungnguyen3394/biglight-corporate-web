@@ -1432,6 +1432,14 @@ html:not(.js) .rc-nav{display:none}
 .rc-entry-a .tel{font-family:var(--en);font-weight:700;font-size:clamp(30px,3.4vw,38px);line-height:1.2;color:#fff;min-height:48px;display:inline-flex;align-items:center}
 .rc-entry-a .rc-btn{min-height:60px;font-size:16px}
 .rc-entry-a .rc-btn i{width:60px}
+/* 8 tiếng nước ngoài: chữ Latin / chữ ghép dài hơn chữ Nhật → cỡ nhỏ hơn, không giãn chữ */
+html:not([lang=ja]) .rc-kw b{font-size:clamp(15px,1.75vw,24px);letter-spacing:0}
+html:not([lang=ja]) .rc-catch{font-size:clamp(28px,3.7vw,54px);line-height:1.3;letter-spacing:0}
+html:not([lang=ja]) .rc-ttl h1,html:not([lang=ja]) .rc-sl .nm{letter-spacing:0}
+html:not([lang=ja]) .rc-row h3{font-size:clamp(24px,2.4vw,32px);letter-spacing:0}
+html:not([lang=ja]) .rc-cx-c .v{font-size:20px;letter-spacing:.02em}
+html:not([lang=ja]) .rc-cp-y b{font-size:22px}
+html:not([lang=ja]) .rc-msg-tx p{line-height:2}
 @media (max-width:1100px){.rc-cx-o{min-width:0}.rc-row .t{width:auto;flex:1 1 0;min-width:0}.rc-mo{transform:scale(.8);transform-origin:right bottom;margin-left:-38px}}
 @media (max-width:860px){
   .rc-wrap{padding-inline:20px}

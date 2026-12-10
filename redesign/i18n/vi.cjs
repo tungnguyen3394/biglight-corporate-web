@@ -355,40 +355,112 @@ ${contactBox()}
 
   // ---------- TUYỂN DỤNG ----------
   const recruit = () => pg({ title: 'Tuyển dụng: công việc kết nối nhân lực nước ngoài và doanh nghiệp Nhật | BIGLIGHT Co., Ltd. (Nagoya)', desc: 'Làm việc tại BIGLIGHT ở Nagoya. Chúng tôi tuyển nhân viên kinh doanh doanh nghiệp, kinh doanh chăm sóc khách hàng và nhân viên hỗ trợ người nước ngoài. Không phân biệt quốc tịch, chào đón người Indonesia, Nepal và các nước khác.', body: `
-${pageHead('Recruit', 'Tuyển dụng')}
-<section><div class="wrap lead-end">
-  <p class="lead28">Cùng chúng tôi kết nối<br>Nhật Bản với thế giới.</p>
-  <p class="lead16">Tại BIGLIGHT, bạn sẽ kết nối doanh nghiệp với người lao động đến từ Việt Nam, Indonesia, Myanmar, Nepal và nhiều nước khác. Đây là một đội ngũ trẻ, quốc tế, nơi bạn có thể phát triển. Chúng tôi đang tuyển nhân viên kinh doanh doanh nghiệp, kinh doanh chăm sóc khách hàng và nhân viên hỗ trợ người nước ngoài.<br><b>Không phân biệt quốc tịch — chào đón người Nhật, Việt Nam, Indonesia, Nepal và nhiều nước khác.</b></p>
-  <div style="margin-top:40px;display:flex;gap:20px;flex-wrap:wrap">${pill('Xem thông tin tuyển dụng', '#req')}${pill('Chia sẻ của nhân viên', '#voice')}</div>
-</div></section>
+<div class="rc">
+<section class="rc-hero">
+  <div class="rc-hero-in">
+    <div class="rc-hero-tx">
+      <nav class="rc-bc" aria-label="Breadcrumb"><a href="${L('index.html')}">TOP</a><span aria-hidden="true">›</span><span aria-current="page">Tuyển dụng</span></nav>
+      <div class="rc-ttl"><span aria-hidden="true">RECRUIT</span><h1>Tuyển dụng</h1></div>
+      <div class="rc-kw"><b>Thử thách</b><i aria-hidden="true">×</i><b>Tinh thần đồng đội</b><i aria-hidden="true">×</i><b>Đổi mới</b></div>
+      <div class="rc-eq" aria-hidden="true"><i></i><i></i></div>
+      <p class="rc-catch">Cùng chúng tôi kết nối<br>Nhật Bản với thế giới.</p>
+    </div>
+    <div class="rc-hero-ph"><img src="${r}img/recruit-team.jpg" width="2000" height="1333" alt="Ảnh tập thể đội ngũ BIGLIGHT" loading="eager" fetchpriority="high"></div>
+  </div>
+  <div class="rc-mq" aria-hidden="true"><div><span>Powering Japan's Growth, Globally.</span><span>Powering Japan's Growth, Globally.</span><span>Powering Japan's Growth, Globally.</span><span>Powering Japan's Growth, Globally.</span></div></div>
+</section>
 
-<section class="blk" id="culture"><div class="wrap">
-  <div class="lbl">Culture</div>
-  <div class="two" style="margin-top:24px"><h2 style="font-size:40px">3 điều đội ngũ BIGLIGHT<br>luôn coi trọng.</h2><div class="txt"><p>Trụ sở Nagoya và văn phòng Kanto kết nối, làm việc cùng nhau mỗi ngày.</p></div></div>
-  <div class="cul"><div><div class="num">CULTURE-01</div><h2>Thử thách<small>Challenge</small></h2><p>Không ngại thay đổi, luôn tiếp tục thử thách mới. Biến thất bại thành bài học và không ngừng tiến lên. Vì là công ty trẻ, đề xuất của mỗi người đều nhanh chóng trở thành hiện thực.</p></div><div class="illu cul-illu"><img src="${r}img/illu-culture-1.svg" alt="Hình minh hoạ người leo từng bậc"><i class="fl a"></i><i class="fl b"></i><i class="fl d"></i></div></div>
-  <div class="cul rev"><div><div class="num">CULTURE-02</div><h2>Tinh thần đồng đội<small>Teamwork</small></h2><p>Hợp sức cùng đồng nghiệp để tạo ra kết quả lớn hơn. Chúng tôi chiến thắng như một đội, không phải một mình. Khi gặp khó, mọi người giúp đỡ nhau; nỗ lực và kết quả luôn được ghi nhận xứng đáng.</p></div><div class="illu cul-illu"><img src="${r}img/illu-culture-2.svg" alt="Hình minh hoạ hai người cùng viết lên bảng"><i class="fl a"></i><i class="fl c"></i><i class="fl d"></i></div></div>
-  <div class="cul"><div><div class="num">CULTURE-03</div><h2>Đổi mới<small>Innovation</small></h2><p>Không bằng lòng với hiện tại, luôn tìm cách cải tiến. Hôm nay làm ra cách làm tốt hơn hôm qua.</p></div><div class="illu cul-illu"><img src="${r}img/illu-culture-3.svg" alt="Hình minh hoạ người ngước nhìn bóng đèn lớn"><i class="fl a"></i><i class="fl b"></i><i class="fl c"></i></div></div>
-</div></section>
-
-<section class="teamph-s"><div class="wrap">
-  <figure class="teamph"><div class="tp"><img src="${r}img/recruit-team.jpg" width="2000" height="1333" alt="Ảnh tập thể đội ngũ BIGLIGHT" loading="lazy"></div></figure>
-</div></section>
-
-<section class="blk" id="voice"><div class="wrap">
-  <div class="lbl">Interview</div>
-  <div class="two" style="margin-top:24px"><h2 style="font-size:40px">Chia sẻ của nhân viên</h2><div class="txt"><p>Các thành viên BIGLIGHT kể về công việc của mình.</p></div></div>
-  <div class="voices">
-    <div class="voice"><div class="vph"><img src="${r}img/staff-2.jpg" alt="Nông Thanh Hùng"></div>
-      <div class="vtx"><div class="num">INTERVIEW-01<span>Năm thứ 5</span></div><h3>Nông Thanh Hùng<small>Manager</small></h3><p class="ld">Tôi phụ trách đề xuất cho doanh nghiệp, giới thiệu nhân sự và theo dõi sau khi vào làm.</p><p class="q">Điều hấp dẫn của công việc này là được thử sức với nhiều việc khác nhau và cảm nhận rõ sự trưởng thành của bản thân. Công ty trẻ và năng động, khi gặp khó mọi người luôn giúp đỡ nhau. Nỗ lực và kết quả được đánh giá đúng nên tôi làm việc với nhiều động lực. Đây là nơi rất phù hợp với người muốn thử thách điều mới và làm việc có trách nhiệm. Hãy cùng chúng tôi phát triển và xây dựng tương lai của BIGLIGHT.</p></div></div>
-    <div class="voice rev"><div class="vph"><img src="${r}img/staff-1.jpg" alt="Mai Lan Linh"></div>
-      <div class="vtx"><div class="num">INTERVIEW-02<span>Năm thứ 6</span></div><h3>Mai Lan Linh<small>Sales</small></h3><p class="ld">Tôi phụ trách đề xuất nhân sự cho doanh nghiệp, hỗ trợ tuyển dụng và theo dõi sau khi vào làm.</p><p class="q">Được cả doanh nghiệp lẫn người tìm việc cảm ơn là niềm vui lớn nhất. Ở BIGLIGHT, tôi vừa phát huy được kinh nghiệm vừa được thử sức với việc mới. Có điều gì chưa hiểu cũng dễ hỏi, mọi người cùng nhau tiến bộ. Công việc này hợp với người thích tiếp xúc và biết hành động vì người khác. Hãy cùng tích luỹ kinh nghiệm và nâng đỡ bước đi mới của thật nhiều người.</p></div></div>
-    <div class="voice"><div class="vph"><img src="${r}img/staff-3.jpg" alt="Lê Thế Quang"></div>
-      <div class="vtx"><div class="num">INTERVIEW-03<span>Năm thứ 2, tuyển mới tốt nghiệp</span></div><h3>Lê Thế Quang<small>Sales</small></h3><p class="ld">Tôi hỗ trợ cuộc sống cho lao động Kỹ năng đặc định và kỹ sư, đồng thời liên lạc, điều phối với doanh nghiệp.</p><p class="q">Nhìn thấy người nước ngoài yên tâm làm việc tại Nhật, tôi cảm nhận được ý nghĩa của công việc này. Sau khi vào công ty, các anh chị hướng dẫn rất tận tình nên tôi yên tâm học việc. Nhiều nhân viên trẻ, môi trường vui vẻ, dễ chia sẻ ý kiến. Tôi giới thiệu công việc này cho người thích hỗ trợ người khác hoặc muốn phát triển bằng tiếng Nhật. Hãy cùng học hỏi và chủ động thử thách những điều mới.</p></div></div>
+<section class="rc-msg"><div class="rc-wrap">
+  <div class="rc-msg-tx">
+    <p>Tại BIGLIGHT, bạn sẽ kết nối doanh nghiệp với người lao động đến từ Việt Nam, Indonesia, Myanmar, Nepal và nhiều nước khác. Đây là một đội ngũ trẻ, quốc tế, nơi bạn có thể phát triển. Chúng tôi đang tuyển nhân viên kinh doanh doanh nghiệp, kinh doanh chăm sóc khách hàng và nhân viên hỗ trợ người nước ngoài.</p>
+    <div class="rc-nat"><span><strong>Không phân biệt quốc tịch — chào đón người Nhật, Việt Nam, Indonesia, Nepal và nhiều nước khác.</strong></span></div>
+  </div>
+  <div class="rc-msg-bt">
+    <a class="rc-btn w" href="#req"><span>Xem thông tin tuyển dụng</span><i aria-hidden="true">→</i></a>
+    <a class="rc-btn o" href="#voice"><span>Chia sẻ của nhân viên</span><i aria-hidden="true">→</i></a>
   </div>
 </div></section>
 
-<section class="blk" id="req"><div class="wrap side" style="margin-top:0">
-  <h2 class="en long">Requirements<small style="display:block;font-family:var(--jp);font-size:14px;letter-spacing:.02em;color:var(--accent);margin-top:14px;text-transform:none">Thông tin tuyển dụng</small></h2>
+<section class="rc-sec" id="culture">
+  <div class="rc-wm" aria-hidden="true">CULTURE</div>
+  <div class="rc-wrap">
+    <div class="rc-cul-head">
+      <div><span class="rc-lbl">CULTURE</span><h2 class="rc-h2" style="margin-top:10px">3 điều đội ngũ BIGLIGHT<br>luôn coi trọng.</h2></div>
+      <p>Trụ sở Nagoya và văn phòng Kanto kết nối, làm việc cùng nhau mỗi ngày.</p>
+    </div>
+    <div class="rc-cx rc-in">
+      <div class="rc-cx-p on">
+        <button type="button" class="rc-cx-c" aria-label="Thử thách"><span class="n">01</span><span class="v">Thử thách</span><span class="pl" aria-hidden="true">＋</span></button>
+        <div class="rc-cx-o"><div class="n" aria-hidden="true">01</div>
+          <div class="rc-row"><div class="t"><em>CHALLENGE</em><h3>Thử thách</h3><p>Không ngại thay đổi, luôn tiếp tục thử thách mới. Biến thất bại thành bài học và không ngừng tiến lên. Vì là công ty trẻ, đề xuất của mỗi người đều nhanh chóng trở thành hiện thực.</p></div>
+            <div class="rc-mo bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div></div></div>
+      </div>
+      <div class="rc-cx-p">
+        <button type="button" class="rc-cx-c" aria-label="Tinh thần đồng đội"><span class="n">02</span><span class="v">Tinh thần đồng đội</span><span class="pl" aria-hidden="true">＋</span></button>
+        <div class="rc-cx-o"><div class="n" aria-hidden="true">02</div>
+          <div class="rc-row"><div class="t"><em>TEAMWORK</em><h3>Tinh thần đồng đội</h3><p>Hợp sức cùng đồng nghiệp để tạo ra kết quả lớn hơn. Chúng tôi chiến thắng như một đội, không phải một mình. Khi gặp khó, mọi người giúp đỡ nhau; nỗ lực và kết quả luôn được ghi nhận xứng đáng.</p></div>
+            <div class="rc-mo" aria-hidden="true"><div class="ring"><i></i><i></i><i></i></div><div class="ring2"></div><span class="core"></span></div></div></div>
+      </div>
+      <div class="rc-cx-p">
+        <button type="button" class="rc-cx-c" aria-label="Đổi mới"><span class="n">03</span><span class="v">Đổi mới</span><span class="pl" aria-hidden="true">＋</span></button>
+        <div class="rc-cx-o"><div class="n" aria-hidden="true">03</div>
+          <div class="rc-row"><div class="t"><em>INNOVATION</em><h3>Đổi mới</h3><p>Không bằng lòng với hiện tại, luôn tìm cách cải tiến. Hôm nay làm ra cách làm tốt hơn hôm qua.</p></div>
+            <div class="rc-mo" aria-hidden="true"><span class="rp"></span><span class="rp"></span><span class="rp"></span><span class="core g"></span></div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="rc-sec rc-iv" id="voice">
+  <div class="rc-wm" aria-hidden="true">INTERVIEW</div>
+  <div class="rc-wrap">
+    <div class="rc-head"><span class="rc-lbl">INTERVIEW</span><h2 class="rc-h2">Chia sẻ của nhân viên</h2><p>Các thành viên BIGLIGHT kể về công việc của mình.</p></div>
+    <div class="rc-sls" aria-live="polite">
+      <article class="rc-sl">
+        <div class="ph"><img src="${r}img/staff-2.jpg" width="653" height="860" alt="Nông Thanh Hùng" loading="lazy"></div>
+        <div class="tx"><h3>Tôi phụ trách đề xuất cho doanh nghiệp, giới thiệu nhân sự và theo dõi sau khi vào làm.</h3>
+          <div class="mt"><b>Năm thứ 5</b><span>Manager</span></div><div class="nm">Nông Thanh Hùng</div>
+          <p>Điều hấp dẫn của công việc này là được thử sức với nhiều việc khác nhau và cảm nhận rõ sự trưởng thành của bản thân. Công ty trẻ và năng động, khi gặp khó mọi người luôn giúp đỡ nhau. Nỗ lực và kết quả được đánh giá đúng nên tôi làm việc với nhiều động lực. Đây là nơi rất phù hợp với người muốn thử thách điều mới và làm việc có trách nhiệm. Hãy cùng chúng tôi phát triển và xây dựng tương lai của BIGLIGHT.</p></div>
+      </article>
+      <article class="rc-sl">
+        <div class="ph"><img src="${r}img/staff-1.jpg" width="641" height="860" alt="Mai Lan Linh" loading="lazy"></div>
+        <div class="tx"><h3>Tôi phụ trách đề xuất nhân sự cho doanh nghiệp, hỗ trợ tuyển dụng và theo dõi sau khi vào làm.</h3>
+          <div class="mt"><b>Năm thứ 6</b><span>Sales</span></div><div class="nm">Mai Lan Linh</div>
+          <p>Được cả doanh nghiệp lẫn người tìm việc cảm ơn là niềm vui lớn nhất. Ở BIGLIGHT, tôi vừa phát huy được kinh nghiệm vừa được thử sức với việc mới. Có điều gì chưa hiểu cũng dễ hỏi, mọi người cùng nhau tiến bộ. Công việc này hợp với người thích tiếp xúc và biết hành động vì người khác. Hãy cùng tích luỹ kinh nghiệm và nâng đỡ bước đi mới của thật nhiều người.</p></div>
+      </article>
+      <article class="rc-sl">
+        <div class="ph"><img src="${r}img/staff-3.jpg" width="860" height="842" alt="Lê Thế Quang" loading="lazy"></div>
+        <div class="tx"><h3>Tôi hỗ trợ cuộc sống cho lao động Kỹ năng đặc định và kỹ sư, đồng thời liên lạc, điều phối với doanh nghiệp.</h3>
+          <div class="mt"><b>Năm thứ 2, tuyển mới tốt nghiệp</b><span>Sales</span></div><div class="nm">Lê Thế Quang</div>
+          <p>Nhìn thấy người nước ngoài yên tâm làm việc tại Nhật, tôi cảm nhận được ý nghĩa của công việc này. Sau khi vào công ty, các anh chị hướng dẫn rất tận tình nên tôi yên tâm học việc. Nhiều nhân viên trẻ, môi trường vui vẻ, dễ chia sẻ ý kiến. Tôi giới thiệu công việc này cho người thích hỗ trợ người khác hoặc muốn phát triển bằng tiếng Nhật. Hãy cùng học hỏi và chủ động thử thách những điều mới.</p></div>
+      </article>
+    </div>
+    <div class="rc-nav"><button type="button" data-d="-1" aria-label="Người trước">‹</button><span><b>1</b> / 3</span><button type="button" data-d="1" aria-label="Người tiếp theo">›</button></div>
+  </div>
+</section>
+
+<section class="rc-sec rc-cp" id="career">
+  <div class="rc-wm" aria-hidden="true">CAREER PATH</div>
+  <div class="rc-wrap">
+    <div class="rc-head"><span class="rc-lbl">CAREER PATH</span><h2 class="rc-h2">Lộ trình nghề nghiệp</h2><p>Sau khi vào công ty, mỗi năm bạn đảm nhận vai trò rộng hơn: bắt đầu từ nền tảng tuyển dụng, tiếp đến phụ trách chính khách hàng, rồi mở khách hàng mới và marketing.</p></div>
+    <div class="rc-cp-g">
+      <div class="rc-in"><div class="rc-cp-y"><b>Năm thứ 1</b></div><h3>Học nền tảng tuyển dụng</h3><p>Bạn phụ trách công việc tuyển dụng nhân sự, đồng thời học từ đầu các hồ sơ cần cho thủ tục đăng ký và vào công ty.</p></div>
+      <div class="rc-in"><div class="rc-cp-y"><b>Năm thứ 2</b></div><h3>Phụ trách chính khách hàng</h3><p>Bạn học quản trị kinh doanh và được giao làm người phụ trách chính của doanh nghiệp khách hàng.</p></div>
+      <div class="rc-in"><div class="rc-cp-y"><b>Năm thứ 3</b></div><h3>Mở khách hàng mới, marketing</h3><p>Bạn thử sức với việc mở khách hàng mới và marketing.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="rc-data"><div class="rc-wrap">
+  <div class="rc-data-h"><h2>BIGLIGHT qua những con số</h2><small>* Số người đã giới thiệu và số doanh nghiệp đối tác tính đến tháng 6/2026</small></div>
+  <div class="rc-data-g"><div class="rc-in"><span>Năm thành lập</span><b>2021<i></i></b></div><div class="rc-in"><span>Người đã giới thiệu</span><b>500<i>+</i></b></div><div class="rc-in"><span>Doanh nghiệp đối tác</span><b>80<i>+</i></b></div></div>
+</div></section>
+
+<section class="rc-sec rc-req" id="req">
+  <div class="rc-wm" aria-hidden="true">REQUIREMENTS</div>
+  <div class="rc-wrap">
+    <div class="rc-head"><span class="rc-lbl">REQUIREMENTS</span><h2 class="rc-h2">Thông tin tuyển dụng</h2></div>
+    <div class="rc-panel">
   <dl class="dl req">
     <div><dt>Vị trí tuyển</dt><dd class="pos"><span><b>① Kinh doanh doanh nghiệp (B2B)</b><small>Đề xuất dịch vụ nhân sự cho doanh nghiệp Nhật</small></span><span><b>② Kinh doanh chăm sóc khách hàng</b><small>Theo dõi, xây dựng quan hệ với khách hàng hiện có</small></span><span><b>③ Nhân viên quản lý, hỗ trợ người nước ngoài</b><small>Hỗ trợ cuộc sống và công việc của nhân viên nước ngoài</small></span></dd></div>
     <div><dt>Hình thức</dt><dd>Nhân viên chính thức (toàn thời gian)<br>Thời hạn hợp đồng: không xác định thời hạn</dd></div>
@@ -406,20 +478,30 @@ ${pageHead('Recruit', 'Tuyển dụng')}
     <div><dt>Phúc lợi</dt><dd><ul><li>Đầy đủ bảo hiểm xã hội, bảo hiểm thất nghiệp, bảo hiểm tai nạn lao động</li><li>Cơ hội thăng tiến, phát triển sự nghiệp</li></ul></dd></div>
     <div><dt>Cách ứng tuyển</dt><dd>Vui lòng liên hệ qua điện thoại hoặc biểu mẫu liên hệ.<br><a class="telk" href="tel:+81529087944"><b style="font-family:var(--en);font-size:20px;letter-spacing:.04em">052-908-7944</b></a><br><small style="display:block;margin-top:10px;font-size:13px;color:var(--grey)">Đây là bản dịch tiếng Việt. <a href="${r}recruit/index.html#req" hreflang="ja" style="color:var(--accent);text-decoration:underline">Thông tin tuyển dụng tiếng Nhật</a> là bản chính thức. Thông tin cá nhân bạn cung cấp chỉ dùng cho việc tuyển dụng, theo <a href="${r}privacy/index.html" hreflang="ja" style="color:var(--accent);text-decoration:underline">Chính sách bảo mật (tiếng Nhật)</a>.</small></dd></div>
   </dl>
-</div></section>
-
-<section class="blk"><div class="wrap">
-  <div class="lbl">Flow</div>
-  <div class="two" style="margin-top:24px"><h2 style="font-size:40px">Quy trình tuyển chọn</h2><div class="txt"><p>Từ khi ứng tuyển đến khi vào làm mất khoảng 2–4 tuần.</p></div></div>
-  <div class="steps">
-    <div><b>STEP 01</b><h3>Ứng tuyển</h3><p>Liên hệ qua điện thoại hoặc biểu mẫu.</p></div>
-    <div><b>STEP 02</b><h3>Phỏng vấn</h3><p>1–2 lần tại trụ sở Nagoya hoặc trực tuyến.</p></div>
-    <div><b>STEP 03</b><h3>Nhận việc</h3><p>Thông báo điều kiện và trao đổi ngày vào làm.</p></div>
-    <div><b>STEP 04</b><h3>Vào làm</h3><p>Anh chị đi trước kèm cặp một – một.</p></div>
+    </div>
   </div>
-  <div style="margin-top:60px">${pill('Ứng tuyển / liên hệ', L('contact/') + '?t=job')}</div>
+</section>
+
+<section class="rc-sec" id="flow">
+  <div class="rc-wm" aria-hidden="true">FLOW</div>
+  <div class="rc-wrap">
+    <div class="rc-head"><span class="rc-lbl">FLOW</span><h2 class="rc-h2">Quy trình tuyển chọn</h2><p>Từ khi ứng tuyển đến khi vào làm mất khoảng 2–4 tuần.</p></div>
+    <ol class="rc-steps">
+      <li class="rc-in"><b><i>01</i>STEP</b><h3>Ứng tuyển</h3><p>Liên hệ qua điện thoại hoặc biểu mẫu.</p></li>
+      <li class="rc-in"><b><i>02</i>STEP</b><h3>Phỏng vấn</h3><p>1–2 lần tại trụ sở Nagoya hoặc trực tuyến.</p></li>
+      <li class="rc-in"><b><i>03</i>STEP</b><h3>Nhận việc</h3><p>Thông báo điều kiện và trao đổi ngày vào làm.</p></li>
+      <li class="rc-in"><b><i>04</i>STEP</b><h3>Vào làm</h3><p>Anh chị đi trước kèm cặp một – một.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="rc-entry" id="entry"><div class="rc-wrap">
+  <span class="rc-lbl">ENTRY</span>
+  <h2 class="rc-h2">Ứng tuyển / liên hệ</h2>
+  <p>Vui lòng liên hệ qua điện thoại hoặc biểu mẫu liên hệ.</p>
+  <div class="rc-entry-a"><a class="tel telk" href="tel:+81529087944">052-908-7944</a><a class="rc-btn g" href="${L('contact/') + '?t=job'}"><span>Ứng tuyển / liên hệ</span><i aria-hidden="true">→</i></a></div>
 </div></section>
-${contactBox()}
+</div>
 ` });
 
   // ---------- LIÊN HỆ ----------

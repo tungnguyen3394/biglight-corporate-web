@@ -355,40 +355,112 @@ ${contactBox()}
 
   // ---------- RECRUIT ----------
   const recruit = () => pg({ title: 'Karier: menghubungkan tenaga kerja asing dan perusahaan Jepang | BIGLIGHT Co., Ltd. (Nagoya)', desc: 'Bergabunglah dengan BIGLIGHT di Nagoya. Kami membuka lowongan penjualan korporat, penjualan akun, dan staf pendukung pekerja asing. Semua kewarganegaraan dipersilakan, termasuk dari Indonesia, Nepal, dan negara lainnya.', body: `
-${pageHead('Recruit', 'Karier')}
-<section><div class="wrap lead-end">
-  <p class="lead28">Mari hubungkan Jepang dan dunia,<br>bersama kami.</p>
-  <p class="lead16">Di BIGLIGHT, Anda menghubungkan perusahaan dengan orang-orang dari Vietnam, Indonesia, Myanmar, Nepal, dan berbagai negara lain. Kami adalah tim muda dan internasional tempat Anda dapat berkembang. Kami membuka lowongan penjualan korporat, penjualan akun, dan staf pendukung pekerja asing.<br><b>Semua kewarganegaraan dipersilakan — Jepang, Vietnam, Indonesia, Nepal, dan lainnya.</b></p>
-  <div style="margin-top:40px;display:flex;gap:20px;flex-wrap:wrap">${pill('Deskripsi pekerjaan', '#req')}${pill('Suara tim kami', '#voice')}</div>
-</div></section>
+<div class="rc">
+<section class="rc-hero">
+  <div class="rc-hero-in">
+    <div class="rc-hero-tx">
+      <nav class="rc-bc" aria-label="Breadcrumb"><a href="${L('index.html')}">TOP</a><span aria-hidden="true">›</span><span aria-current="page">Karier</span></nav>
+      <div class="rc-ttl"><span aria-hidden="true">RECRUIT</span><h1>Karier</h1></div>
+      <div class="rc-kw"><b>Tantangan</b><i aria-hidden="true">×</i><b>Kerja sama tim</b><i aria-hidden="true">×</i><b>Inovasi</b></div>
+      <div class="rc-eq" aria-hidden="true"><i></i><i></i></div>
+      <p class="rc-catch">Mari hubungkan Jepang dan dunia,<br>bersama kami.</p>
+    </div>
+    <div class="rc-hero-ph"><img src="${r}img/recruit-team.jpg" width="2000" height="1333" alt="Foto bersama tim BIGLIGHT" loading="eager" fetchpriority="high"></div>
+  </div>
+  <div class="rc-mq" aria-hidden="true"><div><span>Powering Japan's Growth, Globally.</span><span>Powering Japan's Growth, Globally.</span><span>Powering Japan's Growth, Globally.</span><span>Powering Japan's Growth, Globally.</span></div></div>
+</section>
 
-<section class="blk" id="culture"><div class="wrap">
-  <div class="lbl">Culture</div>
-  <div class="two" style="margin-top:24px"><h2 style="font-size:40px">Tiga hal yang paling<br>dijunjung tim kami.</h2><div class="txt"><p>Kantor pusat Nagoya dan kantor Kanto bekerja sama setiap hari.</p></div></div>
-  <div class="cul"><div><div class="num">CULTURE-01</div><h2>Tantangan<small>Challenge</small></h2><p>Kami terus mengambil tantangan baru tanpa takut perubahan. Kami mengubah kegagalan menjadi pelajaran dan terus maju. Karena kami perusahaan muda, ide setiap orang cepat menjadi kenyataan.</p></div><div class="illu cul-illu"><img src="${r}img/illu-culture-1.svg" alt="Ilustrasi seseorang menaiki anak tangga"><i class="fl a"></i><i class="fl b"></i><i class="fl d"></i></div></div>
-  <div class="cul rev"><div><div class="num">CULTURE-02</div><h2>Kerja sama tim<small>Teamwork</small></h2><p>Kami bekerja sama untuk menciptakan hasil yang lebih besar. Kami menang sebagai tim, bukan sendirian. Kami saling membantu saat keadaan sulit, dan usaha serta hasil dihargai dengan layak.</p></div><div class="illu cul-illu"><img src="${r}img/illu-culture-2.svg" alt="Ilustrasi dua orang menulis di papan tulis"><i class="fl a"></i><i class="fl c"></i><i class="fl d"></i></div></div>
-  <div class="cul"><div><div class="num">CULTURE-03</div><h2>Inovasi<small>Innovation</small></h2><p>Kami tidak pernah puas dengan keadaan saat ini. Hari ini, kami membangun cara yang lebih baik daripada kemarin.</p></div><div class="illu cul-illu"><img src="${r}img/illu-culture-3.svg" alt="Ilustrasi seseorang menatap bola lampu besar"><i class="fl a"></i><i class="fl b"></i><i class="fl c"></i></div></div>
-</div></section>
-
-<section class="teamph-s"><div class="wrap">
-  <figure class="teamph"><div class="tp"><img src="${r}img/recruit-team.jpg" width="2000" height="1333" alt="Foto bersama tim BIGLIGHT" loading="lazy"></div></figure>
-</div></section>
-
-<section class="blk" id="voice"><div class="wrap">
-  <div class="lbl">Interview</div>
-  <div class="two" style="margin-top:24px"><h2 style="font-size:40px">Suara tim kami</h2><div class="txt"><p>Anggota BIGLIGHT bercerita tentang pekerjaan mereka.</p></div></div>
-  <div class="voices">
-    <div class="voice"><div class="vph"><img src="${r}img/staff-2.jpg" alt="Nong Thanh Hung"></div>
-      <div class="vtx"><div class="num">INTERVIEW-01<span>Tahun ke-5</span></div><h3>Nong Thanh Hung<small>Manager</small></h3><p class="ld">Saya menangani proposal kepada perusahaan, memperkenalkan kandidat, dan tindak lanjut setelah mulai bekerja.</p><p class="q">Yang saya sukai dari pekerjaan ini adalah saya bisa mencoba berbagai jenis pekerjaan dan merasakan diri saya berkembang. Timnya muda dan penuh semangat, dan kami saling membantu saat keadaan sulit. Usaha dan hasil dihargai dengan layak, sehingga pekerjaan ini sangat memuaskan. Ini perusahaan yang tepat bagi orang yang ingin mencoba hal baru dan mengambil tanggung jawab. Mari berkembang bersama dan membangun masa depan BIGLIGHT.</p></div></div>
-    <div class="voice rev"><div class="vph"><img src="${r}img/staff-1.jpg" alt="Mai Lan Linh"></div>
-      <div class="vtx"><div class="num">INTERVIEW-02<span>Tahun ke-6</span></div><h3>Mai Lan Linh<small>Sales</small></h3><p class="ld">Saya menangani proposal kandidat kepada perusahaan, dukungan perekrutan, dan tindak lanjut setelah mulai bekerja.</p><p class="q">Mendapat ucapan terima kasih dari perusahaan maupun pencari kerja sangatlah membahagiakan. Di BIGLIGHT, saya bisa memanfaatkan pengalaman sekaligus mencoba pekerjaan baru. Mudah untuk bertanya, dan kami berkembang dengan bekerja bersama. Pekerjaan ini cocok bagi orang yang senang bertemu orang lain dan bertindak demi mereka. Mari kumpulkan pengalaman bersama dan dukung banyak orang yang melangkah ke awal yang baru.</p></div></div>
-    <div class="voice"><div class="vph"><img src="${r}img/staff-3.jpg" alt="Le The Quang"></div>
-      <div class="vtx"><div class="num">INTERVIEW-03<span>Tahun ke-2, lulusan baru</span></div><h3>Le The Quang<small>Sales</small></h3><p class="ld">Saya mendukung kehidupan sehari-hari pekerja Tokutei Ginou dan insinyur, serta berkoordinasi dengan perusahaan.</p><p class="q">Saat melihat pekerja asing bekerja di Jepang dengan tenang, saya merasakan makna pekerjaan ini. Para senior mengajari saya dengan teliti, sehingga saya bisa mempelajari pekerjaan tanpa khawatir. Banyak anggota muda, dan suasana kerjanya ceria serta mudah untuk berbagi pendapat. Saya merekomendasikan pekerjaan ini bagi yang suka membantu orang lain atau ingin berkembang dengan bahasa Jepang. Mari belajar bersama dan aktif mencoba hal-hal baru.</p></div></div>
+<section class="rc-msg"><div class="rc-wrap">
+  <div class="rc-msg-tx">
+    <p>Di BIGLIGHT, Anda menghubungkan perusahaan dengan orang-orang dari Vietnam, Indonesia, Myanmar, Nepal, dan berbagai negara lain. Kami adalah tim muda dan internasional tempat Anda dapat berkembang. Kami membuka lowongan penjualan korporat, penjualan akun, dan staf pendukung pekerja asing.</p>
+    <div class="rc-nat"><span><strong>Semua kewarganegaraan dipersilakan — Jepang, Vietnam, Indonesia, Nepal, dan lainnya.</strong></span></div>
+  </div>
+  <div class="rc-msg-bt">
+    <a class="rc-btn w" href="#req"><span>Deskripsi pekerjaan</span><i aria-hidden="true">→</i></a>
+    <a class="rc-btn o" href="#voice"><span>Suara tim kami</span><i aria-hidden="true">→</i></a>
   </div>
 </div></section>
 
-<section class="blk" id="req"><div class="wrap side" style="margin-top:0">
-  <h2 class="en long">Requirements<small style="display:block;font-family:var(--jp);font-size:14px;letter-spacing:.02em;color:var(--accent);margin-top:14px;text-transform:none">Deskripsi pekerjaan</small></h2>
+<section class="rc-sec" id="culture">
+  <div class="rc-wm" aria-hidden="true">CULTURE</div>
+  <div class="rc-wrap">
+    <div class="rc-cul-head">
+      <div><span class="rc-lbl">CULTURE</span><h2 class="rc-h2" style="margin-top:10px">Tiga hal yang paling<br>dijunjung tim kami.</h2></div>
+      <p>Kantor pusat Nagoya dan kantor Kanto bekerja sama setiap hari.</p>
+    </div>
+    <div class="rc-cx rc-in">
+      <div class="rc-cx-p on">
+        <button type="button" class="rc-cx-c" aria-label="Tantangan"><span class="n">01</span><span class="v">Tantangan</span><span class="pl" aria-hidden="true">＋</span></button>
+        <div class="rc-cx-o"><div class="n" aria-hidden="true">01</div>
+          <div class="rc-row"><div class="t"><em>CHALLENGE</em><h3>Tantangan</h3><p>Kami terus mengambil tantangan baru tanpa takut perubahan. Kami mengubah kegagalan menjadi pelajaran dan terus maju. Karena kami perusahaan muda, ide setiap orang cepat menjadi kenyataan.</p></div>
+            <div class="rc-mo bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div></div></div>
+      </div>
+      <div class="rc-cx-p">
+        <button type="button" class="rc-cx-c" aria-label="Kerja sama tim"><span class="n">02</span><span class="v">Kerja sama tim</span><span class="pl" aria-hidden="true">＋</span></button>
+        <div class="rc-cx-o"><div class="n" aria-hidden="true">02</div>
+          <div class="rc-row"><div class="t"><em>TEAMWORK</em><h3>Kerja sama tim</h3><p>Kami bekerja sama untuk menciptakan hasil yang lebih besar. Kami menang sebagai tim, bukan sendirian. Kami saling membantu saat keadaan sulit, dan usaha serta hasil dihargai dengan layak.</p></div>
+            <div class="rc-mo" aria-hidden="true"><div class="ring"><i></i><i></i><i></i></div><div class="ring2"></div><span class="core"></span></div></div></div>
+      </div>
+      <div class="rc-cx-p">
+        <button type="button" class="rc-cx-c" aria-label="Inovasi"><span class="n">03</span><span class="v">Inovasi</span><span class="pl" aria-hidden="true">＋</span></button>
+        <div class="rc-cx-o"><div class="n" aria-hidden="true">03</div>
+          <div class="rc-row"><div class="t"><em>INNOVATION</em><h3>Inovasi</h3><p>Kami tidak pernah puas dengan keadaan saat ini. Hari ini, kami membangun cara yang lebih baik daripada kemarin.</p></div>
+            <div class="rc-mo" aria-hidden="true"><span class="rp"></span><span class="rp"></span><span class="rp"></span><span class="core g"></span></div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="rc-sec rc-iv" id="voice">
+  <div class="rc-wm" aria-hidden="true">INTERVIEW</div>
+  <div class="rc-wrap">
+    <div class="rc-head"><span class="rc-lbl">INTERVIEW</span><h2 class="rc-h2">Suara tim kami</h2><p>Anggota BIGLIGHT bercerita tentang pekerjaan mereka.</p></div>
+    <div class="rc-sls" aria-live="polite">
+      <article class="rc-sl">
+        <div class="ph"><img src="${r}img/staff-2.jpg" width="653" height="860" alt="Nong Thanh Hung" loading="lazy"></div>
+        <div class="tx"><h3>Saya menangani proposal kepada perusahaan, memperkenalkan kandidat, dan tindak lanjut setelah mulai bekerja.</h3>
+          <div class="mt"><b>Tahun ke-5</b><span>Manager</span></div><div class="nm">Nong Thanh Hung</div>
+          <p>Yang saya sukai dari pekerjaan ini adalah saya bisa mencoba berbagai jenis pekerjaan dan merasakan diri saya berkembang. Timnya muda dan penuh semangat, dan kami saling membantu saat keadaan sulit. Usaha dan hasil dihargai dengan layak, sehingga pekerjaan ini sangat memuaskan. Ini perusahaan yang tepat bagi orang yang ingin mencoba hal baru dan mengambil tanggung jawab. Mari berkembang bersama dan membangun masa depan BIGLIGHT.</p></div>
+      </article>
+      <article class="rc-sl">
+        <div class="ph"><img src="${r}img/staff-1.jpg" width="641" height="860" alt="Mai Lan Linh" loading="lazy"></div>
+        <div class="tx"><h3>Saya menangani proposal kandidat kepada perusahaan, dukungan perekrutan, dan tindak lanjut setelah mulai bekerja.</h3>
+          <div class="mt"><b>Tahun ke-6</b><span>Sales</span></div><div class="nm">Mai Lan Linh</div>
+          <p>Mendapat ucapan terima kasih dari perusahaan maupun pencari kerja sangatlah membahagiakan. Di BIGLIGHT, saya bisa memanfaatkan pengalaman sekaligus mencoba pekerjaan baru. Mudah untuk bertanya, dan kami berkembang dengan bekerja bersama. Pekerjaan ini cocok bagi orang yang senang bertemu orang lain dan bertindak demi mereka. Mari kumpulkan pengalaman bersama dan dukung banyak orang yang melangkah ke awal yang baru.</p></div>
+      </article>
+      <article class="rc-sl">
+        <div class="ph"><img src="${r}img/staff-3.jpg" width="860" height="842" alt="Le The Quang" loading="lazy"></div>
+        <div class="tx"><h3>Saya mendukung kehidupan sehari-hari pekerja Tokutei Ginou dan insinyur, serta berkoordinasi dengan perusahaan.</h3>
+          <div class="mt"><b>Tahun ke-2, lulusan baru</b><span>Sales</span></div><div class="nm">Le The Quang</div>
+          <p>Saat melihat pekerja asing bekerja di Jepang dengan tenang, saya merasakan makna pekerjaan ini. Para senior mengajari saya dengan teliti, sehingga saya bisa mempelajari pekerjaan tanpa khawatir. Banyak anggota muda, dan suasana kerjanya ceria serta mudah untuk berbagi pendapat. Saya merekomendasikan pekerjaan ini bagi yang suka membantu orang lain atau ingin berkembang dengan bahasa Jepang. Mari belajar bersama dan aktif mencoba hal-hal baru.</p></div>
+      </article>
+    </div>
+    <div class="rc-nav"><button type="button" data-d="-1" aria-label="Sebelumnya">‹</button><span><b>1</b> / 3</span><button type="button" data-d="1" aria-label="Berikutnya">›</button></div>
+  </div>
+</section>
+
+<section class="rc-sec rc-cp" id="career">
+  <div class="rc-wm" aria-hidden="true">CAREER PATH</div>
+  <div class="rc-wrap">
+    <div class="rc-head"><span class="rc-lbl">CAREER PATH</span><h2 class="rc-h2">Jenjang karier</h2><p>Setelah bergabung, peran Anda bertambah luas setiap tahun: mulai dari dasar-dasar rekrutmen, lalu menjadi penanggung jawab utama klien, kemudian pengembangan klien baru dan pemasaran.</p></div>
+    <div class="rc-cp-g">
+      <div class="rc-in"><div class="rc-cp-y"><b>Tahun ke-1</b></div><h3>Mempelajari dasar rekrutmen</h3><p>Anda menangani pekerjaan rekrutmen sambil mempelajari dari awal dokumen yang diperlukan untuk pengajuan dan proses masuk kerja.</p></div>
+      <div class="rc-in"><div class="rc-cp-y"><b>Tahun ke-2</b></div><h3>Penanggung jawab utama klien</h3><p>Anda mempelajari manajemen bisnis dan dipercaya sebagai penanggung jawab utama perusahaan klien.</p></div>
+      <div class="rc-in"><div class="rc-cp-y"><b>Tahun ke-3</b></div><h3>Klien baru dan pemasaran</h3><p>Anda mencoba mengembangkan klien baru dan pemasaran.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="rc-data"><div class="rc-wrap">
+  <div class="rc-data-h"><h2>BIGLIGHT dalam angka</h2><small>* Jumlah pekerja yang ditempatkan dan perusahaan klien per Juni 2026</small></div>
+  <div class="rc-data-g"><div class="rc-in"><span>Tahun berdiri</span><b>2021<i></i></b></div><div class="rc-in"><span>Pekerja yang ditempatkan</span><b>500<i>+</i></b></div><div class="rc-in"><span>Perusahaan klien</span><b>80<i>+</i></b></div></div>
+</div></section>
+
+<section class="rc-sec rc-req" id="req">
+  <div class="rc-wm" aria-hidden="true">REQUIREMENTS</div>
+  <div class="rc-wrap">
+    <div class="rc-head"><span class="rc-lbl">REQUIREMENTS</span><h2 class="rc-h2">Deskripsi pekerjaan</h2></div>
+    <div class="rc-panel">
   <dl class="dl req">
     <div><dt>Posisi</dt><dd class="pos"><span><b>① Penjualan korporat (B2B)</b><small>Menawarkan layanan SDM kepada perusahaan Jepang</small></span><span><b>② Penjualan akun</b><small>Tindak lanjut dan membangun hubungan dengan klien yang sudah ada</small></span><span><b>③ Staf pendukung pekerja asing</b><small>Mendukung kehidupan dan pekerjaan staf asing</small></span></dd></div>
     <div><dt>Jenis pekerjaan</dt><dd>Karyawan tetap, penuh waktu<br>Masa kontrak: tanpa batas waktu</dd></div>
@@ -406,20 +478,30 @@ ${pageHead('Recruit', 'Karier')}
     <div><dt>Fasilitas</dt><dd><ul><li>Asuransi sosial, asuransi ketenagakerjaan, dan asuransi kecelakaan kerja</li><li>Peluang promosi dan pengembangan karier</li></ul></dd></div>
     <div><dt>Cara melamar</dt><dd>Silakan hubungi kami melalui telepon atau formulir kontak.<br><a class="telk" href="tel:+81529087944"><b style="font-family:var(--en);font-size:20px;letter-spacing:.04em">+81-52-908-7944</b></a><br><small style="display:block;margin-top:10px;font-size:13px;color:var(--grey)">Ini adalah terjemahan bahasa Indonesia. <a href="${r}recruit/index.html#req" hreflang="ja" style="color:var(--accent);text-decoration:underline">Deskripsi pekerjaan dalam bahasa Jepang</a> adalah versi resmi. Informasi pribadi yang Anda berikan hanya digunakan untuk keperluan rekrutmen, sesuai dengan <a href="${r}privacy/index.html" hreflang="ja" style="color:var(--accent);text-decoration:underline">Kebijakan Privasi (bahasa Jepang)</a> kami.</small></dd></div>
   </dl>
-</div></section>
-
-<section class="blk"><div class="wrap">
-  <div class="lbl">Flow</div>
-  <div class="two" style="margin-top:24px"><h2 style="font-size:40px">Proses seleksi</h2><div class="txt"><p>Sekitar 2–4 minggu dari lamaran hingga mulai bekerja.</p></div></div>
-  <div class="steps">
-    <div><b>STEP 01</b><h3>Melamar</h3><p>Hubungi kami melalui telepon atau formulir.</p></div>
-    <div><b>STEP 02</b><h3>Wawancara</h3><p>1–2 kali wawancara di kantor Nagoya atau secara daring.</p></div>
-    <div><b>STEP 03</b><h3>Penawaran</h3><p>Kami menjelaskan kondisi kerja dan menyepakati tanggal mulai.</p></div>
-    <div><b>STEP 04</b><h3>Mulai bekerja</h3><p>Seorang senior membimbing Anda secara langsung, satu lawan satu.</p></div>
+    </div>
   </div>
-  <div style="margin-top:60px">${pill('Melamar / hubungi kami', L('contact/index.html') + '?t=job')}</div>
+</section>
+
+<section class="rc-sec" id="flow">
+  <div class="rc-wm" aria-hidden="true">FLOW</div>
+  <div class="rc-wrap">
+    <div class="rc-head"><span class="rc-lbl">FLOW</span><h2 class="rc-h2">Proses seleksi</h2><p>Sekitar 2–4 minggu dari lamaran hingga mulai bekerja.</p></div>
+    <ol class="rc-steps">
+      <li class="rc-in"><b><i>01</i>STEP</b><h3>Melamar</h3><p>Hubungi kami melalui telepon atau formulir.</p></li>
+      <li class="rc-in"><b><i>02</i>STEP</b><h3>Wawancara</h3><p>1–2 kali wawancara di kantor Nagoya atau secara daring.</p></li>
+      <li class="rc-in"><b><i>03</i>STEP</b><h3>Penawaran</h3><p>Kami menjelaskan kondisi kerja dan menyepakati tanggal mulai.</p></li>
+      <li class="rc-in"><b><i>04</i>STEP</b><h3>Mulai bekerja</h3><p>Seorang senior membimbing Anda secara langsung, satu lawan satu.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="rc-entry" id="entry"><div class="rc-wrap">
+  <span class="rc-lbl">ENTRY</span>
+  <h2 class="rc-h2">Melamar / hubungi kami</h2>
+  <p>Silakan hubungi kami melalui telepon atau formulir kontak.</p>
+  <div class="rc-entry-a"><a class="tel telk" href="tel:+81529087944">+81-52-908-7944</a><a class="rc-btn g" href="${L('contact/index.html') + '?t=job'}"><span>Melamar / hubungi kami</span><i aria-hidden="true">→</i></a></div>
 </div></section>
-${contactBox()}
+</div>
 ` });
 
   // ---------- CONTACT ----------

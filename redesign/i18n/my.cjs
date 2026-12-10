@@ -355,40 +355,112 @@ ${contactBox()}
 
   // ---------- RECRUIT ----------
   const recruit = () => pg({ title: 'အလုပ်ခေါ်ယူခြင်း - နိုင်ငံခြားသား လူသားအရင်းအမြစ်နှင့် ဂျပန်ကုမ္ပဏီများကို ချိတ်ဆက်သည့်အလုပ် | BIGLIGHT Co., Ltd. (နာဂိုယာ)', desc: 'နာဂိုယာရှိ BIGLIGHT တွင် ပူးပေါင်းလုပ်ကိုင်ပါ။ ကုမ္ပဏီအရောင်း၊ ဖောက်သည်ဆက်ဆံရေးအရောင်းနှင့် နိုင်ငံခြားသားဝန်ထမ်း ထောက်ပံ့ရေး ဝန်ထမ်းများကို ခေါ်ယူနေပါသည်။ မြန်မာ၊ အင်ဒိုနီးရှား၊ နီပေါနှင့် အခြားနိုင်ငံများမှ လူများ အပါအဝင် မည်သည့်နိုင်ငံသားမဆို ကြိုဆိုပါသည်။', body: `
-${pageHead('Recruit', 'အလုပ်ခေါ်ယူခြင်း')}
-<section><div class="wrap lead-end">
-  <p class="lead28">ကျွန်ုပ်တို့နှင့်အတူ<br>ဂျပန်နှင့် ကမ္ဘာကို<br>ချိတ်ဆက်ကြပါစို့။</p>
-  <p class="lead16">BIGLIGHT တွင် သင်သည် ကုမ္ပဏီများကို ဗီယက်နမ်၊ အင်ဒိုနီးရှား၊ မြန်မာ၊ နီပေါနှင့် အခြားနိုင်ငံများစွာမှ လူများနှင့် ချိတ်ဆက်ပေးမည် ဖြစ်ပါသည်။ ကြီးထွားတိုးတက်နိုင်သော လူငယ်၊ နိုင်ငံတကာ အဖွဲ့တစ်ခု ဖြစ်ပါသည်။ ကုမ္ပဏီအရောင်း၊ ဖောက်သည်ဆက်ဆံရေးအရောင်းနှင့် နိုင်ငံခြားသားဝန်ထမ်း ထောက်ပံ့ရေး ဝန်ထမ်းများကို ခေါ်ယူနေပါသည်။<br><b>မည်သည့်နိုင်ငံသားမဆို ကြိုဆိုပါသည် — ဂျပန်၊ ဗီယက်နမ်၊ အင်ဒိုနီးရှား၊ နီပေါ၊ မြန်မာနှင့် အခြားနိုင်ငံများ။</b></p>
-  <div style="margin-top:40px;display:flex;gap:20px;flex-wrap:wrap">${pill('အလုပ်အကြောင်းအရာ', '#req')}${pill('ဝန်ထမ်းများ၏ အသံ', '#voice')}</div>
-</div></section>
+<div class="rc">
+<section class="rc-hero">
+  <div class="rc-hero-in">
+    <div class="rc-hero-tx">
+      <nav class="rc-bc" aria-label="Breadcrumb"><a href="${L('index.html')}">TOP</a><span aria-hidden="true">›</span><span aria-current="page">အလုပ်ခေါ်ယူခြင်း</span></nav>
+      <div class="rc-ttl"><span aria-hidden="true">RECRUIT</span><h1>အလုပ်ခေါ်ယူခြင်း</h1></div>
+      <div class="rc-kw"><b>စိန်ခေါ်မှု</b><i aria-hidden="true">×</i><b>အသင်းအဖွဲ့စိတ်</b><i aria-hidden="true">×</i><b>ဆန်းသစ်တီထွင်မှု</b></div>
+      <div class="rc-eq" aria-hidden="true"><i></i><i></i></div>
+      <p class="rc-catch">ကျွန်ုပ်တို့နှင့်အတူ<br>ဂျပန်နှင့် ကမ္ဘာကို<br>ချိတ်ဆက်ကြပါစို့။</p>
+    </div>
+    <div class="rc-hero-ph"><img src="${r}img/recruit-team.jpg" width="2000" height="1333" alt="BIGLIGHT အဖွဲ့၏ အုပ်စုဓာတ်ပုံ" loading="eager" fetchpriority="high"></div>
+  </div>
+  <div class="rc-mq" aria-hidden="true"><div><span>Powering Japan's Growth, Globally.</span><span>Powering Japan's Growth, Globally.</span><span>Powering Japan's Growth, Globally.</span><span>Powering Japan's Growth, Globally.</span></div></div>
+</section>
 
-<section class="blk" id="culture"><div class="wrap">
-  <div class="lbl">Culture</div>
-  <div class="two" style="margin-top:24px"><h2 style="font-size:40px">ကျွန်ုပ်တို့အဖွဲ့<br>အလေးထားသော<br>အရာ 3 ခု။</h2><div class="txt"><p>နာဂိုယာ ရုံးချုပ်နှင့် ခန်းတိုးရုံးတို့ နေ့စဉ် ပူးပေါင်းလုပ်ဆောင်နေပါသည်။</p></div></div>
-  <div class="cul"><div><div class="num">CULTURE-01</div><h2>စိန်ခေါ်မှု<small>Challenge</small></h2><p>ပြောင်းလဲမှုကို မကြောက်ဘဲ စိန်ခေါ်မှုအသစ်များကို ဆက်လက်ရင်ဆိုင်ပါသည်။ ရှုံးနိမ့်မှုကို သင်ခန်းစာအဖြစ် ပြောင်းလဲပြီး ရှေ့သို့ ဆက်လျှောက်ပါသည်။ ကုမ္ပဏီငယ် ဖြစ်သောကြောင့် လူတစ်ဦးချင်း၏ အကြံဉာဏ်များ အမြန် လက်တွေ့ဖြစ်လာပါသည်။</p></div><div class="illu cul-illu"><img src="${r}img/illu-culture-1.svg" alt="လှေကားထစ်များကို တက်နေသော လူပုံ"><i class="fl a"></i><i class="fl b"></i><i class="fl d"></i></div></div>
-  <div class="cul rev"><div><div class="num">CULTURE-02</div><h2>အသင်းအဖွဲ့စိတ်<small>Teamwork</small></h2><p>ပိုကြီးသော ရလဒ်များ ရရှိရန် အတူတကွ လုပ်ဆောင်ပါသည်။ တစ်ဦးတည်းမဟုတ်ဘဲ အသင်းအဖွဲ့အဖြစ် အနိုင်ရပါသည်။ ခက်ခဲချိန်တွင် အချင်းချင်း ကူညီပြီး ကြိုးစားမှုနှင့် ရလဒ်များကို မှန်ကန်စွာ အသိအမှတ်ပြုပါသည်။</p></div><div class="illu cul-illu"><img src="${r}img/illu-culture-2.svg" alt="ဝှိုက်ဘုတ်ပေါ်တွင် ရေးနေသော လူနှစ်ဦးပုံ"><i class="fl a"></i><i class="fl c"></i><i class="fl d"></i></div></div>
-  <div class="cul"><div><div class="num">CULTURE-03</div><h2>ဆန်းသစ်တီထွင်မှု<small>Innovation</small></h2><p>လက်ရှိအခြေအနေဖြင့် ဘယ်တော့မှ ကျေနပ်မနေပါ။ ယနေ့ မနေ့ကထက် ပိုကောင်းသော နည်းလမ်းကို တည်ဆောက်ပါသည်။</p></div><div class="illu cul-illu"><img src="${r}img/illu-culture-3.svg" alt="မီးသီးကြီးကို မော့ကြည့်နေသော လူပုံ"><i class="fl a"></i><i class="fl b"></i><i class="fl c"></i></div></div>
-</div></section>
-
-<section class="teamph-s"><div class="wrap">
-  <figure class="teamph"><div class="tp"><img src="${r}img/recruit-team.jpg" width="2000" height="1333" alt="BIGLIGHT အဖွဲ့၏ အုပ်စုဓာတ်ပုံ" loading="lazy"></div></figure>
-</div></section>
-
-<section class="blk" id="voice"><div class="wrap">
-  <div class="lbl">Interview</div>
-  <div class="two" style="margin-top:24px"><h2 style="font-size:40px">ဝန်ထမ်းများ၏ အသံ</h2><div class="txt"><p>BIGLIGHT အဖွဲ့ဝင်များက ၎င်းတို့၏ အလုပ်အကြောင်း ပြောပြပါသည်။</p></div></div>
-  <div class="voices">
-    <div class="voice"><div class="vph"><img src="${r}img/staff-2.jpg" alt="Nong Thanh Hung"></div>
-      <div class="vtx"><div class="num">INTERVIEW-01<span>5 နှစ်မြောက်</span></div><h3>Nong Thanh Hung<small>Manager</small></h3><p class="ld">ကုမ္ပဏီများထံ အဆိုပြုခြင်း၊ အလုပ်မိတ်ဆက်ခြင်းနှင့် အလုပ်ဝင်ပြီးနောက် စောင့်ကြည့်ကူညီခြင်းကို တာဝန်ယူပါသည်။</p><p class="q">ဤအလုပ်တွင် ကျွန်တော် နှစ်သက်သည်မှာ အမျိုးမျိုးသော အလုပ်များကို လုပ်ကိုင်ရင်း မိမိကိုယ်ကို ကြီးထွားလာသည်ဟု ခံစားရခြင်း ဖြစ်ပါသည်။ အဖွဲ့သည် လူငယ်ဆန်ပြီး တက်ကြွကာ ခက်ခဲချိန်တွင် အချင်းချင်း ကူညီကြပါသည်။ ကြိုးစားမှုနှင့် ရလဒ်များကို မှန်ကန်စွာ အသိအမှတ်ပြုသောကြောင့် အလုပ်က အဓိပ္ပာယ်ရှိပါသည်။ အသစ်အဆန်းများ စမ်းကြည့်ပြီး တာဝန်ယူလိုသူများအတွက် အလွန်ကောင်းသော ကုမ္ပဏီ ဖြစ်ပါသည်။ အတူတကွ ကြီးထွားပြီး BIGLIGHT ၏ အနာဂတ်ကို တည်ဆောက်ကြပါစို့။</p></div></div>
-    <div class="voice rev"><div class="vph"><img src="${r}img/staff-1.jpg" alt="Mai Lan Linh"></div>
-      <div class="vtx"><div class="num">INTERVIEW-02<span>6 နှစ်မြောက်</span></div><h3>Mai Lan Linh<small>Sales</small></h3><p class="ld">ကုမ္ပဏီများထံ လျှောက်ထားသူများ အဆိုပြုခြင်း၊ ခန့်အပ်ရေး ကူညီခြင်းနှင့် အလုပ်ဝင်ပြီးနောက် စောင့်ကြည့်ကူညီခြင်းကို တာဝန်ယူပါသည်။</p><p class="q">ကုမ္ပဏီများနှင့် အလုပ်ရှာသူများ နှစ်ဖက်စလုံးထံမှ ကျေးဇူးတင်စကား ကြားရခြင်းသည် အလွန်ပီတိဖြစ်စရာ ဖြစ်ပါသည်။ BIGLIGHT တွင် ကျွန်မ၏ အတွေ့အကြုံကို အသုံးချနိုင်သလို အလုပ်သစ်များကိုလည်း လုပ်ကိုင်ခွင့်ရပါသည်။ မေးခွန်းမေးရန် လွယ်ကူပြီး အတူတကွ လုပ်ဆောင်ရင်း တိုးတက်ပါသည်။ လူများနှင့် တွေ့ဆုံရသည်ကို နှစ်သက်ပြီး အခြားသူများအတွက် လုပ်ဆောင်ပေးလိုသူများနှင့် ဤအလုပ် ကိုက်ညီပါသည်။ အတူတကွ အတွေ့အကြုံ ရယူပြီး ခြေလှမ်းသစ် လှမ်းနေသူများစွာကို ကူညီကြပါစို့။</p></div></div>
-    <div class="voice"><div class="vph"><img src="${r}img/staff-3.jpg" alt="Le The Quang"></div>
-      <div class="vtx"><div class="num">INTERVIEW-03<span>2 နှစ်မြောက်၊ ဘွဲ့ရအသစ်</span></div><h3>Le The Quang<small>Sales</small></h3><p class="ld">သတ်မှတ်ကျွမ်းကျင်လုပ်သားများနှင့် အင်ဂျင်နီယာများ၏ နေ့စဉ်ဘဝကို ကူညီပံ့ပိုးပြီး ကုမ္ပဏီများနှင့် ညှိနှိုင်းဆောင်ရွက်ပါသည်။</p><p class="q">နိုင်ငံခြားသားအလုပ်သမားများ ဂျပန်တွင် စိတ်အေးချမ်းစွာ အလုပ်လုပ်နေသည်ကို မြင်ရသောအခါ ဤအလုပ်၏ အဓိပ္ပာယ်ကို ခံစားရပါသည်။ အကြီးတန်း လုပ်ဖော်ကိုင်ဖက်များက ဂရုတစိုက် သင်ပေးသဖြင့် စိတ်ပူစရာမလိုဘဲ အလုပ်ကို သင်ယူနိုင်ခဲ့ပါသည်။ လူငယ်အဖွဲ့ဝင်များ များပြီး ထင်မြင်ချက်များ ပြောဆိုရန် လွယ်ကူသော ပျော်ရွှင်ဖွယ် လုပ်ငန်းခွင် ဖြစ်ပါသည်။ အခြားသူများကို ကူညီရသည်ကို နှစ်သက်သူ သို့မဟုတ် ဂျပန်ဘာသာကို အသုံးပြု၍ ကြီးထွားလိုသူများကို အကြံပြုလိုပါသည်။ အတူတကွ သင်ယူပြီး အသစ်အဆန်းများကို တက်ကြွစွာ စိန်ခေါ်ကြပါစို့။</p></div></div>
+<section class="rc-msg"><div class="rc-wrap">
+  <div class="rc-msg-tx">
+    <p>BIGLIGHT တွင် သင်သည် ကုမ္ပဏီများကို ဗီယက်နမ်၊ အင်ဒိုနီးရှား၊ မြန်မာ၊ နီပေါနှင့် အခြားနိုင်ငံများစွာမှ လူများနှင့် ချိတ်ဆက်ပေးမည် ဖြစ်ပါသည်။ ကြီးထွားတိုးတက်နိုင်သော လူငယ်၊ နိုင်ငံတကာ အဖွဲ့တစ်ခု ဖြစ်ပါသည်။ ကုမ္ပဏီအရောင်း၊ ဖောက်သည်ဆက်ဆံရေးအရောင်းနှင့် နိုင်ငံခြားသားဝန်ထမ်း ထောက်ပံ့ရေး ဝန်ထမ်းများကို ခေါ်ယူနေပါသည်။</p>
+    <div class="rc-nat"><span><strong>မည်သည့်နိုင်ငံသားမဆို ကြိုဆိုပါသည် — ဂျပန်၊ ဗီယက်နမ်၊ အင်ဒိုနီးရှား၊ နီပေါ၊ မြန်မာနှင့် အခြားနိုင်ငံများ။</strong></span></div>
+  </div>
+  <div class="rc-msg-bt">
+    <a class="rc-btn w" href="#req"><span>အလုပ်အကြောင်းအရာ</span><i aria-hidden="true">→</i></a>
+    <a class="rc-btn o" href="#voice"><span>ဝန်ထမ်းများ၏ အသံ</span><i aria-hidden="true">→</i></a>
   </div>
 </div></section>
 
-<section class="blk" id="req"><div class="wrap side" style="margin-top:0">
-  <h2 class="en long">Requirements<small style="display:block;font-family:var(--jp);font-size:14px;letter-spacing:.02em;color:var(--accent);margin-top:14px;text-transform:none">အလုပ်အကြောင်းအရာ</small></h2>
+<section class="rc-sec" id="culture">
+  <div class="rc-wm" aria-hidden="true">CULTURE</div>
+  <div class="rc-wrap">
+    <div class="rc-cul-head">
+      <div><span class="rc-lbl">CULTURE</span><h2 class="rc-h2" style="margin-top:10px">ကျွန်ုပ်တို့အဖွဲ့<br>အလေးထားသော<br>အရာ 3 ခု။</h2></div>
+      <p>နာဂိုယာ ရုံးချုပ်နှင့် ခန်းတိုးရုံးတို့ နေ့စဉ် ပူးပေါင်းလုပ်ဆောင်နေပါသည်။</p>
+    </div>
+    <div class="rc-cx rc-in">
+      <div class="rc-cx-p on">
+        <button type="button" class="rc-cx-c" aria-label="စိန်ခေါ်မှု"><span class="n">01</span><span class="v">စိန်ခေါ်မှု</span><span class="pl" aria-hidden="true">＋</span></button>
+        <div class="rc-cx-o"><div class="n" aria-hidden="true">01</div>
+          <div class="rc-row"><div class="t"><em>CHALLENGE</em><h3>စိန်ခေါ်မှု</h3><p>ပြောင်းလဲမှုကို မကြောက်ဘဲ စိန်ခေါ်မှုအသစ်များကို ဆက်လက်ရင်ဆိုင်ပါသည်။ ရှုံးနိမ့်မှုကို သင်ခန်းစာအဖြစ် ပြောင်းလဲပြီး ရှေ့သို့ ဆက်လျှောက်ပါသည်။ ကုမ္ပဏီငယ် ဖြစ်သောကြောင့် လူတစ်ဦးချင်း၏ အကြံဉာဏ်များ အမြန် လက်တွေ့ဖြစ်လာပါသည်။</p></div>
+            <div class="rc-mo bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div></div></div>
+      </div>
+      <div class="rc-cx-p">
+        <button type="button" class="rc-cx-c" aria-label="အသင်းအဖွဲ့စိတ်"><span class="n">02</span><span class="v">အသင်းအဖွဲ့စိတ်</span><span class="pl" aria-hidden="true">＋</span></button>
+        <div class="rc-cx-o"><div class="n" aria-hidden="true">02</div>
+          <div class="rc-row"><div class="t"><em>TEAMWORK</em><h3>အသင်းအဖွဲ့စိတ်</h3><p>ပိုကြီးသော ရလဒ်များ ရရှိရန် အတူတကွ လုပ်ဆောင်ပါသည်။ တစ်ဦးတည်းမဟုတ်ဘဲ အသင်းအဖွဲ့အဖြစ် အနိုင်ရပါသည်။ ခက်ခဲချိန်တွင် အချင်းချင်း ကူညီပြီး ကြိုးစားမှုနှင့် ရလဒ်များကို မှန်ကန်စွာ အသိအမှတ်ပြုပါသည်။</p></div>
+            <div class="rc-mo" aria-hidden="true"><div class="ring"><i></i><i></i><i></i></div><div class="ring2"></div><span class="core"></span></div></div></div>
+      </div>
+      <div class="rc-cx-p">
+        <button type="button" class="rc-cx-c" aria-label="ဆန်းသစ်တီထွင်မှု"><span class="n">03</span><span class="v">ဆန်းသစ်တီထွင်မှု</span><span class="pl" aria-hidden="true">＋</span></button>
+        <div class="rc-cx-o"><div class="n" aria-hidden="true">03</div>
+          <div class="rc-row"><div class="t"><em>INNOVATION</em><h3>ဆန်းသစ်တီထွင်မှု</h3><p>လက်ရှိအခြေအနေဖြင့် ဘယ်တော့မှ ကျေနပ်မနေပါ။ ယနေ့ မနေ့ကထက် ပိုကောင်းသော နည်းလမ်းကို တည်ဆောက်ပါသည်။</p></div>
+            <div class="rc-mo" aria-hidden="true"><span class="rp"></span><span class="rp"></span><span class="rp"></span><span class="core g"></span></div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="rc-sec rc-iv" id="voice">
+  <div class="rc-wm" aria-hidden="true">INTERVIEW</div>
+  <div class="rc-wrap">
+    <div class="rc-head"><span class="rc-lbl">INTERVIEW</span><h2 class="rc-h2">ဝန်ထမ်းများ၏ အသံ</h2><p>BIGLIGHT အဖွဲ့ဝင်များက ၎င်းတို့၏ အလုပ်အကြောင်း ပြောပြပါသည်။</p></div>
+    <div class="rc-sls" aria-live="polite">
+      <article class="rc-sl">
+        <div class="ph"><img src="${r}img/staff-2.jpg" width="653" height="860" alt="Nong Thanh Hung" loading="lazy"></div>
+        <div class="tx"><h3>ကုမ္ပဏီများထံ အဆိုပြုခြင်း၊ အလုပ်မိတ်ဆက်ခြင်းနှင့် အလုပ်ဝင်ပြီးနောက် စောင့်ကြည့်ကူညီခြင်းကို တာဝန်ယူပါသည်။</h3>
+          <div class="mt"><b>5 နှစ်မြောက်</b><span>Manager</span></div><div class="nm">Nong Thanh Hung</div>
+          <p>ဤအလုပ်တွင် ကျွန်တော် နှစ်သက်သည်မှာ အမျိုးမျိုးသော အလုပ်များကို လုပ်ကိုင်ရင်း မိမိကိုယ်ကို ကြီးထွားလာသည်ဟု ခံစားရခြင်း ဖြစ်ပါသည်။ အဖွဲ့သည် လူငယ်ဆန်ပြီး တက်ကြွကာ ခက်ခဲချိန်တွင် အချင်းချင်း ကူညီကြပါသည်။ ကြိုးစားမှုနှင့် ရလဒ်များကို မှန်ကန်စွာ အသိအမှတ်ပြုသောကြောင့် အလုပ်က အဓိပ္ပာယ်ရှိပါသည်။ အသစ်အဆန်းများ စမ်းကြည့်ပြီး တာဝန်ယူလိုသူများအတွက် အလွန်ကောင်းသော ကုမ္ပဏီ ဖြစ်ပါသည်။ အတူတကွ ကြီးထွားပြီး BIGLIGHT ၏ အနာဂတ်ကို တည်ဆောက်ကြပါစို့။</p></div>
+      </article>
+      <article class="rc-sl">
+        <div class="ph"><img src="${r}img/staff-1.jpg" width="641" height="860" alt="Mai Lan Linh" loading="lazy"></div>
+        <div class="tx"><h3>ကုမ္ပဏီများထံ လျှောက်ထားသူများ အဆိုပြုခြင်း၊ ခန့်အပ်ရေး ကူညီခြင်းနှင့် အလုပ်ဝင်ပြီးနောက် စောင့်ကြည့်ကူညီခြင်းကို တာဝန်ယူပါသည်။</h3>
+          <div class="mt"><b>6 နှစ်မြောက်</b><span>Sales</span></div><div class="nm">Mai Lan Linh</div>
+          <p>ကုမ္ပဏီများနှင့် အလုပ်ရှာသူများ နှစ်ဖက်စလုံးထံမှ ကျေးဇူးတင်စကား ကြားရခြင်းသည် အလွန်ပီတိဖြစ်စရာ ဖြစ်ပါသည်။ BIGLIGHT တွင် ကျွန်မ၏ အတွေ့အကြုံကို အသုံးချနိုင်သလို အလုပ်သစ်များကိုလည်း လုပ်ကိုင်ခွင့်ရပါသည်။ မေးခွန်းမေးရန် လွယ်ကူပြီး အတူတကွ လုပ်ဆောင်ရင်း တိုးတက်ပါသည်။ လူများနှင့် တွေ့ဆုံရသည်ကို နှစ်သက်ပြီး အခြားသူများအတွက် လုပ်ဆောင်ပေးလိုသူများနှင့် ဤအလုပ် ကိုက်ညီပါသည်။ အတူတကွ အတွေ့အကြုံ ရယူပြီး ခြေလှမ်းသစ် လှမ်းနေသူများစွာကို ကူညီကြပါစို့။</p></div>
+      </article>
+      <article class="rc-sl">
+        <div class="ph"><img src="${r}img/staff-3.jpg" width="860" height="842" alt="Le The Quang" loading="lazy"></div>
+        <div class="tx"><h3>သတ်မှတ်ကျွမ်းကျင်လုပ်သားများနှင့် အင်ဂျင်နီယာများ၏ နေ့စဉ်ဘဝကို ကူညီပံ့ပိုးပြီး ကုမ္ပဏီများနှင့် ညှိနှိုင်းဆောင်ရွက်ပါသည်။</h3>
+          <div class="mt"><b>2 နှစ်မြောက်၊ ဘွဲ့ရအသစ်</b><span>Sales</span></div><div class="nm">Le The Quang</div>
+          <p>နိုင်ငံခြားသားအလုပ်သမားများ ဂျပန်တွင် စိတ်အေးချမ်းစွာ အလုပ်လုပ်နေသည်ကို မြင်ရသောအခါ ဤအလုပ်၏ အဓိပ္ပာယ်ကို ခံစားရပါသည်။ အကြီးတန်း လုပ်ဖော်ကိုင်ဖက်များက ဂရုတစိုက် သင်ပေးသဖြင့် စိတ်ပူစရာမလိုဘဲ အလုပ်ကို သင်ယူနိုင်ခဲ့ပါသည်။ လူငယ်အဖွဲ့ဝင်များ များပြီး ထင်မြင်ချက်များ ပြောဆိုရန် လွယ်ကူသော ပျော်ရွှင်ဖွယ် လုပ်ငန်းခွင် ဖြစ်ပါသည်။ အခြားသူများကို ကူညီရသည်ကို နှစ်သက်သူ သို့မဟုတ် ဂျပန်ဘာသာကို အသုံးပြု၍ ကြီးထွားလိုသူများကို အကြံပြုလိုပါသည်။ အတူတကွ သင်ယူပြီး အသစ်အဆန်းများကို တက်ကြွစွာ စိန်ခေါ်ကြပါစို့။</p></div>
+      </article>
+    </div>
+    <div class="rc-nav"><button type="button" data-d="-1" aria-label="ယခင်">‹</button><span><b>1</b> / 3</span><button type="button" data-d="1" aria-label="နောက်">›</button></div>
+  </div>
+</section>
+
+<section class="rc-sec rc-cp" id="career">
+  <div class="rc-wm" aria-hidden="true">CAREER PATH</div>
+  <div class="rc-wrap">
+    <div class="rc-head"><span class="rc-lbl">CAREER PATH</span><h2 class="rc-h2">အသက်မွေးဝမ်းကျောင်း လမ်းကြောင်း</h2><p>ကုမ္ပဏီဝင်ပြီးနောက် နှစ်စဉ် တာဝန်ပိုမိုကျယ်ပြန့်လာပြီး တိုးတက်သွားပါမည်။ လူသစ်ခန့်ထားရေး အခြေခံမှ စတင်ကာ ဖောက်သည်၏ အဓိကတာဝန်ခံ၊ ထို့နောက် ဖောက်သည်အသစ်ရှာဖွေရေးနှင့် စျေးကွက်ရှာဖွေရေးသို့ ဆက်လက်တက်လှမ်းပါမည်။</p></div>
+    <div class="rc-cp-g">
+      <div class="rc-in"><div class="rc-cp-y"><b>ပထမနှစ်</b></div><h3>လူသစ်ခန့်ထားရေး အခြေခံကို လေ့လာခြင်း</h3><p>လူသစ်ခန့်ထားရေးလုပ်ငန်းကို တာဝန်ယူရင်း လျှောက်ထားမှုနှင့် ကုမ္ပဏီဝင်ရောက်မှုအတွက် လိုအပ်သော စာရွက်စာတမ်းများကို အစမှ လေ့လာပါမည်။</p></div>
+      <div class="rc-in"><div class="rc-cp-y"><b>ဒုတိယနှစ်</b></div><h3>ဖောက်သည်၏ အဓိကတာဝန်ခံ ဖြစ်လာခြင်း</h3><p>စီးပွားရေးစီမံခန့်ခွဲမှုကို လေ့လာပြီး ဖောက်သည်ကုမ္ပဏီ၏ အဓိကတာဝန်ခံအဖြစ် တာဝန်ယူရပါမည်။</p></div>
+      <div class="rc-in"><div class="rc-cp-y"><b>တတိယနှစ်</b></div><h3>ဖောက်သည်အသစ်နှင့် စျေးကွက်ရှာဖွေရေး</h3><p>ဖောက်သည်အသစ်ရှာဖွေခြင်းနှင့် စျေးကွက်ရှာဖွေရေးကို စမ်းသပ်လုပ်ကိုင်ပါမည်။</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="rc-data"><div class="rc-wrap">
+  <div class="rc-data-h"><h2>ကိန်းဂဏန်းများဖြင့် BIGLIGHT</h2><small>* မိတ်ဆက်ပေးခဲ့သူ ဦးရေနှင့် ဖောက်သည်ကုမ္ပဏီ အရေအတွက်မှာ 2026 ခုနှစ် ဇွန်လ အထိ ဖြစ်ပါသည်</small></div>
+  <div class="rc-data-g"><div class="rc-in"><span>တည်ထောင်သည့်နှစ်</span><b>2021<i></i></b></div><div class="rc-in"><span>မိတ်ဆက်ပေးခဲ့သူ</span><b>500<i>+</i></b></div><div class="rc-in"><span>ဖောက်သည်ကုမ္ပဏီ</span><b>80<i>+</i></b></div></div>
+</div></section>
+
+<section class="rc-sec rc-req" id="req">
+  <div class="rc-wm" aria-hidden="true">REQUIREMENTS</div>
+  <div class="rc-wrap">
+    <div class="rc-head"><span class="rc-lbl">REQUIREMENTS</span><h2 class="rc-h2">အလုပ်အကြောင်းအရာ</h2></div>
+    <div class="rc-panel">
   <dl class="dl req">
     <div><dt>ရာထူးများ</dt><dd class="pos"><span><b>① ကုမ္ပဏီအရောင်း (B2B)</b><small>ဂျပန်ကုမ္ပဏီများထံ HR ဝန်ဆောင်မှုများ အဆိုပြုခြင်း</small></span><span><b>② ဖောက်သည်ဆက်ဆံရေး အရောင်း</b><small>လက်ရှိဖောက်သည်များကို စောင့်ကြည့်ကူညီပြီး ဆက်ဆံရေး တည်ဆောက်ခြင်း</small></span><span><b>③ နိုင်ငံခြားသားဝန်ထမ်း ထောက်ပံ့ရေး</b><small>နိုင်ငံခြားသားဝန်ထမ်းများ၏ နေထိုင်မှုနှင့် အလုပ်ကို ကူညီပံ့ပိုးခြင်း</small></span></dd></div>
     <div><dt>အလုပ်အကိုင်ပုံစံ</dt><dd>အမြဲတမ်း အချိန်ပြည့်ဝန်ထမ်း<br>စာချုပ်ကာလ - သတ်မှတ်ကာလ မရှိ</dd></div>
@@ -406,20 +478,30 @@ ${pageHead('Recruit', 'အလုပ်ခေါ်ယူခြင်း')}
     <div><dt>အကျိုးခံစားခွင့်များ</dt><dd><ul><li>လူမှုဖူလုံရေးအာမခံ၊ အလုပ်အကိုင်အာမခံနှင့် လုပ်ငန်းခွင်ထိခိုက်မှုအာမခံ</li><li>ရာထူးတိုးနှင့် အသက်မွေးဝမ်းကျောင်း ဖွံ့ဖြိုးမှု အခွင့်အလမ်း</li></ul></dd></div>
     <div><dt>လျှောက်ထားနည်း</dt><dd>ဖုန်း သို့မဟုတ် ဆက်သွယ်ရန်ဖောင်ဖြင့် ဆက်သွယ်ပါ။<br><a class="telk" href="tel:+81529087944"><b style="font-family:var(--en);font-size:20px;letter-spacing:.04em">+81-52-908-7944</b></a><br><small style="display:block;margin-top:10px;font-size:13px;color:var(--grey)">ဤစာမျက်နှာသည် မြန်မာဘာသာပြန် ဖြစ်ပါသည်။ <a href="${r}recruit/index.html#req" hreflang="ja" style="color:var(--accent);text-decoration:underline">ဂျပန်ဘာသာ အလုပ်အကြောင်းအရာ</a> သည် တရားဝင်မူ ဖြစ်ပါသည်။ သင်ပေးပို့သော ကိုယ်ရေးအချက်အလက်များကို <a href="${r}privacy/index.html" hreflang="ja" style="color:var(--accent);text-decoration:underline">ကိုယ်ရေးအချက်အလက် ကာကွယ်ရေးမူဝါဒ (ဂျပန်ဘာသာ)</a> အတိုင်း အလုပ်ခေါ်ယူရေးအတွက်သာ အသုံးပြုပါသည်။</small></dd></div>
   </dl>
-</div></section>
-
-<section class="blk"><div class="wrap">
-  <div class="lbl">Flow</div>
-  <div class="two" style="margin-top:24px"><h2 style="font-size:40px">ရွေးချယ်ရေး လုပ်ငန်းစဉ်</h2><div class="txt"><p>လျှောက်ထားချိန်မှ အလုပ်ဝင်သည်အထိ 2–4 ပတ်ခန့် ကြာပါသည်။</p></div></div>
-  <div class="steps">
-    <div><b>STEP 01</b><h3>လျှောက်ထားခြင်း</h3><p>ဖုန်း သို့မဟုတ် ဖောင်ဖြင့် ဆက်သွယ်ပါ။</p></div>
-    <div><b>STEP 02</b><h3>အင်တာဗျူး</h3><p>နာဂိုယာရုံး သို့မဟုတ် အွန်လိုင်းတွင် 1–2 ကြိမ်။</p></div>
-    <div><b>STEP 03</b><h3>ခန့်အပ်ကမ်းလှမ်းခြင်း</h3><p>အလုပ်အခြေအနေများ ရှင်းပြပြီး စတင်မည့်ရက်ကို သဘောတူညီပါသည်။</p></div>
-    <div><b>STEP 04</b><h3>အလုပ်ဝင်ခြင်း</h3><p>အကြီးတန်း လုပ်ဖော်ကိုင်ဖက်တစ်ဦးက တစ်ဦးချင်း အလုပ်သင်ပေးပါသည်။</p></div>
+    </div>
   </div>
-  <div style="margin-top:60px">${pill('လျှောက်ထားရန် / ဆက်သွယ်ရန်', L('contact/index.html') + '?t=job')}</div>
+</section>
+
+<section class="rc-sec" id="flow">
+  <div class="rc-wm" aria-hidden="true">FLOW</div>
+  <div class="rc-wrap">
+    <div class="rc-head"><span class="rc-lbl">FLOW</span><h2 class="rc-h2">ရွေးချယ်ရေး လုပ်ငန်းစဉ်</h2><p>လျှောက်ထားချိန်မှ အလုပ်ဝင်သည်အထိ 2–4 ပတ်ခန့် ကြာပါသည်။</p></div>
+    <ol class="rc-steps">
+      <li class="rc-in"><b><i>01</i>STEP</b><h3>လျှောက်ထားခြင်း</h3><p>ဖုန်း သို့မဟုတ် ဖောင်ဖြင့် ဆက်သွယ်ပါ။</p></li>
+      <li class="rc-in"><b><i>02</i>STEP</b><h3>အင်တာဗျူး</h3><p>နာဂိုယာရုံး သို့မဟုတ် အွန်လိုင်းတွင် 1–2 ကြိမ်။</p></li>
+      <li class="rc-in"><b><i>03</i>STEP</b><h3>ခန့်အပ်ကမ်းလှမ်းခြင်း</h3><p>အလုပ်အခြေအနေများ ရှင်းပြပြီး စတင်မည့်ရက်ကို သဘောတူညီပါသည်။</p></li>
+      <li class="rc-in"><b><i>04</i>STEP</b><h3>အလုပ်ဝင်ခြင်း</h3><p>အကြီးတန်း လုပ်ဖော်ကိုင်ဖက်တစ်ဦးက တစ်ဦးချင်း အလုပ်သင်ပေးပါသည်။</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="rc-entry" id="entry"><div class="rc-wrap">
+  <span class="rc-lbl">ENTRY</span>
+  <h2 class="rc-h2">လျှောက်ထားရန် / ဆက်သွယ်ရန်</h2>
+  <p>ဖုန်း သို့မဟုတ် ဆက်သွယ်ရန်ဖောင်ဖြင့် ဆက်သွယ်ပါ။</p>
+  <div class="rc-entry-a"><a class="tel telk" href="tel:+81529087944">+81-52-908-7944</a><a class="rc-btn g" href="${L('contact/index.html') + '?t=job'}"><span>လျှောက်ထားရန် / ဆက်သွယ်ရန်</span><i aria-hidden="true">→</i></a></div>
 </div></section>
-${contactBox()}
+</div>
 ` });
 
   // ---------- CONTACT ----------

@@ -16,7 +16,7 @@ module.exports = ({ CONSENT_HEAD, snsHtml, sdgWheel, AICHI_SDGS }) => {
     const L = LANGS[lang];
     const ct = contactHref(lang), B = baseOf(lang);
     const sub = L.navSub || ['About us', 'Our services', 'Careers'];
-    const fonts = `https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Roboto:wght@500;700&family=${L.font}&display=swap`;
+    const fonts = `https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Roboto:wght@300;500;700&family=${L.font}&display=swap`;
     const tg = `<button class="tg" type="button" aria-label="${L.open}" aria-expanded="false"></button>`;
     const nav = `
   <header class="hd">
