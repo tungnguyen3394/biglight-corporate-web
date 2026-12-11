@@ -16,6 +16,11 @@ on:
       - 'redesign/gov.json'
       - '.github/workflows/deploy-tokutei.yml'
   workflow_dispatch:
+    inputs:
+      recreate:
+        description: 'Tạo lại container (Caddy thử lấy chứng chỉ ngay) + in log Caddy của tokutei'
+        type: boolean
+        default: false
   schedule:
     - cron: '7,37 * * * *'
 
@@ -130,6 +135,7 @@ jobs:
             rsync -a --delete $IN/tokutei/dist/ /var/www/biglight-tokutei/ || rollback
             rsync -a --delete $IN/deploy/biglight-tokutei/nginx/ /root/biglight-tokutei/nginx/ || rollback
             cp -a $IN/deploy/biglight-tokutei/docker-compose.yml /root/biglight-tokutei/docker-compose.yml || rollback
+            if [ "${{ github.event.inputs.recreate }}" = "true" ]; then (cd /root/biglight-tokutei && docker compose up -d --force-recreate) || rollback; fi
             (cd /root/biglight-tokutei && docker compose up -d && docker compose exec -T biglight-tokutei nginx -t && docker compose exec -T biglight-tokutei nginx -s reload) || rollback
             set +x
             sleep 2
@@ -143,6 +149,12 @@ jobs:
             c=$(curl -s -o /dev/null -w '%{http_code}' https://biglight.jp/); echo "biglight.jp -> $c"
             [ "$fail" = 1 ] && rollback
             cp /var/www/biglight-tokutei/.deploy.sha256 /root/biglight-tokutei/news.sha256
+            if [ "${{ github.event.inputs.recreate }}" = "true" ]; then
+              sleep 45
+              CADDY=$(docker ps --format '{{.Names}} {{.Image}}' | grep -i caddy | head -1 | cut -d' ' -f1)
+              echo "== log Caddy ($CADDY) về tokutei, 40 dòng cuối"
+              docker logs --since 30m "$CADDY" 2>&1 | grep -i tokutei | tail -40 | cut -c1-400 || true
+            fi
             rm -rf $IN
             echo "✓ VPS OK"
 
