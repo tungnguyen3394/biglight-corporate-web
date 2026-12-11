@@ -1,0 +1,158 @@
+# tokutei.biglight.jp — 特定技能ノート (tokutei/build.cjs, nhánh `redesign`), từ 2026-12-12.
+#   1. lấy /news/ gốc trên VPS (giống deploy-new.yml) → redesign/news.json (chỉ dùng trên runner, không commit)
+#   2. build + kiểm link/title/canonical/h1 + nginx -t
+#   3. /var/www/biglight-tokutei + container biglight-tokutei (Caddy: tokutei.biglight.jp)
+#   4. đo tại VPS; sai → trả bản trước. HTTPS từ ngoài: chỉ đo khi DNS đã có (GoDaddy thêm tay).
+# Lịch: bản sao file này trên nhánh main (lịch chỉ chạy từ nhánh mặc định); chỉ deploy khi bài đổi.
+# ⚠ Sửa file này thì chép y nguyên sang nhánh main.
+name: Deploy tokutei.biglight.jp (特定技能ノート)
+
+on:
+  push:
+    branches: [redesign]
+    paths:
+      - 'tokutei/**'
+      - 'deploy/biglight-tokutei/**'
+      - 'redesign/gov.json'
+      - '.github/workflows/deploy-tokutei.yml'
+  workflow_dispatch:
+  schedule:
+    - cron: '7,37 * * * *'
+
+concurrency:
+  group: biglight-tokutei
+  cancel-in-progress: false
+
+env:
+  # 0 = bài HR Magazine vẫn ở biglight.jp (canonical về đó, trang noindex). CEO chốt chuyển → 1 (+ bỏ X-Robots-Tag ở compose).
+  TOKUTEI_MOVED: '0'
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: redesign
+
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+
+      - name: Lấy bài /news/ gốc trên VPS (lỗi → dùng redesign/news.json đã lưu)
+        id: news
+        env:
+          KEY: ${{ secrets.VPS_SSH_KEY }}
+          HOST: ${{ secrets.VPS_HOST }}
+          USR: ${{ secrets.VPS_USER }}
+          PORT: ${{ secrets.VPS_PORT }}
+        run: |
+          mkdir -p ~/.ssh && printf '%s\n' "$KEY" > ~/.ssh/vps && chmod 600 ~/.ssh/vps
+          SSH="ssh -i $HOME/.ssh/vps -p ${PORT:-22} -o StrictHostKeyChecking=no -o ConnectTimeout=20 $USR@$HOST"
+          mkdir -p /tmp/oldsite
+          if $SSH 'tar -C /var/www/biglight -cz news' > /tmp/news.tgz && tar -C /tmp/oldsite -xzf /tmp/news.tgz; then
+            NEWS_DIR=/tmp/oldsite node redesign/fetch-news.cjs
+          else
+            echo "::warning::Không đọc được /news/ trên VPS — dùng redesign/news.json đã lưu"
+          fi
+          new=$( { cat redesign/news.json redesign/gov.json; echo "moved:$TOKUTEI_MOVED"; git rev-parse HEAD; } | sha256sum | cut -d' ' -f1)
+          echo "$new" > /tmp/tokutei.sha256
+          old=$($SSH 'cat /root/biglight-tokutei/news.sha256 2>/dev/null' || true)
+          [ "$old" = "$new" ] && echo "changed=0" >> $GITHUB_OUTPUT || echo "changed=1" >> $GITHUB_OUTPUT
+          echo "đang chạy=$old  mới=$new"
+          rm -f ~/.ssh/vps
+
+      - name: Build + kiểm
+        if: github.event_name != 'schedule' || steps.news.outputs.changed == '1'
+        run: |
+          node tokutei/build.cjs
+          cp /tmp/tokutei.sha256 tokutei/dist/.deploy.sha256
+          node -e '
+          const fs=require("fs"),path=require("path");const D="tokutei/dist";let bad=0,n=0;
+          (function w(d){for(const f of fs.readdirSync(d)){const p=path.join(d,f);if(fs.statSync(p).isDirectory())w(p);else if(f.endsWith(".html")){n++;const h=fs.readFileSync(p,"utf8");
+            if(!/<title>[^<]{8,}<\/title>/.test(h)){bad++;console.log("NO TITLE",p);}
+            if(!/rel="canonical"/.test(h)){bad++;console.log("NO CANONICAL",p);}
+            if((h.match(/<h1/g)||[]).length!==1){bad++;console.log("H1 != 1",p);}
+            if(/【[^】]*(担当者|記入|要確認)[^】]*】/.test(h))console.log("::warning::còn chữ giữ chỗ",p);
+            for(const m of h.matchAll(/(?:href|src)="([^"#]+)/g)){const u=m[1].split("?")[0];if(/^(https?:|mailto:|tel:|data:)/.test(u))continue;
+              let t=u.startsWith("/")?path.join(D,u):path.join(path.dirname(p),u);if(u.endsWith("/")||!path.extname(t))t=path.join(t,"index.html");
+              if(!fs.existsSync(t)){bad++;console.log("BROKEN",p,u);}}}}})(D);
+          console.log("html",n,"problems",bad);if(bad||n<30)process.exit(1);'
+          docker run --rm -v "$PWD/deploy/biglight-tokutei/nginx:/etc/nginx/conf.d:ro" nginx:alpine nginx -t
+
+      - name: Chuẩn bị thư mục + sao lưu bản đang chạy
+        if: github.event_name != 'schedule' || steps.news.outputs.changed == '1'
+        uses: appleboy/ssh-action@v1.2.0
+        with:
+          host: ${{ secrets.VPS_HOST }}
+          username: ${{ secrets.VPS_USER }}
+          key: ${{ secrets.VPS_SSH_KEY }}
+          port: ${{ secrets.VPS_PORT || 22 }}
+          script: |
+            set -e
+            mkdir -p /root/biglight-tokutei/nginx /root/biglight-tokutei/_prev /var/www/biglight-tokutei /var/www/biglight-tokutei-prev
+            rm -rf /root/biglight-tokutei/_incoming && mkdir -p /root/biglight-tokutei/_incoming
+            rsync -a --delete /var/www/biglight-tokutei/ /var/www/biglight-tokutei-prev/
+            rm -rf /root/biglight-tokutei/_prev/*
+            cp -a /root/biglight-tokutei/docker-compose.yml /root/biglight-tokutei/nginx /root/biglight-tokutei/_prev/ 2>/dev/null || true
+
+      - name: Chép bản build + cấu hình
+        if: github.event_name != 'schedule' || steps.news.outputs.changed == '1'
+        uses: appleboy/scp-action@v0.1.7
+        with:
+          host: ${{ secrets.VPS_HOST }}
+          username: ${{ secrets.VPS_USER }}
+          key: ${{ secrets.VPS_SSH_KEY }}
+          port: ${{ secrets.VPS_PORT || 22 }}
+          source: "tokutei/dist/,deploy/biglight-tokutei/docker-compose.yml,deploy/biglight-tokutei/nginx/"
+          target: /root/biglight-tokutei/_incoming
+          overwrite: true
+
+      - name: Đưa lên + kiểm tại VPS, hỏng thì lùi
+        if: github.event_name != 'schedule' || steps.news.outputs.changed == '1'
+        uses: appleboy/ssh-action@v1.2.0
+        with:
+          host: ${{ secrets.VPS_HOST }}
+          username: ${{ secrets.VPS_USER }}
+          key: ${{ secrets.VPS_SSH_KEY }}
+          port: ${{ secrets.VPS_PORT || 22 }}
+          command_timeout: 10m
+          script: |
+            IN=/root/biglight-tokutei/_incoming
+            rollback() {
+              echo "!! LÙI VỀ BẢN TRƯỚC"
+              rsync -a --delete /var/www/biglight-tokutei-prev/ /var/www/biglight-tokutei/
+              [ -f /root/biglight-tokutei/_prev/docker-compose.yml ] && cp -a /root/biglight-tokutei/_prev/docker-compose.yml /root/biglight-tokutei/
+              [ -d /root/biglight-tokutei/_prev/nginx ] && rsync -a --delete /root/biglight-tokutei/_prev/nginx/ /root/biglight-tokutei/nginx/
+              [ -f /root/biglight-tokutei/docker-compose.yml ] && (cd /root/biglight-tokutei && docker compose up -d && docker compose exec -T biglight-tokutei nginx -s reload) || true
+              exit 1
+            }
+            set -x
+            rsync -a --delete $IN/tokutei/dist/ /var/www/biglight-tokutei/ || rollback
+            rsync -a --delete $IN/deploy/biglight-tokutei/nginx/ /root/biglight-tokutei/nginx/ || rollback
+            cp -a $IN/deploy/biglight-tokutei/docker-compose.yml /root/biglight-tokutei/docker-compose.yml || rollback
+            (cd /root/biglight-tokutei && docker compose up -d && docker compose exec -T biglight-tokutei nginx -t && docker compose exec -T biglight-tokutei nginx -s reload) || rollback
+            set +x
+            sleep 2
+            IP=$(docker inspect -f '{{range .NetworkSettings.Networks}}{{.IPAddress}}{{end}}' biglight-tokutei)
+            fail=0
+            chk(){ c=$(curl -s -o /dev/null -w '%{http_code}' -H 'Host: tokutei.biglight.jp' "http://$IP$1"); echo "$1 -> $c (mong $2)"; [ "$c" = "$2" ] || fail=1; }
+            chk / 200; chk /articles/ 200; chk /field/ 200; chk /field/kaigo/ 200; chk /data/ 200; chk /download/ 200; chk /about/ 200
+            chk /sitemap.xml 200; chk /robots.txt 200; chk /index.html 301; chk /khong-co/ 404; chk /.deploy.sha256 404
+            docker ps --format '{{.Names}} {{.Status}}' | grep -E '^biglight-tokutei ' || fail=1
+            # biglight.jp không bị đụng
+            c=$(curl -s -o /dev/null -w '%{http_code}' https://biglight.jp/); echo "biglight.jp -> $c"
+            [ "$fail" = 1 ] && rollback
+            cp /var/www/biglight-tokutei/.deploy.sha256 /root/biglight-tokutei/news.sha256
+            rm -rf $IN
+            echo "✓ VPS OK"
+
+      - name: HTTPS từ ngoài (chỉ khi DNS tokutei.biglight.jp đã có)
+        if: github.event_name != 'schedule' || steps.news.outputs.changed == '1'
+        run: |
+          if ! getent ahostsv4 tokutei.biglight.jp >/dev/null; then echo "::warning::DNS tokutei.biglight.jp chưa có — thêm bản ghi A 84.247.156.75 ở GoDaddy"; exit 0; fi
+          for i in $(seq 1 24); do
+            c=$(curl -s -o /dev/null -w '%{http_code}' https://tokutei.biglight.jp/ || true); echo "https → $c"; [ "$c" = "200" ] && break; sleep 5
+          done
+          [ "$c" = "200" ]
+          curl -sI https://tokutei.biglight.jp/ | tee /tmp/h.txt
+          if [ "$TOKUTEI_MOVED" = "0" ]; then grep -qi '^x-robots-tag: noindex' /tmp/h.txt; fi
