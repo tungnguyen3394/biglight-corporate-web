@@ -1,30 +1,24 @@
 // Dải logo お取引企業 ở trang chủ (2026-12-11, CEO duyệt mẫu 3 «ngay dưới đoạn giới thiệu»).
-// Thêm / bớt công ty = sửa danh sách LIST. Ảnh ở redesign/src/img/partners/ (PNG nền trong suốt).
-// h = chiều cao hiển thị (px, máy tính) để các logo trông to đều nhau; điện thoại tự thu ×0,72.
-// Logo lấy từ trang web chính thức của từng công ty. Ngừng hợp tác → xoá dòng ở đây (TSAディライト, タケシタミート: không đăng).
+// ★ CEO 2026-12-11: KHÔNG để lộ tên công ty — chỉ dùng PHẦN BIỂU TƯỢNG của logo (cắt bỏ chữ tên),
+//   tên file trung tính (m01.png…), alt="" — tên công ty CHỈ ghi trong chú thích ở đây (repo riêng, không lên web).
+//   Logo chỉ là chữ tên (NBC, YASUDA, MSK, isogai, 源's, EARTH, NHC…) thì không dùng.
+// Thêm / bớt = sửa LIST. Ảnh ở redesign/src/img/partners/ (PNG nền trong, cao 136px). h = chiều cao hiển thị (px, máy tính).
+// Không đăng: タケシタミート, TSAディライト (ngừng hợp tác). Bản logo có tên cũ: ~/Projects/_assets/_chung/_luu-tru/2026-12-11/partners-logo-co-ten/
 const LIST = [
-  { f: 'raikusu.png', n: '株式会社ライクスタカギ', h: 34 },
-  { f: 'takayama.png', n: '株式会社高山', h: 66 },
-  { f: 'kotomi.png', n: '毎味水産株式会社', h: 40 },
-  { f: 'nankai.png', n: '南海食品株式会社', h: 46 },
-  { f: 'nbc.png', n: '株式会社エヌビーシー', h: 30 },
-  { f: 'watanabe.png', n: 'ワタナベラバー株式会社', h: 30 },
-  { f: 'kojima.png', n: '小島工業株式会社', h: 42 },
-  { f: 'goto.png', n: '株式会社ゴトウ', h: 22 },        // 元は白一色のロゴ → 濃い色1色にして使用
-  { f: 'kondo.png', n: '近藤技研株式会社', h: 24 },
-  { f: 'yasuda.png', n: 'ヤスダ工業株式会社', h: 26 },   // 社名の文字だけ白→紺（明るい背景用）
-  { f: 'gwork.png', n: 'GWORK株式会社', h: 36 },         // Gマークと「WORK 株式会社」を横に並べたもの
-  { f: 'kanesu.png', n: '株式会社カネス', h: 42 },
-  { f: 'mizuno.png', n: '水野産業株式会社', h: 28 },
-  { f: 'wada.png', n: '有限会社WADAWELDING', h: 40 },
-  { f: 'msk.png', n: '株式会社ＭＳＫ', h: 38 },
-  { f: 'isogai.png', n: '株式会社磯貝製作所', h: 50 },
-  { f: 'gens.png', n: "株式会社 serge源's", h: 46 },
-  { f: 'earth.png', n: 'アース建設株式会社', h: 30 },
-  { f: 'nhc.png', n: '株式会社NHCホールディングス', h: 22 },
-  { f: 'mmtech.png', n: '株式会社エムエムテクニカル産業', h: 36 },
-  { f: 'jonan.png', n: '城南金属株式会社', h: 34 },
-  { f: 'higashiomi.png', n: '株式会社東近江製作所', h: 58 },
+  { f: 'm01.png', h: 60 },  // ライクスタカギ
+  { f: 'm02.png', h: 64 },  // 高山
+  { f: 'm03.png', h: 64 },  // 毎味水産
+  { f: 'm04.png', h: 56 },  // 南海食品
+  { f: 'm05.png', h: 54 },  // 小島工業
+  { f: 'm06.png', h: 56 },  // ゴトウ（白一色 → 濃い色1色）
+  { f: 'm07.png', h: 54 },  // 近藤技研
+  { f: 'm08.png', h: 54 },  // GWORK
+  { f: 'm09.png', h: 58 },  // カネス
+  { f: 'm10.png', h: 58 },  // 水野産業
+  { f: 'm11.png', h: 60 },  // WADAWELDING
+  { f: 'm12.png', h: 50 },  // エムエムテクニカル産業
+  { f: 'm13.png', h: 62 },  // 城南金属
+  { f: 'm14.png', h: 54 },  // 東近江製作所
 ];
 
 // Nhãn bên trái theo ngôn ngữ trang
@@ -40,7 +34,7 @@ const DIR = path.join(__dirname, 'src/img/partners');
 // width/height thật của ảnh (đọc phần đầu PNG) → trình duyệt giữ chỗ đúng, không giật trang
 const size = (f) => { const b = fs.readFileSync(path.join(DIR, f)); return [b.readUInt32BE(16), b.readUInt32BE(20)]; };
 function html(r, lang) {
-  const imgs = (hide) => LIST.map((p) => { const [w, h] = size(p.f); return `<img loading="eager" src="${r}img/partners/${p.f}" alt="${hide ? '' : p.n}" style="--h:${p.h}px" width="${Math.round(w * p.h / h)}" height="${p.h}">`; }).join('');
+  const imgs = (hide) => LIST.map((p) => { const [w, h] = size(p.f); return `<img loading="eager" src="${r}img/partners/${p.f}" alt="" style="--h:${p.h}px" width="${Math.round(w * p.h / h)}" height="${p.h}">`; }).join('');
   return `<section class="ptn" aria-label="${LABEL[lang] || LABEL.ja}"><div class="ptn-in">
   <div class="ptn-lb"><span class="en">PARTNERS</span><span class="ja">${LABEL[lang] || LABEL.ja}</span></div>
   <div class="ptn-vp"><div class="ptn-tr"><div class="ptn-g">${imgs(false)}</div><div class="ptn-g" aria-hidden="true">${imgs(true)}</div></div></div>
