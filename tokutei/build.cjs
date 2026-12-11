@@ -243,8 +243,22 @@ ${dlBand(MATS[0])}`, ld: [crumbsLd(crumb)] });
 }
 
 // ---------- bài viết ----------
-function fixBody(html) {
+/* Chữ ghi chú nội bộ còn sót trong bài admin (2026-12-12: 13/22 bài). Không cho khách thấy:
+   - đoạn 【事例: 担当者が記入】… → bỏ; tiêu đề đứng ngay trước nó (6. 事例 / 導入事例) và dòng mục lục trỏ tới tiêu đề đó → bỏ
+   - 【担当者が確認】 → nhãn 公式資料で要確認 (nội dung vẫn đúng nghĩa: chưa xác nhận, xem nguồn chính thức) */
+function cleanPlaceholders(html) {
   let b = html;
+  const gone = [];
+  b = b.replace(/(<h([23])([^>]*)>(?:(?!<\/h\2>)[\s\S])*<\/h\2>\s*)?<p>\s*【事例[:：][^】]*】[\s\S]*?<\/p>/g, (m, h, lv, attrs) => {
+    if (h) { const id = (attrs || '').match(/id="([^"]+)"/); if (id) gone.push(id[1]); }
+    return '';
+  });
+  for (const id of gone) b = b.replace(new RegExp(`<li>(?:(?!</li>)[\\s\\S])*href="#${id}"(?:(?!</li>)[\\s\\S])*</li>`, 'g'), '');
+  b = b.replace(/【担当者が確認】/g, '<span class="chk">公式資料で要確認</span>');
+  return b;
+}
+function fixBody(html) {
+  let b = cleanPlaceholders(html);
   // link nội bộ biglight.jp: bài HR Magazine → trang này; trang khác → biglight.jp
   const slugs = new Set(NEWS.map((n) => n.slug));
   b = b.replace(/href="(?:https:\/\/biglight\.jp)?\/news\/([a-z0-9-]+)\/?(#[^"]*)?"/g, (m, s, h) => (slugs.has(s) ? `href="/articles/${s}/${h || ''}"` : `href="${CORP}/news/${s}/${h || ''}"`));
