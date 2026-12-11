@@ -48,11 +48,13 @@ T.push(setTimeout(function(){op.classList.add('lab');},1900));
 T.push(setTimeout(end,3400));
 op.addEventListener('click',end);addEventListener('keydown',function(e){if(e.key==='Escape')end();});})();`.replace(/\n/g, '');
 
+// nhãn: chỉ xuống dòng sau 「、」 (không để «る。» rơi một mình xuống dòng trên điện thoại)
+const lbl = (s) => String(s).split(/(?<=、)/).map((p) => `<span style="display:inline-block">${esc(p)}</span>`).join('');
 function html(words, label) {
   const brand = '<span class="opt">BIGLIGHT</span><span class="opt">ビッグライト</span>'.repeat(4);
   const kw = words.map((w) => `<span class="opt">${esc(w)}</span>`).join('').repeat(3);
   const rows = Array.from({ length: 9 }, (_, i) => (i % 2 === 0 ? `<div class="opr ope opl">${brand}</div>` : `<div class="opr oprr">${kw}</div>`)).join('');
-  return `<style>${CSS}</style><div id="op" role="presentation" aria-hidden="true">${rows}<div class="oplb">${esc(label)}</div><div class="opsk">SKIP ›</div></div><script>${JS}</script>`;
+  return `<style>${CSS}</style><div id="op" role="presentation" aria-hidden="true">${rows}<div class="oplb">${lbl(label)}</div><div class="opsk">SKIP ›</div></div><script>${JS}</script>`;
 }
 
 module.exports = { html };
