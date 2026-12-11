@@ -355,6 +355,7 @@ ${contactBox()}
 
   // ---------- RECRUIT ----------
   const recruit = () => pg({ title: 'Karier: menghubungkan tenaga kerja asing dan perusahaan Jepang | BIGLIGHT Co., Ltd. (Nagoya)', desc: 'Bergabunglah dengan BIGLIGHT di Nagoya. Kami membuka lowongan penjualan korporat, penjualan akun, dan staf pendukung pekerja asing. Semua kewarganegaraan dipersilakan, termasuk dari Indonesia, Nepal, dan negara lainnya.', body: `
+${require('../opening.cjs').html(["Tantangan", "Kerja sama tim", "Inovasi"],"Mari hubungkan Jepang dan dunia, bersama kami.")}
 <div class="rc">
 <section class="rc-hero">
   <div class="rc-hero-in">

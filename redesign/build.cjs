@@ -2137,6 +2137,7 @@ function newsPage(){ const r='../'; return page({root:r,title:'お知らせ・HR
 
 // ---------- RECRUIT ----------
 function recruit(){ const r='../'; return page({root:r,title:'採用情報｜BIGLIGHT株式会社',desc:'BIGLIGHTで一緒に働く仲間を募集しています。会社文化・先輩の声・募集要項。',body:`
+${require('./opening.cjs').html(["挑戦", "チームワーク", "革新"],"日本と世界をつなぐ仕事、はじまる。")}
 <div class="rc">
 <section class="rc-hero">
   <div class="rc-hero-in">

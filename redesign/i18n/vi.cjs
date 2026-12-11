@@ -355,6 +355,7 @@ ${contactBox()}
 
   // ---------- TUYỂN DỤNG ----------
   const recruit = () => pg({ title: 'Tuyển dụng: công việc kết nối nhân lực nước ngoài và doanh nghiệp Nhật | BIGLIGHT Co., Ltd. (Nagoya)', desc: 'Làm việc tại BIGLIGHT ở Nagoya. Chúng tôi tuyển nhân viên kinh doanh doanh nghiệp, kinh doanh chăm sóc khách hàng và nhân viên hỗ trợ người nước ngoài. Không phân biệt quốc tịch, chào đón người Indonesia, Nepal và các nước khác.', body: `
+${require('../opening.cjs').html(["Thử thách", "Tinh thần đồng đội", "Đổi mới"],"Cùng chúng tôi kết nối Nhật Bản với thế giới.")}
 <div class="rc">
 <section class="rc-hero">
   <div class="rc-hero-in">
