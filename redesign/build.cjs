@@ -1341,56 +1341,98 @@ html:is([lang=my],[lang=km],[lang=si],[lang=bn],[lang=ne]) .rc-catch{line-height
 .rc-msg-bt{display:flex;flex-direction:column;gap:14px}
 .rc-msg-bt .rc-btn{min-width:280px;min-height:64px;justify-content:space-between;font-size:16px}
 .rc-msg-bt .rc-btn i{width:64px}
-/* 3つの文化 */
-.rc-cul-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:24px 56px;margin-bottom:56px;position:relative}
-.rc-cul-h{margin-top:10px;font-weight:700;color:var(--rc-ink);display:flex;flex-direction:column;gap:2px}
-.rc-cul-h span{font-size:clamp(18px,2vw,26px);line-height:1.6}
-.rc-cul-h strong{display:flex;align-items:baseline;gap:6px;font-size:clamp(40px,4.6vw,60px);line-height:1.15;color:var(--rc-b)}
-.rc-cul-h strong b{font-family:var(--en);font-size:1.73em;line-height:.9}
-.rc-cul-head p{margin-bottom:12px;font-size:16px;line-height:2;color:var(--rc-ink2);max-width:440px}
-.rc-cx{display:flex;gap:16px;height:520px}
-.rc-cx-p{position:relative;flex:1 1 0;min-width:0;border-radius:24px;overflow:hidden;background:var(--rc-pale);transition:flex-grow .7s cubic-bezier(.2,.7,.2,1),background-color .3s}
-.rc-cx-p::before{content:"";position:absolute;inset:0;background:linear-gradient(135deg,#1a9bdc 0%,#1565d5 55%,#0b3d91 100%);opacity:0;transition:opacity .5s}
-.rc-cx-p.on{flex-grow:3.3}
-.rc-cx-p.on::before{opacity:1}
-.rc-cx-p:not(.on):hover{background:#dce9fa}
-.rc-cx-c{position:absolute;inset:0;width:100%;border:0;background:none;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:36px 0 32px;font:inherit;color:inherit;transition:opacity .3s}
-.rc-cx-c .n{font-family:var(--en);font-weight:300;font-size:56px;line-height:1;color:var(--rc-b)}
-.rc-cx-c .v{writing-mode:vertical-rl;font-size:30px;font-weight:700;letter-spacing:.3em;line-height:1.2;color:var(--rc-ink)}
-.rc-cx-c .pl{width:44px;height:44px;border-radius:50%;background:var(--rc-b);color:#fff;display:flex;align-items:center;justify-content:center;font-size:20px;line-height:1;transition:transform .35s}
-.rc-cx-p:not(.on):hover .pl{transform:rotate(90deg)}
-.rc-cx-p.on .rc-cx-c{opacity:0;visibility:hidden;pointer-events:none}
-.rc-cx-o{position:absolute;top:0;bottom:0;left:0;width:100%;min-width:560px;padding:36px 40px 40px;display:flex;flex-direction:column;justify-content:space-between;opacity:0;visibility:hidden;transition:opacity .25s}
-.rc-cx-p.on .rc-cx-o{opacity:1;visibility:visible;transition:opacity .5s .3s}
-.rc-cx-o>.n{font-family:var(--en);font-weight:300;font-size:128px;line-height:1;color:rgba(255,255,255,.38)}
-.rc-row{display:flex;align-items:flex-end;justify-content:space-between;gap:24px}
-.rc-row .t{display:flex;flex-direction:column;gap:12px;width:min(330px,100%);flex:none}
-.rc-row em{font-style:normal;font-family:var(--en);font-size:13px;font-weight:700;letter-spacing:.22em;line-height:1.5;color:#fff}
-.rc-row h3{font-size:clamp(34px,3.6vw,48px);line-height:1.3;font-weight:700;letter-spacing:.04em;color:#fff}
-.rc-row p{font-size:16px;line-height:2;font-weight:500;color:#fff}
-.rc-mo{width:190px;height:190px;flex:none;position:relative;display:flex;align-items:center;justify-content:center}
-.rc-mo.bars{align-items:flex-end;gap:10px}
-.rc-mo.bars i{display:block;width:26px;border-radius:6px 6px 0 0;transform-origin:bottom;animation:rc-grow 3.6s ease-in-out infinite}
-.rc-mo.bars i:nth-child(1){height:44px;background:rgba(255,255,255,.4)}
-.rc-mo.bars i:nth-child(2){height:76px;background:rgba(255,255,255,.55);animation-delay:.18s}
-.rc-mo.bars i:nth-child(3){height:108px;background:rgba(255,255,255,.7);animation-delay:.36s}
-.rc-mo.bars i:nth-child(4){height:144px;background:rgba(255,255,255,.86);animation-delay:.54s}
-.rc-mo.bars i:nth-child(5){height:184px;background:var(--gold);animation-delay:.72s}
-.rc-mo .ring{position:relative;width:160px;height:160px;border-radius:50%;border:1.5px solid rgba(255,255,255,.6);animation:rc-spin 16s linear infinite}
-.rc-mo .ring i{position:absolute;width:28px;height:28px;border-radius:50%;background:#fff}
-.rc-mo .ring i:nth-child(1){top:-14px;left:65px}.rc-mo .ring i:nth-child(2){bottom:12px;left:-6px}.rc-mo .ring i:nth-child(3){bottom:12px;right:-6px;background:var(--gold)}
-.rc-mo .ring2{position:absolute;width:96px;height:96px;border-radius:50%;border:1.5px dashed rgba(255,255,255,.65);animation:rc-spin 22s linear infinite reverse}
-.rc-mo .core{position:absolute;width:24px;height:24px;border-radius:50%;background:#fff;animation:rc-beat 2.4s ease-in-out infinite}
-.rc-mo .rp{position:absolute;width:180px;height:180px;border-radius:50%;border:1.5px solid #fff;opacity:0;animation:rc-ripple 3.6s ease-out infinite}
-.rc-mo .rp:nth-child(2){animation-delay:1.2s}.rc-mo .rp:nth-child(3){animation-delay:2.4s}
-.rc-mo .core.g{position:relative;width:44px;height:44px;background:var(--gold)}
-@keyframes rc-grow{0%,100%{transform:scaleY(.4)}35%,70%{transform:scaleY(1)}}
+/* 3つの文化（軌道） */
+.rc-ob{background:linear-gradient(135deg,#0b3d91 0%,#072a66 55%,#051b45 100%);color:#fff;isolation:isolate}
+.rc-ob::before{content:"";position:absolute;z-index:-1;left:-6%;top:8%;width:min(920px,120vw);aspect-ratio:1;border-radius:50%;background:radial-gradient(closest-side,rgba(30,111,214,.55),rgba(30,111,214,0));animation:rc-obg 5s ease-in-out infinite alternate}
+.rc-ob-wm{position:absolute;z-index:-1;right:-1.5vw;bottom:-.24em;font-family:var(--en);font-weight:300;font-size:clamp(84px,16vw,230px);line-height:1;letter-spacing:.02em;color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.14);white-space:nowrap;pointer-events:none}
+.rc-ob-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:14px 56px;margin-bottom:28px}
+.rc-ob-head>div{display:flex;flex-direction:column;gap:12px}
+.rc-ob .rc-lbl{color:#ffd27a}
+.rc-ob .rc-h2{color:#fff;font-size:clamp(26px,3.3vw,42px);line-height:1.4;letter-spacing:.02em}
+.rc-ob-head p{font-size:15px;line-height:1.9;color:#d5e2f7;margin-bottom:8px}
+.rc-ob-g{display:grid;grid-template-columns:minmax(0,600px) minmax(0,1fr);align-items:center;gap:clamp(32px,6vw,88px)}
+.rc-ob-o{position:relative;width:100%;max-width:600px;aspect-ratio:1;justify-self:center}
+.rc-ob-rg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.rc-ob-rg .r1{transform-origin:300px 300px;animation:rc-spin 46s linear infinite}
+.rc-ob-rg .r2{transform-origin:300px 300px;animation:rc-spin 70s linear infinite reverse}
+.rc-ob-pt{position:absolute;inset:0;transform:rotate(-90deg);transition:transform .8s cubic-bezier(.3,.8,.2,1)}
+.rc-ob-pt span{position:absolute;left:68.67%;top:50%;width:8.33%;height:2px;margin-top:-1px;background:var(--gold)}
+.rc-ob-g[data-i="1"] .rc-ob-pt{transform:rotate(30deg)}.rc-ob-g[data-i="2"] .rc-ob-pt{transform:rotate(150deg)}
+.rc-ob-c{position:absolute;left:32.67%;top:32.67%;width:34.67%;aspect-ratio:1;border-radius:50%;background:#fff;box-shadow:0 0 0 clamp(7px,1.1vw,14px) rgba(255,255,255,.1),0 30px 60px rgba(2,14,40,.45)}
+.rc-ob-il{position:absolute;left:21%;top:21%;width:58%;height:58%;overflow:visible;opacity:0;transform:scale(.6);transition:opacity .3s,transform .5s cubic-bezier(.3,1.4,.5,1)}
+.rc-ob-il.on{opacity:1;transform:none}
+.rc-ob-il.il0 rect{transform-box:fill-box;transform-origin:50% 100%;animation:rc-obb 3.2s ease-in-out infinite}
+.rc-ob-il.il0 rect:nth-child(2){animation-delay:.12s}.rc-ob-il.il0 rect:nth-child(3){animation-delay:.24s}.rc-ob-il.il0 rect:nth-child(4){animation-delay:.36s}.rc-ob-il.il0 rect:nth-child(5){animation-delay:.48s}
+.rc-ob-il.il1 g{transform-origin:60px 60px;animation:rc-spin 12s linear infinite}
+.rc-ob-il.il2 circle:nth-child(-n+3){transform-origin:60px 60px;animation:rc-obr 2.7s ease-out infinite}
+.rc-ob-il.il2 circle:nth-child(2){animation-delay:.9s}.rc-ob-il.il2 circle:nth-child(3){animation-delay:1.8s}
+.rc-ob-halo{position:absolute;left:39.33%;top:1%;width:21.33%;aspect-ratio:1;border-radius:50%;background:var(--gold);pointer-events:none;animation:rc-obh 2.4s ease-out infinite}
+.rc-ob-n{position:absolute;width:21.33%;aspect-ratio:1;padding:6px;border-radius:50%;border:1.5px solid rgba(255,255,255,.5);background:#123f8f;color:#fff;font:inherit;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(1px,.4vw,4px);text-align:center;transition:background-color .35s,color .35s,border-color .35s,transform .45s cubic-bezier(.3,1.4,.5,1),box-shadow .35s}
+.rc-ob-n.n0,.rc-ob-g[data-i="0"] .rc-ob-halo{left:39.33%;top:1%}
+.rc-ob-n.n1,.rc-ob-g[data-i="1"] .rc-ob-halo{left:72.5%;top:58.5%}
+.rc-ob-n.n2,.rc-ob-g[data-i="2"] .rc-ob-halo{left:6.17%;top:58.5%}
+.rc-ob-n span{font-family:var(--en);font-size:clamp(10px,1.1vw,13px);font-weight:700;letter-spacing:.14em;line-height:1.2}
+.rc-ob-n b{font-size:clamp(11px,1.55vw,20px);line-height:1.25;font-weight:700;overflow-wrap:anywhere}
+.rc-ob-n.n1 b{font-size:clamp(9.5px,1.2vw,15px)}
+.rc-ob-n:hover{background:#1a53b4}
+.rc-ob-n.on{background:var(--gold);border-color:var(--gold);color:var(--accent-d);transform:scale(1.14);box-shadow:0 16px 36px rgba(2,14,40,.45)}
+.rc-ob-tx{min-width:0;display:flex;flex-direction:column;gap:36px}
+.rc-ob-ps{display:grid}
+.rc-ob-p{grid-area:1/1;display:flex;flex-direction:column;gap:16px;opacity:0;visibility:hidden;transition:opacity .25s,visibility 0s .25s}
+.rc-ob-p.on{opacity:1;visibility:visible;transition:opacity .3s}
+.rc-ob-p.on>*{animation:rc-obi .6s cubic-bezier(.2,.7,.2,1) both}
+.rc-ob-p.on>:nth-child(2){animation-delay:.06s}.rc-ob-p.on>:nth-child(3){animation-delay:.12s}.rc-ob-p.on>:nth-child(4){animation-delay:.18s}
+.rc-ob-p .n{font-family:var(--en);font-weight:300;font-size:clamp(84px,9vw,128px);line-height:1;color:transparent;-webkit-text-stroke:1.5px #ffd27a}
+.rc-ob-p em{font-style:normal;font-family:var(--en);font-size:14px;font-weight:700;letter-spacing:.24em;line-height:1.5;color:#ffd27a}
+.rc-ob-p h3{font-size:clamp(34px,4.1vw,58px);line-height:1.3;font-weight:700;color:#fff}
+.rc-ob-p p{font-size:clamp(15px,1.25vw,17px);line-height:2;max-width:500px;color:#fff}
+.rc-ob-nav{display:flex;flex-wrap:wrap;align-items:center;gap:16px}
+.rc-ob-nav button{width:56px;height:56px;border-radius:50%;border:1.5px solid rgba(255,255,255,.6);background:none;color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background-color .25s}
+.rc-ob-nav button:hover{background:rgba(255,255,255,.16)}
+.rc-ob-nav button+button{border-color:var(--gold);background:var(--gold);color:var(--accent-d)}
+.rc-ob-nav button+button:hover{background:#ffb93f}
+.rc-ob-nav .sg{display:flex;gap:8px;margin-left:16px}
+.rc-ob-nav .sg i{display:block;width:48px;height:4px;border-radius:2px;background:rgba(255,255,255,.3);transition:background-color .4s}
+.rc-ob-nav .sg i.on{background:var(--gold)}
+.rc-ob-nav .ct{margin-left:8px;font-family:var(--en);font-size:15px;letter-spacing:.12em}
+.rc-ob-nav .ct b{font-size:22px}
+@keyframes rc-obg{from{opacity:.55}to{opacity:1}}
+@keyframes rc-obb{0%,100%{transform:scaleY(.5)}40%,75%{transform:scaleY(1)}}
+@keyframes rc-obr{0%{transform:scale(.3);opacity:.9}100%{transform:scale(1);opacity:0}}
+@keyframes rc-obh{0%{transform:scale(1);opacity:.5}100%{transform:scale(1.7);opacity:0}}
+@keyframes rc-obi{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+html:not([lang=ja]) .rc-ob-n b,html:not([lang=ja]) .rc-ob-n.n1 b{font-size:clamp(9px,1.05vw,13px);line-height:1.2}
+html:not([lang=ja]) .rc-ob-p h3{font-size:clamp(28px,3.2vw,44px)}
+html:not(.js) .rc-ob-o,html:not(.js) .rc-ob-nav{display:none}
+html:not(.js) .rc-ob-g{grid-template-columns:minmax(0,1fr)}
+html:not(.js) .rc-ob-p{grid-area:auto;opacity:1;visibility:visible;margin-bottom:32px}
+@media (max-width:1000px){
+  .rc-ob-g{grid-template-columns:minmax(0,44%) minmax(0,1fr);gap:clamp(24px,4vw,40px)}
+  .rc-ob-tx{gap:24px}
+  .rc-ob-p{gap:10px}
+  .rc-ob-p .n{font-size:64px}
+  .rc-ob-p p{line-height:1.9}
+  html:not([lang=ja]) .rc-ob-n b{display:none}
+  html:not([lang=ja]) .rc-ob-n span{font-size:clamp(13px,2vw,17px)}
+  .rc-ob-nav{gap:12px}
+  .rc-ob-nav button{width:48px;height:48px}
+  .rc-ob-nav .sg{margin-left:4px;gap:6px}.rc-ob-nav .sg i{width:24px}
+  .rc-ob-nav .ct{margin-left:2px}
+}
+@media (max-width:700px){
+  .rc-ob-g{grid-template-columns:minmax(0,1fr);gap:36px}
+  .rc-ob-o{max-width:min(440px,100%)}
+  .rc-ob-n,.rc-ob-halo{width:24%}
+  .rc-ob-n.n0,.rc-ob-g[data-i="0"] .rc-ob-halo{left:38%;top:-.4%}
+  .rc-ob-n.n1,.rc-ob-g[data-i="1"] .rc-ob-halo{left:71.2%;top:57.2%}
+  .rc-ob-n.n2,.rc-ob-g[data-i="2"] .rc-ob-halo{left:4.8%;top:57.2%}
+  .rc-ob-n span{font-size:clamp(10px,2.4vw,13px)}
+  .rc-ob-n b{font-size:clamp(12px,3.6vw,19px)}
+  .rc-ob-n.n1 b{font-size:clamp(9.5px,2.7vw,14px)}
+  html:not([lang=ja]) .rc-ob-n span{font-size:17px}
+  .rc-ob-p .n{font-size:72px}
+}
 @keyframes rc-spin{to{transform:rotate(360deg)}}
-@keyframes rc-beat{0%,100%{transform:scale(1)}50%{transform:scale(1.18)}}
-@keyframes rc-ripple{0%{transform:scale(.25);opacity:.9}100%{transform:scale(1.15);opacity:0}}
-html:not(.js) .rc-cx{flex-direction:column;height:auto}
-html:not(.js) .rc-cx-p{flex:none}html:not(.js) .rc-cx-p::before{opacity:1}html:not(.js) .rc-cx-c{display:none}
-html:not(.js) .rc-cx-o{position:relative;min-width:0;opacity:1;visibility:visible;gap:24px}
 /* 先輩の声 */
 .rc-iv{background:#1565d5;color:#fff}
 .rc-iv .rc-wm{color:rgba(255,255,255,.1)}
@@ -1462,26 +1504,15 @@ html:not(.js) .rc-nav{display:none}
 .rc-entry-a .rc-btn i{width:60px}
 /* 8 tiếng nước ngoài: chữ Latin / chữ ghép dài hơn chữ Nhật → cỡ nhỏ hơn, không giãn chữ */
 html:not([lang=ja]) .rc-sl .nm{letter-spacing:0}
-html:not([lang=ja]) .rc-row h3{font-size:clamp(24px,2.4vw,32px);letter-spacing:0}
-html:not([lang=ja]) .rc-cx-c .v{font-size:20px;letter-spacing:.02em}
 html:not([lang=ja]) .rc-cp-y b{font-size:22px}
 html:not([lang=ja]) .rc-msg-tx p{line-height:2}
-@media (max-width:1100px){.rc-cx-o{min-width:0}.rc-row .t{width:auto;flex:1 1 0;min-width:0}.rc-mo{transform:scale(.8);transform-origin:right bottom;margin-left:-38px}}
 @media (max-width:860px){
   .rc-wrap{padding-inline:20px}
   .rc-sec{padding:72px 0}
-  .rc-head,.rc-cul-head{margin-bottom:36px}
+  .rc-head{margin-bottom:36px}
   .rc-msg{padding:60px 0}
   .rc-msg-tx p br{display:none}
   .rc-msg-bt{width:100%}.rc-msg-bt .rc-btn{min-width:0}
-  .rc-cx,html.js .rc-cx{flex-direction:column;height:auto}
-  .rc-cx-p,.rc-cx-p.on{flex:none}
-  .rc-cx-p::before{opacity:1}
-  .rc-cx-c{display:none}
-  .rc-cx-o,.rc-cx-p.on .rc-cx-o{position:relative;min-width:0;opacity:1;visibility:visible;gap:20px;padding:28px 24px 30px}
-  .rc-cx-o>.n{font-size:84px}
-  .rc-row{flex-wrap:wrap}
-  .rc-mo{width:150px;height:150px;margin-left:auto;transform:scale(.8);transform-origin:right bottom}
   .rc-sl{gap:20px}
   .rc-sl .ph{padding:12px 0 20px}
   .rc-sl .nm{font-size:24px}
@@ -1497,7 +1528,7 @@ html:not([lang=ja]) .rc-msg-tx p{line-height:2}
   .rc-entry{padding:72px 0}
 }
 @media (max-width:520px){.rc-steps{grid-template-columns:1fr}.rc-entry-a .rc-btn span{padding:0 18px}}
-@media (prefers-reduced-motion:reduce){.rc-hero::before,.rc-hero *,.rc-mo *,.rc-sl{animation:none!important}.rc-mo .rp{opacity:.5}.rc-cx-p,.rc-cx-p::before,.rc-cx-o,.rc-cx-c,.rc-cx-c .pl,.rc-nav button{transition:none!important}}
+@media (prefers-reduced-motion:reduce){.rc-hero::before,.rc-hero *,.rc-ob::before,.rc-ob *,.rc-sl{animation:none!important}.rc-ob *,.rc-nav button{transition:none!important}}
 `;
 fs.writeFileSync(path.join(OUT,'css/site.css'), css.replace(/\/\*[\s\S]*?\*\//g,'').replace(/\s*\n\s*/g,'').replace(/\s*([{};:,>])\s*/g,'$1').replace(/;}/g,'}'));
 
@@ -1506,9 +1537,19 @@ const js = `
 (function(){
   /* v8: đánh dấu trước khi quan sát */
   var RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  /* RECRUIT 2026-12-10: 3つの文化 (bấm để mở tấm) + 先輩の声 (lật từng người) */
-  var cxs=[].slice.call(document.querySelectorAll('.rc-cx-p'));
-  cxs.forEach(function(p){var b=p.querySelector('.rc-cx-c');if(b)b.addEventListener('click',function(){cxs.forEach(function(q){q.classList.toggle('on',q===p);});});});
+  /* RECRUIT: 3つの文化 (quỹ đạo, 2026-12-11) + 先輩の声 (lật từng người) */
+  var ob=document.querySelector('.rc-ob-g');
+  if(ob){(function(){
+    var q=function(x){return [].slice.call(ob.querySelectorAll(x));},on=q('.rc-ob-n'),op=q('.rc-ob-p'),oi=q('.rc-ob-il'),og=q('.rc-ob-nav .sg i'),pt=ob.querySelector('.rc-ob-pt'),ct=ob.querySelector('.rc-ob-nav .ct b'),cur=0,turn=0,tm=0;
+    function set(i){if(i===cur)return;if(i<cur)turn++;cur=i;ob.setAttribute('data-i',i);
+      [on,op,oi,og].forEach(function(a){a.forEach(function(e,k){e.classList.toggle('on',k===i);});});
+      on.forEach(function(e,k){e.setAttribute('aria-pressed',k===i?'true':'false');});
+      if(pt)pt.style.transform='rotate('+(-90+i*120+turn*360)+'deg)';if(ct)ct.textContent='0'+(i+1);}
+    function stop(){if(tm){clearInterval(tm);tm=0;}}
+    on.forEach(function(e,k){e.addEventListener('click',function(){stop();set(k);});});
+    q('.rc-ob-nav button').forEach(function(b){b.addEventListener('click',function(){stop();set((cur+(+b.getAttribute('data-d'))+3)%3);});});
+    if(!RM)tm=setInterval(function(){if(!document.hidden)set((cur+1)%3);},4800);
+  })();}
   var sls=[].slice.call(document.querySelectorAll('.rc-sl')),rnav=document.querySelector('.rc-nav');
   if(sls.length&&rnav){var si=0,sn=rnav.querySelector('b');var sgo=function(n){si=(n+sls.length)%sls.length;sls.forEach(function(e,i){e.hidden=i!==si;});if(sn)sn.textContent=si+1;};
     sgo(0);[].forEach.call(rnav.querySelectorAll('button'),function(b){b.addEventListener('click',function(){sgo(si+(+b.getAttribute('data-d')));});});}
@@ -2090,32 +2131,34 @@ function recruit(){ const r='../'; return page({root:r,title:'採用情報｜BIG
   </div>
 </div></section>
 
-<section class="rc-sec" id="culture">
-  <div class="rc-wm" aria-hidden="true">CULTURE</div>
+<section class="rc-sec rc-ob" id="culture">
+  <div class="rc-ob-wm" aria-hidden="true">CULTURE</div>
   <div class="rc-wrap">
-    <div class="rc-cul-head">
-      <div><span class="rc-lbl">CULTURE</span>
-        <h2 class="rc-cul-h"><span>BIGLIGHTのチームが大切にしている、</span><strong><b>3</b>つの文化。</strong></h2></div>
+    <div class="rc-ob-head">
+      <div><span class="rc-lbl">CULTURE</span><h2 class="rc-h2">3つの文化が、同じ軌道を回る。</h2></div>
       <p>名古屋本社と関東出張所が、毎日つながって働いています。</p>
     </div>
-    <div class="rc-cx rc-in">
-      <div class="rc-cx-p on">
-        <button type="button" class="rc-cx-c" aria-label="挑戦を開く"><span class="n">01</span><span class="v">挑戦</span><span class="pl" aria-hidden="true">＋</span></button>
-        <div class="rc-cx-o"><div class="n" aria-hidden="true">01</div>
-          <div class="rc-row"><div class="t"><em>CHALLENGE</em><h3>挑戦</h3><p>変化を恐れず、新しい挑戦を続ける。失敗を学びに変え、一歩先へ進み続けます。若い会社だからこそ、一人ひとりの提案がすぐにかたちになります。</p></div>
-            <div class="rc-mo bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div></div></div>
+    <div class="rc-ob-g rc-in" data-i="0">
+      <div class="rc-ob-o">
+        <svg class="rc-ob-rg" viewBox="0 0 600 600" aria-hidden="true"><circle cx="300" cy="300" r="286" fill="none" stroke="rgba(255,255,255,.1)"/><g class="r2"><circle cx="300" cy="300" r="168" fill="none" stroke="rgba(255,255,255,.28)" stroke-dasharray="1 10" stroke-linecap="round"/><circle cx="132" cy="300" r="4" fill="#ffd27a"/></g><g class="r1"><circle cx="300" cy="300" r="230" fill="none" stroke="rgba(255,255,255,.6)" stroke-width="1.5" stroke-dasharray="2 14" stroke-linecap="round"/><circle cx="462.6" cy="137.4" r="5" fill="#fff"/><circle cx="137.4" cy="137.4" r="3.5" fill="#ffd27a"/><circle cx="300" cy="530" r="5" fill="#fff"/></g></svg>
+        <div class="rc-ob-pt" aria-hidden="true"><span></span></div>
+        <div class="rc-ob-c">
+          <svg class="rc-ob-il il0 on" viewBox="0 0 120 120" aria-hidden="true"><rect x="12" y="78" width="14" height="30" rx="4" fill="#b9cded"/><rect x="33" y="60" width="14" height="48" rx="4" fill="#7fa6e3"/><rect x="54" y="42" width="14" height="66" rx="4" fill="#1e6fd6"/><rect x="75" y="24" width="14" height="84" rx="4" fill="#0b3d91"/><rect x="96" y="8" width="14" height="100" rx="4" fill="#f5a623"/></svg>
+          <svg class="rc-ob-il il1" viewBox="0 0 120 120" aria-hidden="true"><g><circle cx="60" cy="60" r="48" fill="none" stroke="#1e6fd6" stroke-width="1.5" stroke-dasharray="3 5"/><circle cx="60" cy="12" r="9" fill="#f5a623"/><circle cx="18.4" cy="84" r="9" fill="#0b3d91"/><circle cx="101.6" cy="84" r="9" fill="#1e6fd6"/></g><circle cx="60" cy="60" r="16" fill="#072a66"/></svg>
+          <svg class="rc-ob-il il2" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="56" fill="none" stroke="#1e6fd6" stroke-width="2"/><circle cx="60" cy="60" r="56" fill="none" stroke="#1e6fd6" stroke-width="2"/><circle cx="60" cy="60" r="56" fill="none" stroke="#1e6fd6" stroke-width="2"/><circle cx="60" cy="60" r="14" fill="#f5a623"/></svg>
+        </div>
+        <span class="rc-ob-halo" aria-hidden="true"></span>
+        <button type="button" class="rc-ob-n n0 on" aria-pressed="true"><span>01</span><b>挑戦</b></button>
+        <button type="button" class="rc-ob-n n1" aria-pressed="false"><span>02</span><b>チームワーク</b></button>
+        <button type="button" class="rc-ob-n n2" aria-pressed="false"><span>03</span><b>革新</b></button>
       </div>
-      <div class="rc-cx-p">
-        <button type="button" class="rc-cx-c" aria-label="チームワークを開く"><span class="n">02</span><span class="v">チームワーク</span><span class="pl" aria-hidden="true">＋</span></button>
-        <div class="rc-cx-o"><div class="n" aria-hidden="true">02</div>
-          <div class="rc-row"><div class="t"><em>TEAMWORK</em><h3>チームワーク</h3><p>仲間と協力し、より大きな成果を創る。一人ではなく、チームで勝つ組織です。困ったときはお互いに助け合い、努力と成果をきちんと評価します。</p></div>
-            <div class="rc-mo" aria-hidden="true"><div class="ring"><i></i><i></i><i></i></div><div class="ring2"></div><span class="core"></span></div></div></div>
-      </div>
-      <div class="rc-cx-p">
-        <button type="button" class="rc-cx-c" aria-label="革新を開く"><span class="n">03</span><span class="v">革新</span><span class="pl" aria-hidden="true">＋</span></button>
-        <div class="rc-cx-o"><div class="n" aria-hidden="true">03</div>
-          <div class="rc-row"><div class="t"><em>INNOVATION</em><h3>革新</h3><p>現状に満足せず、常に改善を追求する。昨日より良い仕組みを、今日つくります。</p></div>
-            <div class="rc-mo" aria-hidden="true"><span class="rp"></span><span class="rp"></span><span class="rp"></span><span class="core g"></span></div></div></div>
+      <div class="rc-ob-tx">
+        <div class="rc-ob-ps">
+          <div class="rc-ob-p on"><div class="n" aria-hidden="true">01</div><em>CHALLENGE</em><h3>挑戦</h3><p>変化を恐れず、新しい挑戦を続ける。失敗を学びに変え、一歩先へ進み続けます。若い会社だからこそ、一人ひとりの提案がすぐにかたちになります。</p></div>
+          <div class="rc-ob-p"><div class="n" aria-hidden="true">02</div><em>TEAMWORK</em><h3>チームワーク</h3><p>仲間と協力し、より大きな成果を創る。一人ではなく、チームで勝つ組織です。困ったときはお互いに助け合い、努力と成果をきちんと評価します。</p></div>
+          <div class="rc-ob-p"><div class="n" aria-hidden="true">03</div><em>INNOVATION</em><h3>革新</h3><p>現状に満足せず、常に改善を追求する。昨日より良い仕組みを、今日つくります。</p></div>
+        </div>
+        <div class="rc-ob-nav"><button type="button" data-d="-1" aria-label="前の文化を見る"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg></button><button type="button" data-d="1" aria-label="次の文化を見る"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 5.5 16 12l-6.5 6.5"/></svg></button><div class="sg" aria-hidden="true"><i class="on"></i><i></i><i></i></div><span class="ct"><b>01</b> / 03</span></div>
       </div>
     </div>
   </div>

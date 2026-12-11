@@ -379,31 +379,34 @@ ${contactBox()}
   </div>
 </div></section>
 
-<section class="rc-sec" id="culture">
-  <div class="rc-wm" aria-hidden="true">CULTURE</div>
+<section class="rc-sec rc-ob" id="culture">
+  <div class="rc-ob-wm" aria-hidden="true">CULTURE</div>
   <div class="rc-wrap">
-    <div class="rc-cul-head">
-      <div><span class="rc-lbl">CULTURE</span><h2 class="rc-h2" style="margin-top:10px">Tiga hal yang paling<br>dijunjung tim kami.</h2></div>
+    <div class="rc-ob-head">
+      <div><span class="rc-lbl">CULTURE</span><h2 class="rc-h2">Tiga hal yang paling<br>dijunjung tim kami.</h2></div>
       <p>Kantor pusat Nagoya dan kantor Kanto bekerja sama setiap hari.</p>
     </div>
-    <div class="rc-cx rc-in">
-      <div class="rc-cx-p on">
-        <button type="button" class="rc-cx-c" aria-label="Tantangan"><span class="n">01</span><span class="v">Tantangan</span><span class="pl" aria-hidden="true">＋</span></button>
-        <div class="rc-cx-o"><div class="n" aria-hidden="true">01</div>
-          <div class="rc-row"><div class="t"><em>CHALLENGE</em><h3>Tantangan</h3><p>Kami terus mengambil tantangan baru tanpa takut perubahan. Kami mengubah kegagalan menjadi pelajaran dan terus maju. Karena kami perusahaan muda, ide setiap orang cepat menjadi kenyataan.</p></div>
-            <div class="rc-mo bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div></div></div>
+    <div class="rc-ob-g rc-in" data-i="0">
+      <div class="rc-ob-o">
+        <svg class="rc-ob-rg" viewBox="0 0 600 600" aria-hidden="true"><circle cx="300" cy="300" r="286" fill="none" stroke="rgba(255,255,255,.1)"/><g class="r2"><circle cx="300" cy="300" r="168" fill="none" stroke="rgba(255,255,255,.28)" stroke-dasharray="1 10" stroke-linecap="round"/><circle cx="132" cy="300" r="4" fill="#ffd27a"/></g><g class="r1"><circle cx="300" cy="300" r="230" fill="none" stroke="rgba(255,255,255,.6)" stroke-width="1.5" stroke-dasharray="2 14" stroke-linecap="round"/><circle cx="462.6" cy="137.4" r="5" fill="#fff"/><circle cx="137.4" cy="137.4" r="3.5" fill="#ffd27a"/><circle cx="300" cy="530" r="5" fill="#fff"/></g></svg>
+        <div class="rc-ob-pt" aria-hidden="true"><span></span></div>
+        <div class="rc-ob-c">
+          <svg class="rc-ob-il il0 on" viewBox="0 0 120 120" aria-hidden="true"><rect x="12" y="78" width="14" height="30" rx="4" fill="#b9cded"/><rect x="33" y="60" width="14" height="48" rx="4" fill="#7fa6e3"/><rect x="54" y="42" width="14" height="66" rx="4" fill="#1e6fd6"/><rect x="75" y="24" width="14" height="84" rx="4" fill="#0b3d91"/><rect x="96" y="8" width="14" height="100" rx="4" fill="#f5a623"/></svg>
+          <svg class="rc-ob-il il1" viewBox="0 0 120 120" aria-hidden="true"><g><circle cx="60" cy="60" r="48" fill="none" stroke="#1e6fd6" stroke-width="1.5" stroke-dasharray="3 5"/><circle cx="60" cy="12" r="9" fill="#f5a623"/><circle cx="18.4" cy="84" r="9" fill="#0b3d91"/><circle cx="101.6" cy="84" r="9" fill="#1e6fd6"/></g><circle cx="60" cy="60" r="16" fill="#072a66"/></svg>
+          <svg class="rc-ob-il il2" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="56" fill="none" stroke="#1e6fd6" stroke-width="2"/><circle cx="60" cy="60" r="56" fill="none" stroke="#1e6fd6" stroke-width="2"/><circle cx="60" cy="60" r="56" fill="none" stroke="#1e6fd6" stroke-width="2"/><circle cx="60" cy="60" r="14" fill="#f5a623"/></svg>
+        </div>
+        <span class="rc-ob-halo" aria-hidden="true"></span>
+        <button type="button" class="rc-ob-n n0 on" aria-pressed="true"><span>01</span><b>Tantangan</b></button>
+        <button type="button" class="rc-ob-n n1" aria-pressed="false"><span>02</span><b>Kerja sama tim</b></button>
+        <button type="button" class="rc-ob-n n2" aria-pressed="false"><span>03</span><b>Inovasi</b></button>
       </div>
-      <div class="rc-cx-p">
-        <button type="button" class="rc-cx-c" aria-label="Kerja sama tim"><span class="n">02</span><span class="v">Kerja sama tim</span><span class="pl" aria-hidden="true">＋</span></button>
-        <div class="rc-cx-o"><div class="n" aria-hidden="true">02</div>
-          <div class="rc-row"><div class="t"><em>TEAMWORK</em><h3>Kerja sama tim</h3><p>Kami bekerja sama untuk menciptakan hasil yang lebih besar. Kami menang sebagai tim, bukan sendirian. Kami saling membantu saat keadaan sulit, dan usaha serta hasil dihargai dengan layak.</p></div>
-            <div class="rc-mo" aria-hidden="true"><div class="ring"><i></i><i></i><i></i></div><div class="ring2"></div><span class="core"></span></div></div></div>
-      </div>
-      <div class="rc-cx-p">
-        <button type="button" class="rc-cx-c" aria-label="Inovasi"><span class="n">03</span><span class="v">Inovasi</span><span class="pl" aria-hidden="true">＋</span></button>
-        <div class="rc-cx-o"><div class="n" aria-hidden="true">03</div>
-          <div class="rc-row"><div class="t"><em>INNOVATION</em><h3>Inovasi</h3><p>Kami tidak pernah puas dengan keadaan saat ini. Hari ini, kami membangun cara yang lebih baik daripada kemarin.</p></div>
-            <div class="rc-mo" aria-hidden="true"><span class="rp"></span><span class="rp"></span><span class="rp"></span><span class="core g"></span></div></div></div>
+      <div class="rc-ob-tx">
+        <div class="rc-ob-ps">
+          <div class="rc-ob-p on"><div class="n" aria-hidden="true">01</div><em>CHALLENGE</em><h3>Tantangan</h3><p>Kami terus mengambil tantangan baru tanpa takut perubahan. Kami mengubah kegagalan menjadi pelajaran dan terus maju. Karena kami perusahaan muda, ide setiap orang cepat menjadi kenyataan.</p></div>
+          <div class="rc-ob-p"><div class="n" aria-hidden="true">02</div><em>TEAMWORK</em><h3>Kerja sama tim</h3><p>Kami bekerja sama untuk menciptakan hasil yang lebih besar. Kami menang sebagai tim, bukan sendirian. Kami saling membantu saat keadaan sulit, dan usaha serta hasil dihargai dengan layak.</p></div>
+          <div class="rc-ob-p"><div class="n" aria-hidden="true">03</div><em>INNOVATION</em><h3>Inovasi</h3><p>Kami tidak pernah puas dengan keadaan saat ini. Hari ini, kami membangun cara yang lebih baik daripada kemarin.</p></div>
+        </div>
+        <div class="rc-ob-nav"><button type="button" data-d="-1" aria-label="Previous"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg></button><button type="button" data-d="1" aria-label="Next"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 5.5 16 12l-6.5 6.5"/></svg></button><div class="sg" aria-hidden="true"><i class="on"></i><i></i><i></i></div><span class="ct"><b>01</b> / 03</span></div>
       </div>
     </div>
   </div>
