@@ -60,7 +60,7 @@ module.exports = (H) => {
   <p>We don’t stop at introducing people.<br><span class="mph">From hiring to settling in,</span> <span class="mph">we stay beside Japanese companies</span> <span class="mph">and foreign workers.</span></p>
   <div class="more">${pill('About us', L('about/index.html'))}</div>
 </div></section>
-<div class="loop" aria-hidden="true"><span>Powering Japan’s Growth, Globally. Powering Japan’s Growth, Globally. </span><span>Powering Japan’s Growth, Globally. Powering Japan’s Growth, Globally. </span></div>
+${require('../partners.cjs').html(r,'en')}
 
 <section class="sec"><div class="wrap">
   <div class="sec-head"><div><h2 class="en">Service</h2><div class="ja-lb">What we do</div></div></div>
