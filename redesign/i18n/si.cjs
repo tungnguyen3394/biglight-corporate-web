@@ -379,31 +379,34 @@ ${contactBox()}
   </div>
 </div></section>
 
-<section class="rc-sec" id="culture">
-  <div class="rc-wm" aria-hidden="true">CULTURE</div>
+<section class="rc-sec rc-ob" id="culture">
+  <div class="rc-ob-wm" aria-hidden="true">CULTURE</div>
   <div class="rc-wrap">
-    <div class="rc-cul-head">
-      <div><span class="rc-lbl">CULTURE</span><h2 class="rc-h2" style="margin-top:10px">අපගේ කණ්ඩායම වඩාත්ම<br>අගය කරන කරුණු තුනක්.</h2></div>
+    <div class="rc-ob-head">
+      <div><span class="rc-lbl">CULTURE</span><h2 class="rc-h2">අපගේ කණ්ඩායම වඩාත්ම<br>අගය කරන කරුණු තුනක්.</h2></div>
       <p>අපගේ Nagoya ප්‍රධාන කාර්යාලය සහ Kanto කාර්යාලය සෑම දිනකම එක්ව වැඩ කරයි.</p>
     </div>
-    <div class="rc-cx rc-in">
-      <div class="rc-cx-p on">
-        <button type="button" class="rc-cx-c" aria-label="අභියෝගය"><span class="n">01</span><span class="v">අභියෝගය</span><span class="pl" aria-hidden="true">＋</span></button>
-        <div class="rc-cx-o"><div class="n" aria-hidden="true">01</div>
-          <div class="rc-row"><div class="t"><em>CHALLENGE</em><h3>අභියෝගය</h3><p>වෙනස්වීමට බිය නොවී අපි නව අභියෝග දිගටම භාර ගනිමු. අසාර්ථකත්වය ඉගෙනීමක් බවට පත් කර ඉදිරියට යමු. අප තරුණ සමාගමක් නිසා, සෑම කෙනෙකුගේම අදහස් ඉක්මනින් යථාර්ථයක් වේ.</p></div>
-            <div class="rc-mo bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div></div></div>
+    <div class="rc-ob-g rc-in" data-i="0">
+      <div class="rc-ob-o">
+        <svg class="rc-ob-rg" viewBox="0 0 600 600" aria-hidden="true"><circle cx="300" cy="300" r="286" fill="none" stroke="rgba(255,255,255,.1)"/><g class="r2"><circle cx="300" cy="300" r="168" fill="none" stroke="rgba(255,255,255,.28)" stroke-dasharray="1 10" stroke-linecap="round"/><circle cx="132" cy="300" r="4" fill="#ffd27a"/></g><g class="r1"><circle cx="300" cy="300" r="230" fill="none" stroke="rgba(255,255,255,.6)" stroke-width="1.5" stroke-dasharray="2 14" stroke-linecap="round"/><circle cx="462.6" cy="137.4" r="5" fill="#fff"/><circle cx="137.4" cy="137.4" r="3.5" fill="#ffd27a"/><circle cx="300" cy="530" r="5" fill="#fff"/></g></svg>
+        <div class="rc-ob-pt" aria-hidden="true"><span></span></div>
+        <div class="rc-ob-c">
+          <svg class="rc-ob-il il0 on" viewBox="0 0 120 120" aria-hidden="true"><rect x="12" y="78" width="14" height="30" rx="4" fill="#b9cded"/><rect x="33" y="60" width="14" height="48" rx="4" fill="#7fa6e3"/><rect x="54" y="42" width="14" height="66" rx="4" fill="#1e6fd6"/><rect x="75" y="24" width="14" height="84" rx="4" fill="#0b3d91"/><rect x="96" y="8" width="14" height="100" rx="4" fill="#f5a623"/></svg>
+          <svg class="rc-ob-il il1" viewBox="0 0 120 120" aria-hidden="true"><g><circle cx="60" cy="60" r="48" fill="none" stroke="#1e6fd6" stroke-width="1.5" stroke-dasharray="3 5"/><circle cx="60" cy="12" r="9" fill="#f5a623"/><circle cx="18.4" cy="84" r="9" fill="#0b3d91"/><circle cx="101.6" cy="84" r="9" fill="#1e6fd6"/></g><circle cx="60" cy="60" r="16" fill="#072a66"/></svg>
+          <svg class="rc-ob-il il2" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="56" fill="none" stroke="#1e6fd6" stroke-width="2"/><circle cx="60" cy="60" r="56" fill="none" stroke="#1e6fd6" stroke-width="2"/><circle cx="60" cy="60" r="56" fill="none" stroke="#1e6fd6" stroke-width="2"/><circle cx="60" cy="60" r="14" fill="#f5a623"/></svg>
+        </div>
+        <span class="rc-ob-halo" aria-hidden="true"></span>
+        <button type="button" class="rc-ob-n n0 on" aria-pressed="true"><span>01</span><b>අභියෝගය</b></button>
+        <button type="button" class="rc-ob-n n1" aria-pressed="false"><span>02</span><b>කණ්ඩායම් හැඟීම</b></button>
+        <button type="button" class="rc-ob-n n2" aria-pressed="false"><span>03</span><b>නවෝත්පාදනය</b></button>
       </div>
-      <div class="rc-cx-p">
-        <button type="button" class="rc-cx-c" aria-label="කණ්ඩායම් හැඟීම"><span class="n">02</span><span class="v">කණ්ඩායම් හැඟීම</span><span class="pl" aria-hidden="true">＋</span></button>
-        <div class="rc-cx-o"><div class="n" aria-hidden="true">02</div>
-          <div class="rc-row"><div class="t"><em>TEAMWORK</em><h3>කණ්ඩායම් හැඟීම</h3><p>විශාල ප්‍රතිඵල ලබා ගැනීමට අපි එක්ව වැඩ කරමු. අපි ජය ගන්නේ තනිව නොව, කණ්ඩායමක් ලෙසයි. දුෂ්කර අවස්ථාවලදී අපි එකිනෙකාට උදව් කරන අතර, උත්සාහය සහ ප්‍රතිඵල නිසි ලෙස ඇගයීමට ලක් වේ.</p></div>
-            <div class="rc-mo" aria-hidden="true"><div class="ring"><i></i><i></i><i></i></div><div class="ring2"></div><span class="core"></span></div></div></div>
-      </div>
-      <div class="rc-cx-p">
-        <button type="button" class="rc-cx-c" aria-label="නවෝත්පාදනය"><span class="n">03</span><span class="v">නවෝත්පාදනය</span><span class="pl" aria-hidden="true">＋</span></button>
-        <div class="rc-cx-o"><div class="n" aria-hidden="true">03</div>
-          <div class="rc-row"><div class="t"><em>INNOVATION</em><h3>නවෝත්පාදනය</h3><p>අපි කිසි විටෙකත් පවතින තත්ත්වයෙන් සෑහීමකට පත් නොවෙමු. අද, අපි ඊයේට වඩා හොඳ ක්‍රමයක් ගොඩනඟමු.</p></div>
-            <div class="rc-mo" aria-hidden="true"><span class="rp"></span><span class="rp"></span><span class="rp"></span><span class="core g"></span></div></div></div>
+      <div class="rc-ob-tx">
+        <div class="rc-ob-ps">
+          <div class="rc-ob-p on"><div class="n" aria-hidden="true">01</div><em>CHALLENGE</em><h3>අභියෝගය</h3><p>වෙනස්වීමට බිය නොවී අපි නව අභියෝග දිගටම භාර ගනිමු. අසාර්ථකත්වය ඉගෙනීමක් බවට පත් කර ඉදිරියට යමු. අප තරුණ සමාගමක් නිසා, සෑම කෙනෙකුගේම අදහස් ඉක්මනින් යථාර්ථයක් වේ.</p></div>
+          <div class="rc-ob-p"><div class="n" aria-hidden="true">02</div><em>TEAMWORK</em><h3>කණ්ඩායම් හැඟීම</h3><p>විශාල ප්‍රතිඵල ලබා ගැනීමට අපි එක්ව වැඩ කරමු. අපි ජය ගන්නේ තනිව නොව, කණ්ඩායමක් ලෙසයි. දුෂ්කර අවස්ථාවලදී අපි එකිනෙකාට උදව් කරන අතර, උත්සාහය සහ ප්‍රතිඵල නිසි ලෙස ඇගයීමට ලක් වේ.</p></div>
+          <div class="rc-ob-p"><div class="n" aria-hidden="true">03</div><em>INNOVATION</em><h3>නවෝත්පාදනය</h3><p>අපි කිසි විටෙකත් පවතින තත්ත්වයෙන් සෑහීමකට පත් නොවෙමු. අද, අපි ඊයේට වඩා හොඳ ක්‍රමයක් ගොඩනඟමු.</p></div>
+        </div>
+        <div class="rc-ob-nav"><button type="button" data-d="-1" aria-label="Previous"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg></button><button type="button" data-d="1" aria-label="Next"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 5.5 16 12l-6.5 6.5"/></svg></button><div class="sg" aria-hidden="true"><i class="on"></i><i></i><i></i></div><span class="ct"><b>01</b> / 03</span></div>
       </div>
     </div>
   </div>
