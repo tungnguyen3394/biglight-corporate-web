@@ -22,6 +22,7 @@ const LIST = [
   { f: 'm17.png', h: 66 },  // MSK（黄色の楕円マークのみ、「株式会社MSK」の文字は外した）
   { f: 'm18.png', h: 84 },  // NHC（kk-nhc.co.jp の木のマークのみ）
   { f: 'm19.png', h: 92 },  // ぼてこアンドぼてじゅう（茶色のタイル1枚）
+  { f: 'm20.png', h: 56 },  // 奥田スチール（「OSC」のみ、下の OKUDA STEEL CORPORATION は外した）
 ];
 
 // Nhãn bên trái theo ngôn ngữ trang
