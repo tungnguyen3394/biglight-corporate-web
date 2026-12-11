@@ -17,6 +17,7 @@ const copies = {
 };
 Object.assign(copies,{'img/logo-s.webp':'img/logo-s.webp','img/hero-meeting5.jpg':'img/hero-meeting5.jpg','img/recruit-team.jpg':'img/recruit-team.jpg','img/svc-ssw2.jpg':'img/svc-ssw2.jpg','img/engineer-cad.jpg':'img/engineer-cad.jpg','img/field-kogyo.jpg':'img/field-kogyo.jpg','img/field-kensetsu.jpg':'img/field-kensetsu.jpg','img/field-inshoku.jpg':'img/field-inshoku.jpg','img/field-gaishoku.jpg':'img/field-gaishoku.jpg','img/field-unso.jpg':'img/field-unso.jpg','img/field-soko.jpg':'img/field-soko.jpg','img/case-welding.jpg':'img/case-welding.jpg','img/og-image.jpg':'img/og-image.jpg','img/ogp.jpg':'img/ogp.jpg','img/aichi-sdgs-partners.jpg':'img/aichi-sdgs-partners.jpg','img/qr-contact.svg':'img/qr-contact.svg','favicon.ico':'favicon.ico','apple-touch-icon.png':'apple-touch-icon.png','icon-96.png':'icon-96.png','icon-48.png':'icon-48.png','icon-192.png':'icon-192.png','15fa251cf951639f3da79b4cc4db001c.txt':'15fa251cf951639f3da79b4cc4db001c.txt'});
 fs.mkdirSync(path.join(OUT,'img/sdg'),{recursive:true});for(const f of fs.readdirSync(path.join(__dirname,'src/img/sdg')).filter(f=>f.endsWith('.png')))fs.copyFileSync(path.join(__dirname,'src/img/sdg',f),path.join(OUT,'img/sdg',f));
+fs.mkdirSync(path.join(OUT,'img/partners'),{recursive:true});for(const f of fs.readdirSync(path.join(__dirname,'src/img/partners')).filter(f=>f.endsWith('.png')))fs.copyFileSync(path.join(__dirname,'src/img/partners',f),path.join(OUT,'img/partners',f));
 fs.mkdirSync(path.join(OUT,'img/people'),{recursive:true});for(const f of fs.readdirSync(path.join(__dirname,'src/img/people')).filter(f=>f.endsWith('.webp')))fs.copyFileSync(path.join(__dirname,'src/img/people',f),path.join(OUT,'img/people',f));
 { let out='';const N=34,S=80;const A=t=>330+110*Math.sin(t*Math.PI*1.9+0.2)-210*t, B=t=>330+110*Math.sin(t*Math.PI*1.9+2.9)-210*t+70*Math.sin(t*Math.PI);
   const mix=(a,b,k)=>a.map((v,i)=>Math.round(v+(b[i]-v)*k));const navy=[11,61,145],blue=[30,111,214],gold=[245,166,35];
@@ -240,6 +241,34 @@ html.js .hero .scrl{opacity:0;animation:pagein 1.2s 2.7s ease forwards}
 .loop span{display:inline-block;font-family:var(--en);font-weight:500;font-size:150px;letter-spacing:.04em;line-height:300px;color:var(--loop);padding-right:.5em;animation:loop 80s linear infinite;text-transform:none}
 @keyframes loop{to{transform:translateX(-100%)}}
 @media (prefers-reduced-motion:reduce){.loop span{animation:none}}
+/* お取引企業: dải logo chạy ngang dưới đoạn giới thiệu trang chủ (2026-12-11) */
+.ptn{margin-top:88px}
+.ptn-in{display:flex;align-items:center;max-width:1440px;margin:0 auto;padding-left:clamp(20px,8vw,120px)}
+.ptn-lb{flex:none;display:flex;flex-direction:column;gap:6px;padding-right:32px;margin-right:0;border-right:1px solid var(--line);min-height:64px;justify-content:center}
+.ptn-lb .en{font-family:var(--en);font-size:13px;font-weight:700;letter-spacing:.22em;color:var(--accent)}
+.ptn-lb .ja{font-size:13px;font-weight:700;line-height:1.6}
+.ptn-vp{flex:1;min-width:0;overflow:hidden;padding-left:48px;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 64px,#000 calc(100% - 120px),transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 64px,#000 calc(100% - 120px),transparent 100%)}
+.ptn-tr{display:flex;width:max-content;animation:ptn 130s linear infinite}
+.ptn-vp:hover .ptn-tr{animation-play-state:paused}
+.ptn-g{display:flex;align-items:center;gap:72px;padding:14px 72px 14px 0;height:96px;box-sizing:border-box}
+.ptn-g img{display:block;flex:none;height:var(--h);width:auto;max-width:none}
+@keyframes ptn{to{transform:translateX(-50%)}}
+@media (max-width:860px){
+  .ptn{margin-top:48px}
+  .ptn-in{flex-direction:column;align-items:stretch;padding-left:0}
+  .ptn-lb{flex-direction:row;align-items:baseline;gap:12px;padding:0 20px 10px;border-right:0;min-height:0}
+  .ptn-vp{-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 24px,#000 calc(100% - 24px),transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 24px,#000 calc(100% - 24px),transparent 100%)}
+  .ptn-g{gap:44px;padding:8px 44px 8px 0;height:72px}
+  .ptn-vp{padding-left:24px}
+  .ptn-g img{height:calc(var(--h)*.72)}
+  .ptn-tr{animation-duration:100s}
+}
+@media (prefers-reduced-motion:reduce){
+  .ptn-tr{animation:none;width:auto}
+  .ptn-g[aria-hidden]{display:none}
+  .ptn-vp{-webkit-mask-image:none;mask-image:none;overflow:visible}
+  .ptn-g{flex-wrap:wrap;height:auto;row-gap:24px}
+}
 
 /* section title block (c-title) */
 .sec{padding:180px 0 0}
@@ -1849,7 +1878,7 @@ ${HERO_FIT}
   <p>人材を紹介して、終わりにしない。<br><span class="mph">特定技能の採用から定着まで、</span><span class="mph">企業と外国人材のそばで</span><br><span class="mph">伴走しつづける</span><span class="mph">登録支援機関です。</span></p>
   <div class="more">${pill('私たちについて', r+'about/index.html')}</div>
 </div></section>
-<div class="loop" aria-hidden="true"><span>Powering Japan’s Growth, Globally. Powering Japan’s Growth, Globally. </span><span>Powering Japan’s Growth, Globally. Powering Japan’s Growth, Globally. </span></div>
+${PARTNERS.html(r,'ja')}
 
 <section class="sec bgw bgw-r"><div class="wrap">
   <div class="sec-head"><div><h2 class="en">Service</h2><div class="ja-lb">事業内容</div></div></div>
@@ -1989,6 +2018,7 @@ const SDG_AREAS = [
 ];
 // あいちSDGsパートナーズ（愛知県SDGs登録制度）2026-10-15 登録。ロゴ・バナーは使用基準により改変禁止（縦横比・色・切り抜き不可、カラーのみ）、バナーは公式サイトへのリンク専用
 const GATES = require('./gates.cjs');
+const PARTNERS = require('./partners.cjs');  // 2026-12-11 dải logo お取引企業 ở trang chủ
 const AICHI_SDGS = { on:GATES.on('aichi-sdgs'), url:'https://aichi-sdgs-partners.jp/', since:'2026年10月16日', alt:'愛知県SDGs登録制度 あいちSDGsパートナーズ（AICHI SDGs PARTNERS）' };
 const SDG_NAME={ '04':'質の高い教育をみんなに','08':'働きがいも経済成長も','09':'産業と技術革新の基盤をつくろう','10':'人や国の不平等をなくそう','12':'つくる責任 つかう責任','13':'気候変動に具体的な対策を','16':'平和と公正をすべての人に' };
 function sdgs(){ const r='../../'; return page({root:r,title:'SDGsへの取り組み｜BIGLIGHT株式会社',desc:'BIGLIGHTのSDGsへの取り組み',body:`
