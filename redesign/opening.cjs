@@ -1,7 +1,7 @@
 // Màn mở đầu trang 採用情報 (2026-12-11, CEO duyệt demo https://claude.ai/artifact/Qduh82Bof8rxtPoANDnZFm).
 // Nhịp theo trang tuyển dụng b-lightgroup (chỉ học cách chuyển động; chữ, màu, ảnh là của BIGLIGHT):
 //   0–1,2s hàng chữ viền trôi ngang → 1,2s đổ màu → 1,9s nhãn trắng nghiêng bật ra, lắc → 3,4s màn che tan → hero chạy.
-// - Chỉ hiện LẦN ĐẦU trong mỗi lần ghé (sessionStorage 'bl_op'); bấm hoặc Esc để bỏ qua.
+// - Hiện MỖI LẦN mở / tải lại trang (CEO 2026-12-11: tải lại mà mất chữ chạy là lỗi); bấm hoặc Esc để bỏ qua.
 // - Không JS / người bật «giảm chuyển động» → không có màn mở đầu.
 // - Class đều có tiền tố op (class ngắn .t/.r/.lb/.skip/.en đã có trong CSS của site).
 // html(words, label): words = 3 từ khoá của trang (挑戦・チームワーク・革新 theo từng tiếng), label = câu trên nhãn trắng.
@@ -36,8 +36,7 @@ html.op-done .rc-catch .ln+.ln::after{animation-delay:1.7s}
 @media (prefers-reduced-motion:reduce){#op{display:none}html.op-wait .rc-hero *{animation-play-state:running!important}}`.replace(/\n/g, '');
 
 const JS = `(function(){var op=document.getElementById('op'),H=document.documentElement;if(!op)return;
-var seen=false;try{seen=sessionStorage.getItem('bl_op')==='1';sessionStorage.setItem('bl_op','1');}catch(e){}
-if(seen||matchMedia('(prefers-reduced-motion: reduce)').matches){op.remove();return;}
+if(matchMedia('(prefers-reduced-motion: reduce)').matches){op.remove();return;}
 var rows=op.querySelectorAll('.opr'),lb=op.querySelector('.oplb'),i=0;
 while(op.scrollHeight<=innerHeight+rows[0].offsetHeight*2&&i<30){op.insertBefore(rows[i%2].cloneNode(true),lb);i++;}
 H.classList.add('op-ran','op-wait');document.body.style.overflow='hidden';
