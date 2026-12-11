@@ -248,7 +248,7 @@ html.js .hero .scrl{opacity:0;animation:pagein 1.2s 2.7s ease forwards}
 .ptn-lb .en{font-family:var(--en);font-size:13px;font-weight:700;letter-spacing:.22em;color:var(--accent)}
 .ptn-lb .ja{font-size:13px;font-weight:700;line-height:1.6}
 .ptn-vp{flex:1;min-width:0;overflow:hidden;padding-left:48px;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 40px,#000 calc(100% - 64px),transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 40px,#000 calc(100% - 64px),transparent 100%)}
-.ptn-tr{display:flex;width:max-content;animation:ptn 68s linear infinite}
+.ptn-tr{display:flex;width:max-content;animation:ptn 72s linear infinite}
 .ptn-vp:hover .ptn-tr{animation-play-state:paused}
 .ptn-g{display:flex;align-items:center;gap:96px;padding:12px 96px 12px 0;height:120px;box-sizing:border-box}
 .ptn-g img{display:block;flex:none;height:var(--h);width:auto;max-width:none}
@@ -261,7 +261,7 @@ html.js .hero .scrl{opacity:0;animation:pagein 1.2s 2.7s ease forwards}
   .ptn-g{gap:56px;padding:8px 56px 8px 0;height:96px}
   .ptn-vp{padding-left:24px}
   .ptn-g img{height:calc(var(--h)*.78)}
-  .ptn-tr{animation-duration:52s}
+  .ptn-tr{animation-duration:55s}
 }
 @media (prefers-reduced-motion:reduce){
   .ptn-tr{animation:none;width:auto}
