@@ -254,9 +254,18 @@ function cleanPlaceholders(html) {
     return '';
   });
   for (const id of gone) b = b.replace(new RegExp(`<li>(?:(?!</li>)[\\s\\S])*href="#${id}"(?:(?!</li>)[\\s\\S])*</li>`, 'g'), '');
+  // đoạn mở đầu bằng ghi chú mà phần còn lại là lời dặn nhân viên (… 出典を付けてください 等) → bỏ cả đoạn
+  b = b.replace(/<p>\s*【[^】]*(?:担当者|記入)[^】]*】([\s\S]*?)<\/p>/g, (m, rest) => (/出典を付け|追記|記入して|を載せ/.test(rest.replace(/<[^>]+>/g, '')) || !rest.replace(/<[^>]+>|\s|（[^）]*）/g, '') ? '' : m));
+  b = b.replace(/【事例[^】]*】/g, '');
+  b = b.replace(/【担当者が記入】\s*(?:（[^）]*）)?/g, '');
+  b = b.replace(/【担当者が確認[:：][^】]*】/g, '');
   b = b.replace(/【担当者が確認】/g, '<span class="chk">公式資料で要確認</span>');
+  b = b.replace(/<p>\s*<\/p>/g, '');
   return b;
 }
+const HAS_NOTE = /【[^】]*(?:担当者|記入)[^】]*】/;
+// FAQ: câu trả lời còn ghi chú nội bộ = chưa viết xong → không hiện câu đó
+const cleanFaq = (faq) => (faq || []).filter(([q, a]) => !HAS_NOTE.test(q) && !HAS_NOTE.test(a));
 function fixBody(html) {
   let b = cleanPlaceholders(html);
   // link nội bộ biglight.jp: bài HR Magazine → trang này; trang khác → biglight.jp
@@ -271,6 +280,7 @@ function midCta(m) {
   return `<a class="acta" href="/download/?doc=${m.id}">${matCover(m) ? `<img src="${matCover(m)}" alt="" width="120" height="85" loading="lazy">` : ''}<span><small>無料資料</small><b>${esc(m.name)}</b><em>${esc(m.desc)}</em></span><span class="acta-go">受け取る${ICON.arrow}</span></a>`;
 }
 function article(n) {
+  n = Object.assign({}, n, { faq: cleanFaq(n.faq) });
   const cs = catsOf(n), c = cs[0];
   const f = FIELDS.find((x) => x.re.test(n.title) && x.guide !== 'guide');
   const m = matById(f ? f.guide : 'guide');
