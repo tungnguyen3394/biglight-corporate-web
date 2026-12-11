@@ -467,14 +467,12 @@ ${require('../opening.cjs').html(["Thử thách", "Tinh thần đồng đội", 
     <div><dt>Vị trí tuyển</dt><dd class="pos"><span><b>① Kinh doanh doanh nghiệp (B2B)</b><small>Đề xuất dịch vụ nhân sự cho doanh nghiệp Nhật</small></span><span><b>② Kinh doanh chăm sóc khách hàng</b><small>Theo dõi, xây dựng quan hệ với khách hàng hiện có</small></span><span><b>③ Nhân viên quản lý, hỗ trợ người nước ngoài</b><small>Hỗ trợ cuộc sống và công việc của nhân viên nước ngoài</small></span></dd></div>
     <div><dt>Hình thức</dt><dd>Nhân viên chính thức (toàn thời gian)<br>Thời hạn hợp đồng: không xác định thời hạn</dd></div>
     <div><dt>Thử việc</dt><dd>3 tháng (điều kiện làm việc không thay đổi trong thời gian thử việc)</dd></div>
-    <div><dt>Nơi làm việc</dt><dd>1-112 A Nyoi, Kita-ku, Nagoya, Aichi (trụ sở chính)<br>(Phạm vi thay đổi) văn phòng do công ty chỉ định</dd></div>
+    <div><dt>Nơi làm việc</dt><dd>1-112 A Nyoi, Kita-ku, Nagoya, Aichi (trụ sở chính)<br>(Phạm vi thay đổi) văn phòng do công ty chỉ định<br>(Cấm hút thuốc trong nhà)</dd></div>
     <div><dt>Phạm vi thay đổi công việc</dt><dd>Công việc do công ty chỉ định</dd></div>
     <div><dt>Giờ làm việc</dt><dd>9:00–18:00 (nghỉ trưa 1 tiếng)</dd></div>
-    <div><dt>Làm thêm giờ</dt><dd>Có (khoảng 0–40 giờ/tháng)</dd></div>
-    <div><dt>Ngày nghỉ</dt><dd>Nghỉ thứ Bảy, Chủ nhật, ngày lễ (nghỉ 2 ngày/tuần)<br>Nghỉ phép năm có lương</dd></div>
-    <div><dt>Hút thuốc</dt><dd>Cấm hút thuốc trong nhà</dd></div>
+    <div><dt>Ngày nghỉ</dt><dd>Nghỉ thứ Bảy, Chủ nhật, ngày lễ (nghỉ 2 ngày/tuần)</dd></div>
     <div><dt>Lương</dt><dd>Lương tháng 210.000–350.000 yên (theo kinh nghiệm, năng lực)<br>Thưởng 2 lần/năm</dd></div>
-    <div><dt>Phụ cấp</dt><dd><ul><li>Phụ cấp nhà ở: 20.000 yên/tháng</li><li>Hỗ trợ toàn bộ chi phí đi lại (theo thực tế)</li><li>Công ty cấp máy tính xách tay, điện thoại</li></ul></dd></div>
+    <div><dt>Phụ cấp</dt><dd><ul><li>Phụ cấp nhà ở: 20.000 yên/tháng</li><li>Phụ cấp kinh doanh: 0–60.000 yên/tháng</li><li>Nhân viên kinh doanh: được cấp xe công ty, hoặc công ty thuê lại xe cá nhân (phụ cấp xe)</li><li>Hỗ trợ toàn bộ chi phí đi lại (theo thực tế)</li><li>Công ty cấp máy tính xách tay, điện thoại</li></ul></dd></div>
     <div><dt>Đối tượng tuyển</dt><dd>Không phân biệt quốc tịch<br>Chào đón người Nhật, Việt Nam, Indonesia, Nepal, Myanmar và nhiều nước khác. Rất hoan nghênh người muốn làm việc bằng tiếng mẹ đẻ (tiếng Indonesia, tiếng Nepal…).</dd></div>
     <div><dt>Điều kiện ứng tuyển</dt><dd><ul><li>Sử dụng được Google Workspace (Docs, Sheets, Forms…)</li><li>Có tinh thần trách nhiệm, coi trọng làm việc nhóm</li><li>Người nước ngoài: tiếng Nhật N2 trở lên, tốt nghiệp trường chuyên môn hoặc đại học tại Nhật (hoặc tương đương)</li></ul></dd></div>
     <div><dt>Phúc lợi</dt><dd><ul><li>Đầy đủ bảo hiểm xã hội, bảo hiểm thất nghiệp, bảo hiểm tai nạn lao động</li><li>Cơ hội thăng tiến, phát triển sự nghiệp</li></ul></dd></div>
