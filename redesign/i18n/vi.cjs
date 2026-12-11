@@ -359,13 +359,11 @@ ${contactBox()}
 <section class="rc-hero">
   <div class="rc-hero-in">
     <div class="rc-hero-tx">
-      <nav class="rc-bc" aria-label="Breadcrumb"><a href="${L('index.html')}">TOP</a><span aria-hidden="true">›</span><span aria-current="page">Tuyển dụng</span></nav>
-      <div class="rc-ttl"><span aria-hidden="true">RECRUIT</span><h1>Tuyển dụng</h1></div>
       <div class="rc-kw"><b>Thử thách</b><i aria-hidden="true">×</i><b>Tinh thần đồng đội</b><i aria-hidden="true">×</i><b>Đổi mới</b></div>
       <div class="rc-eq" aria-hidden="true"><i></i><i></i></div>
-      <p class="rc-catch">Cùng chúng tôi kết nối<br>Nhật Bản với thế giới.</p>
+      <h1 class="rc-catch"><span class="rc-sr">Tuyển dụng: </span> <span class="ln">Cùng chúng tôi kết nối</span> <span class="ln">Nhật Bản với thế giới.</span></h1>
     </div>
-    <div class="rc-hero-ph"><img src="${r}img/recruit-team.jpg" width="2000" height="1333" alt="Ảnh tập thể đội ngũ BIGLIGHT" loading="eager" fetchpriority="high"></div>
+    <div class="rc-hero-ph"><span class="o" aria-hidden="true"></span><span class="d" aria-hidden="true"></span><div class="c"><img src="${r}img/recruit-team.jpg" width="2000" height="1333" alt="Ảnh tập thể đội ngũ BIGLIGHT" loading="eager" fetchpriority="high"></div></div>
   </div>
   <div class="rc-mq" aria-hidden="true"><div><span>Powering Japan's Growth, Globally.</span><span>Powering Japan's Growth, Globally.</span><span>Powering Japan's Growth, Globally.</span><span>Powering Japan's Growth, Globally.</span></div></div>
 </section>
@@ -419,7 +417,7 @@ ${contactBox()}
       <article class="rc-sl">
         <div class="ph"><img src="${r}img/staff-2.jpg" width="653" height="860" alt="Nông Thanh Hùng" loading="lazy"></div>
         <div class="tx"><h3>Tôi phụ trách đề xuất cho doanh nghiệp, giới thiệu nhân sự và theo dõi sau khi vào làm.</h3>
-          <div class="mt"><b>Năm thứ 5</b><span>Manager</span></div><div class="nm">Nông Thanh Hùng</div>
+          <div class="mt"><b>Năm thứ 4</b><span>Manager</span></div><div class="nm">Nông Thanh Hùng</div>
           <p>Điều hấp dẫn của công việc này là được thử sức với nhiều việc khác nhau và cảm nhận rõ sự trưởng thành của bản thân. Công ty trẻ và năng động, khi gặp khó mọi người luôn giúp đỡ nhau. Nỗ lực và kết quả được đánh giá đúng nên tôi làm việc với nhiều động lực. Đây là nơi rất phù hợp với người muốn thử thách điều mới và làm việc có trách nhiệm. Hãy cùng chúng tôi phát triển và xây dựng tương lai của BIGLIGHT.</p></div>
       </article>
       <article class="rc-sl">

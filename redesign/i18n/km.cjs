@@ -359,13 +359,11 @@ ${contactBox()}
 <section class="rc-hero">
   <div class="rc-hero-in">
     <div class="rc-hero-tx">
-      <nav class="rc-bc" aria-label="Breadcrumb"><a href="${L('index.html')}">TOP</a><span aria-hidden="true">›</span><span aria-current="page">ឱកាសការងារ</span></nav>
-      <div class="rc-ttl"><span aria-hidden="true">RECRUIT</span><h1>ឱកាសការងារ</h1></div>
       <div class="rc-kw"><b>ការប្រឈម</b><i aria-hidden="true">×</i><b>ការងារជាក្រុម</b><i aria-hidden="true">×</i><b>ការច្នៃប្រឌិត</b></div>
       <div class="rc-eq" aria-hidden="true"><i></i><i></i></div>
-      <p class="rc-catch">មកភ្ជាប់ប្រទេសជប៉ុន<br>ជាមួយពិភពលោក<br>ជាមួយយើង។</p>
+      <h1 class="rc-catch"><span class="rc-sr">ឱកាសការងារ: </span> <span class="ln">មកភ្ជាប់ប្រទេសជប៉ុន</span> <span class="ln">ជាមួយពិភពលោក</span> <span class="ln">ជាមួយយើង។</span></h1>
     </div>
-    <div class="rc-hero-ph"><img src="${r}img/recruit-team.jpg" width="2000" height="1333" alt="រូបថតជាក្រុមរបស់ក្រុមការងារ BIGLIGHT" loading="eager" fetchpriority="high"></div>
+    <div class="rc-hero-ph"><span class="o" aria-hidden="true"></span><span class="d" aria-hidden="true"></span><div class="c"><img src="${r}img/recruit-team.jpg" width="2000" height="1333" alt="រូបថតជាក្រុមរបស់ក្រុមការងារ BIGLIGHT" loading="eager" fetchpriority="high"></div></div>
   </div>
   <div class="rc-mq" aria-hidden="true"><div><span>Powering Japan's Growth, Globally.</span><span>Powering Japan's Growth, Globally.</span><span>Powering Japan's Growth, Globally.</span><span>Powering Japan's Growth, Globally.</span></div></div>
 </section>
@@ -419,7 +417,7 @@ ${contactBox()}
       <article class="rc-sl">
         <div class="ph"><img src="${r}img/staff-2.jpg" width="653" height="860" alt="Nong Thanh Hung" loading="lazy"></div>
         <div class="tx"><h3>ខ្ញុំទទួលបន្ទុកការស្នើទៅក្រុមហ៊ុន ការណែនាំការងារ និងការតាមដានបន្ទាប់ពីចូលធ្វើការ។</h3>
-          <div class="mt"><b>ឆ្នាំទី 5</b><span>Manager</span></div><div class="nm">Nong Thanh Hung</div>
+          <div class="mt"><b>ឆ្នាំទី 4</b><span>Manager</span></div><div class="nm">Nong Thanh Hung</div>
           <p>អ្វីដែលខ្ញុំចូលចិត្តក្នុងការងារនេះ គឺខ្ញុំអាចធ្វើការងារជាច្រើនប្រភេទ ហើយមានអារម្មណ៍ថាខ្លួនឯងកំពុងរីកចម្រើន។ ក្រុមការងារមានវ័យក្មេង និងសកម្ម ហើយយើងជួយគ្នាទៅវិញទៅមកនៅពេលមានការលំបាក។ ការខិតខំ និងលទ្ធផលត្រូវបានទទួលស្គាល់យ៉ាងត្រឹមត្រូវ ដូច្នេះការងារមានន័យណាស់។ នេះជាក្រុមហ៊ុនដ៏ល្អសម្រាប់អ្នកដែលចង់សាកល្បងរឿងថ្មីៗ និងទទួលខុសត្រូវ។ តោះរីកចម្រើនជាមួយគ្នា និងកសាងអនាគតរបស់ BIGLIGHT។</p></div>
       </article>
       <article class="rc-sl">

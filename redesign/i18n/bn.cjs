@@ -359,13 +359,11 @@ ${contactBox()}
 <section class="rc-hero">
   <div class="rc-hero-in">
     <div class="rc-hero-tx">
-      <nav class="rc-bc" aria-label="Breadcrumb"><a href="${L('index.html')}">TOP</a><span aria-hidden="true">›</span><span aria-current="page">ক্যারিয়ার</span></nav>
-      <div class="rc-ttl"><span aria-hidden="true">RECRUIT</span><h1>ক্যারিয়ার</h1></div>
       <div class="rc-kw"><b>চ্যালেঞ্জ</b><i aria-hidden="true">×</i><b>টিমওয়ার্ক</b><i aria-hidden="true">×</i><b>উদ্ভাবন</b></div>
       <div class="rc-eq" aria-hidden="true"><i></i><i></i></div>
-      <p class="rc-catch">আমাদের সঙ্গে<br>জাপান ও বিশ্বকে যুক্ত করুন।</p>
+      <h1 class="rc-catch"><span class="rc-sr">ক্যারিয়ার: </span> <span class="ln">আমাদের সঙ্গে</span> <span class="ln">জাপান ও বিশ্বকে যুক্ত করুন।</span></h1>
     </div>
-    <div class="rc-hero-ph"><img src="${r}img/recruit-team.jpg" width="2000" height="1333" alt="BIGLIGHT টিমের গ্রুপ ছবি" loading="eager" fetchpriority="high"></div>
+    <div class="rc-hero-ph"><span class="o" aria-hidden="true"></span><span class="d" aria-hidden="true"></span><div class="c"><img src="${r}img/recruit-team.jpg" width="2000" height="1333" alt="BIGLIGHT টিমের গ্রুপ ছবি" loading="eager" fetchpriority="high"></div></div>
   </div>
   <div class="rc-mq" aria-hidden="true"><div><span>Powering Japan's Growth, Globally.</span><span>Powering Japan's Growth, Globally.</span><span>Powering Japan's Growth, Globally.</span><span>Powering Japan's Growth, Globally.</span></div></div>
 </section>
@@ -419,7 +417,7 @@ ${contactBox()}
       <article class="rc-sl">
         <div class="ph"><img src="${r}img/staff-2.jpg" width="653" height="860" alt="Nong Thanh Hung" loading="lazy"></div>
         <div class="tx"><h3>আমি কোম্পানিগুলোর কাছে প্রস্তাব, কর্মী পরিচয় করিয়ে দেওয়া এবং যোগদানের পরের খোঁজখবরের দায়িত্বে আছি।</h3>
-          <div class="mt"><b>5ম বছর</b><span>Manager</span></div><div class="nm">Nong Thanh Hung</div>
+          <div class="mt"><b>4র্থ বছর</b><span>Manager</span></div><div class="nm">Nong Thanh Hung</div>
           <p>এই কাজের যে দিকটি আমার ভালো লাগে তা হলো, নানা ধরনের কাজ করার সুযোগ পাই এবং নিজের উন্নতি অনুভব করি। টিমটি তরুণ ও প্রাণবন্ত, কঠিন সময়ে আমরা একে অপরকে সাহায্য করি। প্রচেষ্টা ও ফলাফলের যথাযথ মূল্যায়ন হয়, তাই কাজটি খুবই অর্থবহ। নতুন কিছু করতে ও দায়িত্ব নিতে আগ্রহী মানুষদের জন্য এটি দারুণ একটি কোম্পানি। আসুন, একসঙ্গে বেড়ে উঠি এবং BIGLIGHT-এর ভবিষ্যৎ গড়ি।</p></div>
       </article>
       <article class="rc-sl">

@@ -1272,32 +1272,65 @@ ${Object.entries(require('./i18n/langs.cjs').LANGS).filter(([,L])=>L.stack).map(
 .rc-btn.g{background:var(--gold);color:var(--accent-d)}.rc-btn.g i{border-left-color:rgba(7,42,102,.35)}.rc-btn.g:hover{background:#ffb93f}
 .rc a:focus-visible,.rc button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 /* đầu trang */
-.rc-hero{background:var(--rc-g);color:#fff;position:relative;overflow:clip}
-.rc-hero-in{max-width:1440px;margin:0 auto;padding-left:clamp(20px,8vw,120px);display:flex;flex-wrap:wrap;align-items:center}
-.rc-hero-tx{flex:1.25 1 460px;min-width:0;padding:56px 24px 72px 0;display:flex;flex-direction:column;align-items:flex-start;gap:22px}
-.rc-bc{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:700;line-height:1.5;color:#051b45}
-.rc-bc a{display:inline-flex;align-items:center;min-height:44px;padding-right:4px}
-.rc-ttl{display:flex;align-items:center;gap:14px;margin-bottom:6px;color:#051b45}
-.rc-ttl span{font-family:var(--en);font-size:14px;font-weight:700;letter-spacing:.2em;line-height:1.5}
-.rc-ttl h1{font-size:15px;font-weight:700;letter-spacing:.1em;line-height:1.5}
-.rc-kw{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px}
-.rc-kw b{font-size:clamp(22px,2.7vw,38px);line-height:1.3;font-weight:700;letter-spacing:.06em;border:1px solid #fff;padding:2px 12px}
-.rc-kw i{font-style:normal;font-size:24px;line-height:1}
-.rc-eq{display:flex;gap:12px;margin-left:clamp(60px,15vw,220px)}
-.rc-eq i{width:5px;height:52px;background:#fff;display:block}
-.rc-catch{font-size:clamp(40px,6.1vw,88px);line-height:1.24;font-weight:700;letter-spacing:.02em;color:#fff}
+.rc-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.rc-hero{background:var(--rc-g);color:#fff;position:relative;overflow:clip;isolation:isolate}
+.rc-hero::before{content:"";position:absolute;z-index:-1;right:-14vw;top:-34%;width:72vw;aspect-ratio:1;border-radius:50%;background:radial-gradient(closest-side,rgba(255,255,255,.17),rgba(255,255,255,0));animation:rc-drift 16s ease-in-out infinite alternate}
+.rc-hero-in{position:relative;z-index:1;max-width:1560px;margin:0 auto;min-height:min(calc(100vh - 70px),800px);padding:clamp(28px,4.5vw,64px) clamp(20px,6.5vw,104px) clamp(92px,11.5vw,176px);display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);align-items:center;gap:clamp(20px,4vw,64px)}
+.rc-hero-tx{min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:clamp(12px,1.6vw,22px)}
+.rc-kw{display:flex;flex-wrap:wrap;align-items:center;gap:8px clamp(8px,1vw,14px)}
+.rc-kw b{font-size:clamp(15px,min(2.5vw,5.4vh),36px);line-height:1.3;font-weight:700;letter-spacing:.06em;border:1px solid #fff;padding:.08em .42em}
+.rc-kw i{font-style:normal;font-size:clamp(14px,min(1.8vw,4.6vh),24px);line-height:1}
+.rc-eq{--e:clamp(28px,min(3.6vw,8vh),52px);display:flex;gap:calc(var(--e)*.24);margin-left:clamp(48px,13vw,200px)}
+.rc-eq i{width:max(3px,calc(var(--e)*.1));height:var(--e);background:#fff;display:block;transform-origin:50% 0}
+.rc-catch{font-size:clamp(30px,min(5.3vw,11.5vh),80px);line-height:1.24;font-weight:700;letter-spacing:.02em;color:#fff}
+.rc-catch .ln{display:block}
 .rc-catch small{font-size:.4em;letter-spacing:.04em}
-.rc-hero-ph{flex:1 1 340px;min-width:0;position:relative;display:flex;justify-content:flex-end;padding:32px 0 56px}
-.rc-hero-ph::before{content:"";position:absolute;top:8px;left:5%;width:clamp(96px,12.5vw,180px);aspect-ratio:1;border-radius:50%;background:var(--gold)}
-.rc-hero-ph img{position:relative;width:min(700px,108%);max-width:none;height:auto;aspect-ratio:1;object-fit:cover;object-position:center 62%;border-radius:50%;margin-right:-110px}
-.rc-mq{position:relative;margin-top:clamp(-120px,-8vw,-40px);overflow:hidden;white-space:nowrap;pointer-events:none}
-.rc-mq div{display:inline-flex;gap:.5em;font-family:var(--en);font-weight:300;font-size:clamp(64px,9.2vw,132px);line-height:1.2;color:rgba(255,255,255,.55);padding-bottom:16px;animation:rc-mq 38s linear infinite}
+.rc-hero-ph{position:relative;justify-self:end;width:min(100%,66vh,640px);aspect-ratio:1;transform:translateY(5%)}
+.rc-hero-ph .d{position:absolute;top:-2%;left:-5%;width:26%;aspect-ratio:1;border-radius:50%;background:var(--gold)}
+.rc-hero-ph .o{position:absolute;inset:-5%;border-radius:50%;border:1px solid rgba(255,255,255,.55)}
+.rc-hero-ph .o::before{content:"";position:absolute;top:50%;right:-6px;width:11px;height:11px;margin-top:-6px;border-radius:50%;background:#fff}
+.rc-hero-ph .c{position:absolute;inset:0;border-radius:50%;overflow:hidden}
+.rc-hero-ph img{display:block;width:100%;height:100%;max-width:none;object-fit:cover;object-position:center 62%}
+.rc-mq{position:absolute;left:0;right:0;bottom:0;z-index:0;overflow:hidden;white-space:nowrap;pointer-events:none}
+.rc-mq div{display:inline-flex;gap:.5em;font-family:var(--en);font-weight:300;font-size:clamp(56px,min(9.2vw,22vh),132px);line-height:1.2;color:rgba(255,255,255,.42);padding-bottom:clamp(6px,1vw,16px);animation:rc-mq 38s linear infinite}
 @keyframes rc-mq{to{transform:translateX(-50%)}}
-.rc-hero-tx>*{animation:rc-rise .9s cubic-bezier(.2,.7,.2,1) both}
-.rc-hero-tx>:nth-child(2){animation-delay:.08s}.rc-hero-tx>:nth-child(3){animation-delay:.16s}.rc-hero-tx>:nth-child(4){animation-delay:.24s}.rc-hero-tx>:nth-child(5){animation-delay:.32s}
-.rc-hero-ph img{animation:rc-ph 1.1s cubic-bezier(.2,.7,.2,1) .3s both}
-@keyframes rc-rise{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
-@keyframes rc-ph{from{opacity:0;transform:translateY(40px) scale(.97)}to{opacity:1;transform:none}}
+.rc-kw b{animation:rc-wipe .7s cubic-bezier(.2,.7,.2,1) .1s both}
+.rc-kw b:nth-of-type(2){animation-delay:.26s}.rc-kw b:nth-of-type(3){animation-delay:.42s}
+.rc-kw i{animation:rc-x .5s cubic-bezier(.3,1.5,.5,1) .34s both}.rc-kw i:nth-of-type(2){animation-delay:.5s}
+.rc-eq i{animation:rc-eqg .45s cubic-bezier(.2,.7,.2,1) .66s both}.rc-eq i+i{animation-delay:.76s}
+.rc-catch .ln{animation:rc-line .9s cubic-bezier(.2,.7,.2,1) .8s both}.rc-catch .ln+.ln{animation-delay:.94s}.rc-catch .ln+.ln+.ln{animation-delay:1.08s}
+.rc-hero-ph .c{animation:rc-open 1.2s cubic-bezier(.3,.7,.2,1) .2s both}
+.rc-hero-ph img{animation:rc-zoom 2.2s cubic-bezier(.2,.7,.2,1) .2s both}
+.rc-hero-ph .d{animation:rc-pop .8s cubic-bezier(.3,1.5,.5,1) .7s both,rc-float 6s ease-in-out 1.5s infinite alternate}
+.rc-hero-ph .o{animation:rc-fade 1.2s ease 1s both,rc-spin 28s linear infinite}
+@keyframes rc-wipe{from{opacity:0;clip-path:inset(0 100% 0 0)}to{opacity:1;clip-path:inset(-2px)}}
+@keyframes rc-x{from{opacity:0;transform:scale(0) rotate(-90deg)}to{opacity:1;transform:none}}
+@keyframes rc-eqg{from{transform:scaleY(0)}to{transform:none}}
+@keyframes rc-line{from{opacity:0;transform:translateY(.5em);clip-path:inset(0 -1em 100% -1em)}to{opacity:1;transform:none;clip-path:inset(-.4em -1em)}}
+@keyframes rc-open{from{clip-path:circle(0 at 50% 50%)}to{clip-path:circle(75% at 50% 50%)}}
+@keyframes rc-zoom{from{transform:scale(1.16)}to{transform:none}}
+@keyframes rc-pop{from{opacity:0;transform:scale(0)}to{opacity:1;transform:none}}
+@keyframes rc-float{to{translate:0 -10%}}
+@keyframes rc-fade{from{opacity:0}to{opacity:1}}
+@keyframes rc-drift{to{transform:translate(-6vw,8%) scale(1.1)}}
+html:not([lang=ja]) .rc-kw b{font-size:clamp(12px,min(1.45vw,3.6vh),22px);letter-spacing:0}
+html:not([lang=ja]) .rc-catch{font-size:clamp(24px,min(3.5vw,8.4vh),52px);line-height:1.3;letter-spacing:0}
+html:is([lang=my],[lang=km],[lang=si],[lang=bn],[lang=ne]) .rc-catch{line-height:1.6}
+@media (max-height:520px) and (orientation:landscape){
+  .rc-hero-in{min-height:0;padding-top:20px;padding-bottom:max(56px,15vh)}
+  .rc-hero-ph{width:min(100%,64vh)}
+  .rc-mq div{font-size:max(44px,16vh)}
+}
+@media (max-width:900px) and (orientation:portrait){
+  .rc-hero-in{grid-template-columns:minmax(0,1fr);min-height:0;padding-top:clamp(32px,7vw,64px);padding-bottom:clamp(72px,14vw,128px);gap:clamp(30px,7vw,56px)}
+  .rc-kw b{font-size:clamp(15px,4.4vw,32px)}.rc-kw i{font-size:clamp(14px,3.6vw,24px)}
+  .rc-eq{--e:clamp(28px,7vw,52px)}
+  .rc-catch{font-size:clamp(30px,9.4vw,76px)}
+  .rc-hero-ph{justify-self:center;width:min(84%,560px);transform:none}
+  .rc-mq div{font-size:clamp(56px,15vw,120px)}
+  html:not([lang=ja]) .rc-kw b{font-size:clamp(11px,3vw,22px)}
+  html:not([lang=ja]) .rc-catch{font-size:clamp(24px,6.4vw,50px)}
+}
 /* lời mở */
 .rc-msg{background:var(--accent);color:#fff;padding:88px 0}
 .rc-msg .rc-wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:40px 64px}
@@ -1411,11 +1444,6 @@ html:not(.js) .rc-nav{display:none}
 .rc-panel .dl>div:last-child{border-bottom:0}
 .rc-panel .dl dt{color:var(--accent);font-weight:700}
 .rc-panel .dl>div{border-bottom-color:var(--rc-line)}
-.rc-grp{margin-top:32px;background:#fff;border-radius:24px;padding:36px 48px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px 40px;position:relative}
-.rc-grp .gl{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;font-size:13px;font-weight:700;color:var(--rc-ink2)}
-.rc-grp .gl b{font-family:var(--en);font-size:12px;letter-spacing:.2em;color:var(--accent)}
-.rc-grp h3{margin:8px 0;font-size:22px;line-height:1.5;font-weight:700}
-.rc-grp p{font-size:14px;line-height:1.8;color:var(--rc-ink2)}
 /* 選考の流れ */
 .rc-steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:24px;position:relative}
 .rc-steps li{background:var(--rc-pale);border-radius:20px;padding:28px;display:flex;flex-direction:column;gap:10px}
@@ -1433,9 +1461,7 @@ html:not(.js) .rc-nav{display:none}
 .rc-entry-a .rc-btn{min-height:60px;font-size:16px}
 .rc-entry-a .rc-btn i{width:60px}
 /* 8 tiếng nước ngoài: chữ Latin / chữ ghép dài hơn chữ Nhật → cỡ nhỏ hơn, không giãn chữ */
-html:not([lang=ja]) .rc-kw b{font-size:clamp(15px,1.75vw,24px);letter-spacing:0}
-html:not([lang=ja]) .rc-catch{font-size:clamp(28px,3.7vw,54px);line-height:1.3;letter-spacing:0}
-html:not([lang=ja]) .rc-ttl h1,html:not([lang=ja]) .rc-sl .nm{letter-spacing:0}
+html:not([lang=ja]) .rc-sl .nm{letter-spacing:0}
 html:not([lang=ja]) .rc-row h3{font-size:clamp(24px,2.4vw,32px);letter-spacing:0}
 html:not([lang=ja]) .rc-cx-c .v{font-size:20px;letter-spacing:.02em}
 html:not([lang=ja]) .rc-cp-y b{font-size:22px}
@@ -1445,9 +1471,6 @@ html:not([lang=ja]) .rc-msg-tx p{line-height:2}
   .rc-wrap{padding-inline:20px}
   .rc-sec{padding:72px 0}
   .rc-head,.rc-cul-head{margin-bottom:36px}
-  .rc-hero-tx{padding:36px 20px 28px 0;gap:18px}
-  .rc-hero-ph{justify-content:center;padding:8px 20px 40px 0}
-  .rc-hero-ph img{width:min(420px,92%);margin-right:0}
   .rc-msg{padding:60px 0}
   .rc-msg-tx p br{display:none}
   .rc-msg-bt{width:100%}.rc-msg-bt .rc-btn{min-width:0}
@@ -1469,13 +1492,12 @@ html:not([lang=ja]) .rc-msg-tx p{line-height:2}
   .rc-data-g>div{padding:6px 12px}
   .rc-data-g span{font-size:12px}
   .rc-panel{padding:4px 20px;border-radius:16px}
-  .rc-grp{padding:28px 20px;border-radius:16px}
-  .rc-steps{grid-template-columns:1fr 1fr;gap:14px}
+    .rc-steps{grid-template-columns:1fr 1fr;gap:14px}
   .rc-steps li{padding:22px 18px}
   .rc-entry{padding:72px 0}
 }
 @media (max-width:520px){.rc-steps{grid-template-columns:1fr}.rc-entry-a .rc-btn span{padding:0 18px}}
-@media (prefers-reduced-motion:reduce){.rc-mq div,.rc-hero-tx>*,.rc-hero-ph img,.rc-mo *,.rc-sl{animation:none!important}.rc-mo .rp{opacity:.5}.rc-cx-p,.rc-cx-p::before,.rc-cx-o,.rc-cx-c,.rc-cx-c .pl,.rc-nav button{transition:none!important}}
+@media (prefers-reduced-motion:reduce){.rc-hero::before,.rc-hero *,.rc-mo *,.rc-sl{animation:none!important}.rc-mo .rp{opacity:.5}.rc-cx-p,.rc-cx-p::before,.rc-cx-o,.rc-cx-c,.rc-cx-c .pl,.rc-nav button{transition:none!important}}
 `;
 fs.writeFileSync(path.join(OUT,'css/site.css'), css.replace(/\/\*[\s\S]*?\*\//g,'').replace(/\s*\n\s*/g,'').replace(/\s*([{};:,>])\s*/g,'$1').replace(/;}/g,'}'));
 
@@ -1654,7 +1676,7 @@ function page(o) { if (o.lang && o.lang !== 'ja') return CHROME.page(o);
       <div class="fb"><a class="logo" href="${r}index.html"><img src="${r}img/logo-s.webp" alt="BIGLIGHT ロゴマーク" width="44" height="44"><img class="wm" src="${r}img/wordmark.png" alt="BIGLIGHT"></a>
         <p class="addr">〒462-0007 愛知県名古屋市北区如意一丁目112 A<span class="tel">　TEL <a class="telk" href="tel:0529087944">052-908-7944</a>　FAX 052-908-7267</span></p>
         ${snsHtml()}${glbHtml()}<!--LSWF-->${AICHI_SDGS.on?`<a class="sdgp" href="${AICHI_SDGS.url}"><img src="${r}img/aichi-sdgs-partners.jpg" alt="${AICHI_SDGS.alt}" width="1195" height="219" loading="lazy"></a>`:''}</div>
-      <nav class="fsite" aria-label="サイトマップ"><div><a class="h" href="${r}about/index.html">ABOUT</a><button class="tg" type="button" aria-label="開く" aria-expanded="false"></button><a href="${r}about/index.html#mission">Mission</a><a href="${r}about/message/index.html">Message</a><a href="${r}about/strength/index.html">Strength</a><a href="${r}about/company/index.html">Company</a><a href="${r}about/sdgs/index.html">SDGs</a></div><div><a class="h" href="${r}service/index.html">SERVICE</a><button class="tg" type="button" aria-label="開く" aria-expanded="false"></button><a href="${r}service/tokutei-ginou/index.html">Specified Skilled Worker</a><a href="${r}service/engineer/index.html">Engineer</a><a href="${r}service/field/kogyo/index.html">Manufacturing</a><a href="${r}service/field/kensetsu/index.html">Construction</a><a href="${r}service/field/inshoku/index.html">Food Manufacturing</a><a href="${r}service/field/gaishoku/index.html">Food Service</a><a href="${r}service/field/unso/index.html">Transportation</a><a href="${r}service/field/soko/index.html">Logistics Warehouse</a><a href="${r}logistics/index.html">Logistics</a><a href="${r}case/index.html">Case</a></div><div><a class="h" href="${r}product/index.html">PRODUCT</a><button class="tg" type="button" aria-label="開く" aria-expanded="false"></button><a href="${r}product/index.html#portal">Portal</a><a href="${r}product/index.html#academy">Academy</a><a href="${r}product/index.html#job">JOB</a></div><div><a class="h" href="${r}news/index.html">NEWS</a></div><div><a class="h" href="${r}recruit/index.html">RECRUIT</a><button class="tg" type="button" aria-label="開く" aria-expanded="false"></button><a href="${r}recruit/index.html#culture">Culture</a><a href="${r}recruit/index.html#voice">Interview</a><a href="${r}recruit/index.html#req">Requirements</a><a href="${r}recruit/hcmc/index.html">Ho Chi Minh</a></div><div><a class="h" href="${r}contact/index.html">CONTACT</a><button class="tg" type="button" aria-label="開く" aria-expanded="false"></button><a href="${r}contact/index.html">Contact</a><a href="${r}contact/index.html#request">Request</a></div></nav>
+      <nav class="fsite" aria-label="サイトマップ"><div><a class="h" href="${r}about/index.html">ABOUT</a><button class="tg" type="button" aria-label="開く" aria-expanded="false"></button><a href="${r}about/index.html#mission">Mission</a><a href="${r}about/message/index.html">Message</a><a href="${r}about/strength/index.html">Strength</a><a href="${r}about/company/index.html">Company</a><a href="${r}about/sdgs/index.html">SDGs</a></div><div><a class="h" href="${r}service/index.html">SERVICE</a><button class="tg" type="button" aria-label="開く" aria-expanded="false"></button><a href="${r}service/tokutei-ginou/index.html">Specified Skilled Worker</a><a href="${r}service/engineer/index.html">Engineer</a><a href="${r}service/field/kogyo/index.html">Manufacturing</a><a href="${r}service/field/kensetsu/index.html">Construction</a><a href="${r}service/field/inshoku/index.html">Food Manufacturing</a><a href="${r}service/field/gaishoku/index.html">Food Service</a><a href="${r}service/field/unso/index.html">Transportation</a><a href="${r}service/field/soko/index.html">Logistics Warehouse</a><a href="${r}logistics/index.html">Logistics</a><a href="${r}case/index.html">Case</a></div><div><a class="h" href="${r}product/index.html">PRODUCT</a><button class="tg" type="button" aria-label="開く" aria-expanded="false"></button><a href="${r}product/index.html#portal">Portal</a><a href="${r}product/index.html#academy">Academy</a><a href="${r}product/index.html#job">JOB</a></div><div><a class="h" href="${r}news/index.html">NEWS</a></div><div><a class="h" href="${r}recruit/index.html">RECRUIT</a><button class="tg" type="button" aria-label="開く" aria-expanded="false"></button><a href="${r}recruit/index.html#culture">Culture</a><a href="${r}recruit/index.html#voice">Interview</a><a href="${r}recruit/index.html#req">Requirements</a></div><div><a class="h" href="${r}contact/index.html">CONTACT</a><button class="tg" type="button" aria-label="開く" aria-expanded="false"></button><a href="${r}contact/index.html">Contact</a><a href="${r}contact/index.html#request">Request</a></div></nav>
       <div class="fmap"><div class="fmap-ph"><p>地図を表示すると、Google社のCookieが使用される場合があります。</p><button type="button" class="fmap-load">地図を表示</button></div><iframe data-src="https://www.google.com/maps?q=BIGLIGHT%E6%A0%AA%E5%BC%8F%E4%BC%9A%E7%A4%BE%20%E5%90%8D%E5%8F%A4%E5%B1%8B%E5%B8%82%E5%8C%97%E5%8C%BA&hl=ja&z=16&output=embed" title="BIGLIGHT株式会社の地図（愛知県名古屋市北区如意一丁目112 A）" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe><a href="https://www.google.com/maps/search/?api=1&query=BIGLIGHT%E6%A0%AA%E5%BC%8F%E4%BC%9A%E7%A4%BE%20%E5%90%8D%E5%8F%A4%E5%B1%8B%E5%B8%82%E5%8C%97%E5%8C%BA">Google マップで開く →</a></div>
     </div>
     <div class="bot">
@@ -2048,13 +2070,11 @@ function recruit(){ const r='../'; return page({root:r,title:'採用情報｜BIG
 <section class="rc-hero">
   <div class="rc-hero-in">
     <div class="rc-hero-tx">
-      <nav class="rc-bc" aria-label="パンくずリスト"><a href="${r}index.html">TOP</a><span aria-hidden="true">›</span><span aria-current="page">採用情報</span></nav>
-      <div class="rc-ttl"><span aria-hidden="true">RECRUIT</span><h1>採用情報</h1></div>
       <div class="rc-kw"><b>挑戦</b><i aria-hidden="true">×</i><b>チームワーク</b><i aria-hidden="true">×</i><b>革新</b></div>
       <div class="rc-eq" aria-hidden="true"><i></i><i></i></div>
-      <p class="rc-catch">日本と世界を<br>つなぐ仕事<small>を、一緒に。</small></p>
+      <h1 class="rc-catch"><span class="rc-sr">採用情報｜</span><span class="ln">日本と世界を</span><span class="ln">つなぐ仕事<small>を、一緒に。</small></span></h1>
     </div>
-    <div class="rc-hero-ph"><img src="${r}img/recruit-team.jpg" width="2000" height="1333" alt="BIGLIGHTのメンバー集合写真" loading="eager" fetchpriority="high"></div>
+    <div class="rc-hero-ph"><span class="o" aria-hidden="true"></span><span class="d" aria-hidden="true"></span><div class="c"><img src="${r}img/recruit-team.jpg" width="2000" height="1333" alt="BIGLIGHTのメンバー集合写真" loading="eager" fetchpriority="high"></div></div>
   </div>
   <div class="rc-mq" aria-hidden="true"><div><span>Powering Japan's Growth, Globally.</span><span>Powering Japan's Growth, Globally.</span><span>Powering Japan's Growth, Globally.</span><span>Powering Japan's Growth, Globally.</span></div></div>
 </section>
@@ -2076,7 +2096,7 @@ function recruit(){ const r='../'; return page({root:r,title:'採用情報｜BIG
     <div class="rc-cul-head">
       <div><span class="rc-lbl">CULTURE</span>
         <h2 class="rc-cul-h"><span>BIGLIGHTのチームが大切にしている、</span><strong><b>3</b>つの文化。</strong></h2></div>
-      <p>名古屋・関東・ホーチミンの拠点が、毎日つながって働いています。</p>
+      <p>名古屋本社と関東出張所が、毎日つながって働いています。</p>
     </div>
     <div class="rc-cx rc-in">
       <div class="rc-cx-p on">
@@ -2109,7 +2129,7 @@ function recruit(){ const r='../'; return page({root:r,title:'採用情報｜BIG
       <article class="rc-sl">
         <div class="ph"><img src="${r}img/staff-2.jpg" width="653" height="860" alt="ノン タン フン" loading="lazy"></div>
         <div class="tx"><h3>幅広い業務に挑戦でき、自分の成長を実感できることがこの仕事の魅力です。</h3>
-          <div class="mt"><b>入社5年目</b><span>Manager</span></div><div class="nm">ノン タン フン</div>
+          <div class="mt"><b>入社4年目</b><span>Manager</span></div><div class="nm">ノン タン フン</div>
           <p>BIGLIGHTでは、企業様への提案や人材紹介、入社後のフォローを担当しています。社内は若く活気があり、困ったときにはお互いに助け合える環境があります。努力や成果をきちんと評価してもらえるため、やりがいを持って働けます。新しいことに挑戦したい方、責任を持って仕事に取り組める方にぴったりの会社です。私たちと一緒に成長し、BIGLIGHTの未来をつくっていきましょう。</p></div>
       </article>
       <article class="rc-sl">
@@ -2169,12 +2189,6 @@ function recruit(){ const r='../'; return page({root:r,title:'採用情報｜BIG
     <div><dt>応募方法</dt><dd>お電話またはお問い合わせフォームよりご連絡ください。担当者が対応いたします。<br><a class="telk" href="tel:0529087944"><b style="font-family:var(--en);font-size:20px;letter-spacing:.04em">052-908-7944</b></a><br><small style="display:block;margin-top:10px;font-size:13px;color:var(--grey)">ご応募にあたりご提供いただいた個人情報は、<a href="${r}privacy/index.html" style="color:var(--accent);text-decoration:underline">プライバシーポリシー</a>に基づき、採用選考の目的にのみ利用します。</small></dd></div>
   </dl>
     </div>
-    <div class="rc-grp rc-in" id="group">
-      <div><div class="gl"><b>GROUP</b><span>グループ会社の募集</span></div>
-        <h3>ホーチミン拠点 採用スタッフ</h3>
-        <p>BIGLIGHT HR JOINT STOCK COMPANY（ベトナム・ホーチミン）<br>特定技能人材の採用支援・月給 20,000,000 VND〜</p></div>
-      <a class="rc-btn" href="${r}recruit/hcmc/index.html"><span>募集要項を見る</span><i aria-hidden="true">→</i></a>
-    </div>
   </div>
 </section>
 
@@ -2198,117 +2212,6 @@ function recruit(){ const r='../'; return page({root:r,title:'採用情報｜BIG
   <div class="rc-entry-a"><a class="tel telk" href="tel:0529087944">052-908-7944</a><a class="rc-btn g" href="${r}contact/index.html"><span>応募・お問い合わせフォーム</span><i aria-hidden="true">→</i></a></div>
 </div></section>
 </div>
-`});}
-
-// ---------- RECRUIT / HCMC（グループ会社 BIGLIGHT HR JSC の募集。雇用主はベトナム法人 → ベトナム労働法: 試用は最長60日・給与は本給の85%以上） ----------
-function recruitHcmc(){ const r='../../'; return page({root:r,title:'ホーチミン拠点 採用スタッフ募集｜BIGLIGHT株式会社',desc:'ホーチミンから、日本で働く特定技能人材の採用を支える仕事。日本語N2以上・大学卒。月給20,000,000 VND。',body:`
-${pageHead('Recruit','採用情報｜ホーチミン')}
-<section><div class="wrap lead-end">
-  <p class="lead28">ホーチミンから、<br>日本で働く外国人材の未来をつくる。</p>
-  <p class="lead16">特定技能の人材と日本企業をつなぐ採用の仕事です。日本語と国際感覚を活かして、候補者にも企業にも信頼される存在になれます。リーダー・チーム管理へのキャリアアップも目指せます。</p>
-  <div style="margin-top:40px;display:flex;gap:20px;flex-wrap:wrap">${pill('募集要項を見る','#req')}${pill('応募する','#flow')}</div>
-</div></section>
-
-<section class="blk" id="job"><div class="wrap">
-  <div class="lbl">Job</div>
-  <div class="two" style="margin-top:24px"><h2 style="font-size:40px">仕事内容</h2><div class="txt"><p>BIGLIGHTグループと提携企業のために、日本国内に住む特定技能人材の採用をサポートしていただきます。勤務地はホーチミンです。</p></div></div>
-  <div class="steps">
-    <div><b>01</b><h3>候補者の募集</h3><p>日本在住の外国人を対象に、SNS・求人媒体・BIGLIGHT JOB を使って候補者を集めます。</p></div>
-    <div><b>02</b><h3>面談とフォロー</h3><p>日本語・母国語でのオンライン面談。希望や経験を聞き、入社まで寄り添います。</p></div>
-    <div><b>03</b><h3>日程調整・書類</h3><p>面接日程の調整や、応募・在留資格の書類準備をサポートします。</p></div>
-    <div><b>04</b><h3>日本企業との連携</h3><p>受入企業や名古屋本社の採用チームと、日本語でやり取りします。</p></div>
-  </div>
-</div></section>
-
-<section class="blk" id="req"><div class="wrap side" style="margin-top:0">
-  <h2 class="en long">Requirements<small style="display:block;font-family:var(--jp);font-size:14px;letter-spacing:.1em;color:var(--accent);margin-top:14px;text-transform:none">募集要項</small></h2>
-  <dl class="dl req">
-    <div><dt>募集職種</dt><dd><b>ホーチミン拠点 採用スタッフ</b><br><small style="color:var(--grey)">特定技能人材の採用支援（日本国内）</small></dd></div>
-    <div><dt>雇用主</dt><dd>BIGLIGHT HR JOINT STOCK COMPANY<br><small style="color:var(--grey)">BIGLIGHT株式会社（日本）のグループ会社</small></dd></div>
-    <div><dt>雇用形態</dt><dd>正社員（フルタイム）</dd></div>
-    <div><dt>募集期間</dt><dd>通年採用（随時募集）</dd></div>
-    <div><dt>勤務地</dt><dd>2nd Floor, THINH PHAT Building, 88 Bach Dang Street, Tan Son Hoa Ward, Ho Chi Minh City, Vietnam</dd></div>
-    <div><dt>勤務時間</dt><dd>7:30〜16:30（ベトナム時間・休憩1時間）</dd></div>
-    <div><dt>休日・休暇</dt><dd>土日休み（会社カレンダーによる）<br>ベトナムの祝日（テト休暇を含む）</dd></div>
-    <div><dt>給与</dt><dd>月給 <b>20,000,000 VND</b><br><small style="color:var(--grey)">税・社会保険料を控除する前の金額です。</small></dd></div>
-    <div><dt>試用期間</dt><dd>最長2か月（期間中の月給 17,000,000 VND）</dd></div>
-    <div><dt>昇給</dt><dd>入社6か月後に評価を行い、能力に応じて <b>最大 月給30,000,000 VND</b> まで昇給の可能性あり<br>以降、<b>毎年4月に昇給</b>（評価による）</dd></div>
-    <div><dt>キャリアパス</dt><dd>リーダーへの登用あり。チームを管理するリーダーは <b>月給 35,000,000〜50,000,000 VND</b><br><small style="color:var(--grey)">役割と実績により決定します。</small></dd></div>
-    <div><dt>賞与</dt><dd>年2回（6月・12月）<br><small style="color:var(--grey)">会社の業績と個人の評価により支給します。</small></dd></div>
-    <div><dt>応募条件</dt><dd><ul><li>日本語能力試験（JLPT）N2以上</li><li>大学卒業（日本またはベトナムの大学）</li></ul></dd></div>
-    <div><dt>求める人物像</dt><dd><ul><li>人と話すことが好きな方</li><li>明るく、自分から動ける方</li><li>日本とベトナムの架け橋になりたい方</li><li>目標に向かって、粘り強く取り組める方</li></ul></dd></div>
-    <div><dt>歓迎条件</dt><dd><ul><li>日本での留学・就労経験がある方</li><li>営業・人材紹介・採用業務の経験がある方</li><li>Google Workspace（Docs, Sheets など）が使える方</li></ul></dd></div>
-    <div><dt>福利厚生</dt><dd><ul><li>社会保険（BHXH）・健康保険（BHYT）・失業保険（BHTN）完備</li><li>業務用ノートパソコン支給</li><li>日本への出張の可能性あり</li><li>昇進・キャリアアップのチャンス</li></ul></dd></div>
-  </dl>
-</div></section>
-
-<section class="blk" id="salary"><div class="wrap">
-  <div class="lbl">Salary</div>
-  <div class="two" style="margin-top:24px"><h2 style="font-size:40px">給与のステップ</h2><div class="txt"><p>毎年4月に昇給、賞与は6月・12月の年2回。評価の基準（面談数・入社決定数・日本語での対応品質など）は、入社時にお伝えします。</p></div></div>
-  <div class="steps">
-    <div><b>STEP 01</b><h3>試用期間</h3><p>最長2か月<br>月給 17,000,000 VND</p></div>
-    <div><b>STEP 02</b><h3>正式採用</h3><p>月給 20,000,000 VND</p></div>
-    <div><b>STEP 03</b><h3>入社6か月後の評価</h3><p>能力に応じて<br>最大 月給 30,000,000 VND</p></div>
-    <div><b>STEP 04</b><h3>リーダー・チーム管理</h3><p>月給 35,000,000〜<br>50,000,000 VND</p></div>
-  </div>
-</div></section>
-
-<section class="blk" id="flow"><div class="wrap">
-  <div class="lbl">Flow</div>
-  <div class="two" style="margin-top:24px"><h2 style="font-size:40px">選考の流れ</h2><div class="txt"><p>応募はメールで受け付けています。<br><a href="mailto:nt-hung@biglight.jp?subject=%E3%80%90%E5%BF%9C%E5%8B%9F%E3%80%91%E3%83%9B%E3%83%BC%E3%83%81%E3%83%9F%E3%83%B3%E6%8E%A1%E7%94%A8%E3%82%B9%E3%82%BF%E3%83%83%E3%83%95" style="color:var(--accent);text-decoration:underline">nt-hung@biglight.jp</a>（採用担当：ノン タン フン）<br>面接はすべてオンラインです。日本にお住まいの方も応募できます。</p></div></div>
-  <div class="steps">
-    <div><b>STEP 01</b><h3>ご応募</h3><p>件名「ホーチミン採用スタッフ応募」で、履歴書とJLPTの合格証を添付して nt-hung@biglight.jp へお送りください。</p></div>
-    <div><b>STEP 02</b><h3>書類選考</h3><p>書類を確認し、1週間以内に採用担当よりご連絡します。</p></div>
-    <div><b>STEP 03</b><h3>面接</h3><p>一次面接（日本語・ベトナム語）と、代表との最終面接。</p></div>
-    <div><b>STEP 04</b><h3>内定・入社</h3><p>条件のご案内と入社日のご相談。</p></div>
-  </div>
-  <div style="margin-top:60px">${pill('メールで応募する', 'mailto:nt-hung@biglight.jp?subject=%E3%80%90%E5%BF%9C%E5%8B%9F%E3%80%91%E3%83%9B%E3%83%BC%E3%83%81%E3%83%9F%E3%83%B3%E6%8E%A1%E7%94%A8%E3%82%B9%E3%82%BF%E3%83%83%E3%83%95')}</div>
-  <p style="margin-top:24px;font-size:13px;color:var(--grey);line-height:1.9">ご提供いただいた個人情報は、BIGLIGHT株式会社（日本）およびBIGLIGHT HR JOINT STOCK COMPANY（ベトナム）で採用選考のためにのみ利用します。詳しくは<a href="${r}privacy/index.html" style="color:var(--accent);text-decoration:underline">プライバシーポリシー</a>をご覧ください。</p>
-</div></section>
-
-<section class="blk" id="company"><div class="wrap side" style="margin-top:0">
-  <h2 class="en">Company<small style="display:block;font-family:var(--jp);font-size:14px;letter-spacing:.1em;color:var(--accent);margin-top:14px;text-transform:none">会社情報</small></h2>
-  <div>
-    <dl class="dl">
-      <div><dt>日本本社</dt><dd><b>BIGLIGHT株式会社</b><br>〒462-0007 愛知県名古屋市北区如意一丁目112 A</dd></div>
-      <div><dt>代表取締役</dt><dd>グエン・タン・トゥン</dd></div>
-      <div><dt>設立</dt><dd>2021年8月12日</dd></div>
-      <div><dt>事業内容</dt><dd>特定技能外国人支援事業<br>外国人高度人材紹介事業<br>支援アプリの提供（BIGLIGHT ポータル／アカデミー／JOB）</dd></div>
-      <div><dt>許可番号</dt><dd>有料職業紹介事業許可番号 / 23-ユ-302414<br>登録支援機関登録番号 / 21登-006596</dd></div>
-      <div><dt>ベトナム拠点</dt><dd><b>BIGLIGHT HR JOINT STOCK COMPANY</b><br>2nd Floor, THINH PHAT Building, 88 Bach Dang Street, Tan Son Hoa Ward, Ho Chi Minh City, Vietnam</dd></div>
-    </dl>
-    <div style="margin-top:40px">${pill('会社概要を見る', r+'about/company/index.html')}</div>
-  </div>
-</div></section>
-
-<section class="blk" id="culture"><div class="wrap">
-  <div class="lbl">Culture</div>
-  <div class="two" style="margin-top:24px"><h2 style="font-size:40px">日本の成長を、<br>もっとグローバルに。</h2><div class="txt"><p>名古屋・関東・ホーチミンの拠点が、毎日つながって働いています。私たちが大切にしているのは、5つの行動指針 F.I.R.S.T. です。</p></div></div>
-  <dl class="dl req" style="margin-top:60px">
-    <div><dt>F – Fast（迅速）</dt><dd>迷わず、すぐに行動しよう。スピードは成果を生む。</dd></div>
-    <div><dt>I – Insight（本質）</dt><dd>本質を見抜き、大事な部分に集中しよう。</dd></div>
-    <div><dt>R – Responsibility（責任）</dt><dd>任されたことは、最後まで責任を持ってやり抜こう。</dd></div>
-    <div><dt>S – Spirit（挑戦）</dt><dd>失敗を恐れず、新しいことにチャレンジしよう。</dd></div>
-    <div><dt>T – Thankful（感謝）</dt><dd>当たり前と思わず、感謝の気持ちを行動で示そう。</dd></div>
-  </dl>
-  <div style="margin-top:40px;display:flex;gap:20px;flex-wrap:wrap">${pill('会社文化・先輩の声', r+'recruit/index.html#culture')}${pill('ミッション・ビジョン', r+'about/index.html')}</div>
-</div></section>
-
-<section class="blk"><div class="wrap">
-  <div class="lbl">FAQ</div>
-  <div class="two" style="margin-top:24px"><h2 style="font-size:40px">よくある質問</h2><div class="txt"><p></p></div></div>
-  <div style="margin-top:40px">${faq([
-    ['日本に住んでいますが、応募できますか？','はい、できます。面接はすべてオンラインです。入社後はホーチミンの拠点での勤務となります。'],
-    ['リーダーになれますか？','はい。実績と役割に応じてリーダーに登用します。チームを管理するリーダーの月給は 35,000,000〜50,000,000 VND です。'],
-    ['営業や採用の経験がなくても大丈夫ですか？','大丈夫です。名古屋本社のチームと一緒に、面談の進め方や特定技能の制度から覚えていただけます。'],
-    ['給与は手取りの金額ですか？','いいえ。税・社会保険料を控除する前の金額（グロス）です。'],
-    ['日本へ行くことはありますか？','業務はホーチミンからのオンライン対応が中心ですが、日本への出張の可能性があります。'],
-  ])}</div>
-</div></section>
-<section class="blk"><div class="wrap lead-end" style="border-bottom:0">
-  <p class="lead28">あなたの日本語を、<br>誰かの未来のために。</p>
-  <div style="margin-top:40px">${pill('この求人に応募する', 'mailto:nt-hung@biglight.jp?subject=%E3%80%90%E5%BF%9C%E5%8B%9F%E3%80%91%E3%83%9B%E3%83%BC%E3%83%81%E3%83%9F%E3%83%B3%E6%8E%A1%E7%94%A8%E3%82%B9%E3%82%BF%E3%83%83%E3%83%95')}</div>
-</div></section>
 `});}
 
 // ---------- CONTACT ----------
@@ -3058,7 +2961,6 @@ const pages = {
   'product/index.html': product(),
   'news/index.html': newsPage(),
   'recruit/index.html': recruit(),
-  'recruit/hcmc/index.html': recruitHcmc(),
   'contact/index.html': contact(),
   'about/strength/index.html': strength(),
   'case/index.html': cases(),

@@ -359,13 +359,11 @@ ${contactBox()}
 <section class="rc-hero">
   <div class="rc-hero-in">
     <div class="rc-hero-tx">
-      <nav class="rc-bc" aria-label="Breadcrumb"><a href="${L('index.html')}">TOP</a><span aria-hidden="true">›</span><span aria-current="page">အလုပ်ခေါ်ယူခြင်း</span></nav>
-      <div class="rc-ttl"><span aria-hidden="true">RECRUIT</span><h1>အလုပ်ခေါ်ယူခြင်း</h1></div>
       <div class="rc-kw"><b>စိန်ခေါ်မှု</b><i aria-hidden="true">×</i><b>အသင်းအဖွဲ့စိတ်</b><i aria-hidden="true">×</i><b>ဆန်းသစ်တီထွင်မှု</b></div>
       <div class="rc-eq" aria-hidden="true"><i></i><i></i></div>
-      <p class="rc-catch">ကျွန်ုပ်တို့နှင့်အတူ<br>ဂျပန်နှင့် ကမ္ဘာကို<br>ချိတ်ဆက်ကြပါစို့။</p>
+      <h1 class="rc-catch"><span class="rc-sr">အလုပ်ခေါ်ယူခြင်း: </span> <span class="ln">ကျွန်ုပ်တို့နှင့်အတူ</span> <span class="ln">ဂျပန်နှင့် ကမ္ဘာကို</span> <span class="ln">ချိတ်ဆက်ကြပါစို့။</span></h1>
     </div>
-    <div class="rc-hero-ph"><img src="${r}img/recruit-team.jpg" width="2000" height="1333" alt="BIGLIGHT အဖွဲ့၏ အုပ်စုဓာတ်ပုံ" loading="eager" fetchpriority="high"></div>
+    <div class="rc-hero-ph"><span class="o" aria-hidden="true"></span><span class="d" aria-hidden="true"></span><div class="c"><img src="${r}img/recruit-team.jpg" width="2000" height="1333" alt="BIGLIGHT အဖွဲ့၏ အုပ်စုဓာတ်ပုံ" loading="eager" fetchpriority="high"></div></div>
   </div>
   <div class="rc-mq" aria-hidden="true"><div><span>Powering Japan's Growth, Globally.</span><span>Powering Japan's Growth, Globally.</span><span>Powering Japan's Growth, Globally.</span><span>Powering Japan's Growth, Globally.</span></div></div>
 </section>
@@ -419,7 +417,7 @@ ${contactBox()}
       <article class="rc-sl">
         <div class="ph"><img src="${r}img/staff-2.jpg" width="653" height="860" alt="Nong Thanh Hung" loading="lazy"></div>
         <div class="tx"><h3>ကုမ္ပဏီများထံ အဆိုပြုခြင်း၊ အလုပ်မိတ်ဆက်ခြင်းနှင့် အလုပ်ဝင်ပြီးနောက် စောင့်ကြည့်ကူညီခြင်းကို တာဝန်ယူပါသည်။</h3>
-          <div class="mt"><b>5 နှစ်မြောက်</b><span>Manager</span></div><div class="nm">Nong Thanh Hung</div>
+          <div class="mt"><b>4 နှစ်မြောက်</b><span>Manager</span></div><div class="nm">Nong Thanh Hung</div>
           <p>ဤအလုပ်တွင် ကျွန်တော် နှစ်သက်သည်မှာ အမျိုးမျိုးသော အလုပ်များကို လုပ်ကိုင်ရင်း မိမိကိုယ်ကို ကြီးထွားလာသည်ဟု ခံစားရခြင်း ဖြစ်ပါသည်။ အဖွဲ့သည် လူငယ်ဆန်ပြီး တက်ကြွကာ ခက်ခဲချိန်တွင် အချင်းချင်း ကူညီကြပါသည်။ ကြိုးစားမှုနှင့် ရလဒ်များကို မှန်ကန်စွာ အသိအမှတ်ပြုသောကြောင့် အလုပ်က အဓိပ္ပာယ်ရှိပါသည်။ အသစ်အဆန်းများ စမ်းကြည့်ပြီး တာဝန်ယူလိုသူများအတွက် အလွန်ကောင်းသော ကုမ္ပဏီ ဖြစ်ပါသည်။ အတူတကွ ကြီးထွားပြီး BIGLIGHT ၏ အနာဂတ်ကို တည်ဆောက်ကြပါစို့။</p></div>
       </article>
       <article class="rc-sl">

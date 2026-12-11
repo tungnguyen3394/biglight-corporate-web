@@ -359,13 +359,11 @@ ${contactBox()}
 <section class="rc-hero">
   <div class="rc-hero-in">
     <div class="rc-hero-tx">
-      <nav class="rc-bc" aria-label="Breadcrumb"><a href="${L('index.html')}">TOP</a><span aria-hidden="true">›</span><span aria-current="page">Karier</span></nav>
-      <div class="rc-ttl"><span aria-hidden="true">RECRUIT</span><h1>Karier</h1></div>
       <div class="rc-kw"><b>Tantangan</b><i aria-hidden="true">×</i><b>Kerja sama tim</b><i aria-hidden="true">×</i><b>Inovasi</b></div>
       <div class="rc-eq" aria-hidden="true"><i></i><i></i></div>
-      <p class="rc-catch">Mari hubungkan Jepang dan dunia,<br>bersama kami.</p>
+      <h1 class="rc-catch"><span class="rc-sr">Karier: </span> <span class="ln">Mari hubungkan Jepang dan dunia,</span> <span class="ln">bersama kami.</span></h1>
     </div>
-    <div class="rc-hero-ph"><img src="${r}img/recruit-team.jpg" width="2000" height="1333" alt="Foto bersama tim BIGLIGHT" loading="eager" fetchpriority="high"></div>
+    <div class="rc-hero-ph"><span class="o" aria-hidden="true"></span><span class="d" aria-hidden="true"></span><div class="c"><img src="${r}img/recruit-team.jpg" width="2000" height="1333" alt="Foto bersama tim BIGLIGHT" loading="eager" fetchpriority="high"></div></div>
   </div>
   <div class="rc-mq" aria-hidden="true"><div><span>Powering Japan's Growth, Globally.</span><span>Powering Japan's Growth, Globally.</span><span>Powering Japan's Growth, Globally.</span><span>Powering Japan's Growth, Globally.</span></div></div>
 </section>
@@ -419,7 +417,7 @@ ${contactBox()}
       <article class="rc-sl">
         <div class="ph"><img src="${r}img/staff-2.jpg" width="653" height="860" alt="Nong Thanh Hung" loading="lazy"></div>
         <div class="tx"><h3>Saya menangani proposal kepada perusahaan, memperkenalkan kandidat, dan tindak lanjut setelah mulai bekerja.</h3>
-          <div class="mt"><b>Tahun ke-5</b><span>Manager</span></div><div class="nm">Nong Thanh Hung</div>
+          <div class="mt"><b>Tahun ke-4</b><span>Manager</span></div><div class="nm">Nong Thanh Hung</div>
           <p>Yang saya sukai dari pekerjaan ini adalah saya bisa mencoba berbagai jenis pekerjaan dan merasakan diri saya berkembang. Timnya muda dan penuh semangat, dan kami saling membantu saat keadaan sulit. Usaha dan hasil dihargai dengan layak, sehingga pekerjaan ini sangat memuaskan. Ini perusahaan yang tepat bagi orang yang ingin mencoba hal baru dan mengambil tanggung jawab. Mari berkembang bersama dan membangun masa depan BIGLIGHT.</p></div>
       </article>
       <article class="rc-sl">
