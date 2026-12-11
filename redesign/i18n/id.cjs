@@ -467,14 +467,12 @@ ${require('../opening.cjs').html(["Tantangan", "Kerja sama tim", "Inovasi"],"Mar
     <div><dt>Posisi</dt><dd class="pos"><span><b>① Penjualan korporat (B2B)</b><small>Menawarkan layanan SDM kepada perusahaan Jepang</small></span><span><b>② Penjualan akun</b><small>Tindak lanjut dan membangun hubungan dengan klien yang sudah ada</small></span><span><b>③ Staf pendukung pekerja asing</b><small>Mendukung kehidupan dan pekerjaan staf asing</small></span></dd></div>
     <div><dt>Jenis pekerjaan</dt><dd>Karyawan tetap, penuh waktu<br>Masa kontrak: tanpa batas waktu</dd></div>
     <div><dt>Masa percobaan</dt><dd>3 bulan (kondisi kerja sama selama masa percobaan)</dd></div>
-    <div><dt>Tempat kerja</dt><dd>1-112 A Nyoi, Kita-ku, Nagoya, Aichi (kantor pusat)<br>(Cakupan perubahan) kantor yang ditentukan perusahaan</dd></div>
+    <div><dt>Tempat kerja</dt><dd>1-112 A Nyoi, Kita-ku, Nagoya, Aichi (kantor pusat)<br>(Cakupan perubahan) kantor yang ditentukan perusahaan<br>(Dilarang merokok di dalam ruangan)</dd></div>
     <div><dt>Cakupan perubahan tugas</dt><dd>Tugas yang ditentukan perusahaan</dd></div>
     <div><dt>Jam kerja</dt><dd>9.00–18.00 (istirahat 1 jam)</dd></div>
-    <div><dt>Lembur</dt><dd>Ada (sekitar 0–40 jam per bulan)</dd></div>
-    <div><dt>Hari libur</dt><dd>Sabtu, Minggu, dan hari libur nasional (2 hari libur per minggu)<br>Cuti tahunan berbayar</dd></div>
-    <div><dt>Merokok</dt><dd>Dilarang merokok di dalam ruangan</dd></div>
+    <div><dt>Hari libur</dt><dd>Sabtu, Minggu, dan hari libur nasional (2 hari libur per minggu)</dd></div>
     <div><dt>Gaji</dt><dd>Bulanan 210.000–350.000 JPY (berdasarkan pengalaman dan kemampuan)<br>Bonus dua kali setahun</dd></div>
-    <div><dt>Tunjangan</dt><dd><ul><li>Tunjangan tempat tinggal: 20.000 JPY per bulan</li><li>Biaya transportasi ditanggung penuh (sesuai biaya aktual)</li><li>Laptop dan ponsel dari perusahaan</li></ul></dd></div>
+    <div><dt>Tunjangan</dt><dd><ul><li>Tunjangan tempat tinggal: 20.000 JPY per bulan</li><li>Tunjangan penjualan: 0–60.000 JPY per bulan</li><li>Staf penjualan: mobil perusahaan disediakan, atau perusahaan menyewa mobil pribadi Anda (tunjangan kendaraan)</li><li>Biaya transportasi ditanggung penuh (sesuai biaya aktual)</li><li>Laptop dan ponsel dari perusahaan</li></ul></dd></div>
     <div><dt>Siapa yang kami cari</dt><dd>Semua kewarganegaraan<br>Kami menyambut orang dari Jepang, Vietnam, Indonesia, Nepal, Myanmar, dan negara lainnya. Orang yang ingin menggunakan bahasa ibunya (bahasa Indonesia, bahasa Nepal, dll.) dalam pekerjaan sangat dipersilakan.</dd></div>
     <div><dt>Persyaratan</dt><dd><ul><li>Dapat menggunakan Google Workspace (Docs, Sheets, Forms, dll.)</li><li>Bertanggung jawab dan menghargai kerja sama tim</li><li>Warga negara asing: bahasa Jepang JLPT N2 atau lebih tinggi, lulusan sekolah kejuruan atau universitas di Jepang (atau setara)</li></ul></dd></div>
     <div><dt>Fasilitas</dt><dd><ul><li>Asuransi sosial, asuransi ketenagakerjaan, dan asuransi kecelakaan kerja</li><li>Peluang promosi dan pengembangan karier</li></ul></dd></div>

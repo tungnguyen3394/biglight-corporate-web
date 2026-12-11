@@ -467,14 +467,12 @@ ${require('../opening.cjs').html(["Challenge", "Teamwork", "Innovation"],"Connec
     <div><dt>Positions</dt><dd class="pos"><span><b>① Corporate sales (B2B)</b><small>Proposing HR services to Japanese companies</small></span><span><b>② Account sales</b><small>Follow-up and relationship building with existing clients</small></span><span><b>③ Foreign staff support</b><small>Supporting the life and work of foreign staff</small></span></dd></div>
     <div><dt>Employment type</dt><dd>Full-time, permanent<br>Contract period: no fixed term</dd></div>
     <div><dt>Probation</dt><dd>3 months (same working conditions during probation)</dd></div>
-    <div><dt>Workplace</dt><dd>1-112 A Nyoi, Kita-ku, Nagoya, Aichi (head office)<br>(Scope of change) offices designated by the company</dd></div>
+    <div><dt>Workplace</dt><dd>1-112 A Nyoi, Kita-ku, Nagoya, Aichi (head office)<br>(Scope of change) offices designated by the company<br>(No smoking indoors)</dd></div>
     <div><dt>Scope of change in duties</dt><dd>Duties designated by the company</dd></div>
     <div><dt>Working hours</dt><dd>9:00–18:00 (1-hour break)</dd></div>
-    <div><dt>Overtime</dt><dd>Yes (about 0–40 hours per month)</dd></div>
-    <div><dt>Holidays</dt><dd>Saturdays, Sundays and national holidays (2 days off per week)<br>Annual paid leave</dd></div>
-    <div><dt>Smoking</dt><dd>No smoking indoors</dd></div>
+    <div><dt>Holidays</dt><dd>Saturdays, Sundays and national holidays (2 days off per week)</dd></div>
     <div><dt>Salary</dt><dd>Monthly 210,000–350,000 JPY (based on experience and ability)<br>Bonus twice a year</dd></div>
-    <div><dt>Allowances</dt><dd><ul><li>Housing allowance: 20,000 JPY per month</li><li>Full commuting costs (actual cost)</li><li>Company laptop and mobile phone</li></ul></dd></div>
+    <div><dt>Allowances</dt><dd><ul><li>Housing allowance: 20,000 JPY per month</li><li>Sales allowance: 0–60,000 JPY per month</li><li>Sales staff: company car provided, or the company leases your own car (car allowance)</li><li>Full commuting costs (actual cost)</li><li>Company laptop and mobile phone</li></ul></dd></div>
     <div><dt>Who we are looking for</dt><dd>Any nationality<br>We welcome people from Japan, Vietnam, Indonesia, Nepal, Myanmar and other countries. People who want to use their native language (Indonesian, Nepali, etc.) at work are very welcome.</dd></div>
     <div><dt>Requirements</dt><dd><ul><li>Can use Google Workspace (Docs, Sheets, Forms, etc.)</li><li>Responsible and values teamwork</li><li>Foreign nationals: Japanese JLPT N2 or higher, graduated from a Japanese vocational school or university (or equivalent)</li></ul></dd></div>
     <div><dt>Benefits</dt><dd><ul><li>Social insurance, employment insurance and workers’ accident insurance</li><li>Chances for promotion and career development</li></ul></dd></div>
