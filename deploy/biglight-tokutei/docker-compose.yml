@@ -12,7 +12,10 @@ services:
       - ./nginx:/etc/nginx/conf.d:ro
     labels:
       caddy: tokutei.biglight.jp
-      caddy.reverse_proxy: "{{upstreams 80}}"
+      # 2026-12-12 /admin… = 管理画面（admin.biglight.jp と 同じ コンテナ biglight-admin。Host を見て 特定技能ノート の 画面を 出す）
+      caddy.handle_0: /admin*
+      caddy.handle_0.reverse_proxy: biglight-admin:3000
+      caddy.handle_1.reverse_proxy: "{{upstreams 80}}"
       caddy.encode: zstd gzip
       caddy.header.Strict-Transport-Security: "max-age=31536000"
       caddy.header.?X-Content-Type-Options: nosniff

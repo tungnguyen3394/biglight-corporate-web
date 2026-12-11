@@ -41,3 +41,4 @@ redesign/deploy.sha256
 # lastmod: mã băm trang (sinh lúc build; bản chạy thật nằm trên VPS)
 redesign/pagehash.json
 redesign/pagehash.prev.json
+tokutei/data/

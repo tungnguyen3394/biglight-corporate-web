@@ -13,7 +13,22 @@ const SITE = 'https://tokutei.biglight.jp';
 const CORP = 'https://biglight.jp';
 const OUT = path.join(__dirname, 'dist');
 const SRC = path.join(__dirname, 'src');
-const NEWS = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'redesign', 'news.json'), 'utf8')).filter((n) => n.cat === 'HR Magazine');
+const NEWS_CORP = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'redesign', 'news.json'), 'utf8')).filter((n) => n.cat === 'HR Magazine');
+// 2026-12-12: bài viết ở tokutei.biglight.jp/admin + 受入れ実績 (CRM) — tokutei/fetch-admin.cjs ghi vào tokutei/data/
+const readData = (f) => { try { const j = JSON.parse(fs.readFileSync(path.join(__dirname, 'data', f), 'utf8')); return Array.isArray(j) ? j : []; } catch (e) { return []; } };
+const jpd = (v) => (v ? new Date(new Date(v).getTime() + 9 * 3600e3).toISOString().slice(0, 10).replace(/-/g, '.') : '');
+const plain = (h) => String(h || '').replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
+const OWN = readData('posts.json').filter((p) => p && p.slug && p.title).map((p) => ({
+  slug: String(p.slug), title: String(p.title), cat: '特定技能ノート', catId: String(p.category || 'tokutei'), own: true,
+  date: jpd(p.published_at), mod: jpd(p.updated_at), desc: String(p.meta_description || p.excerpt || plain(p.body).slice(0, 110)),
+  img: p.cover_image ? (String(p.cover_image).startsWith('/') ? CORP + p.cover_image : String(p.cover_image)) : SITE + '/og.png',
+  read: `約${Math.max(1, Math.round(plain(p.body).length / 500))}分`, tags: String(p.tags || '').split(',').map((x) => x.trim()).filter(Boolean),
+  faq: (Array.isArray(p.faq) ? p.faq : []).filter((x) => x && x.q && x.a).map((x) => [String(x.q), String(x.a)]), body: String(p.body || ''),
+}));
+const NEWS = OWN.concat(NEWS_CORP.filter((n) => !OWN.some((o) => o.slug === n.slug))).sort((a, b) => (b.date > a.date ? 1 : b.date < a.date ? -1 : 0));
+const OWN_SLUGS = new Set(OWN.map((o) => o.slug));
+const FEED = readData('feed.json').filter((x) => x && x.date && x.nationality && x.field);
+const PARTNERS = require('../redesign/partners.cjs');
 const GOV = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'redesign', 'gov.json'), 'utf8'));
 const TEL = '0120-300-832', TELH = 'tel:0120300832';
 
@@ -30,7 +45,11 @@ const CATS = [
   { id: 'tokutei', name: '特定技能', re: /./, c: 'c-orange' },
 ];
 const textOf = (n) => n.title + ' ' + (n.tags || []).join(' ');
-const catsOf = (n) => CATS.filter((c) => c.id === 'tokutei' || c.re.test(textOf(n)));
+const catsOf = (n) => {
+  const own = n.catId && CATS.find((c) => c.id === n.catId);
+  if (own) return own.id === 'tokutei' ? [own] : [own, CATS.find((c) => c.id === 'tokutei')];
+  return CATS.filter((c) => c.id === 'tokutei' || c.re.test(textOf(n)));
+};
 const mainCat = (n) => catsOf(n)[0];
 
 // ---------- 19 分野 ----------
@@ -140,7 +159,7 @@ function header() {
   </div>
   <nav class="hd2 wrap" id="mnav" aria-label="メインメニュー">
     <div class="nf">${NAVF.map(([s, t]) => `<a href="/field/${s}/">${t}</a>`).join('')}<a href="/field/">全19分野</a></div>
-    <div class="ns">${CATS.filter((c) => c.id !== 'bunya').map((c) => `<a href="/category/${c.id}/">${c.name}</a>`).join('')}<a href="/data/">数字で見る</a><a href="/about/">運営会社</a></div>
+    <div class="ns">${CATS.filter((c) => c.id !== 'bunya').map((c) => `<a href="/category/${c.id}/">${c.name}</a>`).join('')}${FEED.length ? '<a href="/jisseki/">受入れ実績</a>' : ''}<a href="/data/">数字で見る</a><a href="/about/">運営会社</a></div>
     <div class="nm"><a class="btn b-or" href="/download/">${ICON.dl}資料ダウンロード</a><a class="btn b-bl" href="${CORP}/contact/">${ICON.chat}無料相談</a><a class="btn b-ln" href="${TELH}">${ICON.tel}${TEL}（通話無料）</a></div>
   </nav>
 </header>`;
@@ -157,7 +176,7 @@ function footer() {
     <nav class="ft-n" aria-label="フッターメニュー">
       <div><b>記事</b>${CATS.map((c) => `<a href="/category/${c.id}/">${c.name}</a>`).join('')}<a href="/articles/">記事一覧</a></div>
       <div><b>分野</b>${FIELDS.slice(0, 8).map((f) => `<a href="/field/${f.slug}/">${f.name}</a>`).join('')}<a href="/field/">全19分野</a></div>
-      <div><b>サイト</b><a href="/data/">数字で見る</a><a href="/download/">資料ダウンロード</a><a href="/about/">運営会社・編集方針</a><a href="${CORP}/contact/">無料相談</a><a href="${CORP}/privacy/">プライバシーポリシー</a></div>
+      <div><b>サイト</b>${FEED.length ? '<a href="/jisseki/">受入れ実績</a>' : ''}<a href="/data/">数字で見る</a><a href="/download/">資料ダウンロード</a><a href="/about/">運営会社・編集方針</a><a href="${CORP}/contact/">無料相談</a><a href="${CORP}/privacy/">プライバシーポリシー</a></div>
     </nav>
   </div>
   <div class="wrap ft-c">© BIGLIGHT株式会社</div>
@@ -186,6 +205,20 @@ const dlBand = (m) => `<section class="sec"><div class="wrap"><div class="band">
 </div></div></section>`;
 const matById = (id) => MATS.find((m) => m.id === id) || MATS[0];
 
+// ---------- 受入れ実績 (CRM 雇用管理 → admin → đây). Không tên người, không tên công ty ----------
+const fdate = (d) => String(d).replace(/-/g, '.');
+const feedLine = (x) => `${esc(x.nationality)}出身の${x.n}名が、${x.pref ? esc(x.pref) + 'の' : ''}${esc(x.field)}の企業に入社`;
+const fieldSlug = (name) => (FIELDS.find((f) => f.name === name) || {}).slug;
+function feedList(items) {
+  return `<ul class="jl">${items.map((x) => `<li><time datetime="${esc(x.date)}">${fdate(x.date)}</time><span class="jl-t"><span class="lb c-orange">入社</span>${fieldSlug(x.field) ? `<a class="lb c-blue" href="/field/${fieldSlug(x.field)}/">${esc(x.field)}</a>` : `<span class="lb c-blue">${esc(x.field)}</span>`}${x.pref ? `<span class="lb lb-all">${esc(x.pref)}</span>` : ''}<span class="lb lb-all">${esc(x.nationality)}</span></span><b>${feedLine(x)}</b></li>`).join('')}</ul>`;
+}
+const FEED_NOTE = 'BIGLIGHT が支援した外国人材の入社の記録です（会社名・氏名は掲載していません）。';
+function partnersStrip() {
+  const imgs = () => PARTNERS.LIST.map((p) => `<img src="/img/partners/${p.f}" alt="" loading="eager" style="height:${Math.round(p.h * 0.62)}px">`).join('');
+  return `<section class="ptn" aria-label="お取引企業"><div class="wrap ptn-in"><div class="ptn-lb"><b>お取引企業</b></div>
+  <div class="ptn-vp"><div class="ptn-tr"><div class="ptn-g">${imgs()}</div><div class="ptn-g" aria-hidden="true">${imgs()}</div></div></div></div></section>`;
+}
+
 // ---------- trang chủ ----------
 function home() {
   const list = NEWS.slice(0, 6);
@@ -201,6 +234,13 @@ function home() {
   </div>
   <div class="hero-p"><picture><source srcset="/img/svc-ssw2.webp" type="image/webp"><img src="/img/svc-ssw2.jpg" alt="現場で笑顔を見せる外国人材" width="1500" height="1000"></picture></div>
 </div></section>
+${partnersStrip()}
+${FEED.length ? `<section class="sec"><div class="wrap">
+  <h2 class="h2c">最新の受入れ実績</h2>
+  <p class="sub">${FEED_NOTE}</p>
+  ${feedList(FEED.slice(0, 8))}
+  <div class="more"><a class="btn b-ln" href="/jisseki/">受入れ実績をすべて見る${ICON.arrow}</a></div>
+</div></section>` : ''}
 
 <section class="sec sec-cream"><div class="wrap">
   <h2 class="h2c">新着記事</h2>
@@ -271,7 +311,7 @@ function fixBody(html) {
   // link nội bộ biglight.jp: bài HR Magazine → trang này; trang khác → biglight.jp
   const slugs = new Set(NEWS.map((n) => n.slug));
   b = b.replace(/href="(?:https:\/\/biglight\.jp)?\/news\/([a-z0-9-]+)\/?(#[^"]*)?"/g, (m, s, h) => (slugs.has(s) ? `href="/articles/${s}/${h || ''}"` : `href="${CORP}/news/${s}/${h || ''}"`));
-  b = b.replace(/href="\/(?!\/)/g, `href="${CORP}/`);
+  b = b.replace(/href="\/(?!\/|articles\/|field\/|data\/|download\/|about\/|category\/|jisseki\/)/g, `href="${CORP}/`);
   b = b.replace(/<a href="https?:\/\/(?!tokutei\.biglight\.jp|biglight\.jp)/g, '<a target="_blank" rel="noopener" href="https://');
   b = b.replace(/<img /g, '<img loading="lazy" ');
   return b;
@@ -291,7 +331,7 @@ function article(n) {
   const rel = NEWS.filter((x) => x.slug !== n.slug && catsOf(x).some((y) => cs.includes(y) && y.id !== 'tokutei')).concat(NEWS.filter((x) => x.slug !== n.slug)).filter((x, i, a) => a.indexOf(x) === i).slice(0, 3);
   const url = `/articles/${n.slug}/`;
   const crumb = [[c.name, `/category/${c.id}/`], [n.title, '']];
-  const can = MOVED ? SITE + url : `${CORP}/news/${n.slug}/`;
+  const can = MOVED || n.own ? SITE + url : `${CORP}/news/${n.slug}/`;
   const ld = [crumbsLd([[c.name, `/category/${c.id}/`], [n.title, url]]), {
     '@context': 'https://schema.org', '@type': 'Article', headline: n.title, description: n.desc, image: [n.img], datePublished: iso(n.date), dateModified: iso(n.mod || n.date),
     author: { '@type': 'Organization', name: 'BIGLIGHT株式会社 編集部', url: SITE + '/about/' }, publisher: { '@id': CORP + '/#organization' }, mainEntityOfPage: can, inLanguage: 'ja', isPartOf: { '@id': SITE + '/#website' },
@@ -358,6 +398,7 @@ ${crumbs(crumb)}
   <p class="src">出典：<a href="${esc(S.url)}">${esc(S.src)}</a>、<a href="${esc(S.cap.url)}">${esc(S.cap.src)}</a>。充足率は編集部計算。</p>
   ${f.corp ? `<div class="more"><a class="btn b-ln" href="${f.corp}">BIGLIGHT の「${esc(f.name)}」受入れ支援を見る${ICON.arrow}</a></div>` : ''}
 </div></section>
+${FEED.some((x) => x.field === f.name) ? `<section class="sec"><div class="wrap"><h2 class="h2c">${esc(f.name)}分野の受入れ実績</h2><p class="sub">${FEED_NOTE}</p>${feedList(FEED.filter((x) => x.field === f.name).slice(0, 6))}</div></section>` : ''}
 <section class="sec sec-cream"><div class="wrap"><h2 class="h2c">${esc(f.name)}分野の記事</h2>${arts.length ? `<div class="cards">${arts.map(card).join('')}</div>` : `<p class="empty">この分野の記事を準備しています。制度全体は<a href="/category/tokutei/">特定技能の記事</a>をご覧ください。</p>`}</div></section>
 ${dlBand(m)}` });
 }
@@ -380,6 +421,22 @@ ${crumbs(crumb)}
   <h2 class="h2l">国籍別（上位）</h2>
   <div class="tbw"><table class="tb tb-n"><thead><tr><th>国籍</th><th>人数</th><th>割合</th></tr></thead><tbody>${S.nat.slice(0, 6).map(([k, v]) => `<tr><td>${esc(k)}</td><td>${num(v)}人</td><td>${S.natPct[k] != null ? S.natPct[k] + '%' : '—'}</td></tr>`).join('')}</tbody></table></div>
   <p class="src">出典：<a href="${esc(S.url)}">${esc(S.src)}</a>、<a href="${esc(S.cap.url)}">${esc(S.cap.src)}</a>。充足率＝1号在留者数÷受入れ見込数（編集部計算）。</p>
+</div></section>
+${dlBand(MATS[0])}` });
+}
+
+// ---------- 受入れ実績 ----------
+function jissekiPage() {
+  const crumb = [['受入れ実績', '']];
+  const byNat = {}, byField = {};
+  for (const x of FEED) { byNat[x.nationality] = (byNat[x.nationality] || 0) + x.n; byField[x.field] = (byField[x.field] || 0) + x.n; }
+  const top = (o) => Object.entries(o).sort((a, b) => b[1] - a[1]).slice(0, 5).map(([k, v]) => `<span class="lb lb-all">${esc(k)} ${v}名</span>`).join('');
+  return page({ url: '/jisseki/', title: '最新の受入れ実績｜特定技能ノート', desc: 'BIGLIGHT が支援した特定技能外国人材の入社実績。入社日・国籍・分野・都道府県を掲載しています（会社名・氏名は掲載していません）。', ld: [crumbsLd([['受入れ実績', '/jisseki/']])], body: `
+${crumbs(crumb)}
+<section class="ph"><div class="wrap"><h1>最新の受入れ実績</h1><p>${FEED_NOTE}</p></div></section>
+<section class="sec"><div class="wrap">
+  ${FEED.length ? `<div class="jsum"><div><b>国籍</b>${top(byNat)}</div><div><b>分野</b>${top(byField)}</div></div>${feedList(FEED)}` : '<p class="empty">実績を準備しています。</p>'}
+  <div class="more"><a class="btn b-or big" href="${CORP}/contact/">${ICON.chat}自社の受入れを相談する</a></div>
 </div></section>
 ${dlBand(MATS[0])}` });
 }
@@ -459,6 +516,8 @@ fs.mkdirSync(path.join(OUT, 'assets'), { recursive: true });
 fs.writeFileSync(path.join(OUT, 'assets', 'tk.css'), CSS);
 fs.writeFileSync(path.join(OUT, 'assets', 'tk.js'), JS);
 fs.cpSync(path.join(SRC, 'img'), path.join(OUT, 'img'), { recursive: true });
+fs.mkdirSync(path.join(OUT, 'img', 'partners'), { recursive: true });
+for (const p of PARTNERS.LIST) fs.copyFileSync(path.join(PARTNERS.DIR, p.f), path.join(OUT, 'img', 'partners', p.f));
 for (const f of ['favicon.svg', 'favicon-32.png', 'apple-touch-icon.png', 'og.png']) if (fs.existsSync(path.join(SRC, f))) fs.copyFileSync(path.join(SRC, f), path.join(OUT, f));
 
 const urls = [];
@@ -471,12 +530,13 @@ for (const n of NEWS) add(`/articles/${n.slug}/`, article(n), iso(n.mod || n.dat
 add('/field/', fieldIndex(), GOV.ssw.asOf ? latest : latest);
 for (const f of FIELDS) add(`/field/${f.slug}/`, fieldPage(f), latest);
 add('/data/', dataPage(), latest);
+if (FEED.length) add('/jisseki/', jissekiPage(), iso(FEED[0].date));
 add('/download/', download(), latest);
 add('/about/', about(), latest);
 add('/404.html', notFound());
 
 // bài chưa chuyển: không đưa vào sitemap (canonical đang ở biglight.jp)
-const sm = urls.filter(([u]) => MOVED || !u.startsWith('/articles/') || u === '/articles/');
+const sm = urls.filter(([u]) => MOVED || !u.startsWith('/articles/') || u === '/articles/' || OWN_SLUGS.has(u.split('/')[2]));
 fs.writeFileSync(path.join(OUT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${sm.map(([u, l]) => `<url><loc>${SITE}${u}</loc>${l ? `<lastmod>${l}</lastmod>` : ''}</url>`).join('\n')}\n</urlset>\n`);
 fs.writeFileSync(path.join(OUT, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`);
-console.log(`tokutei: ${urls.length} trang, ${NEWS.length} bài, MOVED=${MOVED}`);
+console.log(`tokutei: ${urls.length} trang, ${NEWS.length} bài (${OWN.length} bài viết ở admin), 受入れ実績 ${FEED.length}, MOVED=${MOVED}`);
