@@ -1,0 +1,66 @@
+/* 特定技能ノート — menu điện thoại + form 資料請求.
+   Form đi y như biglight.jp/contact/#request (redesign/src/js/bl-track.js):
+   1) CRM POST /materials/request → CRM tạo link tài liệu và gửi mail cho khách, ghi vào 資料請求 (sales + admin xem chung)
+   2) admin POST /api/inquiry (kind có chữ 特定技能ノート) → báo mail người phụ trách + lưu lịch sử. CRM hỏng vẫn còn bước 2. */
+(function(){
+  var b=document.querySelector('.menu-b'),n=document.getElementById('mnav');
+  if(b&&n){b.addEventListener('click',function(){var o=n.classList.toggle('open');b.setAttribute('aria-expanded',o?'true':'false');});
+    document.addEventListener('keydown',function(e){if(e.key==='Escape'&&n.classList.contains('open')){n.classList.remove('open');b.setAttribute('aria-expanded','false');b.focus();}});}
+})();
+
+(function(){
+  var f=document.getElementById('dlf');if(!f)return;
+  var ADMIN='https://admin.biglight.jp/api/',CRM='https://api-crm.biglight.jp/';
+  var btn=f.querySelector('button[type=submit]'),sel=document.getElementById('dl-sel');
+  var st={aft:'',cft:'',token:'',wid:null};
+  var FAIL='送信に失敗しました。お手数ですが、お電話（0120-300-832、通話無料）でもご連絡ください。';
+
+  /* chống bot: Turnstile + mã thời gian của admin, mã thời gian của CRM */
+  fetch(ADMIN+'form-config',{cache:'no-store'}).then(function(r){return r.ok?r.json():{};}).catch(function(){return {};}).then(function(c){
+    st.aft=c.ft||'';if(!c.turnstileSiteKey)return;
+    var s=document.createElement('script');s.src='https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';s.async=true;
+    s.onload=function(){if(!window.turnstile)return;st.wid=window.turnstile.render(f.querySelector('.send'),{sitekey:c.turnstileSiteKey,appearance:'interaction-only',language:'ja','refresh-expired':'auto',
+      callback:function(t){st.token=t;},'expired-callback':function(){st.token='';},'error-callback':function(){st.token='';}});};
+    document.head.appendChild(s);});
+  var getCft=function(){return fetch(CRM+'materials/config',{cache:'no-store'}).then(function(r){return r.json();}).then(function(j){st.cft=j.ft||'';}).catch(function(){});};
+  getCft();
+
+  var picked=function(){return [].slice.call(f.querySelectorAll('input[name=item]:checked'));};
+  var upd=function(){var p=picked();sel.textContent=p.length?p.map(function(c){return c.getAttribute('data-name');}).join('・'):'なし';btn.disabled=!p.length;
+    btn.lastChild.nodeValue=p.length?'資料を請求する（'+p.length+'点）':'資料を選んでください';};
+  f.addEventListener('change',function(e){if(e.target.name==='item')upd();
+    var w=e.target.closest('.fld');if(w&&w.classList.contains('bad'))w.classList.remove('bad');});
+  var m=/[?&]doc=([a-z-]{2,30})/.exec(location.search);if(m){var pre=f.querySelector('input[name=item][value="'+m[1]+'"]');if(pre)pre.checked=true;}
+  upd();
+
+  var val=function(k){var i=f.elements[k];if(!i)return '';if(i.length&&!i.tagName){for(var x=0;x<i.length;x++)if(i[x].checked)return i[x].value;return '';}return String(i.value||'').trim();};
+  var check=function(){var ok=true,first=null;
+    ['company','name','email','field'].forEach(function(k){var i=f.elements[k],v=val(k),bad=!v||(k==='email'&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v));
+      i.closest('.fld').classList.toggle('bad',bad);i.setAttribute('aria-invalid',bad?'true':'false');if(bad&&!first)first=i;if(bad)ok=false;});
+    var stg=f.querySelector('fieldset.fld');var sb=!val('stage');stg.classList.toggle('bad',sb);if(sb){ok=false;first=first||f.querySelector('input[name=stage]');}
+    var ag=f.elements.agree;if(!ag.checked){ok=false;first=first||ag;alert('個人情報の取扱いへの同意をお願いします。');}
+    if(first)first.focus();return ok;};
+
+  var admin=function(kind,names){
+    var msg='【資料請求】'+names.join('・')+'\n分野：'+val('field')+'\n検討状況：'+val('stage')+'\n\n――\n特定技能ノート（tokutei.biglight.jp）から'+(document.referrer&&document.referrer.indexOf(location.origin)===0?'\n直前に見たページ：'+document.referrer:'');
+    return fetch(ADMIN+'inquiry',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({company:val('company'),name:val('name'),email:val('email'),tel:val('tel')||'未入力',kind:kind,message:msg,website:val('website'),ft:st.aft,turnstile:st.token})})
+      .then(function(r){return r.ok;}).catch(function(){return false;});};
+  var finish=function(mailed){
+    document.getElementById('dl-msg').textContent=mailed?'ご入力のメールアドレスに資料をお送りしました。届かない場合は、迷惑メールフォルダもご確認ください。':'内容を確認のうえ、担当者より3営業日以内に資料をお送りします。';
+    f.hidden=true;var d=document.getElementById('dl-done');d.hidden=false;d.focus();d.scrollIntoView({block:'center',behavior:'smooth'});};
+  var fail=function(msg){btn.disabled=false;upd();try{if(window.turnstile&&st.wid!=null)window.turnstile.reset(st.wid);}catch(e){}st.token='';getCft();alert(msg);};
+
+  f.addEventListener('submit',function(e){e.preventDefault();if(btn.disabled||!check())return;
+    var p=picked();if(!p.length)return;
+    var names=p.map(function(c){return c.getAttribute('data-name');}),items=p.map(function(c){return c.value;});
+    btn.disabled=true;btn.lastChild.nodeValue='送信中…';
+    fetch(CRM+'materials/request',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({company:val('company'),name:val('name'),email:val('email'),tel:val('tel'),items:items,price:false,website:val('website'),ft:st.cft})})
+      .then(function(r){return r.json().catch(function(){return {};}).then(function(j){return {s:r.status,j:j};});})
+      .then(function(x){
+        if(x.s===200){return admin(x.j.mailed?'資料請求（自動送付・特定技能ノート）':'資料請求（特定技能ノート）',names).then(function(ok){
+          if(!(x.j.links||[]).length&&!ok)return fail(FAIL);finish(!!x.j.mailed);});}
+        if(x.s===400||x.s===429)return fail(x.j.error||FAIL);
+        throw new Error('crm');})
+      .catch(function(){admin('資料請求（特定技能ノート）',names).then(function(ok){if(ok)finish(false);else fail(FAIL);});});
+  });
+})();

@@ -1,0 +1,458 @@
+// 特定技能ノート（tokutei.biglight.jp）— trang tin cho doanh nghiệp tiếp nhận, kéo khách về biglight.jp.
+// Một nguồn bài với biglight.jp: redesign/news.json (deploy-tokutei.yml lấy lại từ VPS mỗi lần chạy).
+// Số liệu 19 分野: redesign/gov.json (cùng file trang 特定技能 của biglight.jp dùng).
+// Giao diện = mẫu "Bước 1" CEO chọn 2026-12-12 (canvas LVcwdC87xT9KUcoczPRuus).
+//
+// MOVED = false: bài HR Magazine vẫn ở biglight.jp/news/ → canonical bài trỏ về biglight.jp, cả trang noindex
+//   (nhãn Caddy X-Robots-Tag + meta). CEO chốt "chuyển" → MOVED = true: canonical về đây, bỏ noindex,
+//   và biglight.jp 301 /news/<bài HR Magazine>/ → https://tokutei.biglight.jp/articles/<bài>/.
+const fs = require('fs'); const path = require('path'); const crypto = require('crypto');
+
+const MOVED = process.env.TOKUTEI_MOVED === '1';
+const SITE = 'https://tokutei.biglight.jp';
+const CORP = 'https://biglight.jp';
+const OUT = path.join(__dirname, 'dist');
+const SRC = path.join(__dirname, 'src');
+const NEWS = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'redesign', 'news.json'), 'utf8')).filter((n) => n.cat === 'HR Magazine');
+const GOV = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'redesign', 'gov.json'), 'utf8'));
+const TEL = '0120-300-832', TELH = 'tel:0120300832';
+
+const esc = (s) => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+const num = (n) => (n == null ? '—' : Number(n).toLocaleString('ja-JP'));
+const iso = (d) => String(d || '').replace(/\./g, '-');
+
+// ---------- phân loại ----------
+const CATS = [
+  { id: 'seido', name: '制度改正', re: /改正|必須に|停止|新設|運用要領|手数料|閣議|上限|見込数/, c: 'c-lime' },
+  { id: 'ikusei', name: '育成就労', re: /育成就労|技能実習/, c: 'c-blue' },
+  { id: 'teichaku', name: '定着・労務', re: /定着|離職|届出|面接|賃金|雇用管理|辞める/, c: 'c-teal' },
+  { id: 'bunya', name: '分野別', re: /建設|製造|外食|介護|物流|運送|溶接|宿泊|農業/, c: 'c-coral' },
+  { id: 'tokutei', name: '特定技能', re: /./, c: 'c-orange' },
+];
+const textOf = (n) => n.title + ' ' + (n.tags || []).join(' ');
+const catsOf = (n) => CATS.filter((c) => c.id === 'tokutei' || c.re.test(textOf(n)));
+const mainCat = (n) => catsOf(n)[0];
+
+// ---------- 19 分野 ----------
+const FIELDS = [
+  ['kaigo', '介護', /介護/], ['building-cleaning', 'ビルクリーニング', /ビルクリーニング/], ['linen', 'リネンサプライ', /リネン/],
+  ['kogyo', '工業製品製造業', /工業製品|溶接|機械加工/], ['kensetsu', '建設', /建設/], ['zosen', '造船・舶用工業', /造船/],
+  ['seibi', '自動車整備', /自動車整備/], ['koku', '航空', /航空/], ['shukuhaku', '宿泊', /宿泊/], ['unso', '自動車運送業', /運送|ドライバー/],
+  ['tetsudo', '鉄道', /鉄道/], ['soko', '物流倉庫', /物流倉庫|倉庫/], ['nogyo', '農業', /農業/], ['gyogyo', '漁業', /漁業/],
+  ['inshoku', '飲食料品製造業', /飲食料品/], ['gaishoku', '外食業', /外食|飲食店/], ['ringyo', '林業', /林業/], ['mokuzai', '木材産業', /木材/], ['shigen', '資源循環', /資源循環/],
+].map(([slug, name, re]) => {
+  const S = GOV.ssw;
+  const t1 = S.byField1[name], t2 = S.byField2[name] == null ? null : S.byField2[name], cap = S.cap.t1[name], ik = S.cap.ikusei[name], jul = S.jul.t1[name];
+  const pct = cap && t1 != null ? Math.round((t1 / cap) * 1000) / 10 : null;
+  const corp = ['kensetsu', 'kogyo', 'inshoku', 'gaishoku', 'unso', 'soko'].includes(slug) ? `${CORP}/service/field/${slug}/` : '';
+  const guide = ['kensetsu', 'kogyo', 'inshoku', 'gaishoku', 'unso', 'soko'].includes(slug) ? 'field-' + slug : 'guide';   // 介護ガイド: CRM の リンク先 biglight.jp/guide/kaigo/ が 404（2026-12-12）→ 直るまで 出さない
+  const img = corp ? `field-${slug}.webp` : '';
+  return { slug, name, re, t1, t2, cap, ik, jul, pct, corp, guide, img };
+});
+const NAVF = [['kaigo', '介護'], ['inshoku', '飲食料品製造'], ['kogyo', '工業製品製造'], ['kensetsu', '建設'], ['gaishoku', '外食']];
+const fieldArticles = (f) => NEWS.filter((n) => f.re.test(n.title));
+
+// ---------- tài liệu (CRM materials/request: id phải có trong MATERIALS của CRM) ----------
+const MATS = [
+  { id: 'guide', name: '特定技能ガイド', desc: '制度・最新の数字・採用の流れ・支援を図で解説', meta: 'A4横 33ページ', img: 'guide' },
+  { id: 'preparation', name: '受入れ準備ガイド', desc: 'チェックリスト・住まい・入社の週・届出・記入シート', meta: 'A4横 19ページ', img: 'preparation' },
+  { id: 'field-kensetsu', name: '建設分野ガイド', desc: '数字・仕事・試験・JAC・CCUS・手続き', meta: 'A4横', img: 'field-kensetsu' },
+  { id: 'field-kogyo', name: '工業製品製造業分野ガイド', desc: '業務区分・試験・手続き・事例', meta: 'A4横', img: 'field-kogyo' },
+  { id: 'field-inshoku', name: '飲食料品製造業分野ガイド', desc: '数字・仕事・試験・手続き・事例', meta: 'A4横', img: 'field-inshoku' },
+  { id: 'field-gaishoku', name: '外食業分野ガイド', desc: '受入れ停止後の採用の考え方と手続き', meta: 'A4横', img: 'field-gaishoku' },
+  { id: 'field-unso', name: '自動車運送業分野ガイド', desc: 'ドライバーの受入れ条件・免許・手続き', meta: 'A4横', img: 'field-unso' },
+  { id: 'field-soko', name: '物流倉庫分野ガイド', desc: '2027年4月からの受入れに向けた準備', meta: 'A4横', img: 'field-soko' },
+  { id: 'logistics', name: '物流人材ガイド', desc: '自動車運送業・物流倉庫の制度と受入れ条件', meta: 'A4横 17ページ', img: 'logistics' },
+];
+const matCover = (m) => (m.img ? `${CORP}/img/material-${m.img}.jpg` : '');
+
+// ---------- tài sản tĩnh (đổi tên = ?v=băm) ----------
+const CSS = fs.readFileSync(path.join(SRC, 'tk.css'), 'utf8');
+const JS = fs.readFileSync(path.join(SRC, 'tk.js'), 'utf8');
+const ver = (s) => crypto.createHash('md5').update(s).digest('hex').slice(0, 8);
+const CSSV = ver(CSS), JSV = ver(JS);
+
+const MARK = (w = 40, stroke = '#1c2b33', ring = '#ffffff') => `<svg width="${w}" height="${w}" viewBox="0 0 48 48" aria-hidden="true"><rect x="8" y="7" width="28" height="35" rx="4" fill="none" stroke="${stroke}" stroke-width="3"/><line x1="15" y1="7" x2="15" y2="42" stroke="${stroke}" stroke-width="3"/><line x1="21" y1="18" x2="30" y2="18" stroke="${stroke}" stroke-width="3" stroke-linecap="round"/><line x1="21" y1="25" x2="30" y2="25" stroke="${stroke}" stroke-width="3" stroke-linecap="round"/><line x1="21" y1="32" x2="26" y2="32" stroke="${stroke}" stroke-width="3" stroke-linecap="round"/><circle cx="37" cy="8" r="6.5" fill="#f08a24" stroke="${ring}" stroke-width="3"/></svg>`;
+const ICON = {
+  dl: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>',
+  chat: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1.1-4.6A8 8 0 1 1 21 12z"/></svg>',
+  tel: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>',
+  arrow: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',
+  menu: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>',
+};
+
+// ---------- khung trang ----------
+function page({ url, title, desc, body, canonical, ld = [], og = '' }) {
+  const can = canonical || SITE + url;
+  const robots = MOVED ? 'index,follow' : 'noindex,follow';
+  const ogImg = og || SITE + '/og.png';
+  return `<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>${esc(title)}</title>
+<meta name="description" content="${esc(desc)}">
+<meta name="robots" content="${robots}">
+<link rel="canonical" href="${esc(can)}">
+<meta property="og:type" content="${url.startsWith('/articles/') && url !== '/articles/' ? 'article' : 'website'}">
+<meta property="og:site_name" content="特定技能ノート by BIGLIGHT">
+<meta property="og:title" content="${esc(title)}">
+<meta property="og:description" content="${esc(desc)}">
+<meta property="og:url" content="${esc(SITE + url)}">
+<meta property="og:image" content="${esc(ogImg)}">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#f08a24">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@500;700;800&family=Noto+Sans+JP:wght@400;500;700;900&display=swap">
+<link rel="stylesheet" href="/assets/tk.css?v=${CSSV}">
+${[{ '@context': 'https://schema.org', '@type': 'Organization', '@id': CORP + '/#organization', name: 'BIGLIGHT株式会社', url: CORP + '/', telephone: '+81-120-300-832', address: { '@type': 'PostalAddress', postalCode: '462-0007', addressRegion: '愛知県', addressLocality: '名古屋市北区', streetAddress: '如意一丁目112 A', addressCountry: 'JP' } }, { '@context': 'https://schema.org', '@type': 'WebSite', '@id': SITE + '/#website', name: '特定技能ノート', url: SITE + '/', publisher: { '@id': CORP + '/#organization' }, inLanguage: 'ja' }].concat(ld).map((j) => `<script type="application/ld+json">${JSON.stringify(j).replace(/</g, '\\u003c')}</script>`).join('\n')}
+</head>
+<body>
+<a class="skip" href="#main">本文へスキップ</a>
+${header()}
+<main id="main">
+${body}
+</main>
+${footer()}
+<div class="mbar"><a href="/download/" class="b-or">${ICON.dl}資料ダウンロード</a><a href="${CORP}/contact/" class="b-bl">${ICON.chat}無料相談</a></div>
+<script src="/assets/tk.js?v=${JSV}" defer></script>
+</body>
+</html>
+`;
+}
+
+function header() {
+  return `<header class="hd">
+  <div class="hd1 wrap">
+    <a class="logo" href="/" aria-label="特定技能ノート トップへ">${MARK(44)}<span><b>特定技能ノート</b><small>by BIGLIGHT</small></span></a>
+    <span class="tag">受入れ企業のための特定技能・育成就労メディア</span>
+    <div class="hd-r">
+      <a class="hd-tel" href="${TELH}"><b>${ICON.tel}${TEL}</b><small>通話無料　平日 9:00–18:00</small></a>
+      <a class="btn b-or" href="/download/">${ICON.dl}資料ダウンロード<small>［無料］</small></a>
+      <a class="btn b-bl" href="${CORP}/contact/">${ICON.chat}無料相談</a>
+    </div>
+    <button class="menu-b" type="button" aria-label="メニュー" aria-expanded="false" aria-controls="mnav">${ICON.menu}</button>
+  </div>
+  <nav class="hd2 wrap" id="mnav" aria-label="メインメニュー">
+    <div class="nf">${NAVF.map(([s, t]) => `<a href="/field/${s}/">${t}</a>`).join('')}<a href="/field/">全19分野</a></div>
+    <div class="ns">${CATS.filter((c) => c.id !== 'bunya').map((c) => `<a href="/category/${c.id}/">${c.name}</a>`).join('')}<a href="/data/">数字で見る</a><a href="/about/">運営会社</a></div>
+    <div class="nm"><a class="btn b-or" href="/download/">${ICON.dl}資料ダウンロード</a><a class="btn b-bl" href="${CORP}/contact/">${ICON.chat}無料相談</a><a class="btn b-ln" href="${TELH}">${ICON.tel}${TEL}（通話無料）</a></div>
+  </nav>
+</header>`;
+}
+
+function footer() {
+  return `<footer class="ft">
+  <div class="wrap ft-in">
+    <div class="ft-l">
+      <a class="logo logo-w" href="/">${MARK(40, '#ffffff', '#474645')}<span><b>特定技能ノート</b><small>by BIGLIGHT</small></span></a>
+      <p>運営：<a href="${CORP}/">BIGLIGHT株式会社</a>（愛知県名古屋市北区）<br>登録支援機関 21登-006596 ／ 有料職業紹介事業 23-ユ-302414</p>
+      <a class="btn b-wh" href="${CORP}/service/tokutei-ginou/">BIGLIGHT の特定技能サービスを見る${ICON.arrow}</a>
+    </div>
+    <nav class="ft-n" aria-label="フッターメニュー">
+      <div><b>記事</b>${CATS.map((c) => `<a href="/category/${c.id}/">${c.name}</a>`).join('')}<a href="/articles/">記事一覧</a></div>
+      <div><b>分野</b>${FIELDS.slice(0, 8).map((f) => `<a href="/field/${f.slug}/">${f.name}</a>`).join('')}<a href="/field/">全19分野</a></div>
+      <div><b>サイト</b><a href="/data/">数字で見る</a><a href="/download/">資料ダウンロード</a><a href="/about/">運営会社・編集方針</a><a href="${CORP}/contact/">無料相談</a><a href="${CORP}/privacy/">プライバシーポリシー</a></div>
+    </nav>
+  </div>
+  <div class="wrap ft-c">© BIGLIGHT株式会社</div>
+</footer>`;
+}
+
+// ---------- mảnh dùng chung ----------
+const label = (c) => `<span class="lb ${c.c}">${c.name}</span>`;
+function card(n) {
+  const c = mainCat(n);
+  return `<a class="card" href="/articles/${n.slug}/">
+    <div class="card-i"><img src="${esc(n.img)}" alt="" loading="lazy" width="640" height="360"></div>
+    <div class="card-b"><div class="card-m">${label(c)}<time datetime="${iso(n.date)}">${n.date}</time></div><b>${esc(n.title)}</b></div>
+  </a>`;
+}
+const crumbs = (items) => `<nav class="bc wrap" aria-label="パンくずリスト"><a href="/">トップ</a>${items.map(([t, u]) => (u ? `<span aria-hidden="true">›</span><a href="${u}">${esc(t)}</a>` : `<span aria-hidden="true">›</span><span aria-current="page">${esc(t)}</span>`)).join('')}</nav>`;
+const crumbsLd = (items) => ({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [['トップ', '/']].concat(items).map(([t, u], i) => ({ '@type': 'ListItem', position: i + 1, name: t, item: SITE + (u || '') })) });
+const stats = () => `<div class="stats">
+  <div class="st st-or"><span>設立</span><b>2021<small>年</small></b></div>
+  <div class="st st-bl"><span>人材紹介実績</span><b>500<small>名+</small></b></div>
+  <div class="st st-li"><span>取引企業</span><b>80<small>社+</small></b></div>
+</div><p class="st-n">※2026年6月時点・運営会社 BIGLIGHT株式会社</p>`;
+const dlBand = (m) => `<section class="sec"><div class="wrap"><div class="band">
+  <div class="band-t">${matCover(m) ? `<img src="${matCover(m)}" alt="" width="150" height="106" loading="lazy">` : ''}<div><small>無料資料</small><b>${esc(m.name)}</b><p>${esc(m.desc)}</p></div></div>
+  <a class="btn b-ye big" href="/download/?doc=${m.id}">${ICON.dl}無料でダウンロード</a>
+</div></div></section>`;
+const matById = (id) => MATS.find((m) => m.id === id) || MATS[0];
+
+// ---------- trang chủ ----------
+function home() {
+  const list = NEWS.slice(0, 6);
+  const S = GOV.ssw;
+  const top = FIELDS.filter((f) => f.pct != null && f.cap).sort((a, b) => b.pct - a.pct).slice(0, 5);
+  return page({ url: '/', title: '特定技能ノート｜受入れ企業のための特定技能・育成就労メディア by BIGLIGHT', desc: '特定技能・育成就労の制度、費用、届出、定着のコツを、名古屋の登録支援機関 BIGLIGHT が実務から解説。19分野の受入れ状況と無料の受入れガイドも。', body: `
+<section class="hero"><div class="wrap hero-in">
+  <div class="hero-t">
+    <h1><span>外国人材の受入れを、</span><br><span>現場の言葉で<em>わかりやすく</em>。</span></h1>
+    <p class="lead">特定技能・育成就労の制度、費用、手続き、定着のコツを、登録支援機関の実務から解説します。</p>
+    ${stats()}
+    <div class="cta2"><a class="btn b-or big" href="/download/">${ICON.dl}受入れガイドを無料で読む</a><a class="btn b-bl big" href="${CORP}/contact/">${ICON.chat}無料で相談する</a></div>
+  </div>
+  <div class="hero-p"><picture><source srcset="/img/svc-ssw2.webp" type="image/webp"><img src="/img/svc-ssw2.jpg" alt="現場で笑顔を見せる外国人材" width="1500" height="1000"></picture></div>
+</div></section>
+
+<section class="sec sec-cream"><div class="wrap">
+  <h2 class="h2c">新着記事</h2>
+  <div class="lbs">${CATS.map((c) => `<a class="lb ${c.c}" href="/category/${c.id}/">${c.name}</a>`).join('')}</div>
+  <div class="cards">${list.map(card).join('')}</div>
+  <div class="more"><a class="btn b-ln" href="/articles/">記事一覧を見る${ICON.arrow}</a></div>
+</div></section>
+
+<section class="sec"><div class="wrap">
+  <h2 class="h2c">分野から探す</h2>
+  <div class="fgrid">${NAVF.map(([s, t], i) => `<a class="fg fg${i}" href="/field/${s}/">${t}</a>`).join('')}<a class="fg fg-all" href="/field/">全19分野を見る</a></div>
+</div></section>
+
+<section class="sec sec-cream"><div class="wrap">
+  <h2 class="h2c">受入れ見込数に近い分野</h2>
+  <p class="sub">1号の在留者数 ÷ 受入れ見込数（${esc(S.asOf)}）。上限に達すると新規の受入れが止まります。</p>
+  <div class="bars">${top.map((f) => bar(f)).join('')}</div>
+  <p class="src">出典：<a href="${esc(S.url)}">${esc(S.src)}</a>、<a href="${esc(S.cap.url)}">${esc(S.cap.src)}</a></p>
+  <div class="more"><a class="btn b-ln" href="/data/">19分野すべての数字を見る${ICON.arrow}</a></div>
+</div></section>
+
+${dlBand(MATS[0])}
+`, ld: [{ '@context': 'https://schema.org', '@type': 'ItemList', itemListElement: list.map((n, i) => ({ '@type': 'ListItem', position: i + 1, url: SITE + '/articles/' + n.slug + '/' })) }] });
+}
+function bar(f) {
+  const w = Math.min(100, f.pct);
+  const tone = f.pct >= 90 ? 'hot' : f.pct >= 65 ? 'warm' : 'cool';
+  return `<a class="bar" href="/field/${f.slug}/"><span class="bar-n">${f.name}</span><span class="bar-t"><i class="${tone}" style="width:${w}%"></i></span><span class="bar-v"><b>${f.pct}%</b><small>${num(f.t1)} / ${num(f.cap)}人</small></span></a>`;
+}
+
+// ---------- danh sách ----------
+function listPage({ url, h1, desc, items, crumb }) {
+  return page({ url, title: `${h1}｜特定技能ノート`, desc, body: `
+${crumbs(crumb)}
+<section class="ph"><div class="wrap"><h1>${esc(h1)}</h1><p>${esc(desc)}</p>
+  <div class="lbs lbs-l"><a class="lb lb-all${url === '/articles/' ? ' on' : ''}" href="/articles/">すべて</a>${CATS.map((c) => `<a class="lb ${c.c}${url === '/category/' + c.id + '/' ? ' on' : ''}" href="/category/${c.id}/">${c.name}</a>`).join('')}</div>
+</div></section>
+<section class="sec sec-cream"><div class="wrap">${items.length ? `<div class="cards">${items.map(card).join('')}</div>` : '<p class="empty">記事を準備しています。</p>'}</div></section>
+${dlBand(MATS[0])}`, ld: [crumbsLd(crumb)] });
+}
+
+// ---------- bài viết ----------
+function fixBody(html) {
+  let b = html;
+  // link nội bộ biglight.jp: bài HR Magazine → trang này; trang khác → biglight.jp
+  const slugs = new Set(NEWS.map((n) => n.slug));
+  b = b.replace(/href="(?:https:\/\/biglight\.jp)?\/news\/([a-z0-9-]+)\/?(#[^"]*)?"/g, (m, s, h) => (slugs.has(s) ? `href="/articles/${s}/${h || ''}"` : `href="${CORP}/news/${s}/${h || ''}"`));
+  b = b.replace(/href="\/(?!\/)/g, `href="${CORP}/`);
+  b = b.replace(/<a href="https?:\/\/(?!tokutei\.biglight\.jp|biglight\.jp)/g, '<a target="_blank" rel="noopener" href="https://');
+  b = b.replace(/<img /g, '<img loading="lazy" ');
+  return b;
+}
+function midCta(m) {
+  return `<a class="acta" href="/download/?doc=${m.id}">${matCover(m) ? `<img src="${matCover(m)}" alt="" width="120" height="85" loading="lazy">` : ''}<span><small>無料資料</small><b>${esc(m.name)}</b><em>${esc(m.desc)}</em></span><span class="acta-go">受け取る${ICON.arrow}</span></a>`;
+}
+function article(n) {
+  const cs = catsOf(n), c = cs[0];
+  const f = FIELDS.find((x) => x.re.test(n.title) && x.guide !== 'guide');
+  const m = matById(f ? f.guide : 'guide');
+  let body = fixBody(n.body);
+  // chèn thẻ tài liệu trước h2 thứ 3 (sau phần mở đầu và 1–2 mục đầu)
+  let k = 0; body = body.replace(/<h2/g, (x) => (++k === 3 ? midCta(m) + x : x));
+  if (k < 3) body += midCta(m);
+  const rel = NEWS.filter((x) => x.slug !== n.slug && catsOf(x).some((y) => cs.includes(y) && y.id !== 'tokutei')).concat(NEWS.filter((x) => x.slug !== n.slug)).filter((x, i, a) => a.indexOf(x) === i).slice(0, 3);
+  const url = `/articles/${n.slug}/`;
+  const crumb = [[c.name, `/category/${c.id}/`], [n.title, '']];
+  const can = MOVED ? SITE + url : `${CORP}/news/${n.slug}/`;
+  const ld = [crumbsLd([[c.name, `/category/${c.id}/`], [n.title, url]]), {
+    '@context': 'https://schema.org', '@type': 'Article', headline: n.title, description: n.desc, image: [n.img], datePublished: iso(n.date), dateModified: iso(n.mod || n.date),
+    author: { '@type': 'Organization', name: 'BIGLIGHT株式会社 編集部', url: SITE + '/about/' }, publisher: { '@id': CORP + '/#organization' }, mainEntityOfPage: can, inLanguage: 'ja', isPartOf: { '@id': SITE + '/#website' },
+  }];
+  if (n.faq && n.faq.length) ld.push({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: n.faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) });
+  return page({ url, title: `${n.title}｜特定技能ノート`, desc: n.desc, canonical: can, og: n.img, ld, body: `
+${crumbs(crumb)}
+<article class="art wrap">
+  <header class="art-h">
+    <div class="card-m">${cs.map(label).join('')}</div>
+    <h1>${esc(n.title)}</h1>
+    <div class="art-d"><span>公開 <time datetime="${iso(n.date)}">${n.date}</time></span>${n.mod && n.mod !== n.date ? `<span>更新 <time datetime="${iso(n.mod)}">${n.mod}</time></span>` : ''}<span>${esc(n.read)}で読めます</span></div>
+    <div class="by"><span class="by-i">${MARK(30)}</span><span><b>BIGLIGHT株式会社 編集部</b><small>登録支援機関 21登-006596 ／ 有料職業紹介事業 23-ユ-302414</small></span><a href="/about/#policy">編集方針</a></div>
+  </header>
+  <div class="art-i"><img src="${esc(n.img)}" alt="" width="1200" height="675"></div>
+  <div class="ab">${body}</div>
+  ${n.faq && n.faq.length ? `<section class="afaq"><h2>よくある質問</h2>${n.faq.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}</section>` : ''}
+  <section class="cons">
+    <b>自社の分野で、いつまでに何人採れるか。<br>BIGLIGHT が無料で一緒に整理します。</b>
+    <p>名古屋の登録支援機関。募集から在留資格の手続き、入社後の定着支援までまとめて対応します。</p>
+    <div class="cta2"><a class="btn b-or big" href="${CORP}/contact/">${ICON.chat}無料相談（BIGLIGHT公式サイト）</a><a class="btn b-wh big" href="/download/?doc=${m.id}">${ICON.dl}資料をダウンロード</a></div>
+  </section>
+</article>
+<section class="sec sec-cream"><div class="wrap"><h2 class="h2c">関連する記事</h2><div class="cards">${rel.map(card).join('')}</div></div></section>` });
+}
+
+// ---------- 分野 ----------
+function fieldIndex() {
+  const crumb = [['全19分野', '']];
+  return page({ url: '/field/', title: '特定技能の全19分野｜在留者数・受入れ見込数・充足率｜特定技能ノート', desc: `特定技能1号の対象19分野の在留者数（${GOV.ssw.asOf}）、受入れ見込数、充足率の一覧。分野ごとの解説記事と受入れガイドへ。`, body: `
+${crumbs(crumb)}
+<section class="ph"><div class="wrap"><h1>特定技能の全19分野</h1><p>分野を選ぶと、在留者数・受入れ見込数・関連記事が見られます。</p></div></section>
+<section class="sec sec-cream"><div class="wrap"><div class="fl">${FIELDS.map((f) => `<a class="fl-i" href="/field/${f.slug}/"><b>${f.name}</b><span>1号 ${num(f.t1)}人</span><span>充足率 ${f.pct == null ? '—' : f.pct + '%'}</span></a>`).join('')}</div>
+<p class="src">出典：<a href="${esc(GOV.ssw.url)}">${esc(GOV.ssw.src)}</a>、<a href="${esc(GOV.ssw.cap.url)}">${esc(GOV.ssw.cap.src)}</a></p></div></section>
+${dlBand(MATS[0])}`, ld: [crumbsLd([['全19分野', '/field/']])] });
+}
+function fieldPage(f) {
+  const S = GOV.ssw, arts = fieldArticles(f);
+  const crumb = [['全19分野', '/field/'], [f.name, '']];
+  const notes = [];
+  if (f.slug === 'gaishoku') notes.push(`外食業分野は受入れ見込数に近づいたため、${esc(GOV.gaishokuStop.date)}から新規の受入れが止まっています（<a href="${esc(GOV.gaishokuStop.url)}">${esc(GOV.gaishokuStop.src)}</a>）。`);
+  if (f.ik == null) notes.push('この分野は育成就労の対象外です（分野別運用方針）。');
+  if (f.t1 === 0) notes.push(`${S.asOf}時点の在留者はまだいません。2026年1月の閣議決定で追加された分野です。`);
+  const m = matById(f.guide);
+  return page({ url: `/field/${f.slug}/`, title: `特定技能「${f.name}」分野｜在留者数・受入れ見込数・充足率｜特定技能ノート`, desc: `特定技能「${f.name}」分野の1号在留者数は${num(f.t1)}人（${S.asOf}）、受入れ見込数は${num(f.cap)}人${f.pct != null ? `、充足率${f.pct}%` : ''}。関連する解説記事と受入れガイド。`, ld: [crumbsLd([['全19分野', '/field/'], [f.name, `/field/${f.slug}/`]])], body: `
+${crumbs(crumb)}
+<section class="ph ph-f"><div class="wrap ph-fi">
+  <div><p class="eyebrow">特定技能 分野別</p><h1>特定技能「${esc(f.name)}」分野</h1><p>在留者数と受入れ見込数、関連する記事をまとめました。</p></div>
+  ${f.img ? `<img src="/img/${f.img}" alt="${esc(f.name)}分野の現場" width="700" height="466">` : ''}
+</div></section>
+<section class="sec"><div class="wrap">
+  <div class="kpi">
+    <div class="st st-or"><span>1号 在留者数</span><b>${num(f.t1)}<small>人</small></b><em>${esc(S.asOf)}</em></div>
+    <div class="st st-bl"><span>受入れ見込数（1号）</span><b>${num(f.cap)}<small>人</small></b><em>${esc(S.cap.period)}</em></div>
+    <div class="st st-li"><span>充足率</span><b>${f.pct == null ? '—' : f.pct}<small>%</small></b><em>在留者数 ÷ 見込数</em></div>
+    <div class="st st-co"><span>2号 在留者数</span><b>${f.t2 == null ? '—' : num(f.t2)}<small>${f.t2 == null ? '' : '人'}</small></b><em>${esc(S.asOf)}</em></div>
+  </div>
+  ${f.pct != null ? `<div class="bars bars-1">${bar(f)}</div>` : ''}
+  <table class="tb"><tbody>
+    <tr><th>1号 在留者数（${esc(S.jul.asOf)}）</th><td>${num(f.jul)}人</td></tr>
+    <tr><th>育成就労 受入れ見込数</th><td>${f.ik == null ? '対象外' : num(f.ik) + '人（令和9年4月から）'}</td></tr>
+  </tbody></table>
+  ${notes.map((x) => `<p class="note">${x}</p>`).join('')}
+  <p class="src">出典：<a href="${esc(S.url)}">${esc(S.src)}</a>、<a href="${esc(S.cap.url)}">${esc(S.cap.src)}</a>。充足率は編集部計算。</p>
+  ${f.corp ? `<div class="more"><a class="btn b-ln" href="${f.corp}">BIGLIGHT の「${esc(f.name)}」受入れ支援を見る${ICON.arrow}</a></div>` : ''}
+</div></section>
+<section class="sec sec-cream"><div class="wrap"><h2 class="h2c">${esc(f.name)}分野の記事</h2>${arts.length ? `<div class="cards">${arts.map(card).join('')}</div>` : `<p class="empty">この分野の記事を準備しています。制度全体は<a href="/category/tokutei/">特定技能の記事</a>をご覧ください。</p>`}</div></section>
+${dlBand(m)}` });
+}
+
+// ---------- 数字で見る ----------
+function dataPage() {
+  const S = GOV.ssw, rows = FIELDS.slice().sort((a, b) => (b.pct || 0) - (a.pct || 0));
+  const crumb = [['数字で見る', '']];
+  return page({ url: '/data/', title: `数字で見る特定技能｜19分野の在留者数・受入れ見込数・充足率（${S.asOf}）｜特定技能ノート`, desc: `特定技能の在留者数は${num(S.total)}人（${S.asOf}）。19分野の受入れ見込数と充足率、国籍別の人数を公的データから一覧に。`, ld: [crumbsLd([['数字で見る', '/data/']])], body: `
+${crumbs(crumb)}
+<section class="ph"><div class="wrap"><h1>数字で見る特定技能</h1><p>出入国在留管理庁の公表データから、分野ごとの受入れ状況をまとめました。</p></div></section>
+<section class="sec"><div class="wrap">
+  <div class="kpi kpi3">
+    <div class="st st-or"><span>特定技能 在留者数</span><b>${num(S.total)}<small>人</small></b><em>${esc(S.asOf)}</em></div>
+    <div class="st st-bl"><span>1号</span><b>${num(S.t1)}<small>人</small></b><em>受入れ見込数 ${num(S.cap.t1['合計'])}人</em></div>
+    <div class="st st-li"><span>2号</span><b>${num(S.t2)}<small>人</small></b><em>${esc(S.asOf)}</em></div>
+  </div>
+  <h2 class="h2l">分野別の充足率</h2>
+  <div class="bars">${rows.filter((f) => f.pct != null).map(bar).join('')}</div>
+  <h2 class="h2l">国籍別（上位）</h2>
+  <div class="tbw"><table class="tb tb-n"><thead><tr><th>国籍</th><th>人数</th><th>割合</th></tr></thead><tbody>${S.nat.slice(0, 6).map(([k, v]) => `<tr><td>${esc(k)}</td><td>${num(v)}人</td><td>${S.natPct[k] != null ? S.natPct[k] + '%' : '—'}</td></tr>`).join('')}</tbody></table></div>
+  <p class="src">出典：<a href="${esc(S.url)}">${esc(S.src)}</a>、<a href="${esc(S.cap.url)}">${esc(S.cap.src)}</a>。充足率＝1号在留者数÷受入れ見込数（編集部計算）。</p>
+</div></section>
+${dlBand(MATS[0])}` });
+}
+
+// ---------- 資料ダウンロード ----------
+function download() {
+  const crumb = [['資料ダウンロード', '']];
+  return page({ url: '/download/', title: '資料ダウンロード（無料）｜特定技能ガイド・受入れ準備ガイド・分野別ガイド｜特定技能ノート', desc: '特定技能ガイド、受入れ準備ガイド、分野別ガイドなど、受入れ企業向けの資料を無料でお送りします。', ld: [crumbsLd([['資料ダウンロード', '/download/']])], body: `
+${crumbs(crumb)}
+<section class="dlh"><div class="wrap"><h1>受入れに役立つ資料を<em>無料でダウンロード</em></h1><p>ほしい資料を選んで、フォームを送ってください。ダウンロード用のリンクをメールでお送りします。</p></div></section>
+<section class="sec sec-blue"><div class="wrap dlw">
+  <form id="dlf" class="dlf" novalidate>
+    <div class="dl-l">
+      <p class="dl-s">✓ ご希望の資料を選んでください（複数可）</p>
+      <div class="mats">${MATS.map((m) => `<label class="mat"><input type="checkbox" name="item" value="${m.id}" data-name="${esc(m.name)}"><span class="mat-c">${matCover(m) ? `<img src="${matCover(m)}" alt="" width="120" height="85" loading="lazy">` : `<span class="mat-ph">${MARK(34)}</span>`}</span><span class="mat-t"><b>${esc(m.name)}</b><small>${esc(m.desc)}</small><em>${esc(m.meta)}　Web／PDF</em></span></label>`).join('')}</div>
+    </div>
+    <div class="dl-r">
+      <div class="steps"><span class="on">01<small>入力</small></span><i></i><span>02<small>送信</small></span><i></i><span>03<small>完了</small></span></div>
+      <h2>資料請求フォーム</h2>
+      <p class="sel">選択中の資料：<b id="dl-sel">なし</b></p>
+      <div class="fld"><label for="f-company">会社名<em>必須</em></label><input id="f-company" name="company" autocomplete="organization" required placeholder="株式会社〇〇"></div>
+      <div class="fld"><label for="f-name">お名前<em>必須</em></label><input id="f-name" name="name" autocomplete="name" required placeholder="山田 太郎"></div>
+      <div class="fld"><label for="f-email">メールアドレス<em>必須</em></label><input id="f-email" name="email" type="email" autocomplete="email" required placeholder="name@example.co.jp"></div>
+      <div class="fld"><label for="f-tel">電話番号<em class="opt">任意</em></label><input id="f-tel" name="tel" type="tel" autocomplete="tel" placeholder="052-000-0000"></div>
+      <div class="fld"><label for="f-field">分野<em>必須</em></label><select id="f-field" name="field" required><option value="">選択してください</option>${FIELDS.map((f) => `<option>${f.name}</option>`).join('')}<option>まだ決めていない</option></select></div>
+      <fieldset class="fld"><legend>いまの検討状況<em>必須</em></legend>
+        <label class="rd"><input type="radio" name="stage" value="制度を知りたい" required>制度を知りたい</label>
+        <label class="rd"><input type="radio" name="stage" value="受入れを検討している">受入れを検討している</label>
+        <label class="rd"><input type="radio" name="stage" value="すでに受け入れている">すでに受け入れている</label>
+      </fieldset>
+      <div class="hp" aria-hidden="true"><label>website<input name="website" tabindex="-1" autocomplete="off"></label></div>
+      <label class="agree"><input type="checkbox" name="agree" required><span><a href="${CORP}/privacy/" target="_blank" rel="noopener">個人情報の取扱い</a>に同意する</span></label>
+      <div class="send"></div>
+      <button type="submit" class="btn b-or big w100" disabled>${ICON.dl}資料を請求する</button>
+      <p class="fn">送信いただいた情報は、運営会社 BIGLIGHT株式会社が資料の送付とご連絡のために使います。</p>
+    </div>
+  </form>
+  <div id="dl-done" class="done" hidden tabindex="-1"><b>ありがとうございました</b><p id="dl-msg"></p><div class="cta2"><a class="btn b-bl big" href="${CORP}/contact/">${ICON.chat}無料相談も申し込む</a><a class="btn b-ln big" href="/articles/">記事を読む${ICON.arrow}</a></div></div>
+</div></section>` });
+}
+
+// ---------- 運営会社 ----------
+function about() {
+  const crumb = [['運営会社・編集方針', '']];
+  return page({ url: '/about/', title: '運営会社・編集方針｜特定技能ノート', desc: '特定技能ノートは、名古屋の登録支援機関 BIGLIGHT株式会社が運営する、受入れ企業向けの特定技能・育成就労メディアです。', ld: [crumbsLd([['運営会社・編集方針', '/about/']])], body: `
+${crumbs(crumb)}
+<section class="ph"><div class="wrap"><h1>運営会社・編集方針</h1><p>特定技能ノートは、登録支援機関 BIGLIGHT株式会社が運営しています。</p></div></section>
+<section class="sec"><div class="wrap narrow">
+  <h2 class="h2l">運営会社</h2>
+  <table class="tb"><tbody>
+    <tr><th>会社名</th><td><a href="${CORP}/">BIGLIGHT株式会社</a></td></tr>
+    <tr><th>所在地</th><td>〒462-0007 愛知県名古屋市北区如意一丁目112 A</td></tr>
+    <tr><th>電話</th><td><a href="${TELH}">${TEL}</a>（通話無料　平日 9:00–18:00）</td></tr>
+    <tr><th>設立</th><td>2021年</td></tr>
+    <tr><th>許可・登録</th><td>登録支援機関 21登-006596<br>有料職業紹介事業 23-ユ-302414</td></tr>
+    <tr><th>会社案内</th><td><a href="${CORP}/about/">${CORP}/about/</a></td></tr>
+  </tbody></table>
+  <h2 class="h2l" id="policy">編集方針</h2>
+  <ul class="pol">
+    <li>読者は、特定技能・育成就労で外国人材を受け入れる企業のご担当者です。</li>
+    <li>制度や数字は、出入国在留管理庁・各省庁の公表資料を出典として記事内に示します。</li>
+    <li>記事には公開日と更新日を表示し、制度が変わったときは内容を見直します。</li>
+    <li>個別の事情で判断が分かれる内容は、断定せず、確認先を示します。</li>
+  </ul>
+  <div class="more"><a class="btn b-or big" href="${CORP}/contact/">${ICON.chat}BIGLIGHT に無料で相談する</a></div>
+</div></section>` });
+}
+
+function notFound() {
+  return page({ url: '/404.html', title: 'ページが見つかりません｜特定技能ノート', desc: 'お探しのページは見つかりませんでした。', body: `<section class="ph"><div class="wrap"><h1>ページが見つかりません</h1><p>URLが変わったか、ページが削除された可能性があります。</p><div class="cta2"><a class="btn b-or big" href="/">トップへ戻る</a><a class="btn b-ln big" href="/articles/">記事一覧</a></div></div></section>` });
+}
+
+// ---------- ghi ----------
+function write(rel, html) { const p = path.join(OUT, rel); fs.mkdirSync(path.dirname(p), { recursive: true }); fs.writeFileSync(p, html); }
+fs.rmSync(OUT, { recursive: true, force: true });
+fs.mkdirSync(path.join(OUT, 'assets'), { recursive: true });
+fs.writeFileSync(path.join(OUT, 'assets', 'tk.css'), CSS);
+fs.writeFileSync(path.join(OUT, 'assets', 'tk.js'), JS);
+fs.cpSync(path.join(SRC, 'img'), path.join(OUT, 'img'), { recursive: true });
+for (const f of ['favicon.svg', 'favicon-32.png', 'apple-touch-icon.png', 'og.png']) if (fs.existsSync(path.join(SRC, f))) fs.copyFileSync(path.join(SRC, f), path.join(OUT, f));
+
+const urls = [];
+const add = (u, html, lastmod) => { write(u === '/404.html' ? '404.html' : u.replace(/^\//, '') + 'index.html', html); if (u !== '/404.html') urls.push([u, lastmod]); };
+const latest = NEWS.map((n) => iso(n.mod || n.date)).sort().pop();
+add('/', home(), latest);
+add('/articles/', listPage({ url: '/articles/', h1: '記事一覧', desc: '特定技能・育成就労の制度、費用、届出、定着についての記事一覧です。', items: NEWS, crumb: [['記事一覧', '']] }), latest);
+for (const c of CATS) add(`/category/${c.id}/`, listPage({ url: `/category/${c.id}/`, h1: `${c.name}の記事`, desc: `「${c.name}」に関する記事の一覧です。`, items: NEWS.filter((n) => catsOf(n).includes(c)), crumb: [[c.name, '']] }), latest);
+for (const n of NEWS) add(`/articles/${n.slug}/`, article(n), iso(n.mod || n.date));
+add('/field/', fieldIndex(), GOV.ssw.asOf ? latest : latest);
+for (const f of FIELDS) add(`/field/${f.slug}/`, fieldPage(f), latest);
+add('/data/', dataPage(), latest);
+add('/download/', download(), latest);
+add('/about/', about(), latest);
+add('/404.html', notFound());
+
+// bài chưa chuyển: không đưa vào sitemap (canonical đang ở biglight.jp)
+const sm = urls.filter(([u]) => MOVED || !u.startsWith('/articles/') || u === '/articles/');
+fs.writeFileSync(path.join(OUT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${sm.map(([u, l]) => `<url><loc>${SITE}${u}</loc>${l ? `<lastmod>${l}</lastmod>` : ''}</url>`).join('\n')}\n</urlset>\n`);
+fs.writeFileSync(path.join(OUT, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`);
+console.log(`tokutei: ${urls.length} trang, ${NEWS.length} bài, MOVED=${MOVED}`);
