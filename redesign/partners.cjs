@@ -3,22 +3,25 @@
 //   tên file trung tính (m01.png…), alt="" — tên công ty CHỈ ghi trong chú thích ở đây (repo riêng, không lên web).
 //   Logo chỉ là chữ tên (NBC, YASUDA, MSK, isogai, 源's, EARTH, NHC…) thì không dùng.
 // Thêm / bớt = sửa LIST. Ảnh ở redesign/src/img/partners/ (PNG nền trong, cao 184px = 2× chiều cao hiển thị lớn nhất). h = chiều cao hiển thị (px, máy tính).
-// Không đăng: タケシタミート, TSAディライト (ngừng hợp tác). Bản logo có tên cũ: ~/Projects/_assets/_chung/_luu-tru/2026-12-11/partners-logo-co-ten/
+// Không đăng: タケシタミート, TSAディライト (ngừng hợp tác); GWORK, ゴトウ (CEO bỏ 2026-12-11). Bản logo có tên cũ: ~/Projects/_assets/_chung/_luu-tru/2026-12-11/partners-logo-co-ten/
 const LIST = [
   { f: 'm01.png', h: 82 },  // ライクスタカギ
   { f: 'm02.png', h: 92 },  // 高山
   { f: 'm03.png', h: 84 },  // 毎味水産
   { f: 'm04.png', h: 80 },  // 南海食品
   { f: 'm05.png', h: 74 },  // 小島工業
-  { f: 'm06.png', h: 84 },  // ゴトウ（元は白一色 → サイトのアイコンと同じ金色 #D8B038）
   { f: 'm07.png', h: 72 },  // 近藤技研
-  { f: 'm08.png', h: 74 },  // GWORK
   { f: 'm09.png', h: 80 },  // カネス
   { f: 'm10.png', h: 86 },  // 水野産業
   { f: 'm11.png', h: 80 },  // WADAWELDING
   { f: 'm12.png', h: 68 },  // エムエムテクニカル産業
   { f: 'm13.png', h: 86 },  // 城南金属
   { f: 'm14.png', h: 70 },  // 東近江製作所
+  { f: 'm15.png', h: 64 },  // serge源's（CEO 指定 2026-12-11。ロゴそのものが文字）
+  { f: 'm16.png', h: 58 },  // 磯貝製作所（CEO 指定。ロゴそのものが文字）
+  { f: 'm17.png', h: 66 },  // MSK（黄色の楕円マークのみ、「株式会社MSK」の文字は外した）
+  { f: 'm18.png', h: 84 },  // NHC（kk-nhc.co.jp の木のマークのみ）
+  { f: 'm19.png', h: 92 },  // ぼてこアンドぼてじゅう（茶色のタイル1枚）
 ];
 
 // Nhãn bên trái theo ngôn ngữ trang
