@@ -48,7 +48,7 @@ module.exports = (H) => {
   </div>
   <div class="vis">
     ${heroSlide('<img class="mt" src="' + r + 'img/hero-meeting5.jpg" width="1600" height="892" alt="လုပ်ငန်းအစီအစဉ်ကို အစည်းအဝေးတွင် မျှဝေနေသော BIGLIGHT အဖွဲ့">', true)}
-    ${heroSlide(heroDev('desk-job.jpg', 'shot-job.jpg', 'BIGLIGHT JOB'), false, 'devs')}
+    ${heroSlide(heroDev('desk-job2.jpg', 'shot-job2.jpg', 'BIGLIGHT JOB'), false, 'devs')}
     ${heroSlide(heroDev('desk-academy.jpg', 'shot-academy.jpg', 'BIGLIGHT Academy'), false, 'devs')}
   </div>
   <div class="scrl"></div>

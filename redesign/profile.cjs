@@ -141,7 +141,7 @@ module.exports = function profile({ page, pageHead, aboutTabs, pill, AICHI_SDGS,
       <div class="cp-prod">
         <div class="w"><img src="${r}img/desk-portal.jpg" alt="BIGLIGHT ポータル（企業さま向け画面）" width="1600" height="1000"><div class="cp-pi"><img src="${r}img/icon-portal.png" alt="BIGLIGHT ポータル アプリアイコン" width="44" height="44"><div><b>BIGLIGHT ポータル</b><p>在留期限・書類・連絡・定期面談・年末調整を、企業さまと本人がひとつの画面で。</p></div></div></div>
         <div><img class="ph" src="${r}img/shot-academy.jpg" alt="BIGLIGHT アカデミー" width="446" height="760"><div class="cp-pi"><img src="${r}img/icon-academy.png" alt="BIGLIGHT アカデミー アプリアイコン" width="44" height="44"><div><b>アカデミー</b><p>特定技能試験の対策。問題・単語・模擬試験を4言語で。</p></div></div></div>
-        <div><img class="ph" src="${r}img/shot-job.jpg" alt="BIGLIGHT JOB" width="351" height="760"><div class="cp-pi"><img src="${r}img/icon-job.png" alt="BIGLIGHT JOB アプリアイコン" width="44" height="44"><div><b>JOB</b><p>特定技能専門の求人サイト。多言語の履歴書と面接練習。</p></div></div></div>
+        <div><img class="ph" src="${r}img/shot-job2.jpg" alt="BIGLIGHT JOB" width="351" height="760"><div class="cp-pi"><img src="${r}img/icon-job.png" alt="BIGLIGHT JOB アプリアイコン" width="44" height="44"><div><b>JOB</b><p>特定技能専門の求人サイト。多言語の履歴書と面接練習。</p></div></div></div>
       </div>
       <p class="cp-note">3つとも App Store・Google Play で配信中です。</p>${pn(no, 'PRODUCT')}`),
 

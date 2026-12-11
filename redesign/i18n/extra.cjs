@@ -7,7 +7,7 @@ module.exports = (H) => {
   const APPS = [
     { id: 'portal', icon: 'icon-portal.png', lap: 'desk-portal.jpg', ph: 'shot-portal.jpg', url: 'https://portal.biglight.jp/', ios: 'https://apps.apple.com/jp/app/biglight/id6804992207', gp: 'https://play.google.com/store/apps/details?id=jp.biglight.app', name: 'BIGLIGHT Portal', en: 'Portal' },
     { id: 'academy', icon: 'icon-academy.png', lap: 'desk-academy.jpg', ph: 'shot-academy.jpg', url: 'https://academy.biglight.jp/', ios: 'https://apps.apple.com/jp/app/id6816712170', gp: 'https://play.google.com/store/apps/details?id=jp.biglight.academy', name: 'BIGLIGHT Academy', en: 'Academy' },
-    { id: 'job', icon: 'icon-job.png', lap: 'desk-job.jpg', ph: 'shot-job.jpg', url: 'https://job.biglight.jp/', ios: 'https://apps.apple.com/jp/app/biglight-job/id6814082285', gp: 'https://play.google.com/store/apps/details?id=jp.biglight.job', name: 'BIGLIGHT JOB', en: 'Job' },
+    { id: 'job', icon: 'icon-job.png', lap: 'desk-job2.jpg', ph: 'shot-job2.jpg', url: 'https://job.biglight.jp/', ios: 'https://apps.apple.com/jp/app/biglight-job/id6814082285', gp: 'https://play.google.com/store/apps/details?id=jp.biglight.job', name: 'BIGLIGHT JOB', en: 'Job' },
   ];
   // app: [mô tả, dành cho ai, chữ nút] theo thứ tự Portal, Academy, JOB
   const T = {

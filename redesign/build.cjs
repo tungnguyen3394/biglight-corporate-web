@@ -12,7 +12,7 @@ const copies = {
   'img/hero-kensetsu.jpg':'img/svc-kensetsu.jpg','img/hero-gaishoku.jpg':'img/svc-gaishoku.jpg','img/hero-inshokuryohin.jpg':'img/svc-seizo.jpg',
   'img/staff-1.jpg':'img/staff-1.jpg','img/staff-2.jpg':'img/staff-2.jpg','img/staff-3.jpg':'img/staff-3.jpg',
   'img/recruit-bg.jpg':'img/field/kogyo.jpg','img/recruit-3.jpg':'img/office-hcm.jpg','img/recruit-2.jpg':'img/office-nagoya.jpg',
-  'img/desk-academy.jpg':'img/desk-academy.jpg','img/desk-job.jpg':'img/desk-job.jpg','img/shot-portal-916.jpg':'img/shot-portal.jpg','img/shot-academy.jpg':'img/shot-academy.jpg','img/shot-job.jpg':'img/shot-job.jpg',
+  'img/desk-academy.jpg':'img/desk-academy.jpg','img/desk-job2.jpg':'img/desk-job2.jpg','img/shot-portal-916.jpg':'img/shot-portal.jpg','img/shot-academy.jpg':'img/shot-academy.jpg','img/shot-job2.jpg':'img/shot-job2.jpg',
   'badges/apple-ja.svg':'img/badge-appstore.svg','badges/google-ja.png':'img/badge-googleplay.png',
 };
 Object.assign(copies,{'img/logo-s.webp':'img/logo-s.webp','img/hero-meeting5.jpg':'img/hero-meeting5.jpg','img/recruit-team.jpg':'img/recruit-team.jpg','img/svc-ssw2.jpg':'img/svc-ssw2.jpg','img/engineer-cad.jpg':'img/engineer-cad.jpg','img/field-kogyo.jpg':'img/field-kogyo.jpg','img/field-kensetsu.jpg':'img/field-kensetsu.jpg','img/field-inshoku.jpg':'img/field-inshoku.jpg','img/field-gaishoku.jpg':'img/field-gaishoku.jpg','img/field-unso.jpg':'img/field-unso.jpg','img/field-soko.jpg':'img/field-soko.jpg','img/case-welding.jpg':'img/case-welding.jpg','img/og-image.jpg':'img/og-image.jpg','img/ogp.jpg':'img/ogp.jpg','img/aichi-sdgs-partners.jpg':'img/aichi-sdgs-partners.jpg','img/qr-contact.svg':'img/qr-contact.svg','favicon.ico':'favicon.ico','apple-touch-icon.png':'apple-touch-icon.png','icon-96.png':'icon-96.png','icon-48.png':'icon-48.png','icon-192.png':'icon-192.png','15fa251cf951639f3da79b4cc4db001c.txt':'15fa251cf951639f3da79b4cc4db001c.txt'});
@@ -1841,7 +1841,7 @@ const products = (r) => `
     <div class="ds"><span class="for">外国人材向け</span>特定技能試験の対策を、ベトナム語・インドネシア語・ミャンマー語・ネパール語で。</div>
     <div class="store"><div class="badges"><a href="https://apps.apple.com/jp/app/id6816712170"><img src="${r}img/badge-appstore.svg" alt="App Storeからダウンロード"></a><a href="https://play.google.com/store/apps/details?id=jp.biglight.academy"><img class="gp" src="${r}img/badge-googleplay.png" alt="Google Play で手に入れよう"></a></div></div>
   </div>
-  <div class="prow" data-hv="${r}img/shot-job.jpg" data-type="dev" data-lap="${r}img/desk-job.jpg" data-ph="${r}img/shot-job.jpg" data-cap="BIGLIGHT JOB · Web / iPhone" data-href="${r}product/index.html#job">
+  <div class="prow" data-hv="${r}img/shot-job2.jpg" data-type="dev" data-lap="${r}img/desk-job2.jpg" data-ph="${r}img/shot-job2.jpg" data-cap="BIGLIGHT JOB · Web / iPhone" data-href="${r}product/index.html#job">
     <div class="head"><img src="${r}img/icon-job.png" alt="BIGLIGHT JOB アプリアイコン"><div class="nm">BIGLIGHT JOB<small>Job · for job seekers</small></div></div>
     <div class="ds"><span class="for">求職者・採用企業向け</span>特定技能専門の求人サイト。履歴書作成から面接、入社後フォローまで。</div>
     <div class="store"><div class="badges"><a href="https://apps.apple.com/jp/app/biglight-job/id6814082285"><img src="${r}img/badge-appstore.svg" alt="App Store からダウンロード"></a><a href="https://play.google.com/store/apps/details?id=jp.biglight.job"><img class="gp" src="${r}img/badge-googleplay.png" alt="Google Play で手に入れよう"></a></div></div>
@@ -1866,7 +1866,7 @@ function home(){ const r='./'; return page({root:r,home:true,title:'BIGLIGHT株�
   </div>
   <div class="vis">
     ${heroSlide('<img class="mt" src="'+r+'img/hero-meeting5.jpg" width="1600" height="892" alt="経営計画を共有するBIGLIGHTの社内会議">', true)}
-    ${heroSlide(heroDev(r,'desk-job.jpg','shot-job.jpg','BIGLIGHT JOB の画面'), false, 'devs')}
+    ${heroSlide(heroDev(r,'desk-job2.jpg','shot-job2.jpg','BIGLIGHT JOB の画面'), false, 'devs')}
     ${heroSlide(heroDev(r,'desk-academy.jpg','shot-academy.jpg','BIGLIGHT Academy の画面'), false, 'devs')}
   </div>
   <div class="scrl"></div>
@@ -2120,7 +2120,7 @@ ${pageHead('Product','アプリ')}
     <div><div class="ic"><img src="${r}img/icon-job.png" alt="BIGLIGHT JOB アプリアイコン"><h2>BIGLIGHT JOB<small>Job</small></h2></div>
       <p class="ds">特定技能専門の求人サイト。製造・建設・外食など全国の求人検索から、多言語の履歴書作成、面接練習、ビザ申請、入社後フォローまで。企業様は求人掲載・応募管理に。</p>
       <div class="acts"><div>求職者・採用企業向け${pill('JOB を開く','https://job.biglight.jp/')}</div></div><div class="badges pb"><a href="https://apps.apple.com/jp/app/biglight-job/id6814082285"><img src="${r}img/badge-appstore.svg" alt="App Store からダウンロード"></a><a href="https://play.google.com/store/apps/details?id=jp.biglight.job"><img class="gp" src="${r}img/badge-googleplay.png" alt="Google Play"></a></div></div>
-    <div class="store" style="justify-content:flex-start;gap:40px;flex-wrap:wrap"><div class="devwrap">${dev(r,'desk-job.jpg','shot-job.jpg')}</div></div>
+    <div class="store" style="justify-content:flex-start;gap:40px;flex-wrap:wrap"><div class="devwrap">${dev(r,'desk-job2.jpg','shot-job2.jpg')}</div></div>
   </div>
 </div></section>
 ${contactBox(r)}
