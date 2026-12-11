@@ -300,3 +300,23 @@ a.lb:hover{filter:brightness(.95)}
   .ft{padding-bottom:72px}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+/* 受入れ実績 (2026-12-12) */
+.jl{list-style:none;margin:0 auto;padding:0;max-width:980px;display:flex;flex-direction:column;gap:10px}
+.jl li{display:grid;grid-template-columns:96px 1fr;gap:6px 16px;align-items:center;background:var(--cream);border-radius:18px;padding:14px 20px}
+.jl time{font-family:var(--en);font-weight:700;color:var(--or-d);font-size:15px;grid-row:span 2}
+.jl-t{display:flex;flex-wrap:wrap;gap:6px}
+.jl b{font-size:15px;color:var(--ink);line-height:1.6}
+.jsum{display:flex;flex-wrap:wrap;gap:12px 32px;max-width:980px;margin:0 auto 24px}
+.jsum div{display:flex;flex-wrap:wrap;align-items:center;gap:6px}.jsum b{font-size:13px;color:var(--sub);margin-right:4px}
+/* お取引企業 */
+.ptn{background:#fff;border-bottom:1px solid var(--line)}
+.ptn-in{display:flex;align-items:center;gap:24px;padding-top:22px;padding-bottom:22px}
+.ptn-lb{display:flex;flex-direction:column;flex-shrink:0;line-height:1.4}.ptn-lb b{font-size:14px;color:var(--ink)}.ptn-lb small{font-size:11.5px;color:var(--sub)}
+.ptn-vp{flex:1;min-width:0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.ptn-tr{display:flex;width:max-content;animation:ptn 60s linear infinite}
+.ptn-g{display:flex;align-items:center;gap:48px;padding-right:48px}
+.ptn-g img{width:auto;max-width:none;display:block}
+@keyframes ptn{to{transform:translateX(-50%)}}
+@media (max-width:900px){.jl li{grid-template-columns:1fr;padding:14px 16px}.jl time{grid-row:auto}.ptn-in{flex-direction:column;align-items:stretch;gap:10px}.ptn-vp{width:100%}.ptn-g{gap:32px;padding-right:32px}.ptn-g img{transform:scale(.8)}}
+@media (prefers-reduced-motion:reduce){.ptn-tr{animation:none}}
