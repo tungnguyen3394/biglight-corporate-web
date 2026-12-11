@@ -359,13 +359,11 @@ ${contactBox()}
 <section class="rc-hero">
   <div class="rc-hero-in">
     <div class="rc-hero-tx">
-      <nav class="rc-bc" aria-label="Breadcrumb"><a href="${L('index.html')}">TOP</a><span aria-hidden="true">›</span><span aria-current="page">रोजगारी</span></nav>
-      <div class="rc-ttl"><span aria-hidden="true">RECRUIT</span><h1>रोजगारी</h1></div>
       <div class="rc-kw"><b>चुनौती</b><i aria-hidden="true">×</i><b>टोली भावना</b><i aria-hidden="true">×</i><b>नवप्रवर्तन</b></div>
       <div class="rc-eq" aria-hidden="true"><i></i><i></i></div>
-      <p class="rc-catch">हामीसँगै जापान र विश्वलाई<br>जोडौं।</p>
+      <h1 class="rc-catch"><span class="rc-sr">रोजगारी: </span> <span class="ln">हामीसँगै जापान र विश्वलाई</span> <span class="ln">जोडौं।</span></h1>
     </div>
-    <div class="rc-hero-ph"><img src="${r}img/recruit-team.jpg" width="2000" height="1333" alt="BIGLIGHT टोलीको सामूहिक तस्बिर" loading="eager" fetchpriority="high"></div>
+    <div class="rc-hero-ph"><span class="o" aria-hidden="true"></span><span class="d" aria-hidden="true"></span><div class="c"><img src="${r}img/recruit-team.jpg" width="2000" height="1333" alt="BIGLIGHT टोलीको सामूहिक तस्बिर" loading="eager" fetchpriority="high"></div></div>
   </div>
   <div class="rc-mq" aria-hidden="true"><div><span>Powering Japan's Growth, Globally.</span><span>Powering Japan's Growth, Globally.</span><span>Powering Japan's Growth, Globally.</span><span>Powering Japan's Growth, Globally.</span></div></div>
 </section>
@@ -419,7 +417,7 @@ ${contactBox()}
       <article class="rc-sl">
         <div class="ph"><img src="${r}img/staff-2.jpg" width="653" height="860" alt="Nong Thanh Hung" loading="lazy"></div>
         <div class="tx"><h3>म कम्पनीहरूलाई प्रस्ताव, रोजगारी परिचय र काममा लागेपछिको फलोअप सम्हाल्छु।</h3>
-          <div class="mt"><b>5 औं वर्ष</b><span>Manager</span></div><div class="nm">Nong Thanh Hung</div>
+          <div class="mt"><b>4 औं वर्ष</b><span>Manager</span></div><div class="nm">Nong Thanh Hung</div>
           <p>यो कामको मलाई मन पर्ने कुरा भनेको विभिन्न प्रकारका काम गर्न पाइन्छ र आफू अघि बढेको महसुस हुन्छ। टोली युवा र ऊर्जावान छ, र कठिन बेलामा हामी एकअर्कालाई सहयोग गर्छौं। मेहनत र नतिजाको उचित कदर हुने भएकाले काम सन्तोषजनक छ। नयाँ कुरा गर्न र जिम्मेवारी लिन चाहनेहरूका लागि यो उत्कृष्ट कम्पनी हो। सँगै अघि बढौं र BIGLIGHT को भविष्य निर्माण गरौं।</p></div>
       </article>
       <article class="rc-sl">

@@ -359,13 +359,11 @@ ${contactBox()}
 <section class="rc-hero">
   <div class="rc-hero-in">
     <div class="rc-hero-tx">
-      <nav class="rc-bc" aria-label="Breadcrumb"><a href="${L('index.html')}">TOP</a><span aria-hidden="true">›</span><span aria-current="page">රැකියා අවස්ථා</span></nav>
-      <div class="rc-ttl"><span aria-hidden="true">RECRUIT</span><h1>රැකියා අවස්ථා</h1></div>
       <div class="rc-kw"><b>අභියෝගය</b><i aria-hidden="true">×</i><b>කණ්ඩායම් හැඟීම</b><i aria-hidden="true">×</i><b>නවෝත්පාදනය</b></div>
       <div class="rc-eq" aria-hidden="true"><i></i><i></i></div>
-      <p class="rc-catch">අප සමඟ එක්ව<br>ජපානය සහ ලෝකය සම්බන්ධ කරමු.</p>
+      <h1 class="rc-catch"><span class="rc-sr">රැකියා අවස්ථා: </span> <span class="ln">අප සමඟ එක්ව</span> <span class="ln">ජපානය සහ ලෝකය සම්බන්ධ කරමු.</span></h1>
     </div>
-    <div class="rc-hero-ph"><img src="${r}img/recruit-team.jpg" width="2000" height="1333" alt="BIGLIGHT කණ්ඩායමේ සමූහ ඡායාරූපය" loading="eager" fetchpriority="high"></div>
+    <div class="rc-hero-ph"><span class="o" aria-hidden="true"></span><span class="d" aria-hidden="true"></span><div class="c"><img src="${r}img/recruit-team.jpg" width="2000" height="1333" alt="BIGLIGHT කණ්ඩායමේ සමූහ ඡායාරූපය" loading="eager" fetchpriority="high"></div></div>
   </div>
   <div class="rc-mq" aria-hidden="true"><div><span>Powering Japan's Growth, Globally.</span><span>Powering Japan's Growth, Globally.</span><span>Powering Japan's Growth, Globally.</span><span>Powering Japan's Growth, Globally.</span></div></div>
 </section>
@@ -419,7 +417,7 @@ ${contactBox()}
       <article class="rc-sl">
         <div class="ph"><img src="${r}img/staff-2.jpg" width="653" height="860" alt="Nong Thanh Hung" loading="lazy"></div>
         <div class="tx"><h3>සමාගම්වලට යෝජනා ඉදිරිපත් කිරීම, රැකියා හඳුන්වා දීම සහ සේවයට බැඳුණු පසු පසුවිපරම මා භාරයි.</h3>
-          <div class="mt"><b>5 වන වසර</b><span>Manager</span></div><div class="nm">Nong Thanh Hung</div>
+          <div class="mt"><b>4 වන වසර</b><span>Manager</span></div><div class="nm">Nong Thanh Hung</div>
           <p>මෙම රැකියාවේ මා කැමතිම දෙය නම් විවිධ වැඩ රාශියක් භාර ගැනීමට සහ මගේම වර්ධනය දැනීමට හැකි වීමයි. කණ්ඩායම තරුණ හා ජවසම්පන්න වන අතර, දුෂ්කර අවස්ථාවලදී අපි එකිනෙකාට උදව් කරමු. උත්සාහය සහ ප්‍රතිඵල නිසි ලෙස ඇගයීමට ලක් වන නිසා මෙම වැඩය තෘප්තිමත් ය. නව දේ අත්හදා බැලීමට සහ වගකීම ගැනීමට කැමති අයට මෙය විශිෂ්ට සමාගමකි. අපි එක්ව වර්ධනය වී BIGLIGHT හි අනාගතය ගොඩනඟමු.</p></div>
       </article>
       <article class="rc-sl">

@@ -27,4 +27,4 @@
 - `i18n/chrome.cjs`: header/footer/head cho trang không phải tiếng Nhật. Trang Nhật vẫn dùng `page()` cũ; `page({lang:'en',…})` chuyển sang khung này.
 - Nút chọn tiếng: build để `<!--LSW--> <!--LSWM--> <!--LSWF-->`, seo.cjs điền theo trang. JS (cookie, form, menu) đọc `window.BLL`; trang Nhật không có → chữ Nhật như cũ.
 - Form gửi `/api/inquiry` như trang Nhật; `kind` = 「英語サイト：…」 hoặc 「求職者・外国人材（〇〇語ページ）」. Mail tự trả lời của admin vẫn là tiếng Nhật.
-- Không dịch: tin tức, 導入事例, 資料請求, privacy/terms (link sang bản Nhật), trang ホーチミン.
+- Không dịch: tin tức, 導入事例, 資料請求, privacy/terms (link sang bản Nhật). Trang /recruit/hcmc/ đã gỡ 2026-12-11 (301 → /recruit/).

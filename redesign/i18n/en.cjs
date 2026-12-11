@@ -359,13 +359,11 @@ ${contactBox()}
 <section class="rc-hero">
   <div class="rc-hero-in">
     <div class="rc-hero-tx">
-      <nav class="rc-bc" aria-label="Breadcrumb"><a href="${L('index.html')}">TOP</a><span aria-hidden="true">›</span><span aria-current="page">Careers</span></nav>
-      <div class="rc-ttl"><span aria-hidden="true">RECRUIT</span><h1>Careers</h1></div>
       <div class="rc-kw"><b>Challenge</b><i aria-hidden="true">×</i><b>Teamwork</b><i aria-hidden="true">×</i><b>Innovation</b></div>
       <div class="rc-eq" aria-hidden="true"><i></i><i></i></div>
-      <p class="rc-catch">Connect Japan and the world,<br>together with us.</p>
+      <h1 class="rc-catch"><span class="rc-sr">Careers: </span> <span class="ln">Connect Japan and the world,</span> <span class="ln">together with us.</span></h1>
     </div>
-    <div class="rc-hero-ph"><img src="${r}img/recruit-team.jpg" width="2000" height="1333" alt="Group photo of the BIGLIGHT team" loading="eager" fetchpriority="high"></div>
+    <div class="rc-hero-ph"><span class="o" aria-hidden="true"></span><span class="d" aria-hidden="true"></span><div class="c"><img src="${r}img/recruit-team.jpg" width="2000" height="1333" alt="Group photo of the BIGLIGHT team" loading="eager" fetchpriority="high"></div></div>
   </div>
   <div class="rc-mq" aria-hidden="true"><div><span>Powering Japan's Growth, Globally.</span><span>Powering Japan's Growth, Globally.</span><span>Powering Japan's Growth, Globally.</span><span>Powering Japan's Growth, Globally.</span></div></div>
 </section>
@@ -419,7 +417,7 @@ ${contactBox()}
       <article class="rc-sl">
         <div class="ph"><img src="${r}img/staff-2.jpg" width="653" height="860" alt="Nong Thanh Hung" loading="lazy"></div>
         <div class="tx"><h3>I handle proposals to companies, job introductions and follow-up after joining.</h3>
-          <div class="mt"><b>5th year</b><span>Manager</span></div><div class="nm">Nong Thanh Hung</div>
+          <div class="mt"><b>4th year</b><span>Manager</span></div><div class="nm">Nong Thanh Hung</div>
           <p>What I like about this job is that I can take on a wide range of work and feel myself growing. The team is young and energetic, and we help each other when things are hard. Effort and results are properly recognized, so the work is rewarding. It is a great company for people who want to try new things and take responsibility. Let’s grow together and build the future of BIGLIGHT.</p></div>
       </article>
       <article class="rc-sl">
