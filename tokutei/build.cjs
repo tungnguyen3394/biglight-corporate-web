@@ -45,6 +45,14 @@ const CATS = [
   { id: 'bunya', name: '分野別', re: /建設|製造|外食|介護|物流|運送|溶接|宿泊|農業/, c: 'c-coral' },
   { id: 'tokutei', name: '特定技能', re: /./, c: 'c-orange' },
 ];
+// tiêu đề + mô tả trang danh mục (SEO): có từ khoá, 70–110 chữ
+const CAT_SEO = {
+  seido: ['特定技能の制度改正・最新情報', '特定技能・育成就労の制度改正、運用要領の変更、受入れ見込数や手数料の見直しなど、受入れ企業が押さえておきたい最新情報を、公表資料をもとに解説した記事の一覧です。'],
+  ikusei: ['育成就労制度の解説記事', '技能実習に代わる育成就労制度について、受入れの条件、特定技能への移行、企業が準備することを、受入れ企業のご担当者に向けて解説した記事の一覧です。'],
+  teichaku: ['外国人材の定着・労務管理の記事', '特定技能外国人の定着、離職の防ぎ方、面接、賃金、届出、雇用管理など、入社後の実務を登録支援機関の現場の経験から解説した記事の一覧です。'],
+  bunya: ['特定技能の分野別 解説記事', '建設、工業製品製造業、飲食料品製造業、外食業、介護、物流など、特定技能の分野ごとの受入れ条件・試験・手続きを解説した記事の一覧です。'],
+  tokutei: ['特定技能の解説記事', '特定技能1号・2号の制度、費用、採用の流れ、在留資格の手続き、支援の内容まで、受入れ企業が知りたいことを解説した記事の一覧です。'],
+};
 const textOf = (n) => n.title + ' ' + (n.tags || []).join(' ');
 const catsOf = (n) => {
   const own = n.catId && CATS.find((c) => c.id === n.catId);
@@ -216,7 +224,8 @@ function feedList(items) {
 }
 const FEED_NOTE = 'BIGLIGHT が支援した外国人材の内定・入社の記録です（会社名・氏名は掲載していません）。';
 function partnersStrip() {
-  const imgs = () => PARTNERS.LIST.map((p) => `<img src="/img/partners/${p.f}" alt="" loading="eager" style="height:${Math.round(p.h * 0.62)}px">`).join('');
+  const dim = (f) => { const b = fs.readFileSync(path.join(PARTNERS.DIR, f)); return [b.readUInt32BE(16), b.readUInt32BE(20)]; };   // PNG IHDR
+  const imgs = () => PARTNERS.LIST.map((p) => { const [w, h] = dim(p.f); const hh = Math.round(p.h * 0.62); return `<img src="/img/partners/${p.f}" alt="" loading="eager" width="${Math.round(w * hh / h)}" height="${hh}" style="height:${hh}px;width:auto">`; }).join('');
   return `<section class="ptn" aria-label="お取引企業"><div class="wrap ptn-in"><div class="ptn-lb"><b>お取引企業</b></div>
   <div class="ptn-vp"><div class="ptn-tr"><div class="ptn-g">${imgs()}</div><div class="ptn-g" aria-hidden="true">${imgs()}</div></div></div></div></section>`;
 }
@@ -234,7 +243,7 @@ function home() {
     ${stats()}
     <div class="cta2"><a class="btn b-or big" href="/download/">${ICON.dl}受入れガイドを無料で読む</a><a class="btn b-bl big" href="${CORP}/contact/">${ICON.chat}無料で相談する</a></div>
   </div>
-  <div class="hero-p"><picture><source srcset="/img/svc-ssw2.webp" type="image/webp"><img src="/img/svc-ssw2.jpg" alt="現場で笑顔を見せる外国人材" width="1500" height="1000"></picture></div>
+  <div class="hero-p"><picture><source srcset="/img/svc-ssw2.webp" type="image/webp"><img src="/img/svc-ssw2.jpg" alt="現場で笑顔を見せる外国人材" width="1500" height="1000" fetchpriority="high"></picture></div>
 </div></section>
 ${partnersStrip()}
 ${FEED.length ? `<section class="sec"><div class="wrap">
@@ -275,8 +284,8 @@ function bar(f) {
 }
 
 // ---------- danh sách ----------
-function listPage({ url, h1, desc, items, crumb }) {
-  return page({ url, title: `${h1}｜特定技能ノート`, desc, body: `
+function listPage({ url, h1, desc, items, crumb, title }) {
+  return page({ url, title: `${title || h1}｜特定技能ノート`, desc, body: `
 ${crumbs(crumb)}
 <section class="ph"><div class="wrap"><h1>${esc(h1)}</h1><p>${esc(desc)}</p>
   <div class="lbs lbs-l"><a class="lb lb-all${url === '/articles/' ? ' on' : ''}" href="/articles/">すべて</a>${CATS.map((c) => `<a class="lb ${c.c}${url === '/category/' + c.id + '/' ? ' on' : ''}" href="/category/${c.id}/">${c.name}</a>`).join('')}</div>
@@ -349,7 +358,7 @@ ${crumbs(crumb)}
     <div class="art-d"><span>公開 <time datetime="${iso(n.date)}">${n.date}</time></span>${n.mod && n.mod !== n.date ? `<span>更新 <time datetime="${iso(n.mod)}">${n.mod}</time></span>` : ''}<span>${esc(n.read)}で読めます</span></div>
     <div class="by"><span class="by-i">${MARK(30)}</span><span><b>BIGLIGHT株式会社 編集部</b><small>登録支援機関 21登-006596 ／ 有料職業紹介事業 23-ユ-302414</small></span><a href="/about/#policy">編集方針</a></div>
   </header>
-  <div class="art-i"><img src="${esc(n.img)}" alt="" width="1200" height="675"></div>
+  <div class="art-i"><img src="${esc(n.img)}" alt="${esc(n.title)}" width="1200" height="675" fetchpriority="high"></div>
   <div class="ab">${body}</div>
   ${n.faq && n.faq.length ? `<section class="afaq"><h2>よくある質問</h2>${n.faq.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}</section>` : ''}
   <section class="cons">
@@ -447,7 +456,7 @@ ${dlBand(MATS[0])}` });
 // ---------- 資料ダウンロード ----------
 function download() {
   const crumb = [['資料ダウンロード', '']];
-  return page({ url: '/download/', title: '資料ダウンロード（無料）｜特定技能ガイド・受入れ準備ガイド・分野別ガイド｜特定技能ノート', desc: '特定技能ガイド、受入れ準備ガイド、分野別ガイドなど、受入れ企業向けの資料を無料でお送りします。', ld: [crumbsLd([['資料ダウンロード', '/download/']])], body: `
+  return page({ url: '/download/', title: '資料ダウンロード（無料）｜特定技能ガイド・受入れ準備ガイド・分野別ガイド｜特定技能ノート', desc: '特定技能ガイド、受入れ準備ガイド、建設・製造・外食・物流などの分野別ガイドを無料でお送りします。制度、採用の流れ、費用、チェックリストを図でまとめた、受入れ企業向けの資料です。', ld: [crumbsLd([['資料ダウンロード', '/download/']])], body: `
 ${crumbs(crumb)}
 <section class="dlh"><div class="wrap"><h1>受入れに役立つ資料を<em>無料でダウンロード</em></h1><p>ほしい資料を選んで、フォームを送ってください。ダウンロード用のリンクをメールでお送りします。</p></div></section>
 <section class="sec sec-blue"><div class="wrap dlw">
@@ -651,8 +660,8 @@ const urls = [];
 const add = (u, html, lastmod) => { write(u === '/404.html' ? '404.html' : u.replace(/^\//, '') + 'index.html', html); if (u !== '/404.html') urls.push([u, lastmod]); };
 const latest = NEWS.map((n) => iso(n.mod || n.date)).sort().pop();
 add('/', home(), latest);
-add('/articles/', listPage({ url: '/articles/', h1: '記事一覧', desc: '特定技能・育成就労の制度、費用、届出、定着についての記事一覧です。', items: NEWS, crumb: [['記事一覧', '']] }), latest);
-for (const c of CATS) add(`/category/${c.id}/`, listPage({ url: `/category/${c.id}/`, h1: `${c.name}の記事`, desc: `「${c.name}」に関する記事の一覧です。`, items: NEWS.filter((n) => catsOf(n).includes(c)), crumb: [[c.name, '']] }), latest);
+add('/articles/', listPage({ url: '/articles/', h1: '記事一覧', title: '特定技能・育成就労の解説記事 一覧', desc: '特定技能・育成就労の制度改正、費用、在留資格の手続き、届出、定着と労務管理まで。受入れ企業のご担当者に向けて、登録支援機関 BIGLIGHT が実務から解説した記事の一覧です。', items: NEWS, crumb: [['記事一覧', '']] }), latest);
+for (const c of CATS) add(`/category/${c.id}/`, listPage({ url: `/category/${c.id}/`, h1: `${c.name}の記事`, title: CAT_SEO[c.id][0], desc: CAT_SEO[c.id][1], items: NEWS.filter((n) => catsOf(n).includes(c)), crumb: [[c.name, '']] }), latest);
 for (const n of NEWS) add(`/articles/${n.slug}/`, article(n), iso(n.mod || n.date));
 add('/field/', fieldIndex(), GOV.ssw.asOf ? latest : latest);
 for (const f of FIELDS) add(`/field/${f.slug}/`, fieldPage(f), latest);
