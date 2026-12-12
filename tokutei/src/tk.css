@@ -419,9 +419,9 @@ a.lb:hover{filter:brightness(.95)}
 .gov .h2c{margin-bottom:28px}
 
 /* バナー（省庁の リンク用 公式画像 — không đổi tỉ lệ, màu) + BIGLIGHT のサイト */
-.gv-bn{flex-shrink:0;display:block;border-radius:8px}
-.gv-bn img{display:block}
-.gv-h:has(.gv-bn){min-height:56px}
+.gv-bn{display:flex;align-items:center;min-height:64px;border-radius:8px;max-width:100%}
+.gv-bn img{display:block;max-width:100%;height:auto}
+.gv-h:has(.gv-bn){margin-bottom:12px;padding-bottom:12px;border-bottom:2px solid var(--line)}
 .blg .h2c{margin-bottom:28px}
 .blg-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
 .bl{display:flex;align-items:center;gap:18px;padding:22px;border-radius:var(--r);background:var(--cream);text-decoration:none;transition:transform .15s}
