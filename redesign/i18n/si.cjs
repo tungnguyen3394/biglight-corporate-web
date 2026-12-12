@@ -503,6 +503,14 @@ ${require('../opening.cjs').html(["අභියෝගය", "කණ්ඩාය�
   </div>
 </section>
 
+<section class="rc-sec rc-mv" id="movie">
+  <div class="rc-wm" aria-hidden="true">MOVIE</div>
+  <div class="rc-wrap">
+    <div class="rc-head"><span class="rc-lbl">MOVIE</span><h2 class="rc-h2">බඳවා ගැනීමේ වීඩියෝව</h2><p>BIGLIGHT හි කාර්යය සහ විකුණුම් නිලධාරියෙකුගේ දිනයක් ගැන මිනිත්තු 3.5ක වීඩියෝවකි. (ජපන් භාෂාවෙන්)</p></div>
+    <video class="rc-in" controls playsinline preload="none" poster="${r}img/recruit-movie.jpg" width="1280" height="720" aria-label="BIGLIGHT හි කාර්යය පිළිබඳ වීඩියෝව"><source src="${r}video/recruit-shigoto.mp4" type="video/mp4"></video>
+  </div>
+</section>
+
 <section class="rc-entry" id="entry"><div class="rc-wrap">
   <span class="rc-lbl">ENTRY</span>
   <h2 class="rc-h2">අයදුම් කරන්න / අප අමතන්න</h2>

@@ -503,6 +503,14 @@ ${require('../opening.cjs').html(["စိန်ခေါ်မှု", "အသ�
   </div>
 </section>
 
+<section class="rc-sec rc-mv" id="movie">
+  <div class="rc-wm" aria-hidden="true">MOVIE</div>
+  <div class="rc-wrap">
+    <div class="rc-head"><span class="rc-lbl">MOVIE</span><h2 class="rc-h2">အလုပ်ခန့်ထားရေး ဗီဒီယို</h2><p>BIGLIGHT ၏ လုပ်ငန်းနှင့် အရောင်းဝန်ထမ်း၏ တစ်နေ့တာကို ၃ မိနစ်ခွဲ ဗီဒီယိုဖြင့် မိတ်ဆက်ပါသည်။ (ဂျပန်ဘာသာဖြင့်)</p></div>
+    <video class="rc-in" controls playsinline preload="none" poster="${r}img/recruit-movie.jpg" width="1280" height="720" aria-label="BIGLIGHT ၏ လုပ်ငန်း ဗီဒီယို"><source src="${r}video/recruit-shigoto.mp4" type="video/mp4"></video>
+  </div>
+</section>
+
 <section class="rc-entry" id="entry"><div class="rc-wrap">
   <span class="rc-lbl">ENTRY</span>
   <h2 class="rc-h2">လျှောက်ထားရန် / ဆက်သွယ်ရန်</h2>

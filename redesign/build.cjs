@@ -15,7 +15,7 @@ const copies = {
   'img/desk-academy.jpg':'img/desk-academy.jpg','img/desk-job2.jpg':'img/desk-job2.jpg','img/shot-portal-916.jpg':'img/shot-portal.jpg','img/shot-academy.jpg':'img/shot-academy.jpg','img/shot-job2.jpg':'img/shot-job2.jpg',
   'badges/apple-ja.svg':'img/badge-appstore.svg','badges/google-ja.png':'img/badge-googleplay.png',
 };
-Object.assign(copies,{'img/logo-s.webp':'img/logo-s.webp','img/rc-grain.webp':'img/rc-grain.webp','img/hero-meeting5.jpg':'img/hero-meeting5.jpg','img/recruit-team.jpg':'img/recruit-team.jpg','img/svc-ssw2.jpg':'img/svc-ssw2.jpg','img/engineer-cad.jpg':'img/engineer-cad.jpg','img/field-kogyo.jpg':'img/field-kogyo.jpg','img/field-kensetsu.jpg':'img/field-kensetsu.jpg','img/field-inshoku.jpg':'img/field-inshoku.jpg','img/field-gaishoku.jpg':'img/field-gaishoku.jpg','img/field-unso.jpg':'img/field-unso.jpg','img/field-soko.jpg':'img/field-soko.jpg','img/case-welding.jpg':'img/case-welding.jpg','img/og-image.jpg':'img/og-image.jpg','img/ogp.jpg':'img/ogp.jpg','img/aichi-sdgs-partners.jpg':'img/aichi-sdgs-partners.jpg','img/qr-contact.svg':'img/qr-contact.svg','favicon.ico':'favicon.ico','apple-touch-icon.png':'apple-touch-icon.png','icon-96.png':'icon-96.png','icon-48.png':'icon-48.png','icon-192.png':'icon-192.png','15fa251cf951639f3da79b4cc4db001c.txt':'15fa251cf951639f3da79b4cc4db001c.txt'});
+Object.assign(copies,{'img/logo-s.webp':'img/logo-s.webp','img/recruit-movie.jpg':'img/recruit-movie.jpg','video/recruit-shigoto.mp4':'video/recruit-shigoto.mp4','img/rc-grain.webp':'img/rc-grain.webp','img/hero-meeting5.jpg':'img/hero-meeting5.jpg','img/recruit-team.jpg':'img/recruit-team.jpg','img/svc-ssw2.jpg':'img/svc-ssw2.jpg','img/engineer-cad.jpg':'img/engineer-cad.jpg','img/field-kogyo.jpg':'img/field-kogyo.jpg','img/field-kensetsu.jpg':'img/field-kensetsu.jpg','img/field-inshoku.jpg':'img/field-inshoku.jpg','img/field-gaishoku.jpg':'img/field-gaishoku.jpg','img/field-unso.jpg':'img/field-unso.jpg','img/field-soko.jpg':'img/field-soko.jpg','img/case-welding.jpg':'img/case-welding.jpg','img/og-image.jpg':'img/og-image.jpg','img/ogp.jpg':'img/ogp.jpg','img/aichi-sdgs-partners.jpg':'img/aichi-sdgs-partners.jpg','img/qr-contact.svg':'img/qr-contact.svg','favicon.ico':'favicon.ico','apple-touch-icon.png':'apple-touch-icon.png','icon-96.png':'icon-96.png','icon-48.png':'icon-48.png','icon-192.png':'icon-192.png','15fa251cf951639f3da79b4cc4db001c.txt':'15fa251cf951639f3da79b4cc4db001c.txt'});
 fs.mkdirSync(path.join(OUT,'img/sdg'),{recursive:true});for(const f of fs.readdirSync(path.join(__dirname,'src/img/sdg')).filter(f=>f.endsWith('.png')))fs.copyFileSync(path.join(__dirname,'src/img/sdg',f),path.join(OUT,'img/sdg',f));
 fs.mkdirSync(path.join(OUT,'img/partners'),{recursive:true});for(const f of fs.readdirSync(path.join(__dirname,'src/img/partners')).filter(f=>f.endsWith('.png')))fs.copyFileSync(path.join(__dirname,'src/img/partners',f),path.join(OUT,'img/partners',f));
 fs.mkdirSync(path.join(OUT,'img/people'),{recursive:true});for(const f of fs.readdirSync(path.join(__dirname,'src/img/people')).filter(f=>f.endsWith('.webp')))fs.copyFileSync(path.join(__dirname,'src/img/people',f),path.join(OUT,'img/people',f));
@@ -25,6 +25,7 @@ fs.mkdirSync(path.join(OUT,'img/people'),{recursive:true});for(const f of fs.rea
   fs.writeFileSync(path.join(OUT,'img/bg-wave.svg'),'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 520" fill="none" stroke-width="1">'+out+'</svg>'); }
 // ảnh chụp: dùng bản WebP (src/img/*.webp) nếu có — tên đích đổi .jpg → .webp, tham chiếu được thay ở bước SEO
 const WEBP = {};
+fs.mkdirSync(path.join(OUT,'video'),{recursive:true});
 for (const [s,d] of Object.entries(copies)) {
   const w = s.replace(/\.jpg$/, '.webp');
   if (w !== s && fs.existsSync(path.join(__dirname,'src',w))) { const dw = d.replace(/\.jpg$/, '.webp'); fs.copyFileSync(path.join(__dirname,'src',w), path.join(OUT,dw)); WEBP[d] = dw; }
@@ -1637,6 +1638,8 @@ html:not([lang=ja]) .rc-sls.on .rc-sl h3{font-size:18px;line-height:1.6;letter-s
 .rc-steps li:not(:last-child)::after{content:"";position:absolute;right:15px;top:24px;border-left:9px solid var(--rc-b);border-top:6px solid transparent;border-bottom:6px solid transparent}
 .rc-steps li:last-child>b i{background:var(--gold);color:var(--accent-d)}
 .rc-steps h3{margin-top:14px}
+.rc-mv{background:var(--rc-pale)}
+.rc-mv video{display:block;width:100%;max-width:1040px;height:auto;aspect-ratio:16/9;margin:0 auto;background:#0b2a66;border-radius:12px;box-shadow:0 18px 40px rgba(7,42,102,.16)}
 .rc-entry{background:linear-gradient(rgba(11,61,145,.8),rgba(11,61,145,.8)),url(../img/recruit-team.jpg) center 42%/cover no-repeat;padding:112px 0}
 @media (max-width:860px){
   .rc-msg{padding:68px 0 76px}
@@ -2431,6 +2434,14 @@ ${require('./opening.cjs').html(["挑戦", "チームワーク", "革新"],"日�
       <li class="rc-in"><b><i>03</i>STEP</b><h3>内定</h3><p>条件のご案内と入社日のご相談。</p></li>
       <li class="rc-in"><b><i>04</i>STEP</b><h3>入社</h3><p>先輩がマンツーマンで業務をお教えします。</p></li>
     </ol>
+  </div>
+</section>
+
+<section class="rc-sec rc-mv" id="movie">
+  <div class="rc-wm" aria-hidden="true">MOVIE</div>
+  <div class="rc-wrap">
+    <div class="rc-head"><span class="rc-lbl">MOVIE</span><h2 class="rc-h2">採用資料動画</h2><p>BIGLIGHTの仕事と、ルート営業の1日を、3分半の動画でご紹介します。</p></div>
+    <video class="rc-in" controls playsinline preload="none" poster="${r}img/recruit-movie.jpg" width="1280" height="720" aria-label="BIGLIGHTの仕事とルート営業の1日を紹介する動画"><source src="${r}video/recruit-shigoto.mp4" type="video/mp4"></video>
   </div>
 </section>
 
