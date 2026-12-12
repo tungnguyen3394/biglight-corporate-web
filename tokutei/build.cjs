@@ -103,7 +103,8 @@ const JS = fs.readFileSync(path.join(SRC, 'tk.js'), 'utf8');
 const ver = (s) => crypto.createHash('md5').update(s).digest('hex').slice(0, 8);
 const CSSV = ver(CSS), JSV = ver(JS);
 
-const MARK = (w = 40, stroke = '#1c2b33', ring = '#ffffff') => `<svg width="${w}" height="${w}" viewBox="0 0 48 48" aria-hidden="true"><rect x="8" y="7" width="28" height="35" rx="4" fill="none" stroke="${stroke}" stroke-width="3"/><line x1="15" y1="7" x2="15" y2="42" stroke="${stroke}" stroke-width="3"/><line x1="21" y1="18" x2="30" y2="18" stroke="${stroke}" stroke-width="3" stroke-linecap="round"/><line x1="21" y1="25" x2="30" y2="25" stroke="${stroke}" stroke-width="3" stroke-linecap="round"/><line x1="21" y1="32" x2="26" y2="32" stroke="${stroke}" stroke-width="3" stroke-linecap="round"/><circle cx="37" cy="8" r="6.5" fill="#f08a24" stroke="${ring}" stroke-width="3"/></svg>`;
+// ロゴ B「三行と灯り」(CEO 2026-12-12): ノートの 3 行 + 行末の 灯り（オレンジの丸）
+const MARK = (w = 40, stroke = '#1c2b33') => `<svg width="${w}" height="${w}" viewBox="0 0 96 96" aria-hidden="true"><rect x="12" y="18" width="72" height="13" rx="6.5" fill="${stroke}"/><rect x="12" y="41.5" width="72" height="13" rx="6.5" fill="${stroke}"/><rect x="12" y="65" width="38" height="13" rx="6.5" fill="${stroke}"/><circle cx="72" cy="71.5" r="12" fill="#f08a24"/></svg>`;
 const ICON = {
   dl: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>',
   chat: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1.1-4.6A8 8 0 1 1 21 12z"/></svg>',
