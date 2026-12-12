@@ -17,12 +17,17 @@ on:
       - '.github/workflows/deploy-tokutei.yml'
   workflow_dispatch:
     inputs:
+      indexnow_all:
+        description: 'IndexNow: gửi TOÀN BỘ URL trong sitemap'
+        type: boolean
+        default: false
       recreate:
         description: 'Tạo lại container (Caddy thử lấy chứng chỉ ngay) + in log Caddy của tokutei'
         type: boolean
         default: false
   schedule:
-    - cron: '7,37 * * * *'
+    # 2026-12-12: 管理画面で 公開した 記事・受入れ実績 を 10 分以内に（変化が 無ければ 20 秒で 終わる）
+    - cron: '*/10 * * * *'
 
 concurrency:
   group: biglight-tokutei
@@ -59,7 +64,8 @@ jobs:
           else
             echo "::warning::Không đọc được /news/ trên VPS — dùng redesign/news.json đã lưu"
           fi
-          new=$( { cat redesign/news.json redesign/gov.json; echo "moved:$TOKUTEI_MOVED"; git rev-parse HEAD; } | sha256sum | cut -d' ' -f1)
+          node tokutei/fetch-admin.cjs
+          new=$( { cat redesign/news.json redesign/gov.json tokutei/data/posts.json tokutei/data/feed.json; echo "moved:$TOKUTEI_MOVED index:1"; git rev-parse HEAD; } | sha256sum | cut -d' ' -f1)
           echo "$new" > /tmp/tokutei.sha256
           old=$($SSH 'cat /root/biglight-tokutei/news.sha256 2>/dev/null' || true)
           [ "$old" = "$new" ] && echo "changed=0" >> $GITHUB_OUTPUT || echo "changed=1" >> $GITHUB_OUTPUT
@@ -167,4 +173,30 @@ jobs:
           done
           [ "$c" = "200" ]
           curl -sI https://tokutei.biglight.jp/ | tee /tmp/h.txt
-          if [ "$TOKUTEI_MOVED" = "0" ]; then grep -qi '^x-robots-tag: noindex' /tmp/h.txt; fi
+          # 2026-12-12: trang được index — không còn X-Robots-Tag noindex, trang chủ phải là index,follow
+          if grep -qi '^x-robots-tag: noindex' /tmp/h.txt; then echo "::error::còn X-Robots-Tag noindex"; exit 1; fi
+          curl -s https://tokutei.biglight.jp/ | grep -q 'name="robots" content="index,follow"'
+          # 管理画面（/admin）: admin.biglight.jp 側が 未デプロイなら 404 → 警告だけ
+          if curl -s https://tokutei.biglight.jp/admin/ | grep -q 'window.BL_SITE'; then echo "/admin OK"; else echo "::warning::tokutei.biglight.jp/admin がまだ管理画面を返しません（admin.biglight.jp を deploy したか）"; fi
+
+      # 2026-12-12: báo Bing/Yandex… (IndexNow) các URL có lastmod = hôm nay; toàn bộ: indexnow_all hoặc commit có [indexnow-all]. Lỗi không làm đỏ deploy.
+      - name: IndexNow — báo URL vừa đổi
+        if: success() && (github.event_name != 'schedule' || steps.news.outputs.changed == '1')
+        continue-on-error: true
+        env:
+          ALL: ${{ github.event.inputs.indexnow_all == 'true' || contains(github.event.head_commit.message, '[indexnow-all]') }}
+        run: |
+          KEY=$(basename $(ls redesign/src/*.txt | grep -E '/[0-9a-f]{32}\.txt$' | head -1) .txt)
+          [ "$(curl -s https://tokutei.biglight.jp/$KEY.txt)" = "$KEY" ] || { echo "::warning::khoá IndexNow chưa mở được"; exit 0; }
+          TODAY=$(TZ=Asia/Tokyo date +%F)
+          node -e '
+            const [k,t]=process.argv.slice(1);const x=require("fs").readFileSync("tokutei/dist/sitemap.xml","utf8");
+            const all=[...x.matchAll(/<url><loc>([^<]+)<\/loc>(?:<lastmod>([^<]+)<\/lastmod>)?/g)];
+            const u=(process.env.ALL==="true"?all:all.filter(m=>m[2]===t)).map(m=>m[1]);
+            console.log("sitemap:",all.length,"URL; gửi:",u.length);
+            require("fs").writeFileSync("/tmp/indexnow.json",JSON.stringify({host:"tokutei.biglight.jp",key:k,keyLocation:`https://tokutei.biglight.jp/${k}.txt`,urlList:u}));' "$KEY" "$TODAY"
+          n=$(node -e 'console.log(require("/tmp/indexnow.json").urlList.length)')
+          [ "$n" -gt 0 ] || { echo "không có URL mới"; exit 0; }
+          code=$(curl -s -o /tmp/in.txt -w '%{http_code}' -H 'Content-Type: application/json; charset=utf-8' --data @/tmp/indexnow.json https://api.indexnow.org/indexnow)
+          echo "IndexNow → HTTP $code"; cat /tmp/in.txt; echo
+          case "$code" in 200|202) ;; *) echo "::warning::IndexNow trả $code" ;; esac
