@@ -50,7 +50,7 @@ const SNS_ICON = {
 };
 // Web seminar cho người lao động (repo biglight-vietnam, một mã nguồn hai tên miền) — 2026-10-12
 const GLB = [ { lang:'vi', label:'Tiếng Việt', url:'https://vn.biglight.jp/' }, { lang:'id', label:'Bahasa Indonesia', url:'https://id.biglight.jp/' } ];
-const glbHtml = () => '<p class="glb"><span>外国人材向けサイト</span>'+GLB.map(g=>`<a href="${g.url}" hreflang="${g.lang}" lang="${g.lang}">${g.label}<i aria-hidden="true">↗</i></a>`).join('')+'</p>';
+const glbHtml = () => '<p class="glb"><span>外国人材向けサイト</span>'+GLB.map(g=>`<a href="${g.url}" hreflang="${g.lang}" lang="${g.lang}">${g.label}<i aria-hidden="true">↗</i></a>`).join('')+'</p><p class="glb"><span>受入れ企業向けメディア</span><a href="https://tokutei.biglight.jp/">特定技能ノート<i aria-hidden="true">↗</i></a></p>';
 const snsHtml = () => '<div class="sns">'+SNS.filter(s=>s.url).map(s=>`<a href="${s.url}" class="sn sn-${s.k}" aria-label="BIGLIGHT公式 ${s.name}">${SNS_ICON[s.k]}<span>${s.name}</span></a>`).join('')+'</div>';
 
 // ---------- CSS ----------
@@ -1067,6 +1067,24 @@ a:focus-visible,button:focus-visible,summary:focus-visible,[tabindex]:focus-visi
 @media (max-width:860px){.kstats{grid-template-columns:1fr 1fr}.kstats>div{padding:22px 0 20px 16px}.kstats>div:nth-child(3){border-left:0}.kstats>div:nth-child(n+3){border-top:1px solid var(--line)}.ccards{grid-template-columns:1fr}.reasons .rs{grid-template-columns:1fr;gap:14px;padding:36px 0}.reasons h3{font-size:21px}.case .chead{grid-template-columns:1fr}.case .chead h2{font-size:24px}.ckpi>div,.ckpi>div+div{padding:18px 20px 16px 0;margin-right:20px;border-left:0}.checks{grid-template-columns:1fr}.dldone{grid-column:1}.cvoice{padding:24px 20px}}
 @media (max-width:860px){.kstats{grid-template-columns:repeat(3,1fr)}.kstats>div{padding:20px 0 18px 12px!important;border-top:0!important;border-left:1px solid var(--line)!important}.kstats>div:first-child{border-left:0!important;padding-left:0!important}.kstats b{font-size:clamp(28px,8.5vw,40px)!important}.kstats span{font-size:11px!important;letter-spacing:0!important;margin-top:8px!important}.kstats-note{font-size:11px}}
 /* v19: giải thích chế độ */
+.tkn-s{padding:0 0 20px}
+.tkn{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:28px 56px;background:#f2f7fd;border-radius:16px;padding:48px 56px}
+.tkn .tx{flex:1 1 420px;min-width:0}
+.tkn .tx .en{font-family:var(--en);font-size:13px;font-weight:700;letter-spacing:.22em;color:var(--accent)}
+.tkn h2{font-size:clamp(24px,2.6vw,32px);line-height:1.5;font-weight:700;margin:6px 0 12px}
+.tkn p{font-size:15px;line-height:2;color:#3a4a63}
+.tkn .ac{flex:0 1 340px;display:flex;flex-direction:column;gap:14px}
+.tkn .mainb{display:flex;align-items:stretch;justify-content:space-between;min-height:64px;border-radius:6px;overflow:hidden;background:var(--accent-d);color:#fff;font-size:16px;font-weight:700;transition:background .25s}
+.tkn .mainb:hover{background:var(--accent)}
+.tkn .mainb span{display:flex;align-items:center;padding:0 26px}
+.tkn .mainb i{font-style:normal;display:flex;align-items:center;justify-content:center;width:64px;border-left:1px solid rgba(255,255,255,.4)}
+.tkn .sub{display:flex;flex-wrap:wrap;gap:8px}
+.tkn .sub a{font-size:13px;font-weight:700;line-height:1.6;padding:6px 14px;border-radius:999px;background:#fff;border:1px solid var(--line);color:var(--accent-d)}
+.tkn .sub a:hover{border-color:var(--accent);color:var(--accent)}
+.hd nav .dd .menu a.tkn-m{font-family:inherit;letter-spacing:.04em;padding-top:18px;border-top:1px solid var(--line);display:block}
+.hd nav .dd .menu a.tkn-m i{font-style:normal;margin-left:6px}
+.hd nav .dd .menu a.tkn-m small{display:block;font-size:11px;font-weight:500;color:var(--grey);letter-spacing:0;margin-top:2px}
+@media (max-width:860px){.tkn{padding:32px 24px}.tkn .ac{flex-basis:100%}.tkn h2{font-size:22px}}
 .sysck{list-style:none;padding:0;margin:44px 0 0;border-top:1px solid var(--line)}
 .sysck li{position:relative;padding:18px 0 18px 34px;border-bottom:1px solid var(--line);font-size:15px;line-height:1.9}
 .sysck li::before{content:"";position:absolute;left:4px;top:26px;width:14px;height:8px;border-left:2px solid var(--accent);border-bottom:2px solid var(--accent);transform:rotate(-45deg)}
@@ -1861,7 +1879,15 @@ function page(o) { if (o.lang && o.lang !== 'ja') return CHROME.page(o);
           <a href="${r}about/company/index.html">Company</a>
         </div></div>
       </div>
-      <a href="${r}service/index.html">SERVICE</a>
+      <div class="dd"><a href="${r}service/index.html">SERVICE <span class="chev"></span></a>
+        <div class="menu"><div>
+          <a href="${r}service/index.html">Overview</a>
+          <a href="${r}service/tokutei-ginou/index.html">Specified Skilled Worker</a>
+          <a href="${r}service/engineer/index.html">Engineer</a>
+          <a href="${r}case/index.html">Case</a>
+          <a class="tkn-m" href="${TK_SITE}/" lang="ja">特定技能ノート<i aria-hidden="true">↗</i><small>特定技能の詳しい解説</small></a>
+        </div></div>
+      </div>
       <a href="${r}product/index.html">PRODUCT</a>
       <a href="${r}news/index.html">NEWS</a>
       <a href="${r}recruit/index.html">RECRUIT</a>
@@ -1871,7 +1897,7 @@ function page(o) { if (o.lang && o.lang !== 'ja') return CHROME.page(o);
   </header>
   <div class="mnav" id="mnav">
     <details><summary><b>ABOUT</b><small>私たちについて</small><i></i></summary><div class="sub"><a href="${r}about/index.html">Mission</a><a href="${r}about/message/index.html">Message</a><a href="${r}about/strength/index.html">Strength</a><a href="${r}about/company/index.html">Company</a></div></details>
-    <details><summary><b>SERVICE</b><small>事業内容</small><i></i></summary><div class="sub"><a href="${r}service/index.html">Overview</a><a href="${r}service/tokutei-ginou/index.html">Specified Skilled Worker</a><a href="${r}service/engineer/index.html">Engineer</a><a href="${r}case/index.html">Case</a></div></details>
+    <details><summary><b>SERVICE</b><small>事業内容</small><i></i></summary><div class="sub"><a href="${r}service/index.html">Overview</a><a href="${r}service/tokutei-ginou/index.html">Specified Skilled Worker</a><a href="${r}service/engineer/index.html">Engineer</a><a href="${r}case/index.html">Case</a><a href="${TK_SITE}/">特定技能ノート ↗</a></div></details>
     <a class="mi" href="${r}product/index.html"><b>PRODUCT</b><small>アプリ</small></a>
     <a class="mi" href="${r}news/index.html"><b>NEWS</b><small>お知らせ</small></a>
     <a class="mi" href="${r}recruit/index.html"><b>RECRUIT</b><small>採用情報</small></a>
@@ -2599,6 +2625,12 @@ ${pageHead('Specified Skilled Worker','特定技能 採用支援',serviceTabs(r,
   <div><p class="lead28" style="margin-top:0">人手不足の現場に、<br>即戦力の外国人材を。</p>
   <p class="lead16">特定技能は、人手不足が深刻な19分野で、一定の技能と日本語力を持つ外国人材が働くための在留資格です。BIGLIGHTは人材の紹介から在留資格の手続き、入社後の支援までを一貫してお任せいただけます。</p></div>
 </div></section>
+<section class="tkn-s"><div class="wrap"><div class="tkn">
+  <div class="tx"><span class="en">MORE DETAIL</span><h2>特定技能を、もっと詳しく。</h2>
+    <p>制度のしくみ、全19分野の要件、受入れの流れ、制度改正の最新情報。受入れ企業のための解説サイト「特定技能ノート」にまとめています。</p></div>
+  <div class="ac"><a class="mainb" href="${TK_SITE}/"><span>特定技能ノートを見る</span><i aria-hidden="true">↗</i></a>
+    <div class="sub"><a href="${TK_SITE}/field/">全19分野</a><a href="${TK_SITE}/support/">人材サポート</a><a href="${TK_SITE}/articles/">記事一覧</a></div></div>
+</div></div></section>
 <section class="blk"><div class="wrap">
   <div class="lbl">System</div>
   <div class="two" style="margin-top:24px"><h2 style="font-size:40px">特定技能とは</h2><div class="txt"><p>2019年4月に始まった、人手不足の現場で即戦力として働く外国人材のための在留資格です。</p></div></div>
