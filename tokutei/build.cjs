@@ -9,6 +9,8 @@
 const fs = require('fs'); const path = require('path'); const crypto = require('crypto');
 
 const MOVED = process.env.TOKUTEI_MOVED === '1';
+// 2026-12-12 CEO: nộp Google/Bing → trang được index. Riêng bài HR Magazine chưa chuyển (canonical về biglight.jp) vẫn noindex để không tranh hạng với bài gốc.
+const INDEX = process.env.TOKUTEI_INDEX !== '0';
 const SITE = 'https://tokutei.biglight.jp';
 const CORP = 'https://biglight.jp';
 const OUT = path.join(__dirname, 'dist');
@@ -110,9 +112,9 @@ const ICON = {
 };
 
 // ---------- khung trang ----------
-function page({ url, title, desc, body, canonical, ld = [], og = '' }) {
+function page({ url, title, desc, body, canonical, ld = [], og = '', noindex = false }) {
   const can = canonical || SITE + url;
-  const robots = MOVED ? 'index,follow' : 'noindex,follow';
+  const robots = INDEX && !noindex ? 'index,follow' : 'noindex,follow';
   const ogImg = og || SITE + '/og.png';
   return `<!doctype html>
 <html lang="ja">
@@ -349,7 +351,7 @@ function article(n) {
     author: { '@type': 'Organization', name: 'BIGLIGHT株式会社 編集部', url: SITE + '/about/' }, publisher: { '@id': CORP + '/#organization' }, mainEntityOfPage: can, inLanguage: 'ja', isPartOf: { '@id': SITE + '/#website' },
   }];
   if (n.faq && n.faq.length) ld.push({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: n.faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) });
-  return page({ url, title: `${n.title}｜特定技能ノート`, desc: n.desc, canonical: can, og: n.img, ld, body: `
+  return page({ url, title: `${n.title}｜特定技能ノート`, desc: n.desc, canonical: can, og: n.img, ld, noindex: !(MOVED || n.own), body: `
 ${crumbs(crumb)}
 <article class="art wrap">
   <header class="art-h">
@@ -642,7 +644,7 @@ function supportBand() {
 }
 
 function notFound() {
-  return page({ url: '/404.html', title: 'ページが見つかりません｜特定技能ノート', desc: 'お探しのページは見つかりませんでした。', body: `<section class="ph"><div class="wrap"><h1>ページが見つかりません</h1><p>URLが変わったか、ページが削除された可能性があります。</p><div class="cta2"><a class="btn b-or big" href="/">トップへ戻る</a><a class="btn b-ln big" href="/articles/">記事一覧</a></div></div></section>` });
+  return page({ url: '/404.html', noindex: true, title: 'ページが見つかりません｜特定技能ノート', desc: 'お探しのページは見つかりませんでした。', body: `<section class="ph"><div class="wrap"><h1>ページが見つかりません</h1><p>URLが変わったか、ページが削除された可能性があります。</p><div class="cta2"><a class="btn b-or big" href="/">トップへ戻る</a><a class="btn b-ln big" href="/articles/">記事一覧</a></div></div></section>` });
 }
 
 // ---------- ghi ----------
@@ -654,6 +656,8 @@ fs.writeFileSync(path.join(OUT, 'assets', 'tk.js'), JS);
 fs.cpSync(path.join(SRC, 'img'), path.join(OUT, 'img'), { recursive: true });
 fs.mkdirSync(path.join(OUT, 'img', 'partners'), { recursive: true });
 for (const p of PARTNERS.LIST) fs.copyFileSync(path.join(PARTNERS.DIR, p.f), path.join(OUT, 'img', 'partners', p.f));
+// khoá IndexNow (Bing…): dùng chung khoá với biglight.jp, file phải nằm ở gốc tên miền này
+for (const f of fs.readdirSync(path.join(__dirname, '..', 'redesign', 'src'))) if (/^[0-9a-f]{32}\.txt$/.test(f)) fs.copyFileSync(path.join(__dirname, '..', 'redesign', 'src', f), path.join(OUT, f));
 for (const f of ['favicon.svg', 'favicon-32.png', 'apple-touch-icon.png', 'og.png']) if (fs.existsSync(path.join(SRC, f))) fs.copyFileSync(path.join(SRC, f), path.join(OUT, f));
 
 const urls = [];
