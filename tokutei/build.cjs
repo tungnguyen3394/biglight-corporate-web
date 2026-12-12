@@ -24,7 +24,8 @@ const plain = (h) => String(h || '').replace(/<[^>]+>/g, '').replace(/\s+/g, ' '
 const { cleanBody } = require('../redesign/fetch-news.cjs');
 const OWN = readData('posts.json').filter((p) => p && p.slug && p.title).map((p) => Object.assign(p, { body: cleanBody(p.body, String(p.title), String(p.slug)) })).map((p) => ({
   slug: String(p.slug), title: String(p.title), cat: '特定技能ノート', catId: String(p.category || 'tokutei'), own: true,
-  date: jpd(p.published_at), mod: jpd(p.updated_at), desc: String(p.meta_description || p.excerpt || plain(p.body).slice(0, 110)),
+  // ngày sửa sớm hơn ngày đăng (bài hẹn giờ: sửa xong rồi mới tới giờ đăng) → coi như chưa sửa, không hiện 「更新」
+  date: jpd(p.published_at), mod: jpd(p.updated_at) > jpd(p.published_at) ? jpd(p.updated_at) : jpd(p.published_at), desc: String(p.meta_description || p.excerpt || plain(p.body).slice(0, 110)),
   img: ((i) => (i ? (i.startsWith('/') ? CORP + i : i) : SITE + '/og.png'))(String(p.cover_image || p.og_image || '')),
   read: `約${Math.max(1, Math.round(plain(p.body).length / 500))}分`, tags: String(p.tags || '').split(',').map((x) => x.trim()).filter(Boolean).slice(0, 8),
   faq: (Array.isArray(p.faq) ? p.faq : []).filter((x) => x && x.q && x.a).map((x) => [String(x.q), String(x.a)]), body: String(p.body || ''),
