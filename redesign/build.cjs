@@ -7,7 +7,7 @@ for (const d of ['terms','antisocial','optout','css','js','img','about','about/m
 
 // ---------- assets ----------
 const copies = {
-  'img/logo-mark.png':'img/logo.png','img/wordmark.png':'img/wordmark.png','img/engineer.jpg':'img/engineer.jpg','img/desk-portal.jpg':'img/desk-portal.jpg','img/news-kokunai.jpg':'img/news-kokunai.jpg','img/news-renewal.jpg':'img/news-renewal.jpg','img/news-nhk-kojima.jpg':'img/news-nhk-kojima.jpg','img/news-nhk-kojima-1.jpg':'img/news-nhk-kojima-1.jpg','img/news-nhk-kojima-2.jpg':'img/news-nhk-kojima-2.jpg','img/news-nhk-kojima-3.jpg':'img/news-nhk-kojima-3.jpg','img/news-nhk-kojima-4.jpg':'img/news-nhk-kojima-4.jpg','img/illu-culture-1.svg':'img/illu-culture-1.svg','img/illu-culture-2.svg':'img/illu-culture-2.svg','img/illu-culture-3.svg':'img/illu-culture-3.svg','img/illu-mission.svg':'img/illu-mission.svg','img/illu-vision.svg':'img/illu-vision.svg','img/mark-alpha.png':'img/mark.png','img/icon-portal.png':'img/icon-portal.png','img/icon-academy.png':'img/icon-academy.png','img/icon-job.png':'img/icon-job.png',
+  'img/logo-mark.png':'img/logo.png','img/wordmark.png':'img/wordmark.png','img/engineer.jpg':'img/engineer.jpg','img/desk-portal.jpg':'img/desk-portal.jpg','img/news-kokunai.jpg':'img/news-kokunai.jpg','img/news-renewal.jpg':'img/news-renewal.jpg','img/news-nhk-kojima.jpg':'img/news-nhk-kojima.jpg','img/news-nhk-kojima-1.jpg':'img/news-nhk-kojima-1.jpg','img/news-nhk-kojima-2.jpg':'img/news-nhk-kojima-2.jpg','img/news-nhk-kojima-3.jpg':'img/news-nhk-kojima-3.jpg','img/news-nhk-kojima-4.jpg':'img/news-nhk-kojima-4.jpg','img/news-renewal-2026.jpg':'img/news-renewal-2026.jpg','img/news-renewal-2026-vi.jpg':'img/news-renewal-2026-vi.jpg','img/illu-culture-1.svg':'img/illu-culture-1.svg','img/illu-culture-2.svg':'img/illu-culture-2.svg','img/illu-culture-3.svg':'img/illu-culture-3.svg','img/illu-mission.svg':'img/illu-mission.svg','img/illu-vision.svg':'img/illu-vision.svg','img/mark-alpha.png':'img/mark.png','img/icon-portal.png':'img/icon-portal.png','img/icon-academy.png':'img/icon-academy.png','img/icon-job.png':'img/icon-job.png',
   'img/recruit-1.jpg':'img/team.jpg','img/hero-team.jpg':'img/hero-team.jpg','img/ceo-full.jpg':'img/ceo.jpg','img/ceo-ogp.jpg':'img/ceo-ogp.jpg',
   'img/hero-kensetsu.jpg':'img/svc-kensetsu.jpg','img/hero-gaishoku.jpg':'img/svc-gaishoku.jpg','img/hero-inshokuryohin.jpg':'img/svc-seizo.jpg',
   'img/staff-1.jpg':'img/staff-1.jpg','img/staff-2.jpg':'img/staff-2.jpg','img/staff-3.jpg':'img/staff-3.jpg',
@@ -2280,7 +2280,7 @@ function newsPage(){ const r='../'; return page({root:r,title:NEWS_H+'｜BIGLIGH
 <section class="ph"><div class="wrap news-side">
   <div><div class="phh"><span class="en" aria-hidden="true">News</span><h1 class="ja-lb">${NEWS_H}</h1></div>${dots}
     ${HAS_MAG?`<div class="filters" id="nf"><a class="on" href="#" data-f="">すべて</a><a href="#oshirase" data-f="お知らせ">お知らせ</a><a href="#magazine" data-f="HR Magazine">HR Magazine</a></div>`:`<div class="filters"><a class="on" href="${r}news/index.html">お知らせ</a>${TK_LINK}</div>`}</div>
-  <div><div class="nlist">${news.map(n=>nitem(n,r)).join('')}</div></div>
+  <div><div class="nlist">${news.map(n=>nitem(n,r,true)).join('')}</div></div>
 </div></section>
 `});}
 
