@@ -8,6 +8,15 @@
     document.addEventListener('keydown',function(e){if(e.key==='Escape'&&n.classList.contains('open')){n.classList.remove('open');b.setAttribute('aria-expanded','false');b.focus();}});}
 })();
 
+/* menu 記事 ▾ / 分野 ▾ (PC): bấm để mở/đóng, bấm ra ngoài hoặc Esc thì đóng */
+(function(){
+  var gs=[].slice.call(document.querySelectorAll('.gn-g'));if(!gs.length)return;
+  var shut=function(x){gs.forEach(function(g){if(g!==x){g.classList.remove('open');g.querySelector('.gn-b').setAttribute('aria-expanded','false');}});};
+  gs.forEach(function(g){var b=g.querySelector('.gn-b');b.addEventListener('click',function(){var o=g.classList.toggle('open');b.setAttribute('aria-expanded',o?'true':'false');shut(g);});});
+  document.addEventListener('click',function(e){if(!e.target.closest('.gn-g'))shut(null);});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')shut(null);});
+})();
+
 (function(){
   var f=document.getElementById('dlf');if(!f)return;
   var ADMIN='https://admin.biglight.jp/api/',CRM='https://api-crm.biglight.jp/';

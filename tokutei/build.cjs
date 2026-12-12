@@ -165,6 +165,10 @@ ${footer()}
 `;
 }
 
+/* 2026-12-12 menu 6 mục (CEO: 14 chỗ bấm, hai dãy trùng nhau → khó chọn): 記事 ▾ / 分野 ▾ + 4 link thẳng.
+   PC: rê chuột hoặc bấm thì mở; điện thoại: hai nhóm mở sẵn, nút nhóm chỉ là nhãn. */
+const CHEV = '<svg class="gn-c" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
+const navGroup = (id, label, links) => `<div class="gn-g"><button class="gn-b" type="button" aria-expanded="false" aria-controls="${id}">${label}${CHEV}</button><div class="gn-p" id="${id}">${links.map(([u, t]) => `<a href="${u}">${t}</a>`).join('')}</div></div>`;
 function header() {
   return `<header class="hd">
   <div class="hd1 wrap">
@@ -178,8 +182,9 @@ function header() {
     <button class="menu-b" type="button" aria-label="メニュー" aria-expanded="false" aria-controls="mnav">${ICON.menu}</button>
   </div>
   <nav class="hd2 wrap" id="mnav" aria-label="メインメニュー">
-    <div class="nf">${NAVF.map(([s, t]) => `<a href="/field/${s}/">${t}</a>`).join('')}<a href="/field/">全19分野</a></div>
-    <div class="ns">${CATS.filter((c) => c.id !== 'bunya').map((c) => `<a href="/category/${c.id}/">${c.name}</a>`).join('')}<a href="/support/">人材サポート</a>${FEED.length ? '<a href="/jisseki/">受入れ実績</a>' : ''}<a href="/data/">数字で見る</a><a href="/about/">運営会社</a></div>
+    ${navGroup('gn-a', '記事', [['/articles/', 'すべての記事']].concat(CATS.filter((c) => c.id !== 'bunya' && c.id !== 'tokutei').map((c) => [`/category/${c.id}/`, c.name])))}
+    ${navGroup('gn-f', '分野', NAVF.map(([s, t]) => [`/field/${s}/`, t]).concat([['/field/', '全19分野']]))}
+    <a class="gn-l" href="/support/">人材サポート</a>${FEED.length ? '<a class="gn-l" href="/jisseki/">受入れ実績</a>' : ''}<a class="gn-l" href="/data/">数字で見る</a><a class="gn-l" href="/about/">運営会社</a>
     <div class="nm"><a class="btn b-or" href="/download/">${ICON.dl}資料ダウンロード</a><a class="btn b-bl" href="${CORP}/contact/">${ICON.chat}無料相談</a><a class="btn b-ln" href="${TELH}">${ICON.tel}${TEL}（通話無料）</a></div>
   </nav>
 </header>`;
