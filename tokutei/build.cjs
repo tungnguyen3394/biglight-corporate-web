@@ -29,6 +29,7 @@ const NEWS = OWN.concat(NEWS_CORP.filter((n) => !OWN.some((o) => o.slug === n.sl
 const OWN_SLUGS = new Set(OWN.map((o) => o.slug));
 const FEED = readData('feed.json').filter((x) => x && x.date && x.nationality && x.field);
 const PARTNERS = require('../redesign/partners.cjs');
+const ILLU = require('./illu.cjs');
 const GOV = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'redesign', 'gov.json'), 'utf8'));
 const TEL = '0120-300-832', TELH = 'tel:0120300832';
 
@@ -159,7 +160,7 @@ function header() {
   </div>
   <nav class="hd2 wrap" id="mnav" aria-label="メインメニュー">
     <div class="nf">${NAVF.map(([s, t]) => `<a href="/field/${s}/">${t}</a>`).join('')}<a href="/field/">全19分野</a></div>
-    <div class="ns">${CATS.filter((c) => c.id !== 'bunya').map((c) => `<a href="/category/${c.id}/">${c.name}</a>`).join('')}${FEED.length ? '<a href="/jisseki/">受入れ実績</a>' : ''}<a href="/data/">数字で見る</a><a href="/about/">運営会社</a></div>
+    <div class="ns">${CATS.filter((c) => c.id !== 'bunya').map((c) => `<a href="/category/${c.id}/">${c.name}</a>`).join('')}<a href="/support/">人材サポート</a>${FEED.length ? '<a href="/jisseki/">受入れ実績</a>' : ''}<a href="/data/">数字で見る</a><a href="/about/">運営会社</a></div>
     <div class="nm"><a class="btn b-or" href="/download/">${ICON.dl}資料ダウンロード</a><a class="btn b-bl" href="${CORP}/contact/">${ICON.chat}無料相談</a><a class="btn b-ln" href="${TELH}">${ICON.tel}${TEL}（通話無料）</a></div>
   </nav>
 </header>`;
@@ -176,7 +177,7 @@ function footer() {
     <nav class="ft-n" aria-label="フッターメニュー">
       <div><b>記事</b>${CATS.map((c) => `<a href="/category/${c.id}/">${c.name}</a>`).join('')}<a href="/articles/">記事一覧</a></div>
       <div><b>分野</b>${FIELDS.slice(0, 8).map((f) => `<a href="/field/${f.slug}/">${f.name}</a>`).join('')}<a href="/field/">全19分野</a></div>
-      <div><b>サイト</b>${FEED.length ? '<a href="/jisseki/">受入れ実績</a>' : ''}<a href="/data/">数字で見る</a><a href="/download/">資料ダウンロード</a><a href="/about/">運営会社・編集方針</a><a href="${CORP}/contact/">無料相談</a><a href="${CORP}/privacy/">プライバシーポリシー</a></div>
+      <div><b>サイト</b><a href="/support/">人材サポート</a>${FEED.length ? '<a href="/jisseki/">受入れ実績</a>' : ''}<a href="/data/">数字で見る</a><a href="/download/">資料ダウンロード</a><a href="/about/">運営会社・編集方針</a><a href="${CORP}/contact/">無料相談</a><a href="${CORP}/privacy/">プライバシーポリシー</a></div>
     </nav>
   </div>
   <div class="wrap ft-c">© BIGLIGHT株式会社</div>
@@ -242,6 +243,7 @@ ${FEED.length ? `<section class="sec"><div class="wrap">
   ${feedList(FEED.slice(0, 8))}
   <div class="more"><a class="btn b-ln" href="/jisseki/">受入れ実績をすべて見る${ICON.arrow}</a></div>
 </div></section>` : ''}
+${supportBand()}
 
 <section class="sec sec-cream"><div class="wrap">
   <h2 class="h2c">新着記事</h2>
@@ -312,7 +314,7 @@ function fixBody(html) {
   // link nội bộ biglight.jp: bài HR Magazine → trang này; trang khác → biglight.jp
   const slugs = new Set(NEWS.map((n) => n.slug));
   b = b.replace(/href="(?:https:\/\/biglight\.jp)?\/news\/([a-z0-9-]+)\/?(#[^"]*)?"/g, (m, s, h) => (slugs.has(s) ? `href="/articles/${s}/${h || ''}"` : `href="${CORP}/news/${s}/${h || ''}"`));
-  b = b.replace(/href="\/(?!\/|articles\/|field\/|data\/|download\/|about\/|category\/|jisseki\/)/g, `href="${CORP}/`);
+  b = b.replace(/href="\/(?!\/|articles\/|field\/|data\/|download\/|about\/|category\/|jisseki\/|support\/)/g, `href="${CORP}/`);
   b = b.replace(/<a href="https?:\/\/(?!tokutei\.biglight\.jp|biglight\.jp)/g, '<a target="_blank" rel="noopener" href="https://');
   b = b.replace(/<img /g, '<img loading="lazy" ');
   return b;
@@ -506,6 +508,105 @@ ${crumbs(crumb)}
 </div></section>` });
 }
 
+// ---------- 人材サポート（面接 → 対面ガイダンス → 現場での実技確認 → 生活の立ち上げ → 定着・24時間） ----------
+const SUP = [
+  { id: 'interview', n: '01', c: 'c-orange', t: 'オンライン面接', il: ILLU.interview, lead: 'BIGLIGHT JOB アプリのビデオ通話で、海外にいる人材とも、国内の人材とも面接できます。',
+    pts: ['日程の調整は BIGLIGHT が本人と行います', 'BIGLIGHT の担当者が同席し、通訳します', '履歴書・日本語の力・経験を、面接の前にお送りします'] },
+  { id: 'guidance', n: '02', c: 'c-blue', t: '内定後の対面ガイダンス', il: ILLU.guidance, lead: '内定のあと、担当者が本人と直接会い、仕事と生活を母国語で説明します。',
+    pts: ['仕事の内容・1日の流れ・安全のルール', '給与・手取り・休み・社会保険', '「聞いていた話と違う」を入社前になくします'] },
+  { id: 'onsite', n: '03', c: 'c-lime', t: '現場での実技確認', il: ILLU.onsite, lead: '建設・製造など、安全と腕が大切な分野では、実際の現場で作業を見て、試してもらいます。',
+    pts: ['担当者が現場に同行し、通訳します', '企業さまの基準で「できる・まだ」を確認します', '足りない点は入社までの練習に回します'] },
+  { id: 'life', n: '04', c: 'c-coral', t: '入国・生活の立ち上げ', il: ILLU.life, lead: '在留資格の手続きから、空港での出迎え、住まい、役所・銀行・携帯まで、生活の土台をつくります。',
+    pts: ['空港への出迎え、住まいまでの案内', '転入届・マイナンバー・口座・携帯の手続きに同行', '生活オリエンテーション（ごみ・交通・病院）'] },
+  { id: 'mendan', n: '05', c: 'c-teal', t: '定着フォロー', il: ILLU.mendan, lead: '入社後も、本人と企業さまの両方と話し、小さな不満のうちに手を打ちます。',
+    pts: ['3か月に1回以上の定期面談', '面談の内容は企業さまにご報告', '在留期間の更新・届出の時期をご案内'] },
+];
+const ONSITE = [
+  ['kensetsu', '建設', '保護具の着け方、合図、基本の工具、高所での動き'],
+  ['kogyo', '工業製品製造業', '図面の読み方、計測、溶接・加工の仕上がり'],
+  ['inshoku', '飲食料品製造業', '衛生のルール、手洗い、ラインでの作業の速さ'],
+  ['unso', '自動車運送業', '同乗しての運転、荷物の積み方、点呼'],
+  ['soko', '物流倉庫', 'ピッキング、フォークリフト周りの安全'],
+  ['gaishoku', '外食業', '調理の手順、衛生、接客のことば'],
+];
+const GIMU = ['事前ガイダンス', '出入国する際の送迎', '住居の確保・生活に必要な契約', '生活オリエンテーション', '公的手続きへの同行', '日本語を学ぶ機会の提供', '相談・苦情への対応（母国語）', '日本人との交流の促進', '転職の支援（会社の都合で離職する場合）', '定期的な面談・行政機関への通報'];
+const SUP_FAQ = [
+  ['オンライン面接に特別なソフトは必要ですか。', 'BIGLIGHT から送る招待リンクを開くだけで、パソコンやスマートフォンのブラウザから参加できます。本人は BIGLIGHT JOB アプリから参加します。'],
+  ['現場での実技確認はどの分野でもできますか。', '建設・製造・食品製造・運送・倉庫・外食など、現場での確認が役に立つ分野で行っています。安全のため、企業さまの現場のルールに合わせて日程と内容を決めます。'],
+  ['夜間や休日の相談は、会社に連絡が来ますか。', 'まず BIGLIGHT が本人の相談を受けて対応します。けが・病気・事故など企業さまに知らせるべき内容は、すぐにご連絡し、翌営業日に経過をご報告します。'],
+  ['支援を BIGLIGHT にまとめて任せられますか。', 'はい。BIGLIGHT は登録支援機関（21登-006596）として、法律で定められた義務的支援10項目をすべてお引き受けできます。'],
+];
+function supportPage() {
+  const crumb = [['人材サポート', '']];
+  return page({ url: '/support/', title: '人材サポート｜オンライン面接から現場での実技確認・24時間の相談まで｜特定技能ノート', desc: 'BIGLIGHT が外国人材をどう支えるか。BIGLIGHT JOB アプリでのオンライン面接、内定後の対面ガイダンス、現場での実技確認、生活の立ち上げ、定期面談、24時間の母国語相談まで。', ld: [crumbsLd([['人材サポート', '/support/']]), { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: SUP_FAQ.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) }], body: `
+${crumbs(crumb)}
+<section class="hero sp-hero"><div class="wrap hero-in">
+  <div class="hero-t">
+    <p class="eyebrow">BIGLIGHT の人材サポート</p>
+    <h1><span>面接から入社のあとまで、</span><br><span>本人のそばに<em>BIGLIGHT</em>。</span></h1>
+    <p class="lead">オンライン面接、現場での実技確認、生活の立ち上げ、24時間の母国語相談。企業さまが仕事に集中できるよう、外国人材を最初から最後まで支えます。</p>
+    <div class="cta2"><a class="btn b-or big" href="${CORP}/contact/">${ICON.chat}サポートについて相談する</a><a class="btn b-ln big" href="#flow">サポートの流れを見る${ICON.arrow}</a></div>
+  </div>
+  <div class="sp-il">${ILLU.interview()}<p class="sp-cap">画面はイメージです</p></div>
+</div></section>
+
+<section class="sec"><div class="wrap">
+  <h2 class="h2c" id="flow">サポートの流れ</h2>
+  <p class="sub">5つの場面で、BIGLIGHT の担当者が本人と企業さまの間に立ちます。</p>
+  <ol class="spf">${SUP.map((s) => `<li id="${s.id}"><a href="#${s.id}-d"><span class="spf-n">${s.n}</span><span class="lb ${s.c}">${s.t}</span></a></li>`).join('')}</ol>
+  <div class="sps">${SUP.map((s, i) => `<article class="sp${i % 2 ? ' sp-r' : ''}" id="${s.id}-d">
+    <div class="sp-i">${s.il()}</div>
+    <div class="sp-t"><span class="sp-n">STEP ${s.n}</span><h3>${esc(s.t)}</h3><p>${esc(s.lead)}</p><ul class="chk-l">${s.pts.map((p) => `<li>${esc(p)}</li>`).join('')}</ul></div>
+  </article>`).join('')}</div>
+</div></section>
+
+<section class="sec sec-blue" id="h24"><div class="wrap sp24">
+  <div class="sp24-t">
+    <p class="eyebrow">24時間・365日</p>
+    <h2>夜中の「困った」も、<br>母国語で BIGLIGHT へ。</h2>
+    <p>本人は BIGLIGHT JOB アプリのチャットと電話で、いつでも担当者に相談できます。企業さまのご担当者が夜間や休日に対応しなくてよい体制です。</p>
+    <div class="sp24-g">
+      <div><b>アプリと電話</b><span>チャット・通話・写真の送信。翻訳つきで記録が残ります</span></div>
+      <div><b>母国語で</b><span>ベトナム語・インドネシア語・ミャンマー語・ネパール語</span></div>
+      <div><b>緊急時は同行</b><span>病気・けが・事故・トラブルのときは病院や警察まで</span></div>
+      <div><b>企業さまへ共有</b><span>知らせるべき内容はすぐに連絡し、経過もご報告</span></div>
+    </div>
+  </div>
+  <div class="sp24-i">${ILLU.support24()}<p class="sp-cap">例：深夜2時、発熱の相談（ベトナム語）。病院を探して、担当者が迎えに行きました。</p></div>
+</div></section>
+
+<section class="sec"><div class="wrap">
+  <h2 class="h2c">現場での実技確認を行う主な分野</h2>
+  <p class="sub">確認する内容は一例です。企業さまの現場の基準に合わせて決めます。</p>
+  <div class="spo">${ONSITE.map(([s, t, d]) => { const f = FIELDS.find((x) => x.slug === s) || {}; return `<a class="spo-i" href="/field/${s}/">${f.img ? `<img src="/img/${f.img}" alt="" width="400" height="266" loading="lazy">` : ''}<b>${t}</b><span>${d}</span></a>`; }).join('')}</div>
+</div></section>
+
+<section class="sec sec-cream"><div class="wrap narrow">
+  <h2 class="h2c">義務的支援10項目も、すべてお任せください</h2>
+  <p class="sub">特定技能1号の受入れ企業に法律で求められる支援です。BIGLIGHT は登録支援機関として、全項目を母国語で行います。</p>
+  <ol class="gimu">${GIMU.map((g, i) => `<li><span>${i + 1}</span>${g}</li>`).join('')}</ol>
+  <p class="src">出典：<a href="https://www.moj.go.jp/isa/applications/ssw/nyuukokukanri07_00205.html">出入国在留管理庁「1号特定技能外国人支援」</a></p>
+</div></section>
+
+<section class="sec"><div class="wrap narrow">
+  <h2 class="h2c">よくある質問</h2>
+  <div class="afaq">${SUP_FAQ.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}</div>
+  <section class="cons">
+    <b>面接から定着まで、<br>まとめて BIGLIGHT にお任せください。</b>
+    <p>名古屋の登録支援機関。募集・面接・在留資格の手続き・入社後の支援まで、一つの窓口で対応します。</p>
+    <div class="cta2"><a class="btn b-or big" href="${CORP}/contact/">${ICON.chat}無料相談（BIGLIGHT公式サイト）</a><a class="btn b-wh big" href="/download/?doc=preparation">${ICON.dl}受入れ準備ガイドを読む</a></div>
+  </section>
+</div></section>` });
+}
+function supportBand() {
+  return `<section class="sec sec-blue"><div class="wrap">
+  <h2 class="h2c">BIGLIGHT の人材サポート</h2>
+  <p class="sub">面接から入社のあとまで、外国人材を支えます。</p>
+  <div class="spc">${[SUP[0], SUP[2]].map((s) => `<a class="spc-i" href="/support/#${s.id}-d"><div class="spc-p">${s.il()}</div><span class="lb ${s.c}">${s.t}</span><p>${esc(s.lead)}</p></a>`).join('')}<a class="spc-i" href="/support/#h24"><div class="spc-p">${ILLU.support24()}</div><span class="lb c-blue">24時間の母国語相談</span><p>夜間・休日も、本人は BIGLIGHT JOB アプリと電話で担当者に相談できます。</p></a></div>
+  <div class="more"><a class="btn b-ln" href="/support/">サポートの流れをすべて見る${ICON.arrow}</a></div>
+</div></section>`;
+}
+
 function notFound() {
   return page({ url: '/404.html', title: 'ページが見つかりません｜特定技能ノート', desc: 'お探しのページは見つかりませんでした。', body: `<section class="ph"><div class="wrap"><h1>ページが見つかりません</h1><p>URLが変わったか、ページが削除された可能性があります。</p><div class="cta2"><a class="btn b-or big" href="/">トップへ戻る</a><a class="btn b-ln big" href="/articles/">記事一覧</a></div></div></section>` });
 }
@@ -532,6 +633,7 @@ add('/field/', fieldIndex(), GOV.ssw.asOf ? latest : latest);
 for (const f of FIELDS) add(`/field/${f.slug}/`, fieldPage(f), latest);
 add('/data/', dataPage(), latest);
 if (FEED.length) add('/jisseki/', jissekiPage(), iso(FEED[0].date));
+add('/support/', supportPage(), latest);
 add('/download/', download(), latest);
 add('/about/', about(), latest);
 add('/404.html', notFound());
