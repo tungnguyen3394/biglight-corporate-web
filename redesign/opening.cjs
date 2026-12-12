@@ -3,23 +3,24 @@
 //   0–1,2s hàng chữ viền trôi ngang → 1,2s đổ màu → 1,9s nhãn trắng nghiêng bật ra, lắc → 3,4s màn che tan → hero chạy.
 // - Hiện MỖI LẦN mở / tải lại trang (CEO 2026-12-11: tải lại mà mất chữ chạy là lỗi); bấm hoặc Esc để bỏ qua.
 // - Không JS / người bật «giảm chuyển động» → không có màn mở đầu.
+// - 2026-12-12 CEO: nhãn trắng có khối màu lệch phía sau (như trang mẫu), hàng BIGLIGHT màu trắng, chữ to hơn.
 // - Class đều có tiền tố op (class ngắn .t/.r/.lb/.skip/.en đã có trong CSS của site).
 // html(words, label): words = 3 từ khoá của trang (挑戦・チームワーク・革新 theo từng tiếng), label = câu trên nhãn trắng.
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
-const CSS = `#op{position:fixed;inset:0;z-index:9999;background:#072a66;overflow:hidden;display:flex;flex-direction:column;justify-content:center;gap:clamp(2px,1vh,12px);cursor:pointer}
+const CSS = `#op{position:fixed;inset:0;z-index:9999;background:#072a66;overflow:hidden;display:flex;flex-direction:column;justify-content:center;gap:clamp(4px,1.6vh,18px);cursor:pointer}
 html:not(.js) #op{display:none}
-#op .opr{white-space:nowrap;line-height:1.12;font-weight:800;font-size:clamp(44px,6.9vw,100px);letter-spacing:.02em;will-change:transform}
+#op .opr{white-space:nowrap;line-height:1.12;font-weight:800;font-size:clamp(46px,9.6vw,150px);letter-spacing:.02em;will-change:transform}
 #op .opr span{display:inline-block;padding-right:.55em}
 #op .opr.ope{font-family:Roboto,"Noto Sans JP",sans-serif;letter-spacing:.04em}
 #op .opr .opt{color:transparent;-webkit-text-stroke:1.4px rgba(255,255,255,.32);transition:color .55s ease,-webkit-text-stroke-color .55s ease}
 #op.fill .opr .opt{color:#3fa9f5;-webkit-text-stroke-color:#3fa9f5}
-#op.fill .opr.ope .opt{color:#7cc6ff;-webkit-text-stroke-color:#7cc6ff}
+#op.fill .opr.ope .opt{color:#fff;-webkit-text-stroke-color:#fff}
 #op .opr.opl{animation:op-l 26s linear infinite}
 #op .opr.oprr{animation:op-r 26s linear infinite}
 @keyframes op-l{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 @keyframes op-r{from{transform:translateX(-50%)}to{transform:translateX(0)}}
-#op .oplb{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-5deg) scale(0);background:#fff;color:#072a66;font-weight:800;font-size:clamp(19px,3vw,44px);line-height:1.45;letter-spacing:.06em;padding:.45em 1em;width:max-content;max-width:min(88vw,1100px);text-align:center;box-shadow:0 18px 40px rgba(2,14,40,.35)}
+#op .oplb{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-5deg) scale(0);background:#fff;color:#072a66;font-weight:800;font-size:clamp(20px,3.9vw,60px);line-height:1.45;letter-spacing:.06em;padding:.5em 1.1em;width:max-content;max-width:min(86vw,1240px);text-align:center;box-shadow:.26em .2em 0 #3fa9f5}
 html:not([lang=ja]) #op .oplb{letter-spacing:0}
 #op.lab .oplb{animation:op-pop .5s cubic-bezier(.3,1.6,.5,1) forwards,op-wob 1.6s ease-in-out .5s infinite alternate}
 @keyframes op-pop{from{transform:translate(-50%,-50%) rotate(-12deg) scale(0)}to{transform:translate(-50%,-50%) rotate(-5deg) scale(1)}}
