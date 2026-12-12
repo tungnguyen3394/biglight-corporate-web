@@ -371,7 +371,15 @@ ${require('../opening.cjs').html(["Thử thách", "Tinh thần đồng đội", 
 
 <section class="rc-msg"><div class="rc-wrap">
   <div class="rc-msg-tx">
-    <p>Tại BIGLIGHT, bạn sẽ kết nối doanh nghiệp với người lao động đến từ Việt Nam, Indonesia, Myanmar, Nepal và nhiều nước khác. Đây là một đội ngũ trẻ, quốc tế, nơi bạn có thể phát triển. Chúng tôi đang tuyển nhân viên kinh doanh doanh nghiệp, kinh doanh chăm sóc khách hàng và nhân viên hỗ trợ người nước ngoài.</p>
+    <p class="rc-in">Kết nối người muốn làm việc tại Nhật với doanh nghiệp đang cần người, <span class="rc-mk">bằng sự tin cậy</span>.</p>
+    <p class="rc-in">Đó là công việc của BIGLIGHT.</p>
+    <p class="rc-in">Việt Nam, Indonesia, Myanmar, Nepal.</p>
+    <p class="rc-in">Dù đến từ nước nào, <span class="rc-mk">nỗi lo của người lao động</span> đều giống nhau.</p>
+    <p class="rc-in">Ngôn ngữ, thủ tục, cuộc sống. Chúng tôi cùng họ vượt qua từng điều một.</p>
+    <p class="rc-in">Vì là công ty trẻ, <span class="rc-mk">đề xuất của mỗi người nhanh chóng thành hiện thực</span>.</p>
+    <p class="rc-in">Khó khăn thì giúp nhau, nỗ lực và thành quả được ghi nhận xứng đáng.</p>
+    <p class="rc-in">Không phân biệt quốc tịch hay kinh nghiệm trước đây.</p>
+    <p class="rc-in">Nếu bạn muốn thử thách, hãy cùng chúng tôi làm <span class="rc-mk">công việc kết nối Nhật Bản và thế giới</span>.</p>
     <div class="rc-nat"><span><strong>Không phân biệt quốc tịch — chào đón người Nhật, Việt Nam, Indonesia, Nepal và nhiều nước khác.</strong></span></div>
   </div>
   <div class="rc-msg-bt">

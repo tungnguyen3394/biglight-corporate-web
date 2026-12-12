@@ -371,7 +371,15 @@ ${require('../opening.cjs').html(["Tantangan", "Kerja sama tim", "Inovasi"],"Mar
 
 <section class="rc-msg"><div class="rc-wrap">
   <div class="rc-msg-tx">
-    <p>Di BIGLIGHT, Anda menghubungkan perusahaan dengan orang-orang dari Vietnam, Indonesia, Myanmar, Nepal, dan berbagai negara lain. Kami adalah tim muda dan internasional tempat Anda dapat berkembang. Kami membuka lowongan penjualan korporat, penjualan akun, dan staf pendukung pekerja asing.</p>
+    <p class="rc-in">Kami menghubungkan orang yang ingin bekerja di Jepang dengan perusahaan yang membutuhkan tenaga kerja, <span class="rc-mk">dengan kepercayaan</span>.</p>
+    <p class="rc-in">Itulah pekerjaan BIGLIGHT.</p>
+    <p class="rc-in">Vietnam, Indonesia, Myanmar, Nepal.</p>
+    <p class="rc-in">Negaranya berbeda, tetapi <span class="rc-mk">kekhawatiran para pekerja</span> sama.</p>
+    <p class="rc-in">Bahasa, aturan, kehidupan sehari-hari. Kami mengatasinya bersama, satu per satu.</p>
+    <p class="rc-in">Karena perusahaan kami masih muda, <span class="rc-mk">usulan setiap orang cepat terwujud</span>.</p>
+    <p class="rc-in">Saat ada kesulitan kami saling membantu, dan usaha serta hasil dihargai dengan adil.</p>
+    <p class="rc-in">Kewarganegaraan dan pengalaman sebelumnya tidak menjadi syarat.</p>
+    <p class="rc-in">Bagi Anda yang ingin menantang diri, mari bersama mengerjakan <span class="rc-mk">pekerjaan yang menghubungkan Jepang dan dunia</span>.</p>
     <div class="rc-nat"><span><strong>Semua kewarganegaraan dipersilakan — Jepang, Vietnam, Indonesia, Nepal, dan lainnya.</strong></span></div>
   </div>
   <div class="rc-msg-bt">

@@ -371,7 +371,15 @@ ${require('../opening.cjs').html(["Challenge", "Teamwork", "Innovation"],"Connec
 
 <section class="rc-msg"><div class="rc-wrap">
   <div class="rc-msg-tx">
-    <p>At BIGLIGHT, you connect companies with people from Vietnam, Indonesia, Myanmar, Nepal and many other countries. It is a young, international team where you can grow. We are hiring corporate sales, account sales and foreign staff support members.</p>
+    <p class="rc-in">We connect people who want to work in Japan with companies that need them — <span class="rc-mk">through trust</span>.</p>
+    <p class="rc-in">That is what we do at BIGLIGHT.</p>
+    <p class="rc-in">Vietnam, Indonesia, Myanmar, Nepal.</p>
+    <p class="rc-in">The country may differ, but <span class="rc-mk">the worries of people at work</span> are the same.</p>
+    <p class="rc-in">Language, systems, daily life — we overcome them together, one by one.</p>
+    <p class="rc-in">We are a young company, so <span class="rc-mk">each person's ideas quickly take shape</span>.</p>
+    <p class="rc-in">We help each other when things get hard, and effort and results are fairly rewarded.</p>
+    <p class="rc-in">Nationality and past experience do not matter.</p>
+    <p class="rc-in">If you want a challenge, join us in <span class="rc-mk">work that connects Japan and the world</span>.</p>
     <div class="rc-nat"><span><strong>Any nationality is welcome — Japanese, Vietnamese, Indonesian, Nepali and more.</strong></span></div>
   </div>
   <div class="rc-msg-bt">
