@@ -279,6 +279,7 @@ ${supportBand()}
 
 ${dlBand(MATS[0])}
 ${govBlock()}
+${blBlock()}
 `, ld: [{ '@context': 'https://schema.org', '@type': 'ItemList', itemListElement: list.map((n, i) => ({ '@type': 'ListItem', position: i + 1, url: SITE + '/articles/' + n.slug + '/' })) }] });
 }
 function bar(f) {
@@ -649,9 +650,18 @@ function govBlock() {
   return `<section class="sec sec-cream gov" aria-labelledby="gov-h"><div class="wrap">
   <h2 class="h2c" id="gov-h">省庁の公式情報</h2>
   <div class="govg">${GOVL.CARDS.map((c) => `<div class="gv">
-    <div class="gv-h"><span class="gv-i gv-${c.tone}"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${GOV_IC[c.icon]}</svg></span><div><h3>${esc(c.name)}</h3><small>${esc(c.role)}</small></div></div>
+    <div class="gv-h">${c.banner ? `<a class="gv-bn" href="${c.banner.top}" target="_blank" rel="noopener"><img src="/img/gov/${c.banner.f}" alt="${esc(c.name)}（公式サイト）" width="${c.banner.dw}" height="${c.banner.dh}" loading="lazy"></a><div><h3 class="vh">${esc(c.name)}</h3><small>${esc(c.role)}</small></div>` : `<span class="gv-i gv-${c.tone}"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${GOV_IC[c.icon]}</svg></span><div><h3>${esc(c.name)}</h3><small>${esc(c.role)}</small></div>`}</div>
     <ul>${c.links.map(([t, u]) => `<li><a href="${esc(u)}" target="_blank" rel="noopener"><span>${esc(t)}<span class="vh">（外部サイト）</span></span>${EXT}</a></li>`).join('')}</ul>
   </div>`).join('')}</div>
+</div></section>`;
+}
+function blBlock() {
+  return `<section class="sec blg" aria-labelledby="bl-h"><div class="wrap">
+  <h2 class="h2c" id="bl-h">BIGLIGHT のサイト</h2>
+  <div class="blg-g">${GOVL.BL.map((b) => `<a class="bl" href="${b.url}"${b.host === 'biglight.jp' ? '' : ' target="_blank" rel="noopener"'}>
+    <span class="bl-i">${b.icon === 'mark' ? MARK(44, '#f08a24', '#474645') : `<img src="/img/${b.icon}" alt="" width="64" height="64" loading="lazy">`}</span>
+    <span class="bl-t"><small>${esc(b.role)}</small><b>${esc(b.name)}</b><span>${esc(b.desc)}</span><em>${b.host}${ICON.arrow}</em></span>
+  </a>`).join('')}</div>
 </div></section>`;
 }
 function supportBand() {

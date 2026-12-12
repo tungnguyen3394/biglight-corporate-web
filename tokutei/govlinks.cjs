@@ -1,5 +1,7 @@
 // 公式情報（所管省庁の 特定技能ページ）— 2026-12-12
 // URL は 出入国在留管理庁「分野別情報」(moj.go.jp/isa/policies/ssw/sswfield.html) の 各分野ページが 張っている リンク先。
+// ロゴ: 各省の「リンク用バナー」だけ 使える（厚労省 chosakuken/index.html・国交省 link.html: トップページへのリンク専用、大きさ・形・色は 変えない）。
+//   農水省は ヘッダーのロゴ画像の利用を 禁止（j/use/link.html）、入管庁は バナーの 用意なし、経産省は バナー有りだが サイトが 自動取得を 拒否（2026-12-12）→ この3つは ロゴなし。
 // 物流倉庫・資源循環は 2026-12 時点で 分野ページが まだ ない → 載せない。
 const MOJ = 'https://www.moj.go.jp/isa';
 const FIELD = {
@@ -27,12 +29,18 @@ const CARDS = [
   { id: 'isa', name: '出入国在留管理庁', role: '制度・在留手続き', tone: 'or', icon: 'doc', links: [
     ['特定技能制度', MOJ + '/applications/ssw/index.html'], ['育成就労制度', MOJ + '/applications/index_00005.html'], ['運用要領', MOJ + '/applications/ssw/nyuukokukanri07_00201.html'],
     ['申請・届出の様式', MOJ + '/applications/ssw/10_00020.html'], ['定期届出・随時届出', MOJ + '/applications/ssw/nyuukokukanri10_00002.html'], ['登録支援機関登録簿', MOJ + '/applications/ssw/nyuukokukanri07_00205.html']] },
-  { id: 'mhlw', name: '厚生労働省', role: '介護・衛生・雇用', tone: 'bl', icon: 'heart', links: [f('kaigo', '介護'), f('building-cleaning', 'ビルクリーニング'), f('linen', 'リネンサプライ'), ['外国人雇用対策', 'https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/koyou_roudou/koyou/gaikokujin/index.html']] },
-  { id: 'mlit', name: '国土交通省', role: '建設・交通・観光', tone: 'te', icon: 'crane', links: [f('kensetsu', '建設'), f('zosen', '造船・舶用工業'), f('seibi', '自動車整備'), f('koku', '航空'), f('shukuhaku', '宿泊（観光庁）'), f('unso', '自動車運送業'), f('tetsudo', '鉄道')] },
+  { id: 'mhlw', name: '厚生労働省', role: '介護・衛生・雇用', tone: 'bl', icon: 'heart', banner: { f: 'mhlw.png', w: 250, h: 82, dw: 168, dh: 55, top: 'https://www.mhlw.go.jp/' }, links: [f('kaigo', '介護'), f('building-cleaning', 'ビルクリーニング'), f('linen', 'リネンサプライ'), ['外国人雇用対策', 'https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/koyou_roudou/koyou/gaikokujin/index.html']] },
+  { id: 'mlit', name: '国土交通省', role: '建設・交通・観光', tone: 'te', icon: 'crane', banner: { f: 'mlit.png', w: 170, h: 53, dw: 170, dh: 53, top: 'https://www.mlit.go.jp/' }, links: [f('kensetsu', '建設'), f('zosen', '造船・舶用工業'), f('seibi', '自動車整備'), f('koku', '航空'), f('shukuhaku', '宿泊（観光庁）'), f('unso', '自動車運送業'), f('tetsudo', '鉄道')] },
   { id: 'maff', name: '農林水産省', role: '食・農林水産', tone: 'li', icon: 'leaf', links: [f('nogyo', '農業'), f('inshoku', '飲食料品製造業'), f('gaishoku', '外食業'), f('gyogyo', '漁業（水産庁）'), f('ringyo', '林業（林野庁）'), f('mokuzai', '木材産業（林野庁）')] },
   { id: 'meti', name: '経済産業省', role: '製造業', tone: 'co', icon: 'gear', links: [f('kogyo', '工業製品製造業'), ['協議・連絡会への入会', 'https://www.meti.go.jp/policy/mono_info_service/gaikokujinzai/kyogi-renrakukai-nyukai.html']] },
   { id: 'etc', name: '試験・関連サイト', role: '日本語試験・支援', tone: 'ye', icon: 'pen', links: [['特定技能総合支援サイト', 'https://www.ssw.go.jp/'], ['JFT-Basic（国際交流基金）', 'https://www.jpf.go.jp/jft-basic/'], ['日本語能力試験 JLPT', 'https://www.jlpt.jp/'], ['外国人技能実習機構', 'https://www.otit.go.jp/']] },
 ];
 const ORDER = ['isa', 'mlit', 'maff', 'mhlw', 'meti', 'etc'];   // hàng 1: 3 thẻ dài, hàng 2: 3 thẻ ngắn
 CARDS.sort((a, b) => ORDER.indexOf(a.id) - ORDER.indexOf(b.id));
-module.exports = { CARDS, FIELD, OWNER };
+// BIGLIGHT の サイト（公開のもの だけ）
+const BL = [
+  { name: 'BIGLIGHT株式会社', role: '公式サイト', desc: '外国人材紹介・登録支援機関', url: 'https://biglight.jp/', host: 'biglight.jp', icon: 'logo-mark.png' },
+  { name: 'BIGLIGHT JOB', role: '求人サイト・アプリ', desc: '特定技能専門の求人・転職サイト', url: 'https://job.biglight.jp/', host: 'job.biglight.jp', icon: 'icon-job.png' },
+  { name: 'BIGLIGHT Academy', role: '学習アプリ', desc: '特定技能2号の試験対策', url: 'https://academy.biglight.jp/', host: 'academy.biglight.jp', icon: 'icon-academy.png' },
+];
+module.exports = { CARDS, FIELD, OWNER, BL };

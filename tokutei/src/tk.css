@@ -417,3 +417,21 @@ a.lb:hover{filter:brightness(.95)}
   .gv ul{display:flex;flex-wrap:wrap;gap:8px}.gv li+li{border-top:0}
   .gv li a{min-height:44px;padding:8px 14px;border-radius:999px;background:var(--cream);font-size:14px;gap:8px}}
 .gov .h2c{margin-bottom:28px}
+
+/* バナー（省庁の リンク用 公式画像 — không đổi tỉ lệ, màu) + BIGLIGHT のサイト */
+.gv-bn{flex-shrink:0;display:block;border-radius:8px}
+.gv-bn img{display:block}
+.gv-h:has(.gv-bn){min-height:56px}
+.blg .h2c{margin-bottom:28px}
+.blg-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.bl{display:flex;align-items:center;gap:18px;padding:22px;border-radius:var(--r);background:var(--cream);text-decoration:none;transition:transform .15s}
+.bl:hover{transform:translateY(-2px)}
+.bl-i{flex:0 0 64px;width:64px;height:64px;border-radius:16px;background:#fff;display:grid;place-items:center;overflow:hidden}
+.bl-i img{width:64px;height:64px;object-fit:contain}
+.bl-t{display:flex;flex-direction:column;min-width:0;line-height:1.5}
+.bl-t small{font-size:12px;font-weight:700;color:var(--or-d)}
+.bl-t b{font-size:19px;font-weight:900;color:var(--ink)}
+.bl-t>span{font-size:13.5px;color:var(--sub)}
+.bl-t em{font-style:normal;font-weight:700;font-size:13px;display:inline-flex;align-items:center;gap:6px;margin-top:6px}
+@media (max-width:1024px){.blg-g{grid-template-columns:1fr;gap:14px;max-width:640px;margin:0 auto}}
+@media (max-width:1024px) and (min-width:641px) and (orientation:landscape){.blg-g{grid-template-columns:repeat(3,minmax(0,1fr));max-width:none}.bl{flex-direction:column;align-items:flex-start;gap:12px}}
