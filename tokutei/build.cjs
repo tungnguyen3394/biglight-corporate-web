@@ -82,7 +82,8 @@ const FIELDS = [
   const pct = cap && t1 != null ? Math.round((t1 / cap) * 1000) / 10 : null;
   const corp = ['kensetsu', 'kogyo', 'inshoku', 'gaishoku', 'unso', 'soko'].includes(slug) ? `${CORP}/service/field/${slug}/` : '';
   const guide = ['kensetsu', 'kogyo', 'inshoku', 'gaishoku', 'unso', 'soko'].includes(slug) ? 'field-' + slug : 'guide';   // 介護ガイド: CRM の リンク先 biglight.jp/guide/kaigo/ が 404（2026-12-12）→ 直るまで 出さない
-  const img = corp ? `field-${slug}.webp` : '';
+  // ảnh: 6 ngành có trang ở biglight.jp + 介護 (ảnh minh hoạ dùng ở 介護 受入れガイド, CEO duyệt 2026-12-07)
+  const img = corp || slug === 'kaigo' ? `field-${slug}.webp` : '';
   return { slug, name, re, t1, t2, cap, ik, jul, pct, corp, guide, img };
 });
 const NAVF = [['kaigo', '介護'], ['inshoku', '飲食料品製造'], ['kogyo', '工業製品製造'], ['kensetsu', '建設'], ['gaishoku', '外食']];
@@ -411,19 +412,19 @@ ${crumbs(crumb)}
     <div class="st st-or"><span>1号 在留者数</span><b>${num(f.t1)}<small>人</small></b><em>${esc(S.asOf)}</em></div>
     <div class="st st-bl"><span>受入れ見込数（1号）</span><b>${num(f.cap)}<small>人</small></b><em>${esc(S.cap.period)}</em></div>
     <div class="st st-li"><span>充足率</span><b>${f.pct == null ? '—' : f.pct}<small>%</small></b><em>在留者数 ÷ 見込数</em></div>
-    <div class="st st-co"><span>2号 在留者数</span><b>${f.t2 == null ? '—' : num(f.t2)}<small>${f.t2 == null ? '' : '人'}</small></b><em>${esc(S.asOf)}</em></div>
+    ${f.slug === 'kaigo' ? `<div class="st st-co"><span>2号</span><b class="st-tx">対象外</b><em>介護福祉士に合格すると在留資格「介護」へ</em></div>` : `<div class="st st-co"><span>2号 在留者数</span>${f.t2 == null ? `<b class="st-na">—</b><em>公表値なし（${esc(S.asOf)}）</em>` : `<b>${num(f.t2)}<small>人</small></b><em>${esc(S.asOf)}</em>`}</div>`}
   </div>
   ${f.pct != null ? `<div class="bars bars-1">${bar(f)}</div>` : ''}
   <table class="tb"><tbody>
-    <tr><th>1号 在留者数（${esc(S.jul.asOf)}）</th><td>${num(f.jul)}人</td></tr>
+    <tr><th>1号 在留者数 最新<small>${esc(S.jul.asOf)}</small></th><td>${num(f.jul)}人</td></tr>
     <tr><th>育成就労 受入れ見込数</th><td>${f.ik == null ? '対象外' : num(f.ik) + '人（令和9年4月から）'}</td></tr>
   </tbody></table>
   ${notes.map((x) => `<p class="note">${x}</p>`).join('')}
   <p class="src">出典：<a href="${esc(S.url)}">${esc(S.src)}</a>、<a href="${esc(S.cap.url)}">${esc(S.cap.src)}</a>。充足率は編集部計算。</p>
-  ${f.corp || GOVL.FIELD[f.slug] ? `<div class="more more-2">${f.corp ? `<a class="btn b-ln" href="${f.corp}">BIGLIGHT の「${esc(f.name)}」受入れ支援を見る${ICON.arrow}</a>` : ''}${GOVL.FIELD[f.slug] ? `<a class="btn b-ln" href="${GOVL.FIELD[f.slug]}" target="_blank" rel="noopener">${GOVL.OWNER[f.slug]}の公式ページ${EXT}</a>` : ''}</div>` : ''}
+  ${`<div class="more more-2">${f.corp ? `<a class="btn b-ln" href="${f.corp}">BIGLIGHT の「${esc(f.name)}」受入れ支援を見る${ICON.arrow}</a>` : `<a class="btn b-or" href="${CORP}/contact/">${ICON.chat}${esc(f.name)}分野の受入れを相談する</a>`}${GOVL.FIELD[f.slug] ? `<a class="btn b-ln" href="${GOVL.FIELD[f.slug]}" target="_blank" rel="noopener">${GOVL.OWNER[f.slug]}の公式ページ${EXT}</a>` : ''}</div>`}
 </div></section>
 ${FEED.some((x) => x.field === f.name) ? `<section class="sec"><div class="wrap"><h2 class="h2c">${esc(f.name)}分野の受入れ実績</h2><p class="sub">${FEED_NOTE}</p>${feedList(FEED.filter((x) => x.field === f.name).slice(0, 6))}</div></section>` : ''}
-<section class="sec sec-cream"><div class="wrap"><h2 class="h2c">${esc(f.name)}分野の記事</h2>${arts.length ? `<div class="cards">${arts.map(card).join('')}</div>` : `<p class="empty">この分野の記事を準備しています。制度全体は<a href="/category/tokutei/">特定技能の記事</a>をご覧ください。</p>`}</div></section>
+<section class="sec sec-cream"><div class="wrap"><h2 class="h2c">${arts.length ? esc(f.name) + '分野の記事' : '特定技能の新着記事'}</h2>${arts.length ? `<div class="cards">${arts.map(card).join('')}</div>` : `<div class="cards">${NEWS.slice(0, 3).map(card).join('')}</div><div class="more"><a class="btn b-ln" href="/articles/">記事一覧を見る${ICON.arrow}</a></div>`}</div></section>
 ${dlBand(m)}` });
 }
 

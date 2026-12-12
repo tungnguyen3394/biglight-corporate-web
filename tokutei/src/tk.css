@@ -440,3 +440,22 @@ a.lb:hover{filter:brightness(.95)}
 @media (min-width:641px){.gv-w{grid-column:1/-1;display:flex;align-items:center;gap:12px 32px;flex-wrap:wrap;padding-bottom:22px}
   .gv-w .gv-h{margin:0;flex-shrink:0}.gv-w ul{flex:1 1 420px;display:flex;flex-wrap:wrap;gap:8px}.gv-w li+li{border-top:0}
   .gv-w li a{min-height:44px;padding:8px 16px;border-radius:999px;background:var(--cream);gap:8px}}
+
+/* 2026-12-12 trang ngành: 2号 対象外 / chưa công bố, hàng bảng có ngày nhỏ, điện thoại xếp bảng dọc */
+.st em{font-size:12px;line-height:1.5}
+.st b.st-tx{font-family:var(--jp);font-size:30px;color:var(--ink)}
+.st b.st-na{color:#c9c2b8}
+.tb th small{display:block;font-size:12px;font-weight:500;color:var(--sub);margin-top:2px}
+.bar-v small{white-space:nowrap}
+@media (max-width:900px){
+  .st b.st-tx{font-size:22px}
+  .bar{grid-template-columns:1fr auto}
+  .ph-fi img{width:100%;aspect-ratio:16/10;border-radius:22px}
+}
+@media (max-width:640px){
+  .tb,.tb tbody,.tb tr,.tb th,.tb td{display:block;width:auto}
+  .tb th{border-bottom:0;padding:12px 16px 2px}
+  .tb td{padding:2px 16px 12px;font-size:17px;font-weight:700}
+  .more-2{flex-direction:column;align-items:stretch}
+  .more-2 .btn{justify-content:center}
+}
