@@ -34,8 +34,8 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  # 0 = bài HR Magazine vẫn ở biglight.jp (canonical về đó, trang noindex). CEO chốt chuyển → 1 (+ bỏ X-Robots-Tag ở compose).
-  TOKUTEI_MOVED: '0'
+  # 1 = bài HR Magazine ĐÃ CHUYỂN về đây (CEO chốt 2026-12-12): canonical tự trang, index, có trong sitemap; biglight.jp 301 (redesign/build.cjs HR_MOVED). 0 = như cũ.
+  TOKUTEI_MOVED: '1'
 
 jobs:
   deploy:
