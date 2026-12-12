@@ -435,3 +435,8 @@ a.lb:hover{filter:brightness(.95)}
 .bl-t em{font-style:normal;font-weight:700;font-size:13px;display:inline-flex;align-items:center;gap:6px;margin-top:6px}
 @media (max-width:1024px){.blg-g{grid-template-columns:1fr;gap:14px;max-width:640px;margin:0 auto}}
 @media (max-width:1024px) and (min-width:641px) and (orientation:landscape){.blg-g{grid-template-columns:repeat(3,minmax(0,1fr));max-width:none}.bl{flex-direction:column;align-items:flex-start;gap:12px}}
+
+/* thẻ thứ 7 (試験・関連サイト): một hàng ngang trọn chiều rộng */
+@media (min-width:641px){.gv-w{grid-column:1/-1;display:flex;align-items:center;gap:12px 32px;flex-wrap:wrap;padding-bottom:22px}
+  .gv-w .gv-h{margin:0;flex-shrink:0}.gv-w ul{flex:1 1 420px;display:flex;flex-wrap:wrap;gap:8px}.gv-w li+li{border-top:0}
+  .gv-w li a{min-height:44px;padding:8px 16px;border-radius:999px;background:var(--cream);gap:8px}}
