@@ -15,7 +15,7 @@ const copies = {
   'img/desk-academy.jpg':'img/desk-academy.jpg','img/desk-job2.jpg':'img/desk-job2.jpg','img/shot-portal-916.jpg':'img/shot-portal.jpg','img/shot-academy.jpg':'img/shot-academy.jpg','img/shot-job2.jpg':'img/shot-job2.jpg',
   'badges/apple-ja.svg':'img/badge-appstore.svg','badges/google-ja.png':'img/badge-googleplay.png',
 };
-Object.assign(copies,{'img/logo-s.webp':'img/logo-s.webp','img/hero-meeting5.jpg':'img/hero-meeting5.jpg','img/recruit-team.jpg':'img/recruit-team.jpg','img/svc-ssw2.jpg':'img/svc-ssw2.jpg','img/engineer-cad.jpg':'img/engineer-cad.jpg','img/field-kogyo.jpg':'img/field-kogyo.jpg','img/field-kensetsu.jpg':'img/field-kensetsu.jpg','img/field-inshoku.jpg':'img/field-inshoku.jpg','img/field-gaishoku.jpg':'img/field-gaishoku.jpg','img/field-unso.jpg':'img/field-unso.jpg','img/field-soko.jpg':'img/field-soko.jpg','img/case-welding.jpg':'img/case-welding.jpg','img/og-image.jpg':'img/og-image.jpg','img/ogp.jpg':'img/ogp.jpg','img/aichi-sdgs-partners.jpg':'img/aichi-sdgs-partners.jpg','img/qr-contact.svg':'img/qr-contact.svg','favicon.ico':'favicon.ico','apple-touch-icon.png':'apple-touch-icon.png','icon-96.png':'icon-96.png','icon-48.png':'icon-48.png','icon-192.png':'icon-192.png','15fa251cf951639f3da79b4cc4db001c.txt':'15fa251cf951639f3da79b4cc4db001c.txt'});
+Object.assign(copies,{'img/logo-s.webp':'img/logo-s.webp','img/rc-grain.webp':'img/rc-grain.webp','img/hero-meeting5.jpg':'img/hero-meeting5.jpg','img/recruit-team.jpg':'img/recruit-team.jpg','img/svc-ssw2.jpg':'img/svc-ssw2.jpg','img/engineer-cad.jpg':'img/engineer-cad.jpg','img/field-kogyo.jpg':'img/field-kogyo.jpg','img/field-kensetsu.jpg':'img/field-kensetsu.jpg','img/field-inshoku.jpg':'img/field-inshoku.jpg','img/field-gaishoku.jpg':'img/field-gaishoku.jpg','img/field-unso.jpg':'img/field-unso.jpg','img/field-soko.jpg':'img/field-soko.jpg','img/case-welding.jpg':'img/case-welding.jpg','img/og-image.jpg':'img/og-image.jpg','img/ogp.jpg':'img/ogp.jpg','img/aichi-sdgs-partners.jpg':'img/aichi-sdgs-partners.jpg','img/qr-contact.svg':'img/qr-contact.svg','favicon.ico':'favicon.ico','apple-touch-icon.png':'apple-touch-icon.png','icon-96.png':'icon-96.png','icon-48.png':'icon-48.png','icon-192.png':'icon-192.png','15fa251cf951639f3da79b4cc4db001c.txt':'15fa251cf951639f3da79b4cc4db001c.txt'});
 fs.mkdirSync(path.join(OUT,'img/sdg'),{recursive:true});for(const f of fs.readdirSync(path.join(__dirname,'src/img/sdg')).filter(f=>f.endsWith('.png')))fs.copyFileSync(path.join(__dirname,'src/img/sdg',f),path.join(OUT,'img/sdg',f));
 fs.mkdirSync(path.join(OUT,'img/partners'),{recursive:true});for(const f of fs.readdirSync(path.join(__dirname,'src/img/partners')).filter(f=>f.endsWith('.png')))fs.copyFileSync(path.join(__dirname,'src/img/partners',f),path.join(OUT,'img/partners',f));
 fs.mkdirSync(path.join(OUT,'img/people'),{recursive:true});for(const f of fs.readdirSync(path.join(__dirname,'src/img/people')).filter(f=>f.endsWith('.webp')))fs.copyFileSync(path.join(__dirname,'src/img/people',f),path.join(OUT,'img/people',f));
@@ -1558,6 +1558,119 @@ html:not([lang=ja]) .rc-msg-tx p{line-height:2}
 }
 @media (max-width:520px){.rc-steps{grid-template-columns:1fr}.rc-entry-a .rc-btn span{padding:0 18px}}
 @media (prefers-reduced-motion:reduce){.rc-hero::before,.rc-hero *,.rc-ob::before,.rc-ob *,.rc-sl{animation:none!important}.rc-ob *,.rc-nav button{transition:none!important}}
+/* 2026-12-12 RECRUIT: lời nhắn dưới hero (nền sáng, chữ gạch vàng) + 先輩の声 kiểu băng chuyền nền vân hạt + 数字 ô trắng + 募集要項 dạng thẻ + 選考 nối mũi tên + 応募 ảnh phủ */
+.rc-msg{background:var(--rc-g);padding:124px 0 132px}
+.rc-msg .rc-wrap{display:block}
+.rc-msg-tx{margin-left:clamp(0px,10vw,150px);max-width:880px}
+.rc-msg-tx p{font-size:19px;line-height:1.75;font-weight:700;letter-spacing:.14em;margin:0 0 30px;text-shadow:0 1px 2px rgba(7,42,102,.22)}
+.rc-mk{border-bottom:4px solid #ffc83d;padding-bottom:2px}
+.rc-msg .rc-nat{margin-top:6px}
+.rc-msg-bt{flex-direction:row;flex-wrap:wrap;gap:14px 16px;margin:40px 0 0 clamp(0px,10vw,150px)}
+.rc-msg-bt .rc-btn{min-width:264px}
+html:not([lang=ja]) .rc-msg-tx p{font-size:18px;line-height:1.8;letter-spacing:.01em;font-weight:600;margin-bottom:24px}
+html:is([lang=my],[lang=km],[lang=si],[lang=bn],[lang=ne]) .rc-msg-tx p{line-height:2.1}
+.rc-iv{background:#1b74d9 linear-gradient(120deg,#2a93e2 0%,#1b74d9 45%,#1565d5 100%);border-radius:0 0 56px 56px;z-index:1}
+.rc-iv::before{content:"";position:absolute;inset:0;background:url(../img/rc-grain.webp) 0 0/180px 180px;opacity:.5;pointer-events:none}
+.rc-iv+.rc-cp{margin-top:-56px;padding-top:168px}
+.rc-iv .rc-head p{line-height:2.1}
+.rc-sls.on{position:relative;height:497px}
+.rc-sls.on .rc-sl{position:absolute;left:50%;top:0;width:720px;height:497px;display:flex;align-items:center;gap:28px;margin:0;animation:none;transform:translateX(-50%) scale(.38);opacity:0;visibility:hidden;transition:transform .8s cubic-bezier(.2,.7,.2,1),opacity .45s,visibility 0s .8s}
+.rc-sls.on .rc-sl .ph{flex:none;width:416px;height:497px;padding:0;display:block;border-radius:4px;overflow:hidden;box-shadow:0 18px 40px rgba(7,42,102,.28);transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.rc-sls.on .rc-sl .ph img{width:100%;height:100%;aspect-ratio:auto;object-fit:cover;object-position:center top;transform:none;box-shadow:none}
+.rc-sls.on .rc-sl .tx{flex:1;min-width:0;gap:0}
+.rc-sls.on .rc-sl h3{font-size:21px;line-height:1.75;letter-spacing:.04em}
+.rc-sls.on .rc-sl .mt{margin-top:22px}
+.rc-sls.on .rc-sl .mt b{font-size:12px;border-radius:3px;font-weight:500}
+.rc-sls.on .rc-sl .nm{font-size:22px;margin-top:8px}
+.rc-sls.on .rc-sl .tx>p{display:none}
+.rc-sls.on .rc-sl.is-cur{transform:translateX(-50%);opacity:1;visibility:visible;z-index:2;transition-delay:0s}
+.rc-sls.on .rc-sl.is-prev,.rc-sls.on .rc-sl.is-next{opacity:1;visibility:visible;cursor:pointer;z-index:1;transition-delay:0s}
+.rc-sls.on .rc-sl.is-prev{transform:translateX(calc(-50% - min(712px,50vw - 8px))) scale(.38)}
+.rc-sls.on .rc-sl.is-next{transform:translateX(calc(-50% + min(712px,50vw - 8px))) scale(.38)}
+.rc-sls.on .rc-sl.is-prev .ph{transform:rotate(-8deg)}
+.rc-sls.on .rc-sl.is-next .ph{transform:rotate(8deg)}
+.rc button.rc-btn{border:0;font-family:inherit;cursor:pointer;padding:0}
+.rc-iv-more{margin-top:32px;min-width:220px;justify-content:space-between;font-size:14px}
+.rc-iv-nb{position:absolute;top:50%;margin-top:-22px;width:44px;height:44px;border-radius:50%;border:0;background:#fff;color:var(--accent-d);font:700 20px/1 var(--en);cursor:pointer;z-index:3;display:flex;align-items:center;justify-content:center;transition:transform .25s}
+.rc-iv-nb:hover{transform:scale(1.12)}
+.rc-iv-nb.p{left:max(0px,calc(50% - 512px))}.rc-iv-nb.n{right:max(0px,calc(50% - 512px))}
+.rc-iv-full{max-width:720px;margin:36px auto 0;padding:26px 32px;background:rgba(7,42,102,.3);border-radius:8px;animation:rc-fade .4s both}
+.rc-iv-full[hidden]{display:none}
+.rc-iv-full p{font-size:15px;line-height:2;font-weight:500;color:#fff}
+.rc-iv .rc-nav{flex-direction:column;align-items:stretch;gap:10px;max-width:797px;margin:72px auto 0}
+.rc-iv-bar{height:4px;border-radius:2px;background:rgba(255,255,255,.3);overflow:hidden}
+.rc-iv-bar i{display:block;height:100%;width:0;background:#fff;transition:width .6s}
+.rc-iv .rc-nav span{text-align:right;font-size:13px;font-weight:500;letter-spacing:.12em}
+html:not([lang=ja]) .rc-sls.on .rc-sl h3{font-size:18px;line-height:1.6;letter-spacing:0}
+.rc-data{background:#072a66;padding:96px 0}
+.rc-data-g{gap:16px}
+.rc-data-g>div,.rc-data-g>div:first-child{background:#fff;color:#072a66;padding:26px 24px 22px;border:0}
+.rc-data-g>div::before{content:"";display:block;width:36px;height:36px;margin-bottom:10px;background:center/contain no-repeat}
+.rc-data-g>div:nth-child(1)::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none' stroke='%231565d5' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 27V11l10-6 10 6v16M3 27h26M13 27v-7h6v7M12 14h2M18 14h2'/%3E%3C/svg%3E")}
+.rc-data-g>div:nth-child(2)::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none' stroke='%231565d5' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='11' cy='11' r='4'/%3E%3Ccircle cx='22' cy='12' r='3.2'/%3E%3Cpath d='M3 27c0-4.6 3.4-7.5 8-7.5s8 2.9 8 7.5M21 19.6c4.6-.6 8 2 8 6.4'/%3E%3C/svg%3E")}
+.rc-data-g>div:nth-child(3)::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none' stroke='%231565d5' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 13l7-5 5 3 5-3 7 5-12 11z'/%3E%3Cpath d='M11 16l5 4 5-4'/%3E%3C/svg%3E")}
+.rc-data-g span{font-size:13px}
+.rc-data-g b{font-weight:500;font-size:clamp(32px,4.6vw,54px);line-height:1.15}
+.rc-data-h small{color:#c9d8ee}
+.rc-panel{background:none;padding:0;border-radius:0;display:flex;flex-direction:column;align-items:center}
+.rc-panel .dl.req{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;width:100%}
+.rc-panel .dl.req>div{display:block;background:#fff;padding:24px 28px;border:0;font-size:16px;line-height:1.8}
+.rc-panel .dl.req dt{font-size:12px;letter-spacing:.08em;color:var(--rc-b);margin-bottom:4px}
+.rc-panel .dl.req>div:nth-child(-n+8) dd{font-weight:700}
+.rc-panel .dl.req>div:first-child{grid-column:1/-1;background:none;padding:0 0 14px;position:relative}
+.rc-panel .dl.req>div:first-child dt{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.rc-panel .dl.req .pos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.rc-panel .dl.req .pos span{display:flex;flex-direction:column;gap:6px;background:#1565d5;color:#fff;padding:28px}
+.rc-panel .dl.req .pos b{font-size:18px;line-height:1.6}
+.rc-panel .dl.req .pos small{color:#fff;margin:0;font-size:13.5px;font-weight:500;line-height:1.7}
+.rc-panel .dl.req>div:nth-child(8){grid-column:1/-1}
+.rc-panel .dl.req>div:nth-child(8) dd{font-size:19px}
+.rc-panel .dl.req>div:nth-child(n+9){grid-column:1/-1;display:grid;grid-template-columns:220px minmax(0,1fr);gap:24px}
+.rc-panel .dl.req.cl>div:nth-child(n+9){display:none}
+.rc-req-all{margin-top:28px;background:var(--accent-d);min-width:300px;justify-content:space-between}
+.rc-req-all:hover{background:#0b3d91}
+.rc-steps{gap:0}
+.rc-steps li{background:none;border-radius:0;padding:0 24px 0 0;position:relative;gap:6px}
+.rc-steps li>b{gap:14px}
+.rc-steps li>b i{width:60px;height:60px;flex:none;background:var(--accent-d);font-size:20px;font-weight:500}
+.rc-steps li:not(:last-child)>b::after{content:"";flex:1;min-width:10px;height:2px;background:var(--rc-b)}
+.rc-steps li:not(:last-child)::after{content:"";position:absolute;right:15px;top:24px;border-left:9px solid var(--rc-b);border-top:6px solid transparent;border-bottom:6px solid transparent}
+.rc-steps li:last-child>b i{background:var(--gold);color:var(--accent-d)}
+.rc-steps h3{margin-top:14px}
+.rc-entry{background:linear-gradient(rgba(11,61,145,.8),rgba(11,61,145,.8)),url(../img/recruit-team.jpg) center 42%/cover no-repeat;padding:112px 0}
+@media (max-width:860px){
+  .rc-msg{padding:68px 0 76px}
+  .rc-msg-tx,.rc-msg-bt{margin-left:0}
+  .rc-msg-tx p{font-size:16px;letter-spacing:.06em;margin-bottom:20px}
+  html:not([lang=ja]) .rc-msg-tx p{font-size:16px;margin-bottom:18px}
+  .rc-msg-bt{margin-top:28px}
+  .rc-iv{border-radius:0 0 32px 32px}
+  .rc-iv+.rc-cp{margin-top:-32px;padding-top:104px}
+  .rc-sls.on{height:auto}
+  .rc-sls.on .rc-sl,.rc-sls.on .rc-sl.is-prev,.rc-sls.on .rc-sl.is-next{display:none}
+  .rc-sls.on .rc-sl.is-cur{display:flex;position:relative;left:auto;width:auto;height:auto;transform:none;flex-direction:column;align-items:flex-start;gap:24px;animation:rc-iv .55s cubic-bezier(.2,.7,.2,1) both}
+  .rc-sls.on .rc-sl .ph{width:min(340px,100%);height:auto;aspect-ratio:5/6;align-self:center}
+  .rc-sls.on .rc-sl h3{font-size:19px}
+  .rc-iv-nb{top:min(204px,calc((100vw - 40px)*.6));}
+  .rc-iv-nb.p{left:-6px}.rc-iv-nb.n{right:-6px}
+  .rc-iv-full{padding:20px}
+  .rc-iv .rc-nav{margin-top:40px}
+  .rc-data{padding:64px 0}
+  .rc-data-g{gap:8px}
+  .rc-data-g>div,.rc-data-g>div:first-child{padding:16px 12px 14px}
+  .rc-data-g>div::before{width:28px;height:28px}
+  .rc-panel .dl.req,.rc-panel .dl.req .pos{grid-template-columns:1fr}
+  .rc-panel .dl.req>div{padding:18px 20px}
+  .rc-panel .dl.req .pos{gap:8px}.rc-panel .dl.req .pos span{padding:20px}
+  .rc-panel .dl.req>div:nth-child(n+9){grid-template-columns:1fr;gap:4px}
+  .rc-steps{gap:32px 0}
+  .rc-steps li{padding:0 16px 0 0}
+  .rc-steps li:not(:last-child)::after{right:7px}
+  .rc-steps li:nth-child(2)>b::after,.rc-steps li:nth-child(2)::after{display:none}
+  .rc-entry{padding:76px 0}
+}
+@media (max-width:520px){.rc-steps li>b::after,.rc-steps li::after{display:none!important}.rc-req-all{min-width:0;width:100%}}
+@media (prefers-reduced-motion:reduce){.rc-sls.on .rc-sl,.rc-sls.on .rc-sl .ph,.rc-iv-bar i,.rc-iv-nb{transition:none!important}.rc-sls.on .rc-sl.is-cur,.rc-iv-full{animation:none!important}}
 `;
 fs.writeFileSync(path.join(OUT,'css/site.css'), css.replace(/\/\*[\s\S]*?\*\//g,'').replace(/\s*\n\s*/g,'').replace(/\s*([{};:,>])\s*/g,'$1').replace(/;}/g,'}'));
 
@@ -1579,9 +1692,31 @@ const js = `
     q('.rc-ob-nav button').forEach(function(b){b.addEventListener('click',function(){stop();set((cur+(+b.getAttribute('data-d'))+3)%3);});});
     if(!RM)tm=setInterval(function(){if(!document.hidden)set((cur+1)%3);},4800);
   })();}
-  var sls=[].slice.call(document.querySelectorAll('.rc-sl')),rnav=document.querySelector('.rc-nav');
-  if(sls.length&&rnav){var si=0,sn=rnav.querySelector('b');var sgo=function(n){si=(n+sls.length)%sls.length;sls.forEach(function(e,i){e.hidden=i!==si;});if(sn)sn.textContent=si+1;};
-    sgo(0);[].forEach.call(rnav.querySelectorAll('button'),function(b){b.addEventListener('click',function(){sgo(si+(+b.getAttribute('data-d')));});});}
+  /* 2026-12-12 先輩の声: băng chuyền (người đang xem ở giữa, hai người kề thu nhỏ nghiêng hai mép) + 続きを読む mở lời kể; 募集要項: 5 mục dài gập lại */
+  var RL=document.documentElement.lang||'ja',RT={more:{ja:'続きを読む',en:'Read more',vi:'Đọc tiếp',id:'Baca selengkapnya',my:'ဆက်ဖတ်ရန်',bn:'আরও পড়ুন',si:'තවත් කියවන්න',ne:'थप पढ्नुहोस्',km:'អានបន្ត'},close:{ja:'閉じる',en:'Close',vi:'Thu gọn',id:'Tutup',my:'ပိတ်ရန်',bn:'বন্ধ করুন',si:'වසන්න',ne:'बन्द गर्नुहोस्',km:'បិទ'},all:{ja:'募集要項をすべて見る',en:'See all conditions',vi:'Xem toàn bộ điều kiện',id:'Lihat semua ketentuan',my:'အခြေအနေအားလုံးကို ကြည့်ရန်',bn:'সব শর্ত দেখুন',si:'සියලු කොන්දේසි බලන්න',ne:'सबै सर्तहरू हेर्नुहोस्',km:'មើលលក្ខខណ្ឌទាំងអស់'}};
+  var rt=function(k){return RT[k][RL]||RT[k].en;};
+  var sls=[].slice.call(document.querySelectorAll('.rc-sl')),rnav=document.querySelector('.rc-nav'),sbox=document.querySelector('.rc-sls');
+  if(sls.length&&rnav&&sbox){(function(){
+    var n=sls.length,si=0,sn=rnav.querySelector('b'),full=document.createElement('div'),bar=document.createElement('div'),fill=document.createElement('i'),mb=[];
+    full.className='rc-iv-full';full.hidden=true;full.setAttribute('aria-live','polite');sbox.parentNode.insertBefore(full,rnav);
+    bar.className='rc-iv-bar';bar.setAttribute('aria-hidden','true');bar.appendChild(fill);rnav.insertBefore(bar,rnav.firstChild);
+    sbox.removeAttribute('aria-live');
+    function shut(){full.hidden=true;full.innerHTML='';mb.forEach(function(x){x.setAttribute('aria-expanded','false');x.firstChild.textContent=rt('more');});}
+    function sgo(k){si=(k+n)%n;shut();sls.forEach(function(e,i){var d=(i-si+n)%n;e.classList.toggle('is-cur',d===0);e.classList.toggle('is-next',n>1&&d===1);e.classList.toggle('is-prev',n>2&&d===n-1);
+      if(d===0)e.removeAttribute('aria-hidden');else e.setAttribute('aria-hidden','true');var x=e.querySelector('.rc-iv-more');if(x)x.tabIndex=d===0?0:-1;});
+      if(sn)sn.textContent=si+1;fill.style.width=((si+1)/n*100)+'%';}
+    sls.forEach(function(e,i){var p=e.querySelector('.tx>p'),tx=e.querySelector('.tx');
+      if(p&&tx){var x=document.createElement('button');x.type='button';x.className='rc-btn o rc-iv-more';x.innerHTML='<span></span><i aria-hidden="true">→</i>';
+        x.addEventListener('click',function(ev){ev.stopPropagation();if(i!==si){sgo(i);return;}
+          if(full.hidden){full.innerHTML='';full.appendChild(p.cloneNode(true));full.hidden=false;x.setAttribute('aria-expanded','true');x.firstChild.textContent=rt('close');}else shut();});
+        tx.appendChild(x);mb.push(x);}
+      e.addEventListener('click',function(){if(i!==si)sgo(i);});});
+    [].forEach.call(rnav.querySelectorAll('button'),function(x){var d=+x.getAttribute('data-d');x.className='rc-iv-nb '+(d<0?'p':'n');sbox.appendChild(x);x.addEventListener('click',function(){sgo(si+d);});});
+    sbox.classList.add('on');sgo(0);
+  })();}
+  var rq=document.querySelector('.rc-panel .dl.req');
+  if(rq&&rq.children.length>8&&location.hash!=='#req-all'){rq.classList.add('cl');var rqb=document.createElement('button');rqb.type='button';rqb.className='rc-btn rc-req-all';rqb.innerHTML='<span></span><i aria-hidden="true">＋</i>';rqb.firstChild.textContent=rt('all');
+    rqb.addEventListener('click',function(){rq.classList.remove('cl');rqb.parentNode.removeChild(rqb);});rq.parentNode.appendChild(rqb);}
   [].forEach.call(document.querySelectorAll('.sec-head .en, .side>.en, .ph .phh .en, .cbox .en'),function(e){e.classList.add('chars');});
   /* ảnh hé mở: phần tử bị clip-path che kín thì IntersectionObserver không thấy → quan sát phần tử cha */
   var wipes=[].slice.call(document.querySelectorAll('.cul .ph-col, .msg-ph, .svc img.photo, .voice .vph, .teamph .tp'));
@@ -2161,7 +2296,15 @@ ${require('./opening.cjs').html(["挑戦", "チームワーク", "革新"],"日�
 
 <section class="rc-msg"><div class="rc-wrap">
   <div class="rc-msg-tx">
-    <p>ベトナム・インドネシア・ミャンマー・ネパールなど、<br>さまざまな国の人材と企業をつなぐ仕事を、BIGLIGHTで。<br>若く、国際的なチームで成長できる環境です。<br>法人営業・ルート営業・外国人管理支援スタッフを募集しています。</p>
+    <p class="rc-in">日本で働きたい人と、人を必要とする企業を<span class="rc-mk">信頼でつなぐ</span>。</p>
+    <p class="rc-in">それが、BIGLIGHTの仕事です。</p>
+    <p class="rc-in">ベトナム、インドネシア、ミャンマー、ネパール。</p>
+    <p class="rc-in">国が違っても、<span class="rc-mk">働く人の不安</span>は同じ。</p>
+    <p class="rc-in">言葉、制度、生活。一つずつ、一緒に乗り越えていく。</p>
+    <p class="rc-in">若い会社だから、<span class="rc-mk">一人ひとりの提案がすぐにかたちになる</span>。</p>
+    <p class="rc-in">困ったときは助け合い、努力と成果はきちんと評価する。</p>
+    <p class="rc-in">国籍も、これまでの経験も問いません。</p>
+    <p class="rc-in">挑戦したい人と、<span class="rc-mk">日本と世界をつなぐ仕事</span>を、一緒に。</p>
     <div class="rc-nat"><b>国籍不問</b><span>日本・ベトナムに加え、インドネシア・ネパールなど、さまざまな国籍の方を歓迎します。</span></div>
   </div>
   <div class="rc-msg-bt">
