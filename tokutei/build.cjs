@@ -207,12 +207,13 @@ const matById = (id) => MATS.find((m) => m.id === id) || MATS[0];
 
 // ---------- 受入れ実績 (CRM 雇用管理 → admin → đây). Không tên người, không tên công ty ----------
 const fdate = (d) => String(d).replace(/-/g, '.');
-const feedLine = (x) => `${esc(x.nationality)}出身の${x.n}名が、${x.pref ? esc(x.pref) + 'の' : ''}${esc(x.field)}の企業に入社`;
+const isNaitei = (x) => x.kind === '内定';
+const feedLine = (x) => `${esc(x.nationality)}出身の${x.n}名が、${x.pref ? esc(x.pref) + 'の' : ''}${esc(x.field)}の企業${isNaitei(x) ? 'から内定' : 'に入社'}`;
 const fieldSlug = (name) => (FIELDS.find((f) => f.name === name) || {}).slug;
 function feedList(items) {
-  return `<ul class="jl">${items.map((x) => `<li><time datetime="${esc(x.date)}">${fdate(x.date)}</time><span class="jl-t"><span class="lb c-orange">入社</span>${fieldSlug(x.field) ? `<a class="lb c-blue" href="/field/${fieldSlug(x.field)}/">${esc(x.field)}</a>` : `<span class="lb c-blue">${esc(x.field)}</span>`}${x.pref ? `<span class="lb lb-all">${esc(x.pref)}</span>` : ''}<span class="lb lb-all">${esc(x.nationality)}</span></span><b>${feedLine(x)}</b></li>`).join('')}</ul>`;
+  return `<ul class="jl">${items.map((x) => `<li><time datetime="${esc(x.date)}">${fdate(x.date)}</time><span class="jl-t">${isNaitei(x) ? '<span class="lb c-lime">内定</span>' : '<span class="lb c-orange">入社</span>'}${fieldSlug(x.field) ? `<a class="lb c-blue" href="/field/${fieldSlug(x.field)}/">${esc(x.field)}</a>` : `<span class="lb c-blue">${esc(x.field)}</span>`}${x.pref ? `<span class="lb lb-all">${esc(x.pref)}</span>` : ''}<span class="lb lb-all">${esc(x.nationality)}</span></span><b>${feedLine(x)}</b></li>`).join('')}</ul>`;
 }
-const FEED_NOTE = 'BIGLIGHT が支援した外国人材の入社の記録です（会社名・氏名は掲載していません）。';
+const FEED_NOTE = 'BIGLIGHT が支援した外国人材の内定・入社の記録です（会社名・氏名は掲載していません）。';
 function partnersStrip() {
   const imgs = () => PARTNERS.LIST.map((p) => `<img src="/img/partners/${p.f}" alt="" loading="eager" style="height:${Math.round(p.h * 0.62)}px">`).join('');
   return `<section class="ptn" aria-label="お取引企業"><div class="wrap ptn-in"><div class="ptn-lb"><b>お取引企業</b></div>
@@ -429,13 +430,13 @@ ${dlBand(MATS[0])}` });
 function jissekiPage() {
   const crumb = [['受入れ実績', '']];
   const byNat = {}, byField = {};
-  for (const x of FEED) { byNat[x.nationality] = (byNat[x.nationality] || 0) + x.n; byField[x.field] = (byField[x.field] || 0) + x.n; }
+  for (const x of FEED.filter((y) => !isNaitei(y))) { byNat[x.nationality] = (byNat[x.nationality] || 0) + x.n; byField[x.field] = (byField[x.field] || 0) + x.n; }
   const top = (o) => Object.entries(o).sort((a, b) => b[1] - a[1]).slice(0, 5).map(([k, v]) => `<span class="lb lb-all">${esc(k)} ${v}名</span>`).join('');
-  return page({ url: '/jisseki/', title: '最新の受入れ実績｜特定技能ノート', desc: 'BIGLIGHT が支援した特定技能外国人材の入社実績。入社日・国籍・分野・都道府県を掲載しています（会社名・氏名は掲載していません）。', ld: [crumbsLd([['受入れ実績', '/jisseki/']])], body: `
+  return page({ url: '/jisseki/', title: '最新の受入れ実績｜特定技能ノート', desc: 'BIGLIGHT が支援した特定技能外国人材の内定・入社の実績。日付・国籍・分野・都道府県を掲載しています（会社名・氏名は掲載していません）。', ld: [crumbsLd([['受入れ実績', '/jisseki/']])], body: `
 ${crumbs(crumb)}
 <section class="ph"><div class="wrap"><h1>最新の受入れ実績</h1><p>${FEED_NOTE}</p></div></section>
 <section class="sec"><div class="wrap">
-  ${FEED.length ? `<div class="jsum"><div><b>国籍</b>${top(byNat)}</div><div><b>分野</b>${top(byField)}</div></div>${feedList(FEED)}` : '<p class="empty">実績を準備しています。</p>'}
+  ${FEED.length ? `<div class="jsum"><div><b>入社 国籍別</b>${top(byNat)}</div><div><b>入社 分野別</b>${top(byField)}</div></div>${feedList(FEED)}` : '<p class="empty">実績を準備しています。</p>'}
   <div class="more"><a class="btn b-or big" href="${CORP}/contact/">${ICON.chat}自社の受入れを相談する</a></div>
 </div></section>
 ${dlBand(MATS[0])}` });
