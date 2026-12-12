@@ -6,7 +6,8 @@ const fs = require('fs'); const path = require('path');
 const BASE = process.env.ADMIN_PUBLIC || 'https://admin.biglight.jp';
 const DIR = path.join(__dirname, 'data');
 fs.mkdirSync(DIR, { recursive: true });
-async function grab(p, out) {
+let FAIL = false;
+async function grab(p, out, must) {
   try {
     const r = await fetch(BASE + p, { headers: { 'User-Agent': 'tokutei-build' }, signal: AbortSignal.timeout(20000) });
     if (!r.ok) throw new Error(p + ' ' + r.status);
@@ -16,7 +17,8 @@ async function grab(p, out) {
     console.log(out + ':', j.items.length);
   } catch (e) {
     console.warn('⚠ không lấy được ' + p + ' (' + e.message + ') — giữ bản cũ');
-    if (!fs.existsSync(path.join(DIR, out))) fs.writeFileSync(path.join(DIR, out), '[]');
+    if (!fs.existsSync(path.join(DIR, out))) { fs.writeFileSync(path.join(DIR, out), '[]'); if (must) FAIL = true; }
   }
 }
-(async () => { await grab('/api/public/tokutei/posts', 'posts.json'); await grab('/api/public/tokutei/feed', 'feed.json'); })();
+// posts.json là nguồn bài chính: không lấy được và cũng không có bản cũ → thoát lỗi (deploy dừng, trang đang chạy giữ nguyên)
+(async () => { await grab('/api/public/tokutei/posts', 'posts.json', true); await grab('/api/public/tokutei/feed', 'feed.json'); if (FAIL) process.exit(1); })();
