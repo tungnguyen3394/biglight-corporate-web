@@ -32,6 +32,7 @@ const OWN_SLUGS = new Set(OWN.map((o) => o.slug));
 const FEED = readData('feed.json').filter((x) => x && x.date && x.nationality && x.field);
 const PARTNERS = require('../redesign/partners.cjs');
 const ILLU = require('./illu.cjs');
+const GOVL = require('./govlinks.cjs');
 const GOV = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'redesign', 'gov.json'), 'utf8'));
 const TEL = '0120-300-832', TELH = 'tel:0120300832';
 
@@ -277,6 +278,7 @@ ${supportBand()}
 </div></section>
 
 ${dlBand(MATS[0])}
+${govBlock()}
 `, ld: [{ '@context': 'https://schema.org', '@type': 'ItemList', itemListElement: list.map((n, i) => ({ '@type': 'ListItem', position: i + 1, url: SITE + '/articles/' + n.slug + '/' })) }] });
 }
 function bar(f) {
@@ -410,7 +412,7 @@ ${crumbs(crumb)}
   </tbody></table>
   ${notes.map((x) => `<p class="note">${x}</p>`).join('')}
   <p class="src">出典：<a href="${esc(S.url)}">${esc(S.src)}</a>、<a href="${esc(S.cap.url)}">${esc(S.cap.src)}</a>。充足率は編集部計算。</p>
-  ${f.corp ? `<div class="more"><a class="btn b-ln" href="${f.corp}">BIGLIGHT の「${esc(f.name)}」受入れ支援を見る${ICON.arrow}</a></div>` : ''}
+  ${f.corp || GOVL.FIELD[f.slug] ? `<div class="more more-2">${f.corp ? `<a class="btn b-ln" href="${f.corp}">BIGLIGHT の「${esc(f.name)}」受入れ支援を見る${ICON.arrow}</a>` : ''}${GOVL.FIELD[f.slug] ? `<a class="btn b-ln" href="${GOVL.FIELD[f.slug]}" target="_blank" rel="noopener">${GOVL.OWNER[f.slug]}の公式ページ${EXT}</a>` : ''}</div>` : ''}
 </div></section>
 ${FEED.some((x) => x.field === f.name) ? `<section class="sec"><div class="wrap"><h2 class="h2c">${esc(f.name)}分野の受入れ実績</h2><p class="sub">${FEED_NOTE}</p>${feedList(FEED.filter((x) => x.field === f.name).slice(0, 6))}</div></section>` : ''}
 <section class="sec sec-cream"><div class="wrap"><h2 class="h2c">${esc(f.name)}分野の記事</h2>${arts.length ? `<div class="cards">${arts.map(card).join('')}</div>` : `<p class="empty">この分野の記事を準備しています。制度全体は<a href="/category/tokutei/">特定技能の記事</a>をご覧ください。</p>`}</div></section>
@@ -633,6 +635,24 @@ ${crumbs(crumb)}
     <div class="cta2"><a class="btn b-or big" href="${CORP}/contact/">${ICON.chat}無料相談（BIGLIGHT公式サイト）</a><a class="btn b-wh big" href="/download/?doc=preparation">${ICON.dl}受入れ準備ガイドを読む</a></div>
   </section>
 </div></section>` });
+}
+const EXT = '<svg class="ext" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>';
+const GOV_IC = {
+  doc: '<path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 16h5"/>',
+  heart: '<path d="M12 20s-7-4.4-7-9.6A4 4 0 0 1 12 8a4 4 0 0 1 7 2.4C19 15.600 12 20 12 20z"/>',
+  crane: '<path d="M6 21V5l12 3M6 5l-2 3M6 9h9M15 8.300V13M13 13h4v3h-4zM3 21h9"/>',
+  leaf: '<path d="M5 19c0-9 5-14 15-14 0 10-5 15-14 14z"/><path d="M5 19c3-5 6-8 10-10"/>',
+  gear: '<circle cx="12" cy="12" r="3.200"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.600 5.600l2.100 2.100M16.300 16.300l2.100 2.100M5.600 18.400l2.100-2.100M16.300 7.700l2.100-2.100"/>',
+  pen: '<path d="M4 20l1-4L16 5l3 3L8 19z"/><path d="M14 7l3 3"/>',
+};
+function govBlock() {
+  return `<section class="sec sec-cream gov" aria-labelledby="gov-h"><div class="wrap">
+  <h2 class="h2c" id="gov-h">省庁の公式情報</h2>
+  <div class="govg">${GOVL.CARDS.map((c) => `<div class="gv">
+    <div class="gv-h"><span class="gv-i gv-${c.tone}"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${GOV_IC[c.icon]}</svg></span><div><h3>${esc(c.name)}</h3><small>${esc(c.role)}</small></div></div>
+    <ul>${c.links.map(([t, u]) => `<li><a href="${esc(u)}" target="_blank" rel="noopener"><span>${esc(t)}<span class="vh">（外部サイト）</span></span>${EXT}</a></li>`).join('')}</ul>
+  </div>`).join('')}</div>
+</div></section>`;
 }
 function supportBand() {
   return `<section class="sec sec-blue"><div class="wrap">

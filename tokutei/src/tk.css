@@ -395,3 +395,25 @@ a.lb:hover{filter:brightness(.95)}
 .apps-x{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:12px;font-weight:700;color:var(--sub)}
 .apps-x svg{width:28px;height:28px;color:var(--or-d)}
 @media (max-width:900px){.apps{grid-template-columns:1fr}.apps-x{flex-direction:row}.apps-x svg{transform:rotate(90deg)}.app{padding:18px}.app-b{grid-template-columns:110px 1fr;gap:14px}.apt{margin:4px 0 0 8px}}
+
+/* 公式情報（省庁カード）— trang chủ, khối cuối */
+.govg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.gv{background:#fff;border-radius:var(--r);padding:22px 22px 14px;box-shadow:0 2px 0 var(--line)}
+.gv-h{display:flex;align-items:center;gap:14px;margin-bottom:10px}
+.gv-h h3{margin:0;font-size:19px;font-weight:900;line-height:1.35}
+.gv-h small{display:block;font-size:12.5px;color:var(--sub);line-height:1.5}
+.gv-i{flex:0 0 52px;width:52px;height:52px;border-radius:16px;display:grid;place-items:center;color:var(--ink)}
+.gv-or{background:var(--or-s)}.gv-bl{background:var(--bl-s)}.gv-te{background:#e3f6f3}.gv-li{background:#f2f6d6}.gv-co{background:#ffece8}.gv-ye{background:#fffbc2}
+.gv ul{list-style:none;margin:0;padding:0}
+.gv li+li{border-top:1px solid var(--line)}
+.gv li a{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:46px;padding:8px 4px;text-decoration:none;font-weight:700;font-size:14.5px;line-height:1.5}
+.gv li a:hover span{text-decoration:underline}
+.ext{flex-shrink:0;color:var(--sub)}
+.btn .ext{color:inherit}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.more-2{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
+@media (max-width:1024px){.govg{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.govg{grid-template-columns:1fr;gap:14px}.gv{padding:18px}.gv-h h3{font-size:18px}.gv-h{margin-bottom:14px}
+  .gv ul{display:flex;flex-wrap:wrap;gap:8px}.gv li+li{border-top:0}
+  .gv li a{min-height:44px;padding:8px 14px;border-radius:999px;background:var(--cream);font-size:14px;gap:8px}}
+.gov .h2c{margin-bottom:28px}
