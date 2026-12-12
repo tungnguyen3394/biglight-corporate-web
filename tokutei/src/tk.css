@@ -459,3 +459,25 @@ a.lb:hover{filter:brightness(.95)}
   .more-2{flex-direction:column;align-items:stretch}
   .more-2 .btn{justify-content:center}
 }
+
+/* 2026-12-12 menu 6 mục: 記事 ▾ / 分野 ▾ + link thẳng */
+.hd2{gap:4px 30px}
+.gn-g{position:relative}
+.gn-b,.gn-l{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0;border:0;background:none;font:inherit;font-size:15.5px;font-weight:700;color:var(--ink);text-decoration:none;cursor:pointer}
+.gn-b:hover,.gn-l:hover,.gn-g.open .gn-b{color:var(--or-d)}
+.gn-c{transition:transform .15s}
+.gn-p{display:none;position:absolute;left:-18px;top:100%;z-index:30;min-width:220px;background:#fff;border-radius:18px;padding:10px;box-shadow:0 12px 32px rgba(28,43,51,.16)}
+.gn-p a{display:block;padding:11px 14px;border-radius:12px;font-size:15px;font-weight:500;text-decoration:none;white-space:nowrap}
+.gn-p a:hover{background:var(--or-s)}
+.gn-g.open .gn-p{display:block}.gn-g.open .gn-c{transform:rotate(180deg)}
+@media (hover:hover) and (min-width:901px){.gn-g:hover .gn-p,.gn-g:focus-within .gn-p{display:block}.gn-g:hover .gn-c{transform:rotate(180deg)}}
+@media (max-width:900px){
+  .hd2{gap:0}
+  .gn-b{pointer-events:none;min-height:0;font-size:12.5px;color:var(--sub);padding:14px 4px 4px}
+  .gn-c{display:none}
+  .gn-p{display:grid;grid-template-columns:1fr 1fr;position:static;box-shadow:none;padding:0;border-radius:0;min-width:0}
+  .gn-p a{padding:12px 4px;border-radius:0;border-bottom:1px solid var(--line);font-weight:700;white-space:normal}
+  .gn-l{padding:13px 4px;border-bottom:1px solid var(--line)}
+  .gn-g+.gn-l{margin-top:6px}
+  .nm{margin-top:18px}
+}
