@@ -1,6 +1,6 @@
 # tokutei.biglight.jp — 特定技能ノート (tokutei/build.cjs, deploy-tokutei.yml), từ 2026-12-12.
 # DNS: bản ghi A tokutei → 84.247.156.75 thêm tay ở GoDaddy; có DNS thì Caddy tự lấy chứng chỉ.
-# X-Robots-Tag noindex: giữ tới khi CEO chốt chuyển bài HR Magazine sang đây (tokutei/build.cjs MOVED).
+# 2026-12-12: bỏ X-Robots-Tag noindex (CEO: nộp Google/Bing). Bài HR Magazine chưa chuyển tự noindex bằng thẻ meta (tokutei/build.cjs).
 #   Bỏ noindex = xoá dòng caddy.header.X-Robots-Tag VÀ đặt TOKUTEI_MOVED=1 trong deploy-tokutei.yml (cùng một lần).
 services:
   biglight-tokutei:
@@ -21,7 +21,6 @@ services:
       caddy.header.?X-Content-Type-Options: nosniff
       caddy.header.?X-Frame-Options: SAMEORIGIN
       caddy.header.?Referrer-Policy: strict-origin-when-cross-origin
-      caddy.header.X-Robots-Tag: "\"noindex, follow\""
       caddy.header.?Content-Security-Policy: "\"default-src 'self'; script-src 'self' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://admin.biglight.jp https://api-crm.biglight.jp https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'; upgrade-insecure-requests\""
       caddy.header.?Permissions-Policy: "\"camera=(), microphone=(), geolocation=(), payment=(), usb=()\""
     networks: [web]
