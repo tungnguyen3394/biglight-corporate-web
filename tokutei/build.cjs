@@ -510,17 +510,35 @@ ${crumbs(crumb)}
 
 // ---------- 人材サポート（面接 → 対面ガイダンス → 現場での実技確認 → 生活の立ち上げ → 定着・24時間） ----------
 const SUP = [
-  { id: 'interview', n: '01', c: 'c-orange', t: 'オンライン面接', il: ILLU.interview, lead: 'BIGLIGHT JOB アプリのビデオ通話で、海外にいる人材とも、国内の人材とも面接できます。',
+  { id: 'interview', app: 'job', n: '01', c: 'c-orange', t: 'オンライン面接', il: ILLU.interview, lead: 'BIGLIGHT JOB アプリのビデオ通話で、海外にいる人材とも、国内の人材とも面接できます。',
     pts: ['日程の調整は BIGLIGHT が本人と行います', 'BIGLIGHT の担当者が同席し、通訳します', '履歴書・日本語の力・経験を、面接の前にお送りします'] },
-  { id: 'guidance', n: '02', c: 'c-blue', t: '内定後の対面ガイダンス', il: ILLU.guidance, lead: '内定のあと、担当者が本人と直接会い、仕事と生活を母国語で説明します。',
+  { id: 'guidance', app: 'job', n: '02', c: 'c-blue', t: '内定後の対面ガイダンス', il: ILLU.guidance, lead: '内定のあと、担当者が本人と直接会い、仕事と生活を母国語で説明します。',
     pts: ['仕事の内容・1日の流れ・安全のルール', '給与・手取り・休み・社会保険', '「聞いていた話と違う」を入社前になくします'] },
-  { id: 'onsite', n: '03', c: 'c-lime', t: '現場での実技確認', il: ILLU.onsite, lead: '建設・製造など、安全と腕が大切な分野では、実際の現場で作業を見て、試してもらいます。',
+  { id: 'onsite', app: 'job', n: '03', c: 'c-lime', t: '現場での実技確認', il: ILLU.onsite, lead: '建設・製造など、安全と腕が大切な分野では、実際の現場で作業を見て、試してもらいます。',
     pts: ['担当者が現場に同行し、通訳します', '企業さまの基準で「できる・まだ」を確認します', '足りない点は入社までの練習に回します'] },
-  { id: 'life', n: '04', c: 'c-coral', t: '入国・生活の立ち上げ', il: ILLU.life, lead: '在留資格の手続きから、空港での出迎え、住まい、役所・銀行・携帯まで、生活の土台をつくります。',
+  { id: 'life', app: 'portal', n: '04', c: 'c-coral', t: '入国・生活の立ち上げ', il: ILLU.life, lead: '在留資格の手続きから、空港での出迎え、住まい、役所・銀行・携帯まで、生活の土台をつくります。',
     pts: ['空港への出迎え、住まいまでの案内', '転入届・マイナンバー・口座・携帯の手続きに同行', '生活オリエンテーション（ごみ・交通・病院）'] },
-  { id: 'mendan', n: '05', c: 'c-teal', t: '定着フォロー', il: ILLU.mendan, lead: '入社後も、本人と企業さまの両方と話し、小さな不満のうちに手を打ちます。',
-    pts: ['3か月に1回以上の定期面談', '面談の内容は企業さまにご報告', '在留期間の更新・届出の時期をご案内'] },
+  { id: 'mendan', app: 'portal', n: '05', c: 'c-teal', t: '定着フォロー', il: ILLU.mendan, lead: '入社後も、本人と企業さまの両方と話し、小さな不満のうちに手を打ちます。',
+    pts: ['3か月に1回以上の定期面談', '面談の内容は企業さまにご報告', '在留期間の更新・届出の時期を BIGLIGHT アプリでお知らせ'] },
 ];
+const APPS = {
+  job: { name: 'BIGLIGHT JOB', icon: '/img/icon-job.png', shot: 'shot-job2', role: '採用の工程', c: 'app-job' },
+  portal: { name: 'BIGLIGHT アプリ', icon: '/img/icon-portal.png', shot: 'shot-portal-916', role: '入社後の人の管理', c: 'app-pt' },
+};
+const appTag = (k) => `<span class="apt ${APPS[k].c}"><img src="${APPS[k].icon}" alt="" width="18" height="18">${APPS[k].name}</span>`;
+function appsBlock() {
+  const col = (k, h, lead, items, who) => { const a = APPS[k]; return `<div class="app ${a.c}">
+    <div class="app-h"><img src="${a.icon}" alt="" width="52" height="52"><div><small>${a.role}</small><b>${a.name}</b></div></div>
+    <p class="app-l">${lead}</p>
+    <div class="app-b"><picture class="app-s"><source srcset="/img/${a.shot}.webp" type="image/webp"><img src="/img/${a.shot}.jpg" alt="${a.name} の画面" width="270" height="${k === 'job' ? 584 : 480}" loading="lazy"></picture>
+    <div><b class="app-k">${h}</b><ol class="app-f">${items.map((x) => `<li>${x}</li>`).join('')}</ol><p class="app-w">${who}</p></div></div>
+  </div>`; };
+  return `<div class="apps">
+  ${col('job', '求人から内定まで', '求人・応募・面接・内定。採用の工程をひとつの流れで管理します。', ['求人を掲載（BIGLIGHT が作成・更新）', '応募者の履歴書・書類を確認', 'オンライン面接（ビデオ通話・通訳同席）', '内定・見送りを選ぶ'], '企業さま：応募者と選考の状況を確認<br>本人：求人を探す・応募・面接に参加')}
+  <div class="apps-x" aria-hidden="true"><span>内定</span>${ICON.arrow}<span>入社</span></div>
+  ${col('portal', '入社した日から、ずっと', '在留期限・書類・連絡・定期面談・年末調整。入社した人を、企業さまと本人がひとつの画面で。', ['在留期限と更新の時期をお知らせ', '手続き・書類の提出と確認', 'BIGLIGHT とのメッセージ（24時間）', '定期面談の記録・年末調整'], '企業さま：従業員・手続き・連絡を一覧で<br>本人：母国語で相談・自分の手続きを確認')}
+</div>`;
+}
 const ONSITE = [
   ['kensetsu', '建設', '保護具の着け方、合図、基本の工具、高所での動き'],
   ['kogyo', '工業製品製造業', '図面の読み方、計測、溶接・加工の仕上がり'],
@@ -534,6 +552,7 @@ const SUP_FAQ = [
   ['オンライン面接に特別なソフトは必要ですか。', 'BIGLIGHT から送る招待リンクを開くだけで、パソコンやスマートフォンのブラウザから参加できます。本人は BIGLIGHT JOB アプリから参加します。'],
   ['現場での実技確認はどの分野でもできますか。', '建設・製造・食品製造・運送・倉庫・外食など、現場での確認が役に立つ分野で行っています。安全のため、企業さまの現場のルールに合わせて日程と内容を決めます。'],
   ['夜間や休日の相談は、会社に連絡が来ますか。', 'まず BIGLIGHT が本人の相談を受けて対応します。けが・病気・事故など企業さまに知らせるべき内容は、すぐにご連絡し、翌営業日に経過をご報告します。'],
+  ['BIGLIGHT JOB と BIGLIGHT アプリは何が違いますか。', 'BIGLIGHT JOB は求人・応募・面接・内定までの「採用の工程」を、BIGLIGHT アプリは入社した人の在留期限・書類・連絡・定期面談などの「入社後の管理」を扱います。企業さまのアカウントは BIGLIGHT の担当者がお渡しします。'],
   ['支援を BIGLIGHT にまとめて任せられますか。', 'はい。BIGLIGHT は登録支援機関（21登-006596）として、法律で定められた義務的支援10項目をすべてお引き受けできます。'],
 ];
 function supportPage() {
@@ -556,17 +575,23 @@ ${crumbs(crumb)}
   <ol class="spf">${SUP.map((s) => `<li id="${s.id}"><a href="#${s.id}-d"><span class="spf-n">${s.n}</span><span class="lb ${s.c}">${s.t}</span></a></li>`).join('')}</ol>
   <div class="sps">${SUP.map((s, i) => `<article class="sp${i % 2 ? ' sp-r' : ''}" id="${s.id}-d">
     <div class="sp-i">${s.il()}</div>
-    <div class="sp-t"><span class="sp-n">STEP ${s.n}</span><h3>${esc(s.t)}</h3><p>${esc(s.lead)}</p><ul class="chk-l">${s.pts.map((p) => `<li>${esc(p)}</li>`).join('')}</ul></div>
+    <div class="sp-t"><span class="sp-n">STEP ${s.n}</span>${appTag(s.app)}<h3>${esc(s.t)}</h3><p>${esc(s.lead)}</p><ul class="chk-l">${s.pts.map((p) => `<li>${esc(p)}</li>`).join('')}</ul></div>
   </article>`).join('')}</div>
+</div></section>
+
+<section class="sec sec-cream" id="apps"><div class="wrap">
+  <h2 class="h2c">2つのアプリで、採用から定着までつながる</h2>
+  <p class="sub">採用の工程は BIGLIGHT JOB、入社した人の管理は BIGLIGHT アプリ。内定のあとは、BIGLIGHT が入社後の管理へ引き継ぎます。</p>
+  ${appsBlock()}
 </div></section>
 
 <section class="sec sec-blue" id="h24"><div class="wrap sp24">
   <div class="sp24-t">
     <p class="eyebrow">24時間・365日</p>
     <h2>夜中の「困った」も、<br>母国語で BIGLIGHT へ。</h2>
-    <p>本人は BIGLIGHT JOB アプリのチャットと電話で、いつでも担当者に相談できます。企業さまのご担当者が夜間や休日に対応しなくてよい体制です。</p>
+    <p>入社した本人は BIGLIGHT アプリのメッセージと電話で、いつでも担当者に相談できます。企業さまのご担当者が夜間や休日に対応しなくてよい体制です。</p>
     <div class="sp24-g">
-      <div><b>アプリと電話</b><span>チャット・通話・写真の送信。翻訳つきで記録が残ります</span></div>
+      <div><b>アプリと電話</b><span>BIGLIGHT アプリのメッセージ・通話・写真。やり取りは記録に残ります</span></div>
       <div><b>母国語で</b><span>ベトナム語・インドネシア語・ミャンマー語・ネパール語</span></div>
       <div><b>緊急時は同行</b><span>病気・けが・事故・トラブルのときは病院や警察まで</span></div>
       <div><b>企業さまへ共有</b><span>知らせるべき内容はすぐに連絡し、経過もご報告</span></div>
@@ -601,8 +626,8 @@ ${crumbs(crumb)}
 function supportBand() {
   return `<section class="sec sec-blue"><div class="wrap">
   <h2 class="h2c">BIGLIGHT の人材サポート</h2>
-  <p class="sub">面接から入社のあとまで、外国人材を支えます。</p>
-  <div class="spc">${[SUP[0], SUP[2]].map((s) => `<a class="spc-i" href="/support/#${s.id}-d"><div class="spc-p">${s.il()}</div><span class="lb ${s.c}">${s.t}</span><p>${esc(s.lead)}</p></a>`).join('')}<a class="spc-i" href="/support/#h24"><div class="spc-p">${ILLU.support24()}</div><span class="lb c-blue">24時間の母国語相談</span><p>夜間・休日も、本人は BIGLIGHT JOB アプリと電話で担当者に相談できます。</p></a></div>
+  <p class="sub">採用は BIGLIGHT JOB、入社後は BIGLIGHT アプリ。面接から入社のあとまで、外国人材を支えます。</p>
+  <div class="spc">${[SUP[0], SUP[2]].map((s) => `<a class="spc-i" href="/support/#${s.id}-d"><div class="spc-p">${s.il()}</div><span class="lb ${s.c}">${s.t}</span><p>${esc(s.lead)}</p></a>`).join('')}<a class="spc-i" href="/support/#h24"><div class="spc-p">${ILLU.support24()}</div><span class="lb c-blue">24時間の母国語相談</span><p>夜間・休日も、本人は BIGLIGHT アプリと電話で担当者に相談できます。</p></a></div>
   <div class="more"><a class="btn b-ln" href="/support/">サポートの流れをすべて見る${ICON.arrow}</a></div>
 </div></section>`;
 }
