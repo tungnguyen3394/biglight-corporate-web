@@ -129,7 +129,7 @@ function support24() {
   <!-- điện thoại -->
   <rect x="200" y="40" width="200" height="350" rx="32" fill="${C.ink}"/><rect x="212" y="54" width="176" height="322" rx="22" fill="${C.wh}"/>
   <rect x="268" y="62" width="64" height="10" rx="5" fill="${C.ink}"/>
-  ${jobMark(232, 96, 10)}${T(248, 101, '担当 BIGLIGHT', { s: 12 })}<circle cx="366" cy="96" r="5" fill="${C.li}"/>
+  <image href="/img/icon-portal.png" x="222" y="86" width="20" height="20"/>${T(248, 101, 'BIGLIGHT 担当', { s: 12 })}<circle cx="366" cy="96" r="5" fill="${C.li}"/>
   <line x1="212" y1="116" x2="388" y2="116" stroke="${C.grey}"/>
   ${T(300, 138, '02:14', { s: 10, a: 'middle', c: '#8a949b', w: 500 })}
   <rect x="222" y="148" width="132" height="44" rx="14" fill="${C.orS}"/>${T(232, 166, 'Em bị sốt cao,', { s: 11, w: 500 })}${T(232, 183, 'phải làm sao ạ?', { s: 11, w: 500 })}
