@@ -125,6 +125,7 @@ function page({ url, title, desc, body, canonical, ld = [], og = '', noindex = f
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(desc)}">
 <meta name="robots" content="${robots}">
+<meta name="msvalidate.01" content="A49F6269017CABED675010794976AABE">
 <link rel="canonical" href="${esc(can)}">
 <meta property="og:type" content="${url.startsWith('/articles/') && url !== '/articles/' ? 'article' : 'website'}">
 <meta property="og:site_name" content="特定技能ノート by BIGLIGHT">
