@@ -503,6 +503,14 @@ ${require('../opening.cjs').html(["Thử thách", "Tinh thần đồng đội", 
   </div>
 </section>
 
+<section class="rc-sec rc-mv" id="movie">
+  <div class="rc-wm" aria-hidden="true">MOVIE</div>
+  <div class="rc-wrap">
+    <div class="rc-head"><span class="rc-lbl">MOVIE</span><h2 class="rc-h2">Video giới thiệu công việc</h2><p>Video 3 phút rưỡi giới thiệu công việc của BIGLIGHT và một ngày của nhân viên kinh doanh. (Thuyết minh bằng tiếng Nhật.)</p></div>
+    <video class="rc-in" controls playsinline preload="none" poster="${r}img/recruit-movie.jpg" width="1280" height="720" aria-label="Video giới thiệu công việc của BIGLIGHT"><source src="${r}video/recruit-shigoto.mp4" type="video/mp4"></video>
+  </div>
+</section>
+
 <section class="rc-entry" id="entry"><div class="rc-wrap">
   <span class="rc-lbl">ENTRY</span>
   <h2 class="rc-h2">Ứng tuyển / liên hệ</h2>

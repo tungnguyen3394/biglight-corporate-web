@@ -503,6 +503,14 @@ ${require('../opening.cjs').html(["Tantangan", "Kerja sama tim", "Inovasi"],"Mar
   </div>
 </section>
 
+<section class="rc-sec rc-mv" id="movie">
+  <div class="rc-wm" aria-hidden="true">MOVIE</div>
+  <div class="rc-wrap">
+    <div class="rc-head"><span class="rc-lbl">MOVIE</span><h2 class="rc-h2">Video rekrutmen</h2><p>Video 3,5 menit tentang pekerjaan BIGLIGHT dan satu hari seorang sales rute. (Narasi dalam bahasa Jepang.)</p></div>
+    <video class="rc-in" controls playsinline preload="none" poster="${r}img/recruit-movie.jpg" width="1280" height="720" aria-label="Video tentang pekerjaan BIGLIGHT"><source src="${r}video/recruit-shigoto.mp4" type="video/mp4"></video>
+  </div>
+</section>
+
 <section class="rc-entry" id="entry"><div class="rc-wrap">
   <span class="rc-lbl">ENTRY</span>
   <h2 class="rc-h2">Melamar / hubungi kami</h2>

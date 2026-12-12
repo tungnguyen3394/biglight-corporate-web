@@ -503,6 +503,14 @@ ${require('../opening.cjs').html(["Challenge", "Teamwork", "Innovation"],"Connec
   </div>
 </section>
 
+<section class="rc-sec rc-mv" id="movie">
+  <div class="rc-wm" aria-hidden="true">MOVIE</div>
+  <div class="rc-wrap">
+    <div class="rc-head"><span class="rc-lbl">MOVIE</span><h2 class="rc-h2">Recruitment video</h2><p>A 3.5-minute video about what BIGLIGHT does and a day in the life of a route sales representative. (Narration in Japanese.)</p></div>
+    <video class="rc-in" controls playsinline preload="none" poster="${r}img/recruit-movie.jpg" width="1280" height="720" aria-label="Video introducing the work of BIGLIGHT"><source src="${r}video/recruit-shigoto.mp4" type="video/mp4"></video>
+  </div>
+</section>
+
 <section class="rc-entry" id="entry"><div class="rc-wrap">
   <span class="rc-lbl">ENTRY</span>
   <h2 class="rc-h2">Apply / contact us</h2>

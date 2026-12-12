@@ -503,6 +503,14 @@ ${require('../opening.cjs').html(["चुनौती", "टोली भाव�
   </div>
 </section>
 
+<section class="rc-sec rc-mv" id="movie">
+  <div class="rc-wm" aria-hidden="true">MOVIE</div>
+  <div class="rc-wrap">
+    <div class="rc-head"><span class="rc-lbl">MOVIE</span><h2 class="rc-h2">भर्ती भिडियो</h2><p>BIGLIGHT को काम र रुट सेल्सको एक दिनबारे साढे ३ मिनेटको भिडियो। (जापानी भाषामा)</p></div>
+    <video class="rc-in" controls playsinline preload="none" poster="${r}img/recruit-movie.jpg" width="1280" height="720" aria-label="BIGLIGHT को कामबारे भिडियो"><source src="${r}video/recruit-shigoto.mp4" type="video/mp4"></video>
+  </div>
+</section>
+
 <section class="rc-entry" id="entry"><div class="rc-wrap">
   <span class="rc-lbl">ENTRY</span>
   <h2 class="rc-h2">आवेदन / सम्पर्क</h2>

@@ -503,6 +503,14 @@ ${require('../opening.cjs').html(["ការប្រឈម", "ការងា�
   </div>
 </section>
 
+<section class="rc-sec rc-mv" id="movie">
+  <div class="rc-wm" aria-hidden="true">MOVIE</div>
+  <div class="rc-wrap">
+    <div class="rc-head"><span class="rc-lbl">MOVIE</span><h2 class="rc-h2">វីដេអូជ្រើសរើសបុគ្គលិក</h2><p>វីដេអូ ៣ នាទីកន្លះ អំពីការងាររបស់ BIGLIGHT និងមួយថ្ងៃរបស់បុគ្គលិកផ្នែកលក់។ (ជាភាសាជប៉ុន)</p></div>
+    <video class="rc-in" controls playsinline preload="none" poster="${r}img/recruit-movie.jpg" width="1280" height="720" aria-label="វីដេអូអំពីការងាររបស់ BIGLIGHT"><source src="${r}video/recruit-shigoto.mp4" type="video/mp4"></video>
+  </div>
+</section>
+
 <section class="rc-entry" id="entry"><div class="rc-wrap">
   <span class="rc-lbl">ENTRY</span>
   <h2 class="rc-h2">ដាក់ពាក្យ / ទាក់ទងមកយើង</h2>
