@@ -650,7 +650,7 @@ function govBlock() {
   return `<section class="sec sec-cream gov" aria-labelledby="gov-h"><div class="wrap">
   <h2 class="h2c" id="gov-h">省庁の公式情報</h2>
   <div class="govg">${GOVL.CARDS.map((c) => `<div class="gv">
-    <div class="gv-h">${c.banner ? `<a class="gv-bn" href="${c.banner.top}" target="_blank" rel="noopener"><img src="/img/gov/${c.banner.f}" alt="${esc(c.name)}（公式サイト）" width="${c.banner.dw}" height="${c.banner.dh}" loading="lazy"></a><div><h3 class="vh">${esc(c.name)}</h3><small>${esc(c.role)}</small></div>` : `<span class="gv-i gv-${c.tone}"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${GOV_IC[c.icon]}</svg></span><div><h3>${esc(c.name)}</h3><small>${esc(c.role)}</small></div>`}</div>
+    <div class="gv-h">${c.banner ? `<a class="gv-bn" href="${c.banner.top}" target="_blank" rel="noopener"><img src="/img/gov/${c.banner.f}" alt="${esc(c.name)}（公式サイト）" width="${c.banner.dw}" height="${c.banner.dh}" loading="lazy"></a><h3 class="vh">${esc(c.name)}</h3>` : `<span class="gv-i gv-${c.tone}"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${GOV_IC[c.icon]}</svg></span><div><h3>${esc(c.name)}</h3><small>${esc(c.role)}</small></div>`}</div>
     <ul>${c.links.map(([t, u]) => `<li><a href="${esc(u)}" target="_blank" rel="noopener"><span>${esc(t)}<span class="vh">（外部サイト）</span></span>${EXT}</a></li>`).join('')}</ul>
   </div>`).join('')}</div>
 </div></section>`;
