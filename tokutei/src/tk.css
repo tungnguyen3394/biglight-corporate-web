@@ -481,3 +481,43 @@ a.lb:hover{filter:brightness(.95)}
   .gn-g+.gn-l{margin-top:6px}
   .nm{margin-top:18px}
 }
+
+/* ===== 2026-12-12 iPhone ngang + iPad dọc / ngang =====
+   641–900px (iPad dọc, iPhone ngang) trước đây dùng nguyên bố cục điện thoại 1 cột → ảnh và hình vẽ to hết màn, danh sách dài.
+   Tầng này: xếp 2–4 cột như PC thu nhỏ. ≤640px (iPhone dọc) giữ nguyên. */
+.hd-tel b,.hd-r .btn{white-space:nowrap}
+@media (max-width:1280px){.tag{display:none}}
+@media (max-width:1180px){.hd-tel small{display:none}.hd-r .btn small{display:none}}
+@media (min-width:641px) and (max-width:900px){
+  .hero-in{flex-wrap:nowrap;gap:24px;align-items:center}
+  .hero-t{flex:1 1 0;gap:16px}
+  .hero-p{flex:0 0 40%}
+  .hero h1{font-size:clamp(21px,3.2vw,28px)}
+  .sp-hero .hero-t{flex:1 1 0}.sp-il{flex:0 0 42%;max-width:none;margin:0}
+  .ph-fi{flex-wrap:nowrap}.ph-fi>div{flex:1 1 0}.ph-fi img{width:300px;flex:none;aspect-ratio:3/2}
+  .kpi{grid-template-columns:repeat(4,minmax(0,1fr))}.kpi3{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .st b{font-size:24px}.st b small{font-size:12px}
+  .jl{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:none}
+  .spc{grid-template-columns:repeat(3,1fr);gap:14px}.spc-i p{font-size:13.5px}
+  .spo{grid-template-columns:repeat(3,1fr)}
+  .sp,.sp24{grid-template-columns:1fr 1fr;gap:28px}
+  .sp-r .sp-i{order:2}
+  .gimu,.sp24-g{grid-template-columns:1fr 1fr}
+  .band-t{flex-direction:row;align-items:center}
+  .dlf{grid-template-columns:1fr 1fr}
+  .nm{flex-direction:row;flex-wrap:wrap}.nm .btn{flex:1 1 200px;justify-content:center}
+  .gn-p{grid-template-columns:repeat(3,1fr)}
+}
+/* iPhone ngang: màn chỉ cao ~390px → thanh nút dưới mỏng lại */
+@media (max-width:900px) and (max-height:500px){
+  .mbar{padding:5px 10px calc(5px + env(safe-area-inset-bottom))}
+  .mbar a{min-height:38px;font-size:13px}
+  .ft{padding-bottom:56px}
+}
+/* máy cảm ứng: chỗ bấm đủ lớn cho ngón tay */
+@media (hover:none),(max-width:1180px){
+  .ft-n a{padding:8px 0}
+  a.lb{padding:6px 14px}
+  .bc a{padding:8px 0}
+}
+.bar-v small,.mat-m{font-size:12px}
