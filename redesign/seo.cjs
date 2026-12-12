@@ -96,7 +96,9 @@ const esc = (t) => String(t).replace(/&/g, '&amp;').replace(/"/g, '&quot;').repl
 const strip = (h) => h.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
 
 // DATED: trang có「最終更新日」(facts.json) → dateModified trong JSON-LD + lastmod trong sitemap
-module.exports = function seo(pages, { OUT, SITE, ARTICLES, WEBP = {}, DATED = {} }) {
+module.exports = function seo(pages, { OUT, SITE, ARTICLES, WEBP = {}, DATED = {}, HAS_MAG = true }) {
+  // 2026-12-12: bài HR Magazine sang 特定技能ノート → /news/ chỉ còn お知らせ
+  if (!HAS_MAG) META['news/'] = ['お知らせ｜BIGLIGHT株式会社', 'BIGLIGHT株式会社からのお知らせ（会社の新着情報・プレスリリース）。特定技能・育成就労の制度解説や採用ノウハウの記事は、姉妹サイト「特定技能ノート」に掲載しています。'];
   const webp = (x) => { for (const [a, b] of Object.entries(WEBP)) x = x.split(a).join(b); return x; };
   const ver = {};
   for (const f of ['css/site.css', 'js/site.js']) { const p = path.join(OUT, f); const c = webp(fs.readFileSync(p, 'utf8')); fs.writeFileSync(p, c); ver[f] = require('crypto').createHash('md5').update(c).digest('hex').slice(0, 8); }

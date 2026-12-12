@@ -1966,7 +1966,13 @@ const NEWS = [...NEWS_LOCAL, ...JSON.parse(fs.readFileSync(path.join(__dirname,'
 const HR_MOVED = process.env.HR_MOVED !== '0';
 const TK_SITE = 'https://tokutei.biglight.jp';
 const isMoved = (cat) => HR_MOVED && cat === 'HR Magazine';
-const MOVED_SLUGS = NEWS.filter(n => isMoved(n.cat) && /^[a-z0-9-]+$/.test(n.slug)).map(n => n.slug);
+/* 2026-12-12 (2): các bài đó nay thuộc 特定技能ノート ngay trong admin (掲載先) → không còn trong news.json.
+   news-moved.json = danh sách slug đã từng ở biglight.jp/news/ (giữ 301 mãi). Bài mới của 特定技能ノート chưa từng ở đây nên không cần thêm. */
+const MOVED_KEPT = JSON.parse(fs.readFileSync(path.join(__dirname,'news-moved.json'),'utf8'));
+const MOVED_SLUGS = [...new Set(MOVED_KEPT.concat(NEWS.filter(n => isMoved(n.cat)).map(n => n.slug)))].filter(s => /^[a-z0-9-]+$/.test(s) && !NEWS.some(n => n.slug === s && !isMoved(n.cat)));
+const HAS_MAG = NEWS.some(n => n.cat === 'HR Magazine');
+const NEWS_H = HAS_MAG ? 'お知らせ・HR Magazine' : 'お知らせ';
+const TK_LINK = `<a href="${TK_SITE}/articles/" target="_blank" rel="noopener">特定技能ノート</a>`;
 const nimg = (img,r) => /^https?:\/\//.test(img) ? img : r+'img/'+img;
 const news = NEWS.map(n=>[n.date,n.cat,n.title,n.slug,n.img,!!n.pin]);
 const PIN = '<span class="pin"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true"><path fill="currentColor" d="M16 3l5 5-3.2 1.1-3.3 3.3.6 4.6-1.4 1.4-3.6-3.6L5 20l-1-1 5.2-5.1-3.6-3.6L7 8.9l4.6.6 3.3-3.3z"/></svg>固定</span>';
@@ -2270,10 +2276,10 @@ ${contactBox(r)}
 `});}
 
 // ---------- NEWS ----------
-function newsPage(){ const r='../'; return page({root:r,title:'お知らせ・HR Magazine｜BIGLIGHT株式会社',desc:'BIGLIGHTからのお知らせと採用お役立ち情報',body:`
+function newsPage(){ const r='../'; return page({root:r,title:NEWS_H+'｜BIGLIGHT株式会社',desc:HAS_MAG?'BIGLIGHTからのお知らせと採用お役立ち情報':'BIGLIGHT株式会社からのお知らせです。',body:`
 <section class="ph"><div class="wrap news-side">
-  <div><div class="phh"><span class="en" aria-hidden="true">News</span><h1 class="ja-lb">お知らせ・HR Magazine</h1></div>${dots}
-    <div class="filters" id="nf"><a class="on" href="#" data-f="">すべて</a><a href="#oshirase" data-f="お知らせ">お知らせ</a><a href="#magazine" data-f="HR Magazine">HR Magazine</a></div></div>
+  <div><div class="phh"><span class="en" aria-hidden="true">News</span><h1 class="ja-lb">${NEWS_H}</h1></div>${dots}
+    ${HAS_MAG?`<div class="filters" id="nf"><a class="on" href="#" data-f="">すべて</a><a href="#oshirase" data-f="お知らせ">お知らせ</a><a href="#magazine" data-f="HR Magazine">HR Magazine</a></div>`:`<div class="filters"><a class="on" href="${r}news/index.html">お知らせ</a>${TK_LINK}</div>`}</div>
   <div><div class="nlist">${news.map(n=>nitem(n,r)).join('')}</div></div>
 </div></section>
 `});}
@@ -3100,7 +3106,7 @@ function article(slug){ const A=ARTICLES[slug]; const r='../../'; const others=n
  return page({root:r,title:A.title+'｜BIGLIGHT株式会社',desc:A.desc,body:`
 <section class="ph"><div class="wrap news-side">
   <div><div class="phh"><span class="en">News</span><span class="ja-lb">お知らせ</span></div>${dots}
-    <div class="filters"><a href="${r}news/index.html">すべて</a><a class="${A.cat==='お知らせ'?'on':''}" href="${r}news/index.html#oshirase">お知らせ</a><a class="${A.cat==='HR Magazine'?'on':''}" href="${r}news/index.html#magazine">HR Magazine</a></div></div>
+    ${HAS_MAG?`<div class="filters"><a href="${r}news/index.html">すべて</a><a class="${A.cat==='お知らせ'?'on':''}" href="${r}news/index.html#oshirase">お知らせ</a><a class="${A.cat==='HR Magazine'?'on':''}" href="${r}news/index.html#magazine">HR Magazine</a></div>`:`<div class="filters"><a class="on" href="${r}news/index.html">お知らせ</a>${TK_LINK}</div>`}</div>
   <article class="art">
     <div class="thumb"><img src="${nimg(A.img,r)}" alt="${A.title}"></div>
     <h1 class="art-h">${A.title}</h1>
@@ -3217,7 +3223,7 @@ SHIRYO.FIELDS.forEach(f=>{pages[`guide/field/${f.slug}/index.html`]=SHIRYO.field
 /* link trong thân trang (bài お知らせ, trang dịch vụ…) trỏ tới bài đã chuyển → địa chỉ mới, khỏi đi vòng qua 301 */
 if (MOVED_SLUGS.length) { const re = new RegExp('href="(?:https://biglight\\.jp/|/|(?:\\.\\./)+)?news/(' + MOVED_SLUGS.join('|') + ')/(?:index\\.html)?(#[^"]*)?"', 'g');
   for (const k of Object.keys(pages)) if (typeof pages[k] === 'string') pages[k] = pages[k].replace(re, (m, sl, h) => 'href="' + TK_SITE + '/articles/' + sl + '/' + (h || '') + '"'); }
-const nPages=require('./seo.cjs')(pages,{OUT,SITE,ARTICLES,WEBP,DATED:{'logistics/':LOGI.FACTS.updated,'logistics/check/':LOGI.FACTS.updated,'service/field/unso/':LOGI.FACTS.updated,'service/field/soko/':LOGI.FACTS.updated}});
+const nPages=require('./seo.cjs')(pages,{OUT,SITE,ARTICLES,WEBP,HAS_MAG,DATED:{'logistics/':LOGI.FACTS.updated,'logistics/check/':LOGI.FACTS.updated,'service/field/unso/':LOGI.FACTS.updated,'service/field/soko/':LOGI.FACTS.updated}});
 /* 2026-11-01: admin.biglight.jp đọc danh sách này (資料一覧) để xem trực tiếp, kể cả tài liệu chưa hiện ở /contact/ */
 fs.writeFileSync(path.join(OUT,'materials.json'), JSON.stringify(MATERIALS.filter(m=>!m.manual&&!m.group).concat(SHIRYO.FIELDS.map(f=>({id:'field-'+f.slug,name:f.name+'ガイド',desc:f.sum,meta:`A4横 ${SHIRYO.fieldPages(f)}ページ　Web／PDF`,img:`material-field-${f.slug}.jpg`,url:`/guide/field/${f.slug}/`,ver:()=>FIELD_PDF(f.slug),live:true}))).map(m=>({id:m.id,name:m.name,desc:m.desc,meta:m.meta,live:!!m.live,url:SITE.replace(/\/$/,'')+m.url,pdf:SITE.replace(/\/$/,'')+m.ver(),thumb:SITE.replace(/\/$/,'')+'/img/'+m.img+'?v='+m.ver().split('?v=')[1]}))));
 console.log('pages',nPages);

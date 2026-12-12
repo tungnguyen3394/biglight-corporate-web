@@ -1,5 +1,6 @@
 // 特定技能ノート（tokutei.biglight.jp）— trang tin cho doanh nghiệp tiếp nhận, kéo khách về biglight.jp.
-// Một nguồn bài với biglight.jp: redesign/news.json (deploy-tokutei.yml lấy lại từ VPS mỗi lần chạy).
+// Nguồn bài (2026-12-12): bài có 掲載先 = 特定技能ノート ở admin.biglight.jp → tokutei/data/posts.json (tokutei/fetch-admin.cjs, API công khai).
+// redesign/news.json (bài /news/ của biglight.jp) chỉ còn là dự phòng cho bài HR Magazine chưa kịp chuyển.
 // Số liệu 19 分野: redesign/gov.json (cùng file trang 特定技能 của biglight.jp dùng).
 // Giao diện = mẫu "Bước 1" CEO chọn 2026-12-12 (canvas LVcwdC87xT9KUcoczPRuus).
 //
@@ -20,11 +21,12 @@ const NEWS_CORP = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'redesig
 const readData = (f) => { try { const j = JSON.parse(fs.readFileSync(path.join(__dirname, 'data', f), 'utf8')); return Array.isArray(j) ? j : []; } catch (e) { return []; } };
 const jpd = (v) => (v ? new Date(new Date(v).getTime() + 9 * 3600e3).toISOString().slice(0, 10).replace(/-/g, '.') : '');
 const plain = (h) => String(h || '').replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
-const OWN = readData('posts.json').filter((p) => p && p.slug && p.title).map((p) => ({
+const { cleanBody } = require('../redesign/fetch-news.cjs');
+const OWN = readData('posts.json').filter((p) => p && p.slug && p.title).map((p) => Object.assign(p, { body: cleanBody(p.body, String(p.title), String(p.slug)) })).map((p) => ({
   slug: String(p.slug), title: String(p.title), cat: '特定技能ノート', catId: String(p.category || 'tokutei'), own: true,
   date: jpd(p.published_at), mod: jpd(p.updated_at), desc: String(p.meta_description || p.excerpt || plain(p.body).slice(0, 110)),
-  img: p.cover_image ? (String(p.cover_image).startsWith('/') ? CORP + p.cover_image : String(p.cover_image)) : SITE + '/og.png',
-  read: `約${Math.max(1, Math.round(plain(p.body).length / 500))}分`, tags: String(p.tags || '').split(',').map((x) => x.trim()).filter(Boolean),
+  img: ((i) => (i ? (i.startsWith('/') ? CORP + i : i) : SITE + '/og.png'))(String(p.cover_image || p.og_image || '')),
+  read: `約${Math.max(1, Math.round(plain(p.body).length / 500))}分`, tags: String(p.tags || '').split(',').map((x) => x.trim()).filter(Boolean).slice(0, 8),
   faq: (Array.isArray(p.faq) ? p.faq : []).filter((x) => x && x.q && x.a).map((x) => [String(x.q), String(x.a)]), body: String(p.body || ''),
 }));
 const NEWS = OWN.concat(NEWS_CORP.filter((n) => !OWN.some((o) => o.slug === n.slug))).sort((a, b) => (b.date > a.date ? 1 : b.date < a.date ? -1 : 0));
@@ -59,8 +61,10 @@ const CAT_SEO = {
 const textOf = (n) => n.title + ' ' + (n.tags || []).join(' ');
 const catsOf = (n) => {
   const own = n.catId && CATS.find((c) => c.id === n.catId);
-  if (own) return own.id === 'tokutei' ? [own] : [own, CATS.find((c) => c.id === 'tokutei')];
-  return CATS.filter((c) => c.id === 'tokutei' || c.re.test(textOf(n)));
+  // bài ở admin: chuyên mục đã chọn đứng đầu, rồi tới các mục khớp tiêu đề + tag (như bài HR Magazine trước đây), 特定技能 luôn có
+  const auto = CATS.filter((c) => c.id === 'tokutei' || c.re.test(textOf(n)));
+  if (own) return [own].concat(auto.filter((c) => c !== own));
+  return auto;
 };
 const mainCat = (n) => catsOf(n)[0];
 
@@ -712,4 +716,6 @@ add('/404.html', notFound());
 const sm = urls.filter(([u]) => MOVED || !u.startsWith('/articles/') || u === '/articles/' || OWN_SLUGS.has(u.split('/')[2]));
 fs.writeFileSync(path.join(OUT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${sm.map(([u, l]) => `<url><loc>${SITE}${u}</loc>${l ? `<lastmod>${l}</lastmod>` : ''}</url>`).join('\n')}\n</urlset>\n`);
 fs.writeFileSync(path.join(OUT, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`);
+// không deploy một trang gần như trống (admin không trả bài / file dữ liệu hỏng). Chạy tay ở máy: TOKUTEI_MIN_POSTS=0
+if (NEWS.length < Number(process.env.TOKUTEI_MIN_POSTS || 10)) { console.error('✗ chỉ có ' + NEWS.length + ' bài — dừng, không deploy'); process.exit(1); }
 console.log(`tokutei: ${urls.length} trang, ${NEWS.length} bài (${OWN.length} bài viết ở admin), 受入れ実績 ${FEED.length}, MOVED=${MOVED}`);

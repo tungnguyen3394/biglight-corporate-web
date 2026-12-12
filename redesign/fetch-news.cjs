@@ -35,6 +35,22 @@ async function get(u) {
   const r = await fetch(u, { headers: { 'User-Agent': 'BIGLIGHT-redesign-build' } }); if (!r.ok) throw new Error(u + ' ' + r.status); return r.text();
 }
 
+// Dọn thân bài do admin.biglight.jp sinh (dùng cho bài /news/ ở đây VÀ bài 特定技能ノート lấy qua API — tokutei/build.cjs):
+// link cũ → mới, /assets/ → địa chỉ đầy đủ, bỏ đoạn trống, bỏ dòng tiêu đề lặp, bọc bảng trong khung cuộn.
+function cleanBody(body, title, slug) {
+  body = String(body || '').replace(/ contenteditable="false"/g, '').replace(/(src|href)="\/assets\//g, `$1="${BASE}/assets/`);
+  for (const [re, to] of MAP) body = body.replace(re, to);
+  if (/【[^】]*(担当者|記入|要確認)[^】]*】/.test(body)) console.warn('⚠ còn chữ giữ chỗ trong bài:', slug);
+  // dọn: đoạn trống <p><br></p>, và dòng tiêu đề trơn lặp lại ngay sau mục lục
+  body = body.replace(/<p>(?:\s|<br\s*\/?>|&nbsp;)*<\/p>/g, '');
+  const reEsc = (x) => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  body = body.replace(new RegExp('(</div>|</nav>)\\s*' + reEsc(title) + '\\s*(?=<)'), '$1');
+  body = body.replace(new RegExp('^\\s*' + reEsc(title) + '\\s*(?=<)'), '');
+  // bảng không có khung cuộn → bọc lại (tránh tràn ngang trên điện thoại)
+  body = body.replace(/<div class="nbody-tablewrap">\s*<table/g, '<table data-w').replace(/<table(?! data-w)/g, '<div class="nbody-tablewrap"><table').replace(/<table data-w/g, '<div class="nbody-tablewrap"><table').replace(/<\/table>(?!\s*<\/div>)/g, '</table></div>');
+  return body;
+}
+
 async function article(slug) {
   const h = await get(`${BASE}/news/${slug}/`);
   const ld = [...h.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => { try { return JSON.parse(m[1]); } catch { return null; } }).find((j) => j && /BlogPosting|Article|NewsArticle/.test(j['@type']));
@@ -45,16 +61,7 @@ async function article(slug) {
   let end = h.length;
   for (const mk of ['<div class="nfaq">', '<div class="ncta">', '<div class="nrelated">', '<div class="ntags">', '<div class="nshare">']) { const i = h.indexOf(mk, a); if (i > a && i < end) end = i; }
   let body = a > 0 ? h.slice(a + '<div class="nbody">'.length, end).trim().replace(/<\/div>\s*$/, '') : '';
-  body = body.replace(/ contenteditable="false"/g, '').replace(/(src|href)="\/assets\//g, `$1="${BASE}/assets/`);
-  for (const [re, to] of MAP) body = body.replace(re, to);
-  if (/【[^】]*(担当者|記入|要確認)[^】]*】/.test(body)) console.warn('⚠ còn chữ giữ chỗ trong bài:', slug);
-  // dọn: đoạn trống <p><br></p>, và dòng tiêu đề trơn lặp lại ngay sau mục lục
-  body = body.replace(/<p>(?:\s|<br\s*\/?>|&nbsp;)*<\/p>/g, '');
-  const reEsc = (x) => x.replace(/[.*+?^${}()|[\]\\]/g, '\\  for (const [re, to] of MAP) body = body.replace(re, to);');
-  body = body.replace(new RegExp('(</div>|</nav>)\\s*' + reEsc(title) + '\\s*(?=<)'), '$1');
-  body = body.replace(new RegExp('^\\s*' + reEsc(title) + '\\s*(?=<)'), '');
-  // bảng không có khung cuộn → bọc lại (tránh tràn ngang trên điện thoại)
-  body = body.replace(/<div class="nbody-tablewrap">\s*<table/g, '<table data-w').replace(/<table(?! data-w)/g, '<div class="nbody-tablewrap"><table').replace(/<table data-w/g, '<div class="nbody-tablewrap"><table').replace(/<\/table>(?!\s*<\/div>)/g, '</table></div>');
+  body = cleanBody(body, title, slug);
   // FAQ của bài → [câu hỏi, trả lời]
   const fq = h.slice(h.indexOf('<div class="nfaq">') > 0 ? h.indexOf('<div class="nfaq">') : h.length);
   const faq = [...fq.matchAll(/<summary>([\s\S]*?)<\/summary><div>([\s\S]*?)<\/div><\/details>/g)].map(([, q, x]) => [strip(q), strip(x)]);
@@ -66,13 +73,15 @@ async function article(slug) {
   return { slug, title, cat, date: date.replace(/-/g, '.'), mod: mod ? mod.replace(/-/g, '.') : '', desc: (ld && ld.description) || strip(body).slice(0, 110), img: img.startsWith('/') ? BASE + img : img, read: `約${Math.max(1, Math.round(chars / 500))}分`, tags, faq, body };
 }
 
-(async () => {
+module.exports = { cleanBody };
+if (require.main === module) (async () => {
   try {
     const list = await get(`${BASE}/news/`);
     const slugs = [...new Set([...list.matchAll(/href="(?:https:\/\/biglight\.jp)?\/news\/([a-z0-9-]+)\/"/g)].map((m) => m[1]).filter((s) => s !== 'tag' && s !== 'page'))];
     const items = [];
     for (const s of slugs) { try { items.push(await article(s)); } catch (e) { console.warn('skip', s, e.message); } }
-    if (items.length < 3) throw new Error('quá ít bài (' + items.length + ')');
+    // 2026-12-12: biglight.jp chỉ còn お知らせ (bài HR Magazine sang 特定技能ノート) → ít bài là bình thường; chỉ dừng khi không đọc được bài nào
+    if (!items.length && slugs.length) throw new Error('không đọc được bài nào (' + slugs.length + ' link)');
     items.sort((x, y) => (y.date > x.date ? 1 : y.date < x.date ? -1 : 0));
     fs.writeFileSync(OUT, JSON.stringify(items, null, 1));
     console.log('news:', items.length, 'bài');
