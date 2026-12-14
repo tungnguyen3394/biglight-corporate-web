@@ -364,7 +364,7 @@ function article(n) {
   const can = MOVED || n.own ? SITE + url : `${CORP}/news/${n.slug}/`;
   const ld = [crumbsLd([[c.name, `/category/${c.id}/`], [n.title, url]]), {
     '@context': 'https://schema.org', '@type': 'Article', headline: n.title, description: n.desc, image: [n.img], datePublished: iso(n.date), dateModified: iso(n.mod || n.date),
-    author: { '@type': 'Organization', name: 'BIGLIGHT株式会社 編集部', url: SITE + '/about/' }, publisher: { '@id': CORP + '/#organization' }, mainEntityOfPage: can, inLanguage: 'ja', isPartOf: { '@id': SITE + '/#website' },
+    author: [{ '@type': 'Person', '@id': CORP + '/about/message/#person', name: 'グエン・タン・トゥン', jobTitle: 'BIGLIGHT株式会社 代表取締役', url: CORP + '/about/message/', worksFor: { '@id': CORP + '/#organization' } }, { '@type': 'Organization', name: 'BIGLIGHT株式会社 編集部', url: SITE + '/about/' }], publisher: { '@id': CORP + '/#organization' }, mainEntityOfPage: can, inLanguage: 'ja', isPartOf: { '@id': SITE + '/#website' },
   }];
   if (n.faq && n.faq.length) ld.push({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: n.faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) });
   return page({ url, title: `${n.title}｜特定技能ノート`, desc: n.desc, canonical: can, og: n.img, ld, noindex: !(MOVED || n.own), body: `
@@ -374,7 +374,7 @@ ${crumbs(crumb)}
     <div class="card-m">${cs.map(label).join('')}</div>
     <h1>${esc(n.title)}</h1>
     <div class="art-d"><span>公開 <time datetime="${iso(n.date)}">${n.date}</time></span>${n.mod && n.mod !== n.date ? `<span>更新 <time datetime="${iso(n.mod)}">${n.mod}</time></span>` : ''}<span>${esc(n.read)}で読めます</span></div>
-    <div class="by"><span class="by-i">${MARK(30)}</span><span><b>BIGLIGHT株式会社 編集部</b><small>登録支援機関 21登-006596 ／ 有料職業紹介事業 23-ユ-302414</small></span><a href="/about/#policy">編集方針</a></div>
+    <div class="by"><span class="by-i">${MARK(30)}</span><span><b>BIGLIGHT株式会社 編集部</b><small>監修：<a href="${CORP}/about/message/" style="font-size:inherit">グエン・タン・トゥン</a>（代表取締役）</small><small>登録支援機関 21登-006596 ／ 有料職業紹介事業 23-ユ-302414</small></span><a href="/about/#policy">編集方針</a></div>
   </header>
   <div class="art-i"><img src="${esc(n.img)}" alt="${esc(n.title)}" width="1200" height="675" fetchpriority="high"></div>
   <div class="ab">${body}</div>
