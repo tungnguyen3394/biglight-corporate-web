@@ -704,24 +704,37 @@ for (const f of fs.readdirSync(path.join(__dirname, '..', 'redesign', 'src'))) i
 for (const f of ['favicon.svg', 'favicon-32.png', 'apple-touch-icon.png', 'og.png']) if (fs.existsSync(path.join(SRC, f))) fs.copyFileSync(path.join(SRC, f), path.join(OUT, f));
 
 const urls = [];
+// 2026-12-17 Bing: trang cố định (trang chủ, danh sách, 分野, data…) trước lấy ngày bài mới nhất → mỗi bài mới đổi lastmod của ~30 trang
+// và IndexNow gửi lại cả 30. Giờ băm phần <main> (như biglight.jp, redesign/seo.cjs): giống bản đang chạy → giữ ngày cũ, khác → hôm nay (JST).
+// Bản đang chạy: /var/www/biglight-tokutei/.pagehash.json (deploy-tokutei.yml lấy về → TK_PAGEHASH_PREV). nginx không trả file chấm.
+const TODAY = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10);
+let PREV_HASH = {}; try { PREV_HASH = JSON.parse(fs.readFileSync(process.env.TK_PAGEHASH_PREV || '', 'utf8')); } catch (e) {}
+const HASHES = {};
+const pageDate = (u, html) => {
+  const m = html.match(/<main[\s\S]*<\/main>/); const body = (m ? m[0] : html).replace(/\?v=[0-9a-f]{6,}/g, '');
+  const h = require('crypto').createHash('sha256').update(body).digest('hex').slice(0, 16);
+  const d = PREV_HASH[u] && PREV_HASH[u].h === h ? PREV_HASH[u].d : TODAY;
+  HASHES[u] = { h, d }; return d;
+};
 const add = (u, html, lastmod) => { write(u === '/404.html' ? '404.html' : u.replace(/^\//, '') + 'index.html', html); if (u !== '/404.html') urls.push([u, lastmod]); };
-const latest = NEWS.map((n) => iso(n.mod || n.date)).sort().pop();
-add('/', home(), latest);
-add('/articles/', listPage({ url: '/articles/', h1: '記事一覧', title: '特定技能・育成就労の解説記事 一覧', desc: '特定技能・育成就労の制度改正、費用、在留資格の手続き、届出、定着と労務管理まで。受入れ企業のご担当者に向けて、登録支援機関 BIGLIGHT が実務から解説した記事の一覧です。', items: NEWS, crumb: [['記事一覧', '']] }), latest);
-for (const c of CATS) add(`/category/${c.id}/`, listPage({ url: `/category/${c.id}/`, h1: `${c.name}の記事`, title: CAT_SEO[c.id][0], desc: CAT_SEO[c.id][1], items: NEWS.filter((n) => catsOf(n).includes(c)), crumb: [[c.name, '']] }), latest);
+const PAGE = (u, html) => add(u, html, pageDate(u, html));
+PAGE('/', home());
+PAGE('/articles/', listPage({ url: '/articles/', h1: '記事一覧', title: '特定技能・育成就労の解説記事 一覧', desc: '特定技能・育成就労の制度改正、費用、在留資格の手続き、届出、定着と労務管理まで。受入れ企業のご担当者に向けて、登録支援機関 BIGLIGHT が実務から解説した記事の一覧です。', items: NEWS, crumb: [['記事一覧', '']] }));
+for (const c of CATS) PAGE(`/category/${c.id}/`, listPage({ url: `/category/${c.id}/`, h1: `${c.name}の記事`, title: CAT_SEO[c.id][0], desc: CAT_SEO[c.id][1], items: NEWS.filter((n) => catsOf(n).includes(c)), crumb: [[c.name, '']] }));
 for (const n of NEWS) add(`/articles/${n.slug}/`, article(n), iso(n.mod || n.date));
-add('/field/', fieldIndex(), GOV.ssw.asOf ? latest : latest);
-for (const f of FIELDS) add(`/field/${f.slug}/`, fieldPage(f), latest);
-add('/data/', dataPage(), latest);
+PAGE('/field/', fieldIndex());
+for (const f of FIELDS) PAGE(`/field/${f.slug}/`, fieldPage(f));
+PAGE('/data/', dataPage());
 if (FEED.length) add('/jisseki/', jissekiPage(), iso(FEED[0].date));
-add('/support/', supportPage(), latest);
-add('/download/', download(), latest);
-add('/about/', about(), latest);
+PAGE('/support/', supportPage());
+PAGE('/download/', download());
+PAGE('/about/', about());
 add('/404.html', notFound());
 
 // bài chưa chuyển: không đưa vào sitemap (canonical đang ở biglight.jp)
 const sm = urls.filter(([u]) => MOVED || !u.startsWith('/articles/') || u === '/articles/' || OWN_SLUGS.has(u.split('/')[2]));
 fs.writeFileSync(path.join(OUT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${sm.map(([u, l]) => `<url><loc>${SITE}${u}</loc>${l ? `<lastmod>${l}</lastmod>` : ''}</url>`).join('\n')}\n</urlset>\n`);
+fs.writeFileSync(path.join(OUT, '.pagehash.json'), JSON.stringify(HASHES, null, 1) + '\n');
 fs.writeFileSync(path.join(OUT, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`);
 // không deploy một trang gần như trống (admin không trả bài / file dữ liệu hỏng). Chạy tay ở máy: TOKUTEI_MIN_POSTS=0
 if (NEWS.length < Number(process.env.TOKUTEI_MIN_POSTS || 10)) { console.error('✗ chỉ có ' + NEWS.length + ' bài — dừng, không deploy'); process.exit(1); }

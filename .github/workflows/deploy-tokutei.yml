@@ -65,6 +65,8 @@ jobs:
             echo "::warning::Không đọc được /news/ trên VPS — dùng redesign/news.json đã lưu"
           fi
           node tokutei/fetch-admin.cjs
+          # 2026-12-17 lastmod trung thực: băm <main> của bản đang chạy (tokutei/build.cjs pageDate)
+          if $SSH 'cat /var/www/biglight-tokutei/.pagehash.json' > /tmp/tk-pagehash.json 2>/dev/null && [ -s /tmp/tk-pagehash.json ]; then echo "TK_PAGEHASH_PREV=/tmp/tk-pagehash.json" >> $GITHUB_ENV; else echo "::warning::Chưa có .pagehash.json — trang cố định lấy lastmod = hôm nay"; fi
           new=$( { cat redesign/news.json redesign/gov.json tokutei/data/posts.json tokutei/data/feed.json; echo "moved:$TOKUTEI_MOVED index:1"; git rev-parse HEAD; } | sha256sum | cut -d' ' -f1)
           echo "$new" > /tmp/tokutei.sha256
           old=$($SSH 'cat /root/biglight-tokutei/news.sha256 2>/dev/null' || true)
