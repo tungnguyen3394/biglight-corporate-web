@@ -1,3 +1,18 @@
+/* Đếm lượt đọc bài → bấm nút → gửi 資料請求 (2026-12-17, CEO duyệt audit SEO): gửi về CRM api-crm.biglight.jp/mktbot/t
+   giống biglight.jp (bl-track.js) nhưng KHÔNG dùng Cookie / sessionStorage / localStorage — chỉ gửi đường dẫn trang, nhãn nút, loại form.
+   view = mở bài /articles/<slug>/ ; cta = bấm 資料 / 無料相談 / điện thoại trong bài ; conv = gửi form 資料請求 thành công.
+   conv gắn với bài vừa đọc (document.referrer cùng site, /articles/<slug>/), không có thì '/articles/' (để CRM biết là tokutei). */
+var TKT=(function(){
+  var API='https://api-crm.biglight.jp/mktbot/t',path=location.pathname;
+  var isArticle=/^\/articles\/(?!page\/)[^\/]+\/?$/.test(path);
+  function post(o){try{var b=JSON.stringify(o);if(navigator.sendBeacon&&navigator.sendBeacon(API,b))return;fetch(API,{method:'POST',body:b,keepalive:true,mode:'no-cors'}).catch(function(){});}catch(e){}}
+  if(isArticle)post({e:'view',p:path});
+  function label(a){var h=a.getAttribute('href')||'';if(/^tel:/i.test(h))return '電話';if(/\/download\//.test(h))return '資料ダウンロード';if(/\/contact\/?/.test(h))return '無料相談';return '';}
+  document.addEventListener('click',function(e){if(!isArticle)return;var a=e.target&&e.target.closest?e.target.closest('a[href]'):null;if(!a)return;var l=label(a);if(l)post({e:'cta',p:path,l:l});},true);
+  function src(){try{var r=document.referrer?new URL(document.referrer):null;if(r&&r.origin===location.origin&&/^\/articles\/(?!page\/)[^\/]+\/?$/.test(r.pathname))return r.pathname;}catch(e){}return '/articles/';}
+  return {conv:function(kind){var sid=(Date.now().toString(36)+Math.random().toString(36).slice(2,12)).replace(/[^a-z0-9]/g,'');post({e:'conv',p:path,k:kind,s:sid,src:src()});}};
+})();
+
 /* 特定技能ノート — menu điện thoại + form 資料請求.
    Form đi y như biglight.jp/contact/#request (redesign/src/js/bl-track.js):
    1) CRM POST /materials/request → CRM tạo link tài liệu và gửi mail cho khách, ghi vào 資料請求 (sales + admin xem chung)
@@ -55,6 +70,7 @@
     return fetch(ADMIN+'inquiry',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({company:val('company'),name:val('name'),email:val('email'),tel:val('tel')||'未入力',kind:kind,message:msg,website:val('website'),ft:st.aft,turnstile:st.token})})
       .then(function(r){return r.ok;}).catch(function(){return false;});};
   var finish=function(mailed){
+    TKT.conv('download');
     document.getElementById('dl-msg').textContent=mailed?'ご入力のメールアドレスに資料をお送りしました。届かない場合は、迷惑メールフォルダもご確認ください。':'内容を確認のうえ、担当者より3営業日以内に資料をお送りします。';
     f.hidden=true;var d=document.getElementById('dl-done');d.hidden=false;d.focus();d.scrollIntoView({block:'center',behavior:'smooth'});};
   var fail=function(msg){btn.disabled=false;upd();try{if(window.turnstile&&st.wid!=null)window.turnstile.reset(st.wid);}catch(e){}st.token='';getCft();alert(msg);};
