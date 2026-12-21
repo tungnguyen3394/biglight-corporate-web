@@ -1019,6 +1019,44 @@ a:focus-visible,button:focus-visible,summary:focus-visible,[tabindex]:focus-visi
 .kstats b i{font-style:normal;font-size:.5em;margin-left:4px}
 .kstats-note{margin-top:12px;font-size:12px;color:var(--grey);text-align:right}
 .kstats span{display:block;margin-top:14px;font-size:13px;font-weight:700;color:var(--ink2);letter-spacing:.06em}
+.kcom{display:grid;grid-template-columns:1.55fr 1fr;gap:20px;margin-top:56px}
+.kcom-main{background:var(--accent);color:#fff;border-radius:8px;padding:40px 44px;display:flex;flex-direction:column;gap:16px}
+.kcom-main small{font-size:14px;font-weight:700;letter-spacing:.1em;color:var(--gold-l)}
+.kcom-main b{font-family:var(--en);font-size:clamp(64px,10vw,128px);line-height:1;font-weight:700;letter-spacing:.02em}
+.kcom-main b i{font-style:normal;font-family:var(--jp);font-size:.44em;margin-left:8px}
+.kcom-main p{font-size:20px;font-weight:700;line-height:1.7;text-wrap:balance}
+.kcom-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.kcom-tags span{font-size:13px;font-weight:500;padding:7px 14px;border-radius:999px;background:var(--accent-d)}
+.kcom-side{display:flex;flex-direction:column;gap:12px}
+.kcom-side>div{flex:1;background:#f4f6fa;border-radius:8px;padding:20px 28px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.kcom-side span{font-size:13px;font-weight:700;color:var(--ink2);letter-spacing:.06em}
+.kcom-side b{font-family:var(--en);font-size:clamp(36px,4vw,52px);line-height:1;font-weight:700;color:var(--accent);letter-spacing:.02em;white-space:nowrap}
+.kcom-side b i{font-style:normal;font-size:.5em;margin-left:4px}
+.kcom-note{margin-top:14px;font-size:12px;color:var(--grey);line-height:1.8}
+.cflow{display:grid;grid-template-columns:1.15fr 1fr 1fr 1fr;gap:36px;margin-top:60px}
+.cflow>div{position:relative;background:#f4f6fa;border-radius:8px;padding:28px 24px 30px}
+.cflow>div:first-child{background:var(--accent);color:#fff}
+.cflow>div+div::before{content:"→";position:absolute;left:-29px;top:50%;margin-top:-17px;color:var(--gold);font-weight:700;font-size:22px;line-height:34px}
+.cflow small{display:block;font-family:var(--en);font-size:13px;font-weight:700;letter-spacing:.14em;color:var(--accent)}
+.cflow h3{font-size:18px;line-height:1.5;margin-top:10px}
+.cflow b{display:block;font-family:var(--en);font-size:44px;line-height:54px;font-weight:700;color:var(--accent);letter-spacing:.02em;margin-top:8px;white-space:nowrap}
+.cflow b.t{font-family:var(--jp);font-size:26px}
+.cflow b i{font-style:normal;font-family:var(--jp);font-size:.48em;margin-left:4px}
+.cflow p{font-size:14px;line-height:1.8;margin-top:8px;color:var(--ink2)}
+.cflow>div:first-child small{color:var(--gold-l)}
+.cflow>div:first-child b,.cflow>div:first-child p{color:#fff}
+.clist-h{margin-top:64px;font-size:14px;font-weight:700;letter-spacing:.1em;color:var(--accent)}
+.kcom+.clist-h{margin-top:40px}
+.clist{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+.clist a{display:flex;align-items:center;justify-content:space-between;gap:16px;border:1px solid var(--line);border-radius:8px;padding:18px 22px;min-height:44px}
+.clist a:hover{border-color:var(--accent)}
+.clist strong{display:block;font-size:15px;line-height:1.6}
+.clist small{display:block;font-size:12px;color:var(--grey);line-height:1.6}
+.clist em{flex:none;font-style:normal;font-family:var(--en);font-weight:700;font-size:24px;color:var(--accent);white-space:nowrap}
+.clist em i{font-style:normal;font-family:var(--jp);font-size:.55em;margin-left:2px}
+.clist em.go{font-family:inherit;font-size:14px;color:#fff;background:var(--accent);border-radius:999px;padding:10px 18px}
+.kcom-main small,.kcom-main b,.kcom-side,.cflow small,.cflow h3,.cflow b,.clist-h,.clist em{-webkit-user-select:none;user-select:none}
+@media (max-width:860px){.kcom{grid-template-columns:1fr;gap:10px;margin-top:32px}.kcom-main{padding:26px 22px;gap:12px}.kcom-main p{font-size:16px}.kcom-side{flex-direction:row;gap:8px}.kcom-side>div{flex-direction:column-reverse;align-items:flex-start;justify-content:flex-end;padding:14px 12px;gap:8px}.kcom-side span{font-size:11px;letter-spacing:0}.kcom-side b{font-size:clamp(26px,7.6vw,36px)}.cflow{grid-template-columns:1fr;gap:34px;margin-top:36px}.cflow>div+div::before{content:"↓";left:50%;top:-34px;margin:0 0 0 -11px}.clist{grid-template-columns:1fr}.clist a{padding:14px 16px}.clist-h{margin-top:44px}}
 .reasons{margin-top:60px;border-top:1px solid var(--line)}
 .reasons .rs{display:grid;grid-template-columns:360px 1fr;gap:32px;padding:52px 0;border-bottom:1px solid var(--line);align-items:start}
 .reasons .no{display:block;font-family:var(--en);font-size:13px;font-weight:700;letter-spacing:.14em;color:var(--grey)}
@@ -1745,7 +1783,7 @@ const js = `
   if('IntersectionObserver' in window){var wio=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){x.target._wipe.classList.add('in');wio.unobserve(x.target);}});},{rootMargin:'0px 0px -10% 0px'});
     wipes.forEach(function(e){e.parentNode._wipe=e;wio.observe(e.parentNode);});} else wipes.forEach(function(e){e.classList.add('in');});
   /* fade-in khi cuộn */
-  var sel='.crow, .art>*, .reasons .rs, .sysck li, .vcat>div, .ctable-wrap, .kstats>div, .ccard, .ckpi>div, .chead>*, .cvoice, .illu, .sec-head>*, .fstats>div, .froutes>div, .fwork>div, .frules>div, .fcareer>div, .fnotice, .fnew, .froad .ln, .fnote,.row, .prow, .nitem, .blk .lbl, .two>*, .vals>div, .flow>div, .sdg>div, .svc .num, .svc .g>*, .dl>div, .cbox, .ph .en, .ph .ja-lb, .ph .dots, .tabs, .lead28, .lead16, .message>.wrap>*, .band, .msg-body, .form>*, .filters, .pager, .more-r, .vs, .vlbl, .chars, .slant, .ftile, .sup10>div, .jobs4>div, .faq, .fnav, .pic, .cul>*, .voice>*, .steps>div, .strip img, .req>div, .rc-in';
+  var sel='.crow, .art>*, .reasons .rs, .sysck li, .vcat>div, .ctable-wrap, .kstats>div, .kcom>*, .cflow>div, .clist>a, .ccard, .ckpi>div, .chead>*, .cvoice, .illu, .sec-head>*, .fstats>div, .froutes>div, .fwork>div, .frules>div, .fcareer>div, .fnotice, .fnew, .froad .ln, .fnote,.row, .prow, .nitem, .blk .lbl, .two>*, .vals>div, .flow>div, .sdg>div, .svc .num, .svc .g>*, .dl>div, .cbox, .ph .en, .ph .ja-lb, .ph .dots, .tabs, .lead28, .lead16, .message>.wrap>*, .band, .msg-body, .form>*, .filters, .pager, .more-r, .vs, .vlbl, .chars, .slant, .ftile, .sup10>div, .jobs4>div, .faq, .fnav, .pic, .cul>*, .voice>*, .steps>div, .strip img, .req>div, .rc-in';
   var els=[].slice.call(document.querySelectorAll(sel));
   els.forEach(function(e){e.classList.add('fx');});
   if('IntersectionObserver' in window){
@@ -2196,6 +2234,7 @@ const SDG_AREAS = [
 ];
 // あいちSDGsパートナーズ（愛知県SDGs登録制度）2026-10-15 登録。ロゴ・バナーは使用基準により改変禁止（縦横比・色・切り抜き不可、カラーのみ）、バナーは公式サイトへのリンク専用
 const GATES = require('./gates.cjs');
+const COMMUNITY = require('./community.cjs');  // 2026-12-21 運営コミュニティ 50万人: trang chủ + 選ばれる理由 + /vi/
 const PARTNERS = require('./partners.cjs');  // 2026-12-11 dải logo お取引企業 ở trang chủ
 const AICHI_SDGS = { on:GATES.on('aichi-sdgs'), url:'https://aichi-sdgs-partners.jp/', since:'2026年10月16日', alt:'愛知県SDGs登録制度 あいちSDGsパートナーズ（AICHI SDGs PARTNERS）' };
 const SDG_NAME={ '04':'質の高い教育をみんなに','08':'働きがいも経済成長も','09':'産業と技術革新の基盤をつくろう','10':'人や国の不平等をなくそう','12':'つくる責任 つかう責任','13':'気候変動に具体的な対策を','16':'平和と公正をすべての人に' };
@@ -2952,12 +2991,7 @@ const caseCard = (r,c) => `<a class="ccard" href="${r}case/index.html#${c.slug}"
   <div class="tags"><span>${c.ind}</span><span>${c.area}</span></div><h3>${c.h}</h3>
   <div class="kp">${c.kpi.slice(0,2).map(([n,u,l])=>`<div><b>${n}<i>${u}</i></b><small>${l}</small></div>`).join('')}</div>${circ()}</a>`;
 // trang chủ: dải số + khối 導入事例
-const homeStats = (r) => `
-<section class="sec kband bgw bgw-l"><div class="wrap">
-  <div class="sec-head"><div><h2 class="en">Strength</h2><div class="ja-lb">数字で見るBIGLIGHT</div></div></div>
-  ${statsRow()}
-  <div class="more-r"><a href="${r}about/strength/index.html">選ばれる理由を見る <span class="ar">→</span></a></div>
-</div></section>
+const homeStats = (r) => `${COMMUNITY.home(r, STATS)}
 <section class="sec"><div class="wrap">
   <div class="sec-head"><div><h2 class="en">Case</h2><div class="ja-lb">導入事例</div></div></div>
   <div class="rows crows">${CASES.map((c,i)=>`<a class="crow" href="${r}case/index.html#${c.slug}">
@@ -2979,6 +3013,7 @@ ${pageHead('We are','私たちについて',aboutTabs(r,'strength'),'選ばれ�
   <div class="two" style="margin-top:24px"><h2 style="font-size:40px">数字で見るBIGLIGHT</h2><div class="txt"><p>名古屋・東海エリアを中心に、全国の企業様をご支援しています。</p></div></div>
   ${statsRow()}
 </div></section>
+${COMMUNITY.strength()}
 <section class="blk"><div class="wrap side" style="margin-top:0">
   <h2 class="en">License</h2>
   <dl class="dl">
