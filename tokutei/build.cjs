@@ -220,11 +220,13 @@ function card(n) {
 }
 const crumbs = (items) => `<nav class="bc wrap" aria-label="パンくずリスト"><a href="/">トップ</a>${items.map(([t, u]) => (u ? `<span aria-hidden="true">›</span><a href="${u}">${esc(t)}</a>` : `<span aria-hidden="true">›</span><span aria-current="page">${esc(t)}</span>`)).join('')}</nav>`;
 const crumbsLd = (items) => ({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [['トップ', '/']].concat(items).map(([t, u], i) => ({ '@type': 'ListItem', position: i + 1, name: t, item: SITE + (u || '') })) });
+// 2026-12-21 CEO: 3 số màn đầu = biglight.jp (50万人+ / 600+ / 80+, bỏ 設立 2021). Số cộng đồng lấy chung redesign/community.cjs.
+const COMM = require('../redesign/community.cjs');
 const stats = () => `<div class="stats">
-  <div class="st st-or"><span>設立</span><b>2021<small>年</small></b></div>
-  <div class="st st-bl"><span>人材紹介実績</span><b>500<small>名+</small></b></div>
+  <div class="st st-or"><span>運営コミュニティ</span><b>${COMM.TOTAL.n}<small>${COMM.TOTAL.u}</small></b></div>
+  <div class="st st-bl"><span>人材紹介実績</span><b>600<small>名+</small></b></div>
   <div class="st st-li"><span>取引企業</span><b>80<small>社+</small></b></div>
-</div><p class="st-n">※2026年6月時点・運営会社 BIGLIGHT株式会社</p>`;
+</div><p class="st-n">※人材紹介実績・取引企業数は${COMM.TOTAL.asOf}時点　${COMM.NOTE}</p>`;
 const dlBand = (m) => `<section class="sec"><div class="wrap"><div class="band">
   <div class="band-t">${matCover(m) ? `<img src="${matCover(m)}" alt="" width="150" height="106" loading="lazy">` : ''}<div><small>無料資料</small><b>${esc(m.name)}</b><p>${esc(m.desc)}</p></div></div>
   <a class="btn b-ye big" href="/download/?doc=${m.id}">${ICON.dl}無料でダウンロード</a>
