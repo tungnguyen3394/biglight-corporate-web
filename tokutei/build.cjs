@@ -32,7 +32,8 @@ const OWN = readData('posts.json').filter((p) => p && p.slug && p.title).map((p)
 }));
 const NEWS = OWN.concat(NEWS_CORP.filter((n) => !OWN.some((o) => o.slug === n.slug))).sort((a, b) => (b.date > a.date ? 1 : b.date < a.date ? -1 : 0));
 const OWN_SLUGS = new Set(OWN.map((o) => o.slug));
-const FEED = readData('feed.json').filter((x) => x && x.date && x.nationality && x.field);
+// 2026-12-21 CEO: chỉ hiện 入社 (入社日 ở CRM 雇用管理); 内定 không đưa lên trang nữa.
+const FEED = readData('feed.json').filter((x) => x && x.date && x.nationality && x.field && x.kind !== '内定');
 const PARTNERS = require('../redesign/partners.cjs');
 const ILLU = require('./illu.cjs');
 const GOVL = require('./govlinks.cjs');
@@ -234,11 +235,21 @@ const matById = (id) => MATS.find((m) => m.id === id) || MATS[0];
 const fdate = (d) => String(d).replace(/-/g, '.');
 const isNaitei = (x) => x.kind === '内定';
 const feedLine = (x) => `${esc(x.nationality)}出身の${x.n}名が、${x.pref ? esc(x.pref) + 'の' : ''}${esc(x.field)}の企業${isNaitei(x) ? 'から内定' : 'に入社'}`;
+// Cờ quốc tịch: tokutei/src/img/flags/<mã>.svg (flag-icons 7.2.3, MIT). Nước chưa có cờ thì chỉ hiện chữ.
+const FLAG = { 'ベトナム': 'vn', 'フィリピン': 'ph', 'インドネシア': 'id', 'ミャンマー': 'mm', 'カンボジア': 'kh', 'ネパール': 'np', 'バングラデシュ': 'bd', 'スリランカ': 'lk', 'モンゴル': 'mn', 'タイ': 'th', '中国': 'cn' };
+const flagImg = (nat) => (FLAG[nat] ? `<img class="fl" src="/img/flags/${FLAG[nat]}.svg" alt="" width="24" height="18" loading="lazy">` : '');
 const fieldSlug = (name) => (FIELDS.find((f) => f.name === name) || {}).slug;
 function feedList(items) {
-  return `<ul class="jl">${items.map((x) => `<li><time datetime="${esc(x.date)}">${fdate(x.date)}</time><span class="jl-t">${isNaitei(x) ? '<span class="lb c-lime">内定</span>' : '<span class="lb c-orange">入社</span>'}${fieldSlug(x.field) ? `<a class="lb c-blue" href="/field/${fieldSlug(x.field)}/">${esc(x.field)}</a>` : `<span class="lb c-blue">${esc(x.field)}</span>`}${x.pref ? `<span class="lb lb-all">${esc(x.pref)}</span>` : ''}<span class="lb lb-all">${esc(x.nationality)}</span></span><b>${feedLine(x)}</b></li>`).join('')}</ul>`;
+  return `<ul class="jl">${items.map((x) => `<li><time datetime="${esc(x.date)}">${fdate(x.date)}</time><span class="jl-t">${isNaitei(x) ? '<span class="lb c-lime">内定</span>' : '<span class="lb c-orange">入社</span>'}${fieldSlug(x.field) ? `<a class="lb c-blue" href="/field/${fieldSlug(x.field)}/">${esc(x.field)}</a>` : `<span class="lb c-blue">${esc(x.field)}</span>`}${x.pref ? `<span class="lb lb-all">${esc(x.pref)}</span>` : ''}<span class="lb lb-all lb-fl">${flagImg(x.nationality)}${esc(x.nationality)}</span></span><b>${feedLine(x)}</b></li>`).join('')}</ul>`;
 }
-const FEED_NOTE = 'BIGLIGHT が支援した外国人材の内定・入社の記録です（会社名・氏名は掲載していません）。';
+const FEED_NOTE = 'BIGLIGHT が支援した外国人材の入社の記録です（会社名・氏名は掲載していません）。';
+// Trang chủ: danh sách tự chạy lên trên, chỏ chuột / chạm / focus thì dừng (CSS .jt). Bản lặp thứ hai chỉ để nối vòng: aria-hidden, link không nhận Tab.
+// Ít dòng (< 6) thì không chạy, hiện danh sách thường.
+function feedTicker(items) {
+  if (items.length < 6) return feedList(items);
+  const l = feedList(items);
+  return `<div class="jt"><div class="jt-tr" style="animation-duration:${items.length * 4}s">${l}${l.replace('<ul class="jl">', '<ul class="jl" aria-hidden="true">').replace(/<a /g, '<a tabindex="-1" ')}</div></div>`;
+}
 function partnersStrip() {
   const dim = (f) => { const b = fs.readFileSync(path.join(PARTNERS.DIR, f)); return [b.readUInt32BE(16), b.readUInt32BE(20)]; };   // PNG IHDR
   const imgs = () => PARTNERS.LIST.map((p) => { const [w, h] = dim(p.f); const hh = Math.round(p.h * 0.62); return `<img src="/img/partners/${p.f}" alt="" loading="eager" width="${Math.round(w * hh / h)}" height="${hh}" style="height:${hh}px;width:auto">`; }).join('');
@@ -265,7 +276,7 @@ ${partnersStrip()}
 ${FEED.length ? `<section class="sec"><div class="wrap">
   <h2 class="h2c">最新の受入れ実績</h2>
   <p class="sub">${FEED_NOTE}</p>
-  ${feedList(FEED.slice(0, 8))}
+  ${feedTicker(FEED.slice(0, 20))}
   <div class="more"><a class="btn b-ln" href="/jisseki/">受入れ実績をすべて見る${ICON.arrow}</a></div>
 </div></section>` : ''}
 ${supportBand()}
@@ -461,7 +472,7 @@ function jissekiPage() {
   const byNat = {}, byField = {};
   for (const x of FEED.filter((y) => !isNaitei(y))) { byNat[x.nationality] = (byNat[x.nationality] || 0) + x.n; byField[x.field] = (byField[x.field] || 0) + x.n; }
   const top = (o) => Object.entries(o).sort((a, b) => b[1] - a[1]).slice(0, 5).map(([k, v]) => `<span class="lb lb-all">${esc(k)} ${v}名</span>`).join('');
-  return page({ url: '/jisseki/', title: '最新の受入れ実績｜特定技能ノート', desc: 'BIGLIGHT が支援した特定技能外国人材の内定・入社の実績。日付・国籍・分野・都道府県を掲載しています（会社名・氏名は掲載していません）。', ld: [crumbsLd([['受入れ実績', '/jisseki/']])], body: `
+  return page({ url: '/jisseki/', title: '最新の受入れ実績｜特定技能ノート', desc: 'BIGLIGHT が支援した特定技能外国人材の入社の実績。日付・国籍・分野・都道府県を掲載しています（会社名・氏名は掲載していません）。', ld: [crumbsLd([['受入れ実績', '/jisseki/']])], body: `
 ${crumbs(crumb)}
 <section class="ph"><div class="wrap"><h1>最新の受入れ実績</h1><p>${FEED_NOTE}</p></div></section>
 <section class="sec"><div class="wrap">
