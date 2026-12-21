@@ -73,7 +73,7 @@ ${require('../partners.cjs').html(r,'en')}
 
 <section class="sec kband"><div class="wrap">
   <div class="sec-head"><div><h2 class="en">Strength</h2><div class="ja-lb">BIGLIGHT in numbers</div></div></div>
-  <div class="kstats"><div><b>2021<i></i></b><span>Founded</span></div><div><b>500<i>+</i></b><span>Workers placed</span></div><div><b>80<i>+</i></b><span>Client companies</span></div></div><p class="kstats-note">* Workers placed and client companies as of June 2026</p>
+  <div class="kstats"><div><b>500,000<i>+</i></b><span>Community members</span></div><div><b>600<i>+</i></b><span>Workers placed</span></div><div><b>80<i>+</i></b><span>Client companies</span></div></div><p class="kstats-note">* Community members: total across the social media communities we operate (members may overlap). Workers placed and client companies as of December 2026</p>
 </div></section>
 
 <section class="blk"><div class="wrap">
@@ -462,8 +462,8 @@ ${require('../opening.cjs').html(["Challenge", "Teamwork", "Innovation"],"Connec
 </section>
 
 <section class="rc-data"><div class="rc-wrap">
-  <div class="rc-data-h"><h2>BIGLIGHT in numbers</h2><small>* Workers placed and client companies as of June 2026</small></div>
-  <div class="rc-data-g"><div class="rc-in"><span>Founded</span><b>2021<i></i></b></div><div class="rc-in"><span>Workers placed</span><b>500<i>+</i></b></div><div class="rc-in"><span>Client companies</span><b>80<i>+</i></b></div></div>
+  <div class="rc-data-h"><h2>BIGLIGHT in numbers</h2><small>* Community members: total across the social media communities we operate (members may overlap). Workers placed and client companies as of December 2026</small></div>
+  <div class="rc-data-g"><div class="rc-in"><span>Community members</span><b>500,000<i>+</i></b></div><div class="rc-in"><span>Workers placed</span><b>600<i>+</i></b></div><div class="rc-in"><span>Client companies</span><b>80<i>+</i></b></div></div>
 </div></section>
 
 <section class="rc-sec rc-req" id="req">

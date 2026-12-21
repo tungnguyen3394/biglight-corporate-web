@@ -73,7 +73,7 @@ ${require('../partners.cjs').html(r,'bn')}
 
 <section class="sec kband"><div class="wrap">
   <div class="sec-head"><div><h2 class="en">Strength</h2><div class="ja-lb">সংখ্যায় BIGLIGHT</div></div></div>
-  <div class="kstats"><div><b>2021<i></i></b><span>প্রতিষ্ঠার বছর</span></div><div><b>500<i>+</i></b><span>নিয়োগপ্রাপ্ত কর্মী</span></div><div><b>80<i>+</i></b><span>ক্লায়েন্ট কোম্পানি</span></div></div><p class="kstats-note">* নিয়োগপ্রাপ্ত কর্মী ও ক্লায়েন্ট কোম্পানির সংখ্যা জুন 2026 পর্যন্ত</p>
+  <div class="kstats"><div><b>500,000<i>+</i></b><span>কমিউনিটির সদস্য</span></div><div><b>600<i>+</i></b><span>নিয়োগপ্রাপ্ত কর্মী</span></div><div><b>80<i>+</i></b><span>ক্লায়েন্ট কোম্পানি</span></div></div><p class="kstats-note">* কমিউনিটির সদস্য: আমাদের পরিচালিত সোশ্যাল মিডিয়া কমিউনিটিগুলোর মোট সদস্য সংখ্যা (একজন একাধিক গ্রুপে থাকতে পারেন)। নিয়োগপ্রাপ্ত কর্মী ও ক্লায়েন্ট কোম্পানির সংখ্যা ডিসেম্বর 2026 পর্যন্ত</p>
 </div></section>
 
 <section class="blk"><div class="wrap">
@@ -462,8 +462,8 @@ ${require('../opening.cjs').html(["চ্যালেঞ্জ", "টিমও�
 </section>
 
 <section class="rc-data"><div class="rc-wrap">
-  <div class="rc-data-h"><h2>সংখ্যায় BIGLIGHT</h2><small>* নিয়োগপ্রাপ্ত কর্মী ও ক্লায়েন্ট কোম্পানির সংখ্যা জুন 2026 পর্যন্ত</small></div>
-  <div class="rc-data-g"><div class="rc-in"><span>প্রতিষ্ঠার বছর</span><b>2021<i></i></b></div><div class="rc-in"><span>নিয়োগপ্রাপ্ত কর্মী</span><b>500<i>+</i></b></div><div class="rc-in"><span>ক্লায়েন্ট কোম্পানি</span><b>80<i>+</i></b></div></div>
+  <div class="rc-data-h"><h2>সংখ্যায় BIGLIGHT</h2><small>* কমিউনিটির সদস্য: আমাদের পরিচালিত সোশ্যাল মিডিয়া কমিউনিটিগুলোর মোট সদস্য সংখ্যা (একজন একাধিক গ্রুপে থাকতে পারেন)। নিয়োগপ্রাপ্ত কর্মী ও ক্লায়েন্ট কোম্পানির সংখ্যা ডিসেম্বর 2026 পর্যন্ত</small></div>
+  <div class="rc-data-g"><div class="rc-in"><span>কমিউনিটির সদস্য</span><b>500,000<i>+</i></b></div><div class="rc-in"><span>নিয়োগপ্রাপ্ত কর্মী</span><b>600<i>+</i></b></div><div class="rc-in"><span>ক্লায়েন্ট কোম্পানি</span><b>80<i>+</i></b></div></div>
 </div></section>
 
 <section class="rc-sec rc-req" id="req">

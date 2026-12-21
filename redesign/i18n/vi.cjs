@@ -71,10 +71,7 @@ ${require('../partners.cjs').html(r,'vi')}
   <div class="more-r"><a href="${L('service/index.html')}">Xem dịch vụ <span class="ar">→</span></a></div>
 </div></section>
 
-<section class="sec kband"><div class="wrap">
-  <div class="sec-head"><div><h2 class="en">Strength</h2><div class="ja-lb">BIGLIGHT qua những con số</div></div></div>
-  <div class="kstats"><div><b>2021<i></i></b><span>Năm thành lập</span></div><div><b>500<i>+</i></b><span>Người đã giới thiệu</span></div><div><b>80<i>+</i></b><span>Doanh nghiệp đối tác</span></div></div><p class="kstats-note">* Số người đã giới thiệu và số doanh nghiệp đối tác tính đến tháng 6/2026</p>
-</div></section>
+${require('../community.cjs').homeVi()}
 
 <section class="blk"><div class="wrap">
   <div class="lbl">Partners</div>
@@ -462,8 +459,8 @@ ${require('../opening.cjs').html(["Thử thách", "Tinh thần đồng đội", 
 </section>
 
 <section class="rc-data"><div class="rc-wrap">
-  <div class="rc-data-h"><h2>BIGLIGHT qua những con số</h2><small>* Số người đã giới thiệu và số doanh nghiệp đối tác tính đến tháng 6/2026</small></div>
-  <div class="rc-data-g"><div class="rc-in"><span>Năm thành lập</span><b>2021<i></i></b></div><div class="rc-in"><span>Người đã giới thiệu</span><b>500<i>+</i></b></div><div class="rc-in"><span>Doanh nghiệp đối tác</span><b>80<i>+</i></b></div></div>
+  <div class="rc-data-h"><h2>BIGLIGHT qua những con số</h2><small>${require('../community.cjs').NOTE_VI}</small></div>
+  <div class="rc-data-g"><div class="rc-in"><span>Thành viên cộng đồng</span><b>500.000<i>+</i></b></div><div class="rc-in"><span>Người đã giới thiệu</span><b>600<i>+</i></b></div><div class="rc-in"><span>Doanh nghiệp đối tác</span><b>80<i>+</i></b></div></div>
 </div></section>
 
 <section class="rc-sec rc-req" id="req">

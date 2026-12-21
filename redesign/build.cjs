@@ -1019,6 +1019,17 @@ a:focus-visible,button:focus-visible,summary:focus-visible,[tabindex]:focus-visi
 .kstats b i{font-style:normal;font-size:.5em;margin-left:4px}
 .kstats-note{margin-top:12px;font-size:12px;color:var(--grey);text-align:right}
 .kstats span{display:block;margin-top:14px;font-size:13px;font-weight:700;color:var(--ink2);letter-spacing:.06em}
+.kstats b i.jp{font-family:var(--jp);font-size:.36em;letter-spacing:.04em}
+.cg{margin-top:120px}
+.cg .kstats-note{text-align:left;line-height:1.9}
+.cg .dl dt small{display:block;font-weight:400;font-size:12px;color:var(--grey)}
+.cg .dl dd{display:flex;justify-content:space-between;align-items:baseline;gap:24px}
+.cg .dl dd b{font-family:var(--en);font-size:28px;font-weight:700;color:var(--accent);white-space:nowrap;letter-spacing:.02em}
+.cg .dl dd b i{font-style:normal;font-family:var(--jp);font-size:.5em;margin-left:3px;color:var(--ink)}
+.cg .dl dd a:hover{color:var(--accent)}
+.cg .dl dd a.go{font-weight:700;white-space:nowrap}
+.cg .dl dd a.go span{color:var(--accent);margin-left:8px}
+@media (max-width:860px){.cg{margin-top:64px}.cg .dl dd b{font-size:22px}.kstats-note{text-align:left;line-height:1.8}}
 .reasons{margin-top:60px;border-top:1px solid var(--line)}
 .reasons .rs{display:grid;grid-template-columns:360px 1fr;gap:32px;padding:52px 0;border-bottom:1px solid var(--line);align-items:start}
 .reasons .no{display:block;font-family:var(--en);font-size:13px;font-weight:700;letter-spacing:.14em;color:var(--grey)}
@@ -1066,6 +1077,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible,[tabindex]:focus-visi
 .dldone b{font-size:22px}.dldone p{margin:12px 0 28px;color:var(--ink2)}
 @media (max-width:860px){.kstats{grid-template-columns:1fr 1fr}.kstats>div{padding:22px 0 20px 16px}.kstats>div:nth-child(3){border-left:0}.kstats>div:nth-child(n+3){border-top:1px solid var(--line)}.ccards{grid-template-columns:1fr}.reasons .rs{grid-template-columns:1fr;gap:14px;padding:36px 0}.reasons h3{font-size:21px}.case .chead{grid-template-columns:1fr}.case .chead h2{font-size:24px}.ckpi>div,.ckpi>div+div{padding:18px 20px 16px 0;margin-right:20px;border-left:0}.checks{grid-template-columns:1fr}.dldone{grid-column:1}.cvoice{padding:24px 20px}}
 @media (max-width:860px){.kstats{grid-template-columns:repeat(3,1fr)}.kstats>div{padding:20px 0 18px 12px!important;border-top:0!important;border-left:1px solid var(--line)!important}.kstats>div:first-child{border-left:0!important;padding-left:0!important}.kstats b{font-size:clamp(28px,8.5vw,40px)!important}.kstats span{font-size:11px!important;letter-spacing:0!important;margin-top:8px!important}.kstats-note{font-size:11px}}
+@media (max-width:860px){html:not([lang=ja]) .kstats{grid-template-columns:minmax(0,1.45fr) minmax(0,1fr) minmax(0,1fr)}html:not([lang=ja]) .kstats b{font-size:clamp(24px,7.4vw,40px)!important}}
 /* v19: giải thích chế độ */
 .tkn-s{padding:0 0 20px}
 .tkn{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:28px 56px;background:#f2f7fd;border-radius:16px;padding:48px 56px}
@@ -1527,6 +1539,7 @@ html:not(.js) .rc-nav{display:none}
 .rc-data-g span{display:block;font-size:15px;font-weight:700;line-height:1.6}
 .rc-data-g b{display:block;font-family:var(--en);font-weight:700;font-size:clamp(34px,5.3vw,76px);line-height:1.1}
 .rc-data-g b i{font-style:normal;color:var(--gold)}
+.rc-data-g b i.jp{font-family:var(--jp);font-size:.42em;margin-left:3px}
 /* 募集要項 */
 .rc-req{background:var(--rc-pale)}
 .rc-panel{background:#fff;border-radius:24px;padding:8px 48px;position:relative}
@@ -1625,7 +1638,7 @@ html:not([lang=ja]) .rc-sls.on .rc-sl h3{font-size:18px;line-height:1.6;letter-s
 .rc-data-g{gap:16px}
 .rc-data-g>div,.rc-data-g>div:first-child{background:#fff;color:#072a66;padding:26px 24px 22px;border:0}
 .rc-data-g>div::before{content:"";display:block;width:36px;height:36px;margin-bottom:10px;background:center/contain no-repeat}
-.rc-data-g>div:nth-child(1)::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none' stroke='%231565d5' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 27V11l10-6 10 6v16M3 27h26M13 27v-7h6v7M12 14h2M18 14h2'/%3E%3C/svg%3E")}
+.rc-data-g>div:nth-child(1)::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none' stroke='%231565d5' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 6h14a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-7l-5 4v-4H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2zM24 12h3a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-1v3l-4-3h-4'/%3E%3C/svg%3E")}
 .rc-data-g>div:nth-child(2)::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none' stroke='%231565d5' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='11' cy='11' r='4'/%3E%3Ccircle cx='22' cy='12' r='3.2'/%3E%3Cpath d='M3 27c0-4.6 3.4-7.5 8-7.5s8 2.9 8 7.5M21 19.6c4.6-.6 8 2 8 6.4'/%3E%3C/svg%3E")}
 .rc-data-g>div:nth-child(3)::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none' stroke='%231565d5' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 13l7-5 5 3 5-3 7 5-12 11z'/%3E%3Cpath d='M11 16l5 4 5-4'/%3E%3C/svg%3E")}
 .rc-data-g span{font-size:13px}
@@ -2196,6 +2209,7 @@ const SDG_AREAS = [
 ];
 // あいちSDGsパートナーズ（愛知県SDGs登録制度）2026-10-15 登録。ロゴ・バナーは使用基準により改変禁止（縦横比・色・切り抜き不可、カラーのみ）、バナーは公式サイトへのリンク専用
 const GATES = require('./gates.cjs');
+const COMMUNITY = require('./community.cjs');  // 2026-12-21 運営コミュニティ 50万人: trang chủ + 選ばれる理由 + /vi/
 const PARTNERS = require('./partners.cjs');  // 2026-12-11 dải logo お取引企業 ở trang chủ
 const AICHI_SDGS = { on:GATES.on('aichi-sdgs'), url:'https://aichi-sdgs-partners.jp/', since:'2026年10月16日', alt:'愛知県SDGs登録制度 あいちSDGsパートナーズ（AICHI SDGs PARTNERS）' };
 const SDG_NAME={ '04':'質の高い教育をみんなに','08':'働きがいも経済成長も','09':'産業と技術革新の基盤をつくろう','10':'人や国の不平等をなくそう','12':'つくる責任 つかう責任','13':'気候変動に具体的な対策を','16':'平和と公正をすべての人に' };
@@ -2422,8 +2436,8 @@ ${require('./opening.cjs').html(["挑戦", "チームワーク", "革新"],"日�
 </section>
 
 <section class="rc-data"><div class="rc-wrap">
-  <div class="rc-data-h"><h2>数字で見るBIGLIGHT</h2><small>※人材紹介実績・取引企業数は2026年6月時点</small></div>
-  <div class="rc-data-g">${STATS.map(([n,u,l])=>`<div class="rc-in"><span>${l}</span><b>${n}<i>${u}</i></b></div>`).join('')}</div>
+  <div class="rc-data-h"><h2>数字で見るBIGLIGHT</h2><small>${STATS_NOTE}</small></div>
+  <div class="rc-data-g">${STATS.map(([n,u,l])=>`<div class="rc-in"><span>${l}</span><b>${n}${statI(u)}</b></div>`).join('')}</div>
 </div></section>
 
 <section class="rc-sec rc-req" id="req">
@@ -2925,8 +2939,11 @@ ${contactBox(r)}
 `});}
 
 // ---------- v17: Strength / 数字 / 導入事例 / Download (nội dung từ biglight.jp hiện tại) ----------
-const STATS = [['2021','','設立'],['500','+','人材紹介実績（名）'],['80','+','取引企業（社）']];
-const statsRow = () => `<div class="kstats">${STATS.map(([n,u,l])=>`<div><b>${n}<i>${u}</i></b><span>${l}</span></div>`).join('')}</div><p class="kstats-note">※人材紹介実績・取引企業数は2026年6月時点</p>`;
+// 2026-12-21 CEO: chỉ 3 con số thế mạnh (bỏ 2021 設立), 人材紹介実績 600
+const STATS = [[COMMUNITY.TOTAL.n,COMMUNITY.TOTAL.u,'運営コミュニティ（人）'],['600','+','人材紹介実績（名）'],['80','+','取引企業（社）']];
+const STATS_NOTE = '※人材紹介実績・取引企業数は2026年12月時点　'+COMMUNITY.NOTE;
+const statI = (u) => /[^\x00-\x7f]/.test(u) ? `<i class="jp">${u}</i>` : `<i>${u}</i>`;
+const statsRow = () => `<div class="kstats">${STATS.map(([n,u,l])=>`<div><b>${n}${statI(u)}</b><span>${l}</span></div>`).join('')}</div><p class="kstats-note">${STATS_NOTE}</p>`;
 const REASONS = [
   ['高精度マッチング','ニーズに合う人材と、スピーディーに出会える。経験豊富なチームが、企業のニーズと人材を丁寧にマッチングします。',['経験豊富な専任チーム','自社プラットフォームの母集団','スキル・人柄まで見極め']],
   ['完全成功報酬','採用が決まるまで費用はかかりません。初期費用・着手金なしで、採用計画の段階から安心してご相談いただけます。',['初期費用・着手金なし','採用成功時のみのお支払い','採用前のご相談は無料']],
@@ -2979,6 +2996,7 @@ ${pageHead('We are','私たちについて',aboutTabs(r,'strength'),'選ばれ�
   <div class="two" style="margin-top:24px"><h2 style="font-size:40px">数字で見るBIGLIGHT</h2><div class="txt"><p>名古屋・東海エリアを中心に、全国の企業様をご支援しています。</p></div></div>
   ${statsRow()}
 </div></section>
+${COMMUNITY.strength()}
 <section class="blk"><div class="wrap side" style="margin-top:0">
   <h2 class="en">License</h2>
   <dl class="dl">
