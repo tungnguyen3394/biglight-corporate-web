@@ -73,7 +73,7 @@ ${require('../partners.cjs').html(r,'ne')}
 
 <section class="sec kband"><div class="wrap">
   <div class="sec-head"><div><h2 class="en">Strength</h2><div class="ja-lb">अंकमा BIGLIGHT</div></div></div>
-  <div class="kstats"><div><b>2021<i></i></b><span>स्थापना</span></div><div><b>500<i>+</i></b><span>परिचय गराइएका कामदार</span></div><div><b>80<i>+</i></b><span>ग्राहक कम्पनी</span></div></div><p class="kstats-note">* परिचय गराइएका कामदार र ग्राहक कम्पनीको संख्या जुन 2026 सम्मको</p>
+  <div class="kstats"><div><b>500,000<i>+</i></b><span>समुदायका सदस्य</span></div><div><b>600<i>+</i></b><span>परिचय गराइएका कामदार</span></div><div><b>80<i>+</i></b><span>ग्राहक कम्पनी</span></div></div><p class="kstats-note">* समुदायका सदस्य: हामीले सञ्चालन गर्ने सामाजिक सञ्जाल समुदायहरूको कुल सदस्य संख्या (एउटै व्यक्ति धेरै समूहमा हुन सक्छ)। परिचय गराइएका कामदार र ग्राहक कम्पनीको संख्या डिसेम्बर 2026 सम्मको</p>
 </div></section>
 
 <section class="blk"><div class="wrap">
@@ -462,8 +462,8 @@ ${require('../opening.cjs').html(["चुनौती", "टोली भाव�
 </section>
 
 <section class="rc-data"><div class="rc-wrap">
-  <div class="rc-data-h"><h2>अंकमा BIGLIGHT</h2><small>* परिचय गराइएका कामदार र ग्राहक कम्पनीको संख्या जुन 2026 सम्मको</small></div>
-  <div class="rc-data-g"><div class="rc-in"><span>स्थापना</span><b>2021<i></i></b></div><div class="rc-in"><span>परिचय गराइएका कामदार</span><b>500<i>+</i></b></div><div class="rc-in"><span>ग्राहक कम्पनी</span><b>80<i>+</i></b></div></div>
+  <div class="rc-data-h"><h2>अंकमा BIGLIGHT</h2><small>* समुदायका सदस्य: हामीले सञ्चालन गर्ने सामाजिक सञ्जाल समुदायहरूको कुल सदस्य संख्या (एउटै व्यक्ति धेरै समूहमा हुन सक्छ)। परिचय गराइएका कामदार र ग्राहक कम्पनीको संख्या डिसेम्बर 2026 सम्मको</small></div>
+  <div class="rc-data-g"><div class="rc-in"><span>समुदायका सदस्य</span><b>500,000<i>+</i></b></div><div class="rc-in"><span>परिचय गराइएका कामदार</span><b>600<i>+</i></b></div><div class="rc-in"><span>ग्राहक कम्पनी</span><b>80<i>+</i></b></div></div>
 </div></section>
 
 <section class="rc-sec rc-req" id="req">

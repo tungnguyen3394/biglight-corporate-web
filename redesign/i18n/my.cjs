@@ -73,7 +73,7 @@ ${require('../partners.cjs').html(r,'my')}
 
 <section class="sec kband"><div class="wrap">
   <div class="sec-head"><div><h2 class="en">Strength</h2><div class="ja-lb">ကိန်းဂဏန်းများဖြင့် BIGLIGHT</div></div></div>
-  <div class="kstats"><div><b>2021<i></i></b><span>တည်ထောင်သည့်နှစ်</span></div><div><b>500<i>+</i></b><span>မိတ်ဆက်ပေးခဲ့သူ</span></div><div><b>80<i>+</i></b><span>ဖောက်သည်ကုမ္ပဏီ</span></div></div><p class="kstats-note">* မိတ်ဆက်ပေးခဲ့သူ ဦးရေနှင့် ဖောက်သည်ကုမ္ပဏီ အရေအတွက်မှာ 2026 ခုနှစ် ဇွန်လ အထိ ဖြစ်ပါသည်</p>
+  <div class="kstats"><div><b>500,000<i>+</i></b><span>ကွန်မြူနတီ အဖွဲ့ဝင်</span></div><div><b>600<i>+</i></b><span>မိတ်ဆက်ပေးခဲ့သူ</span></div><div><b>80<i>+</i></b><span>ဖောက်သည်ကုမ္ပဏီ</span></div></div><p class="kstats-note">* ကွန်မြူနတီ အဖွဲ့ဝင်ဦးရေမှာ ကျွန်ုပ်တို့ စီမံသော လူမှုကွန်ရက် ကွန်မြူနတီများ၏ စုစုပေါင်း ဖြစ်ပါသည် (တစ်ဦးတည်းက အဖွဲ့များစွာတွင် ပါဝင်နိုင်သည်)။ မိတ်ဆက်ပေးခဲ့သူ ဦးရေနှင့် ဖောက်သည်ကုမ္ပဏီ အရေအတွက်မှာ 2026 ခုနှစ် ဒီဇင်ဘာလ အထိ ဖြစ်ပါသည်</p>
 </div></section>
 
 <section class="blk"><div class="wrap">
@@ -462,8 +462,8 @@ ${require('../opening.cjs').html(["စိန်ခေါ်မှု", "အသ�
 </section>
 
 <section class="rc-data"><div class="rc-wrap">
-  <div class="rc-data-h"><h2>ကိန်းဂဏန်းများဖြင့် BIGLIGHT</h2><small>* မိတ်ဆက်ပေးခဲ့သူ ဦးရေနှင့် ဖောက်သည်ကုမ္ပဏီ အရေအတွက်မှာ 2026 ခုနှစ် ဇွန်လ အထိ ဖြစ်ပါသည်</small></div>
-  <div class="rc-data-g"><div class="rc-in"><span>တည်ထောင်သည့်နှစ်</span><b>2021<i></i></b></div><div class="rc-in"><span>မိတ်ဆက်ပေးခဲ့သူ</span><b>500<i>+</i></b></div><div class="rc-in"><span>ဖောက်သည်ကုမ္ပဏီ</span><b>80<i>+</i></b></div></div>
+  <div class="rc-data-h"><h2>ကိန်းဂဏန်းများဖြင့် BIGLIGHT</h2><small>* ကွန်မြူနတီ အဖွဲ့ဝင်ဦးရေမှာ ကျွန်ုပ်တို့ စီမံသော လူမှုကွန်ရက် ကွန်မြူနတီများ၏ စုစုပေါင်း ဖြစ်ပါသည် (တစ်ဦးတည်းက အဖွဲ့များစွာတွင် ပါဝင်နိုင်သည်)။ မိတ်ဆက်ပေးခဲ့သူ ဦးရေနှင့် ဖောက်သည်ကုမ္ပဏီ အရေအတွက်မှာ 2026 ခုနှစ် ဒီဇင်ဘာလ အထိ ဖြစ်ပါသည်</small></div>
+  <div class="rc-data-g"><div class="rc-in"><span>ကွန်မြူနတီ အဖွဲ့ဝင်</span><b>500,000<i>+</i></b></div><div class="rc-in"><span>မိတ်ဆက်ပေးခဲ့သူ</span><b>600<i>+</i></b></div><div class="rc-in"><span>ဖောက်သည်ကုမ္ပဏီ</span><b>80<i>+</i></b></div></div>
 </div></section>
 
 <section class="rc-sec rc-req" id="req">

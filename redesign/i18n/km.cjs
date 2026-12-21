@@ -73,7 +73,7 @@ ${require('../partners.cjs').html(r,'km')}
 
 <section class="sec kband"><div class="wrap">
   <div class="sec-head"><div><h2 class="en">Strength</h2><div class="ja-lb">BIGLIGHT តាមរយៈតួលេខ</div></div></div>
-  <div class="kstats"><div><b>2021<i></i></b><span>ឆ្នាំបង្កើត</span></div><div><b>500<i>+</i></b><span>កម្មករដែលបានណែនាំ</span></div><div><b>80<i>+</i></b><span>ក្រុមហ៊ុនដៃគូ</span></div></div><p class="kstats-note">* ចំនួនកម្មករដែលបានណែនាំ និងក្រុមហ៊ុនដៃគូ គិតត្រឹមខែមិថុនា ឆ្នាំ 2026</p>
+  <div class="kstats"><div><b>500,000<i>+</i></b><span>សមាជិកសហគមន៍</span></div><div><b>600<i>+</i></b><span>កម្មករដែលបានណែនាំ</span></div><div><b>80<i>+</i></b><span>ក្រុមហ៊ុនដៃគូ</span></div></div><p class="kstats-note">* សមាជិកសហគមន៍៖ ចំនួនសមាជិកសរុបនៃសហគមន៍បណ្តាញសង្គមដែលយើងគ្រប់គ្រង (មនុស្សម្នាក់អាចនៅក្នុងក្រុមច្រើន)។ ចំនួនកម្មករដែលបានណែនាំ និងក្រុមហ៊ុនដៃគូ គិតត្រឹមខែធ្នូ ឆ្នាំ 2026</p>
 </div></section>
 
 <section class="blk"><div class="wrap">
@@ -462,8 +462,8 @@ ${require('../opening.cjs').html(["ការប្រឈម", "ការងា�
 </section>
 
 <section class="rc-data"><div class="rc-wrap">
-  <div class="rc-data-h"><h2>BIGLIGHT តាមរយៈតួលេខ</h2><small>* ចំនួនកម្មករដែលបានណែនាំ និងក្រុមហ៊ុនដៃគូ គិតត្រឹមខែមិថុនា ឆ្នាំ 2026</small></div>
-  <div class="rc-data-g"><div class="rc-in"><span>ឆ្នាំបង្កើត</span><b>2021<i></i></b></div><div class="rc-in"><span>កម្មករដែលបានណែនាំ</span><b>500<i>+</i></b></div><div class="rc-in"><span>ក្រុមហ៊ុនដៃគូ</span><b>80<i>+</i></b></div></div>
+  <div class="rc-data-h"><h2>BIGLIGHT តាមរយៈតួលេខ</h2><small>* សមាជិកសហគមន៍៖ ចំនួនសមាជិកសរុបនៃសហគមន៍បណ្តាញសង្គមដែលយើងគ្រប់គ្រង (មនុស្សម្នាក់អាចនៅក្នុងក្រុមច្រើន)។ ចំនួនកម្មករដែលបានណែនាំ និងក្រុមហ៊ុនដៃគូ គិតត្រឹមខែធ្នូ ឆ្នាំ 2026</small></div>
+  <div class="rc-data-g"><div class="rc-in"><span>សមាជិកសហគមន៍</span><b>500,000<i>+</i></b></div><div class="rc-in"><span>កម្មករដែលបានណែនាំ</span><b>600<i>+</i></b></div><div class="rc-in"><span>ក្រុមហ៊ុនដៃគូ</span><b>80<i>+</i></b></div></div>
 </div></section>
 
 <section class="rc-sec rc-req" id="req">
