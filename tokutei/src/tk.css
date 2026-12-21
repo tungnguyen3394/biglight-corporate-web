@@ -276,6 +276,7 @@ a.lb:hover{filter:brightness(.95)}
   .hero h1 span{padding:2px .5em}
   .lead{font-size:15px}
   .st b{font-size:28px}.st{padding:10px 8px}
+  .stats .st span{font-size:11px;white-space:nowrap;letter-spacing:-.04em}
   .kpi{grid-template-columns:1fr 1fr}
   .sec{padding:48px 0}
   .h2c{font-size:24px}
