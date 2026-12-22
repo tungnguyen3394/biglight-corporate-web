@@ -1093,6 +1093,11 @@ a:focus-visible,button:focus-visible,summary:focus-visible,[tabindex]:focus-visi
 .tkn .sub{display:flex;flex-wrap:wrap;gap:8px}
 .tkn .sub a{font-size:13px;font-weight:700;line-height:1.6;padding:6px 14px;border-radius:999px;background:#fff;border:1px solid var(--line);color:var(--accent-d)}
 .tkn .sub a:hover{border-color:var(--accent);color:var(--accent)}
+.hd nav>.dd:not(.lsw){display:flex}
+.hd nav .nt{display:inline-flex;flex-direction:column;align-items:center;line-height:1.2}
+.hd nav .nt small{font-family:var(--jp);font-size:10.5px;font-weight:500;letter-spacing:.02em;color:var(--grey);margin-top:3px;white-space:nowrap}
+.hd nav .dd .menu small.ja,.mnav .sub small.ja{display:block;font-family:var(--jp);font-size:11.5px;font-weight:500;letter-spacing:.02em;color:var(--grey);margin-top:2px;line-height:1.35}
+.hd nav .dd .menu a:has(small.ja){line-height:1.3}
 .hd nav .dd .menu a.tkn-m{font-family:inherit;letter-spacing:.04em;padding-top:18px;border-top:1px solid var(--line);display:block}
 .hd nav .dd .menu a.tkn-m i{font-style:normal;margin-left:6px}
 .hd nav .dd .menu a.tkn-m small{display:block;font-size:11px;font-weight:500;color:var(--grey);letter-spacing:0;margin-top:2px}
@@ -1884,33 +1889,33 @@ function page(o) { if (o.lang && o.lang !== 'ja') return CHROME.page(o);
   <header class="hd">
     <div class="brand"><a class="logo" href="${r}index.html"><img src="${r}img/logo-s.webp" alt="BIGLIGHT ロゴマーク" width="44" height="44"><img class="wm" src="${r}img/wordmark.png" alt="BIGLIGHT株式会社"></a>${sdgMark(r)}</div>
     <nav aria-label="メインメニュー">
-      <div class="dd"><a href="${r}about/index.html">ABOUT <span class="chev"></span></a>
+      <div class="dd"><a href="${r}about/index.html"><span class="nt">ABOUT<small>私たちについて</small></span> <span class="chev"></span></a>
         <div class="menu"><div>
-          <a href="${r}about/index.html#mission">Mission</a>
-          <a href="${r}about/message/index.html">Message</a>
-          <a href="${r}about/strength/index.html">Strength</a>
-          <a href="${r}about/company/index.html">Company</a>
+          <a href="${r}about/index.html#mission">Mission<small class="ja">ミッション・ビジョン</small></a>
+          <a href="${r}about/message/index.html">Message<small class="ja">代表メッセージ</small></a>
+          <a href="${r}about/strength/index.html">Strength<small class="ja">選ばれる理由・実績</small></a>
+          <a href="${r}about/company/index.html">Company<small class="ja">会社概要</small></a>
         </div></div>
       </div>
-      <div class="dd"><a href="${r}service/index.html">SERVICE <span class="chev"></span></a>
+      <div class="dd"><a href="${r}service/index.html"><span class="nt">SERVICE<small>事業内容</small></span> <span class="chev"></span></a>
         <div class="menu"><div>
-          <a href="${r}service/index.html">Overview</a>
-          <a href="${r}service/tokutei-ginou/index.html">Specified Skilled Worker</a>
-          <a href="${r}service/engineer/index.html">Engineer</a>
-          <a href="${r}case/index.html">Case</a>
+          <a href="${r}service/index.html">Overview<small class="ja">事業内容 一覧</small></a>
+          <a href="${r}service/tokutei-ginou/index.html">Specified Skilled Worker<small class="ja">特定技能</small></a>
+          <a href="${r}service/engineer/index.html">Engineer<small class="ja">技術・人文知識・国際業務</small></a>
+          <a href="${r}case/index.html">Case<small class="ja">導入事例</small></a>
           <a class="tkn-m" href="${TK_SITE}/" lang="ja">特定技能ノート<i aria-hidden="true">↗</i><small>特定技能の詳しい解説</small></a>
         </div></div>
       </div>
-      <a href="${r}product/index.html">PRODUCT</a>
-      <a href="${r}news/index.html">NEWS</a>
-      <a href="${r}recruit/index.html">RECRUIT</a>
+      <a href="${r}product/index.html"><span class="nt">PRODUCT<small>アプリ</small></span></a>
+      <a href="${r}news/index.html"><span class="nt">NEWS<small>お知らせ</small></span></a>
+      <a href="${r}recruit/index.html"><span class="nt">RECRUIT<small>採用情報</small></span></a>
       <!--LSW--><a class="cta" href="${r}contact/index.html">CONTACT</a>
     </nav>
     <button class="burger" type="button" aria-label="MENU（メニューを開く）" aria-expanded="false" aria-controls="mnav"><span class="sq"><i></i><i></i><i></i><i></i></span><span class="mt">MENU</span></button>
   </header>
   <div class="mnav" id="mnav">
-    <details><summary><b>ABOUT</b><small>私たちについて</small><i></i></summary><div class="sub"><a href="${r}about/index.html">Mission</a><a href="${r}about/message/index.html">Message</a><a href="${r}about/strength/index.html">Strength</a><a href="${r}about/company/index.html">Company</a></div></details>
-    <details><summary><b>SERVICE</b><small>事業内容</small><i></i></summary><div class="sub"><a href="${r}service/index.html">Overview</a><a href="${r}service/tokutei-ginou/index.html">Specified Skilled Worker</a><a href="${r}service/engineer/index.html">Engineer</a><a href="${r}case/index.html">Case</a><a href="${TK_SITE}/">特定技能ノート ↗</a></div></details>
+    <details><summary><b>ABOUT</b><small>私たちについて</small><i></i></summary><div class="sub"><a href="${r}about/index.html">Mission<small class="ja">ミッション・ビジョン</small></a><a href="${r}about/message/index.html">Message<small class="ja">代表メッセージ</small></a><a href="${r}about/strength/index.html">Strength<small class="ja">選ばれる理由・実績</small></a><a href="${r}about/company/index.html">Company<small class="ja">会社概要</small></a></div></details>
+    <details><summary><b>SERVICE</b><small>事業内容</small><i></i></summary><div class="sub"><a href="${r}service/index.html">Overview<small class="ja">事業内容 一覧</small></a><a href="${r}service/tokutei-ginou/index.html">Specified Skilled Worker<small class="ja">特定技能</small></a><a href="${r}service/engineer/index.html">Engineer<small class="ja">技術・人文知識・国際業務</small></a><a href="${r}case/index.html">Case<small class="ja">導入事例</small></a><a href="${TK_SITE}/">特定技能ノート ↗</a></div></details>
     <a class="mi" href="${r}product/index.html"><b>PRODUCT</b><small>アプリ</small></a>
     <a class="mi" href="${r}news/index.html"><b>NEWS</b><small>お知らせ</small></a>
     <a class="mi" href="${r}recruit/index.html"><b>RECRUIT</b><small>採用情報</small></a>
