@@ -548,7 +548,7 @@ module.exports = function guide({ page, pageHead, pill, PDF_URL }) {
       <div class="tg-logo tg-logo-s"><img src="${r}img/mark.png" alt="BIGLIGHT ロゴマーク" width="1014" height="971"><img class="tg-lw" src="${r}img/wordmark.png" alt="BIGLIGHT株式会社" width="1014" height="175"></div>
       <div class="tg-cbox"><div><div class="tg-en">Contact</div><p>人数や時期が未定でも大丈夫です。まずはお気軽にご相談ください。</p></div><span class="tg-circ">→</span></div>
       <div class="tg-ctel">
-        <div><div class="tg-tel">052-908-7944</div><p>平日 9:00–18:00<br><b>BIGLIGHT株式会社</b>　〒462-0007 愛知県名古屋市北区如意一丁目112 A</p></div>
+        <div><div class="tg-tel">052-908-7944</div><p>平日 9:00–18:00<br><b>BIGLIGHT株式会社</b>　〒462-0007 愛知県名古屋市北区如意一丁目112番地 A</p></div>
         <div class="tg-qr"><img src="${r}img/qr-contact.svg" alt="QRコード（biglight.jp/contact/）" width="132" height="132"><p><b>WEB FORM</b>biglight.jp/contact/</p></div>
       </div>
       <div class="tg-src">本資料は${AS_OF}の制度をもとにした一般的なご案内です。分野ごとの要件や最新の情報は、出入国在留管理庁・分野所管省庁の公表資料をご確認ください。<br>参考：出入国在留管理庁「外国人労働者に関する制度概要」（令和8年9月29日更新）、「特定技能外国人受入れに関する運用要領」（令和8年10月）</div>

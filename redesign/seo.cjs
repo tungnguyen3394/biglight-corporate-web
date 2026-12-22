@@ -16,7 +16,7 @@ const ORG = {
   telephone: '+81-52-908-7944',
   faxNumber: '+81-52-908-7267',
   foundingDate: '2021-08-12',
-  address: { '@type': 'PostalAddress', postalCode: '462-0007', addressRegion: '愛知県', addressLocality: '名古屋市北区', streetAddress: '如意一丁目112 A', addressCountry: 'JP' },
+  address: { '@type': 'PostalAddress', postalCode: '462-0007', addressRegion: '愛知県', addressLocality: '名古屋市北区', streetAddress: '如意一丁目112番地 A', addressCountry: 'JP' },
   openingHoursSpecification: [{ '@type': 'OpeningHoursSpecification', dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'], opens: '09:00', closes: '18:00' }],
   areaServed: ['JP'],
   knowsAbout: ['特定技能', '技術・人文知識・国際業務', '登録支援機関', '外国人材紹介'],
