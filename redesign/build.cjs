@@ -1928,10 +1928,10 @@ function page(o) { if (o.lang && o.lang !== 'ja') return CHROME.page(o);
   <footer class="ft"><div class="wrap">
     <div class="top">
       <div class="fb"><a class="logo" href="${r}index.html"><img src="${r}img/logo-s.webp" alt="BIGLIGHT ロゴマーク" width="44" height="44"><img class="wm" src="${r}img/wordmark.png" alt="BIGLIGHT"></a>
-        <p class="addr">〒462-0007 愛知県名古屋市北区如意一丁目112 A<span class="tel">　TEL <a class="telk" href="tel:0529087944">052-908-7944</a>　FAX 052-908-7267</span></p>
+        <p class="addr">〒462-0007 愛知県名古屋市北区如意一丁目112番地 A<span class="tel">　TEL <a class="telk" href="tel:0529087944">052-908-7944</a>　FAX 052-908-7267</span></p>
         ${snsHtml()}${glbHtml()}<!--LSWF-->${AICHI_SDGS.on?`<a class="sdgp" href="${AICHI_SDGS.url}"><img src="${r}img/aichi-sdgs-partners.jpg" alt="${AICHI_SDGS.alt}" width="1195" height="219" loading="lazy"></a>`:''}</div>
       <nav class="fsite" aria-label="サイトマップ"><div><a class="h" href="${r}about/index.html">ABOUT</a><button class="tg" type="button" aria-label="開く" aria-expanded="false"></button><a href="${r}about/index.html#mission">Mission</a><a href="${r}about/message/index.html">Message</a><a href="${r}about/strength/index.html">Strength</a><a href="${r}about/company/index.html">Company</a><a href="${r}about/sdgs/index.html">SDGs</a></div><div><a class="h" href="${r}service/index.html">SERVICE</a><button class="tg" type="button" aria-label="開く" aria-expanded="false"></button><a href="${r}service/tokutei-ginou/index.html">Specified Skilled Worker</a><a href="${r}service/engineer/index.html">Engineer</a><a href="${r}service/field/kogyo/index.html">Manufacturing</a><a href="${r}service/field/kensetsu/index.html">Construction</a><a href="${r}service/field/inshoku/index.html">Food Manufacturing</a><a href="${r}service/field/gaishoku/index.html">Food Service</a><a href="${r}service/field/unso/index.html">Transportation</a><a href="${r}service/field/soko/index.html">Logistics Warehouse</a><a href="${r}logistics/index.html">Logistics</a><a href="${r}case/index.html">Case</a></div><div><a class="h" href="${r}product/index.html">PRODUCT</a><button class="tg" type="button" aria-label="開く" aria-expanded="false"></button><a href="${r}product/index.html#portal">Portal</a><a href="${r}product/index.html#academy">Academy</a><a href="${r}product/index.html#job">JOB</a></div><div><a class="h" href="${r}news/index.html">NEWS</a></div><div><a class="h" href="${r}recruit/index.html">RECRUIT</a><button class="tg" type="button" aria-label="開く" aria-expanded="false"></button><a href="${r}recruit/index.html#culture">Culture</a><a href="${r}recruit/index.html#voice">Interview</a><a href="${r}recruit/index.html#req">Requirements</a></div><div><a class="h" href="${r}contact/index.html">CONTACT</a><button class="tg" type="button" aria-label="開く" aria-expanded="false"></button><a href="${r}contact/index.html">Contact</a><a href="${r}contact/index.html#request">Request</a></div></nav>
-      <div class="fmap"><div class="fmap-ph"><p>地図を表示すると、Google社のCookieが使用される場合があります。</p><button type="button" class="fmap-load">地図を表示</button></div><iframe data-src="https://www.google.com/maps?q=BIGLIGHT%E6%A0%AA%E5%BC%8F%E4%BC%9A%E7%A4%BE%20%E5%90%8D%E5%8F%A4%E5%B1%8B%E5%B8%82%E5%8C%97%E5%8C%BA&hl=ja&z=16&output=embed" title="BIGLIGHT株式会社の地図（愛知県名古屋市北区如意一丁目112 A）" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe><a href="https://www.google.com/maps/search/?api=1&query=BIGLIGHT%E6%A0%AA%E5%BC%8F%E4%BC%9A%E7%A4%BE%20%E5%90%8D%E5%8F%A4%E5%B1%8B%E5%B8%82%E5%8C%97%E5%8C%BA">Google マップで開く →</a></div>
+      <div class="fmap"><div class="fmap-ph"><p>地図を表示すると、Google社のCookieが使用される場合があります。</p><button type="button" class="fmap-load">地図を表示</button></div><iframe data-src="https://www.google.com/maps?q=BIGLIGHT%E6%A0%AA%E5%BC%8F%E4%BC%9A%E7%A4%BE%20%E5%90%8D%E5%8F%A4%E5%B1%8B%E5%B8%82%E5%8C%97%E5%8C%BA&hl=ja&z=16&output=embed" title="BIGLIGHT株式会社の地図（愛知県名古屋市北区如意一丁目112番地 A）" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe><a href="https://www.google.com/maps/search/?api=1&query=BIGLIGHT%E6%A0%AA%E5%BC%8F%E4%BC%9A%E7%A4%BE%20%E5%90%8D%E5%8F%A4%E5%B1%8B%E5%B8%82%E5%8C%97%E5%8C%BA">Google マップで開く →</a></div>
     </div>
     <div class="bot">
       <div class="links"><a href="${r}privacy/index.html">プライバシーポリシー</a><a href="${r}antisocial/index.html">反社会的勢力に対する基本方針</a><a href="${r}terms/index.html">サイトご利用にあたって</a><button type="button" class="ck-link" data-cookie-settings>Cookie設定</button></div>
@@ -2176,7 +2176,7 @@ ${pageHead('We are','私たちについて',aboutTabs(r,'company'),'会社概要
   <dl class="dl">
     <div><dt>会社名</dt><dd>BIGLIGHT株式会社</dd></div>
     <div><dt>代表取締役</dt><dd>グエン・タン・トゥン</dd></div>
-    <div><dt>所在地</dt><dd>〒462-0007<br>愛知県名古屋市北区如意一丁目112 A</dd></div>
+    <div><dt>所在地</dt><dd>〒462-0007<br>愛知県名古屋市北区如意一丁目112番地 A</dd></div>
     <div><dt>電話番号</dt><dd><a class="telk" href="tel:0529087944">052-908-7944</a>（FAX 052-908-7267）</dd></div>
     <div><dt>メール</dt><dd><a class="bmail" data-u="ofni" data-d="pj.thgilgib" href="${r}contact/index.html">お問い合わせフォーム</a><small class="bmail-n">営業・勧誘を目的としたご連絡はご遠慮ください</small></dd></div>
     <div><dt>設立年月日</dt><dd>2021年8月12日</dd></div>
@@ -2456,7 +2456,7 @@ ${require('./opening.cjs').html(["挑戦", "チームワーク", "革新"],"日�
     <div><dt>募集職種</dt><dd class="pos"><span><b>① 法人営業（BtoBセールス）</b><small>日本企業への人材サービス提案営業</small></span><span><b>② ルート営業（既存顧客フォロー）</b><small>既存取引先へのフォロー・関係構築</small></span><span><b>③ 外国人管理・支援スタッフ</b><small>外国人スタッフの生活・就労サポート</small></span></dd></div>
     <div><dt>雇用形態</dt><dd>正社員（フルタイム）<br>契約期間：期間の定めなし</dd></div>
     <div><dt>試用期間</dt><dd>3か月（期間中の労働条件の変更なし）</dd></div>
-    <div><dt>勤務地</dt><dd>愛知県名古屋市北区如意一丁目112 A（本社）<br>（変更の範囲）会社の定める事業所<br>（屋内禁煙）</dd></div>
+    <div><dt>勤務地</dt><dd>愛知県名古屋市北区如意一丁目112番地 A（本社）<br>（変更の範囲）会社の定める事業所<br>（屋内禁煙）</dd></div>
     <div><dt>業務内容の変更の範囲</dt><dd>会社の定める業務</dd></div>
     <div><dt>勤務時間</dt><dd>9:00〜18:00（休憩1時間）</dd></div>
     <div><dt>休日・休暇</dt><dd>土日祝休み（週休2日制）</dd></div>
@@ -2515,7 +2515,7 @@ ${pageHead('Contact','お問い合わせ・資料請求')}
     <div class="tel0120"><span class="lb">採用のご相談・お問い合わせ</span><a class="telk" href="tel:0120300832"><b>0120-300-832</b></a><span class="hr"><em>通話無料</em>平日 9:00–18:00</span></div>
     採用人数・職種・時期が未定でも構いません。<br>登録支援機関として、制度の説明からお手伝いします。
     <p class="tel-sub">既にお取引のある企業様・その他のご連絡<br>TEL <a class="telk" href="tel:0529087944"><b>052-908-7944</b></a>　FAX <b>052-908-7267</b></p>
-    〒462-0007<br>愛知県名古屋市北区如意一丁目112 A</div>
+    〒462-0007<br>愛知県名古屋市北区如意一丁目112番地 A</div>
   <form id="cf" novalidate><div style="position:absolute;left:-9999px" aria-hidden="true"><label>Website<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
     <label for="cf-type">お問い合わせ種別<small>必須</small></label><select id="cf-type" name="type"><option>無料相談（採用について）</option><option>アプリについて</option><option>採用について（求職者の方）</option><option>その他</option></select>
     <label for="cf-co">会社名<small>必須</small></label><div class="fld" data-err="入力してください"><input id="cf-co" name="company" type="text" autocomplete="organization" placeholder="株式会社〇〇" required></div>

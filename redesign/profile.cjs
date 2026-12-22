@@ -55,7 +55,7 @@ module.exports = function profile({ page, pageHead, aboutTabs, pill, AICHI_SDGS,
         <dl class="cp-dl">
           <div><dt>会社名</dt><dd>BIGLIGHT株式会社</dd></div>
           <div><dt>代表取締役</dt><dd>グエン・タン・トゥン</dd></div>
-          <div><dt>所在地</dt><dd>〒462-0007　愛知県名古屋市北区如意一丁目112 A</dd></div>
+          <div><dt>所在地</dt><dd>〒462-0007　愛知県名古屋市北区如意一丁目112番地 A</dd></div>
           <div><dt>電話番号</dt><dd>052-908-7944（FAX 052-908-7267）</dd></div>
           <div><dt>設立</dt><dd>2021年8月12日</dd></div>
           <div><dt>資本金</dt><dd>5,000,000円</dd></div>
@@ -235,13 +235,13 @@ module.exports = function profile({ page, pageHead, aboutTabs, pill, AICHI_SDGS,
       <div class="cp-ctel">
         <div>
           <div class="cp-tel">052-908-7944</div>
-          <p>平日 9:00–18:00　FAX 052-908-7267<br><b>BIGLIGHT株式会社</b>　〒462-0007 愛知県名古屋市北区如意一丁目112 A<br>biglight.jp</p>
+          <p>平日 9:00–18:00　FAX 052-908-7267<br><b>BIGLIGHT株式会社</b>　〒462-0007 愛知県名古屋市北区如意一丁目112番地 A<br>biglight.jp</p>
           <div class="cp-sns"><span>FACEBOOK</span><span>INSTAGRAM</span><span>THREADS</span><span>X</span><span>WHATSAPP</span></div>
         </div>
         <div class="cp-qr"><img src="${r}img/qr-contact.svg" alt="QRコード（biglight.jp/contact/）" width="132" height="132"><p><b>WEB FORM</b>biglight.jp/contact/<br>24時間受付</p></div>
       </div>
       <div class="cp-cfoot">
-        <div><b>日本本社</b>BIGLIGHT株式会社<br>〒462-0007 愛知県名古屋市北区如意一丁目112 A</div>
+        <div><b>日本本社</b>BIGLIGHT株式会社<br>〒462-0007 愛知県名古屋市北区如意一丁目112番地 A</div>
         <div><b>ベトナム拠点</b>BIGLIGHT HR JOINT STOCK COMPANY<br>2nd Floor, THINH PHAT Building, 88 Bach Dang Street, Tan Son Hoa Ward, Ho Chi Minh City</div>
       </div>${pn(no, '© BIGLIGHT株式会社')}`),
   ];
