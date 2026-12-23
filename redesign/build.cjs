@@ -50,7 +50,7 @@ const SNS_ICON = {
 };
 // Web seminar cho người lao động (repo biglight-vietnam, một mã nguồn hai tên miền) — 2026-10-12
 const GLB = [ { lang:'vi', label:'Tiếng Việt', url:'https://vn.biglight.jp/' }, { lang:'id', label:'Bahasa Indonesia', url:'https://id.biglight.jp/' } ];
-const glbHtml = () => '<p class="glb"><span>外国人材向けサイト</span>'+GLB.map(g=>`<a href="${g.url}" hreflang="${g.lang}" lang="${g.lang}">${g.label}<i aria-hidden="true">↗</i></a>`).join('')+'</p><p class="glb"><span>受入れ企業向けメディア</span><a href="https://tokutei.biglight.jp/">特定技能ノート<i aria-hidden="true">↗</i></a></p>';
+const glbHtml = () => '<p class="glb"><span>外国人材向けサイト</span>'+GLB.map(g=>`<a href="${g.url}" hreflang="${g.lang}" lang="${g.lang}">${g.label}<i aria-hidden="true">↗</i></a>`).join('')+'</p><p class="glb"><span>受入れ企業向けメディア</span><a href="https://tokutei.biglight.jp/">特定技能ノート<i aria-hidden="true">↗</i></a></p><p class="glb"><span>求職者向け</span><a href="https://job.biglight.jp/">BIGLIGHT JOB<i aria-hidden="true">↗</i></a><a href="https://academy.biglight.jp/">BIGLIGHT アカデミー<i aria-hidden="true">↗</i></a></p>';
 const snsHtml = () => '<div class="sns">'+SNS.filter(s=>s.url).map(s=>`<a href="${s.url}" class="sn sn-${s.k}" aria-label="BIGLIGHT公式 ${s.name}">${SNS_ICON[s.k]}<span>${s.name}</span></a>`).join('')+'</div>';
 
 // ---------- CSS ----------
