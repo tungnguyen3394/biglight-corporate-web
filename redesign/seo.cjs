@@ -12,12 +12,15 @@ const ORG = {
   url: 'https://biglight.jp/',
   logo: 'https://biglight.jp/img/logo.png',
   image: 'https://biglight.jp/img/ogp.jpg',
-  sameAs: ['https://www.facebook.com/biglight0812/', 'https://www.instagram.com/biglight_0812/', 'https://www.threads.com/@biglight_0812', 'https://x.com/biglight_jp'],
+  sameAs: ['https://www.facebook.com/biglight0812/', 'https://www.instagram.com/biglight_0812/', 'https://www.threads.com/@biglight_0812', 'https://x.com/biglight_jp', 'https://www.houjin-bangou.nta.go.jp/henkorireki-johoto.html?selHouzinNo=1180001147458'],
   telephone: '+81-52-908-7944',
   // 2026-12-23 フリーダイヤル（特定技能ノートが 出している 番号）— 4 サイト共通の 組織ノード
   contactPoint: [{ '@type': 'ContactPoint', telephone: '+81-120-300-832', contactType: 'customer service', areaServed: 'JP' }],
   faxNumber: '+81-52-908-7267',
   foundingDate: '2021-08-12',
+  // 2026-12-23 法人番号（国税庁 法人番号公表サイト）— 4 サイト共通
+  taxID: '1180001147458',
+  identifier: { '@type': 'PropertyValue', propertyID: '法人番号', name: '法人番号', value: '1180001147458' },
   address: { '@type': 'PostalAddress', postalCode: '462-0007', addressRegion: '愛知県', addressLocality: '名古屋市北区', streetAddress: '如意一丁目112番地 A', addressCountry: 'JP' },
   openingHoursSpecification: [{ '@type': 'OpeningHoursSpecification', dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'], opens: '09:00', closes: '18:00' }],
   areaServed: ['JP'],
@@ -29,7 +32,7 @@ const ORG = {
   // 2026-12-10 代表取締役（/about/message/ に Person 本体。ここは参照だけ — 写真は他ページに出さない）
   founder: { '@type': 'Person', '@id': 'https://biglight.jp/about/message/#person', name: 'グエン・タン・トゥン', jobTitle: '代表取締役' },
   employee: [{ '@type': 'Person', '@id': 'https://biglight.jp/about/message/#person', name: 'グエン・タン・トゥン', jobTitle: '代表取締役' }],
-  subOrganization: { '@type': 'Organization', name: 'BIGLIGHT HR JOINT STOCK COMPANY', address: { '@type': 'PostalAddress', addressLocality: 'Ho Chi Minh City', addressCountry: 'VN' } },
+  // 2026-12-23: subOrganization（ベトナム子会社）は 解散 済み（CEO 2026-11-20）の ため 削除
 };
 // 代表取締役（/about/message/ の本文・署名にある情報だけ）
 const PERSON = { '@type': 'Person', '@id': 'https://biglight.jp/about/message/#person', name: 'グエン・タン・トゥン', alternateName: 'Nguyen Thanh Tung', jobTitle: '代表取締役', image: 'https://biglight.jp/img/ceo-ogp.jpg', url: 'https://biglight.jp/about/message/', worksFor: { '@id': 'https://biglight.jp/#org' } };
@@ -55,7 +58,7 @@ const META = {
   '': ['BIGLIGHT株式会社｜特定技能・技人国の外国人材紹介・登録支援機関【名古屋】', 'BIGLIGHT株式会社は、特定技能・技人国の外国人材を採用から定着までワンストップで支援する名古屋の登録支援機関です。完全成功報酬。製造・建設・食品・外食分野の採用に強みがあり、自動車運送業（トラックドライバー）にも対応します。'],
   'about/': ['私たちについて｜BIGLIGHT株式会社', 'BIGLIGHTのミッション・ビジョン・バリュー。「日本の成長を、もっとグローバルに。」をミッションに、名古屋から外国人材と日本企業をつなぐ理念と、全員が大切にする5つの価値観 F.I.R.S.T. をご紹介します。'],
   'about/message/': ['代表メッセージ｜BIGLIGHT株式会社', '代表取締役 グエン・タン・トゥンからのご挨拶。ベトナム出身の代表が、外国人材と日本企業の架け橋として、採用前のご相談から入社後の定着まで伴走するBIGLIGHTの想いをお伝えします。'],
-  'about/company/': ['会社概要｜BIGLIGHT株式会社', 'BIGLIGHT株式会社の会社概要と沿革。愛知県名古屋市北区の有料職業紹介事業者（23-ユ-302414）・登録支援機関（21登-006596）です。ベトナム・ホーチミン市に子会社があります。'],
+  'about/company/': ['会社概要｜BIGLIGHT株式会社', 'BIGLIGHT株式会社の会社概要と沿革。愛知県名古屋市北区の有料職業紹介事業者（23-ユ-302414）・登録支援機関（21登-006596）です。法人番号 1180001147458。'],
   'about/profile/': ['会社案内｜BIGLIGHT株式会社（特定技能・技人国の外国人材紹介）', 'BIGLIGHT株式会社の会社案内（A4横・17ページ、PDFあり）。会社概要・沿革、ミッション、特定技能・技人国のサービス、支援の体制、アプリ、数字、導入事例、ご相談の流れ、対応分野、よくあるご質問をまとめています。'],
   'about/sdgs/': ['SDGsへの取り組み｜BIGLIGHT株式会社', '外国人材と企業をつなぐ事業を通じて、働きがいと経済成長、不平等の是正、デジタル化による環境負荷の低減に取り組む、BIGLIGHT株式会社のSDGsへの取り組みをご紹介します。'],
   'about/strength/': ['選ばれる理由・実績｜BIGLIGHT株式会社', '高精度マッチング、完全成功報酬、採用から定着まで自社で一貫対応。人材紹介実績600名以上・取引企業80社以上（2026年12月時点）、運営コミュニティのメンバー数は合計50万人以上。BIGLIGHTが選ばれる3つの理由です。'],
@@ -230,14 +233,14 @@ module.exports = function seo(pages, { OUT, SITE, ARTICLES, WEBP = {}, DATED = {
     (feed.length ? `<lastBuildDate>${rfc(feed[0].lastmod)}</lastBuildDate>\n` : '') +
     feed.map((u) => `<item><title>${xe(u.art.title)}</title><link>${u.loc}</link><guid isPermaLink="true">${u.loc}</guid><pubDate>${rfc(u.art.date.replace(/\./g, '-'))}</pubDate><description>${xe(u.desc)}</description></item>`).join('\n') + `\n</channel>\n</rss>\n`);
   const byDir = Object.fromEntries(urls.filter((u) => u.lang === 'ja').map((u) => [u.dir, u]));
-  const li = (dir, label) => (byDir[dir] ? `- [${label || byDir[dir].title.split('｜')[0]}](${byDir[dir].loc}): ${byDir[dir].desc.replace('ベトナム・ホーチミン市に子会社があります。', '')}` : '');
+  const li = (dir, label) => (byDir[dir] ? `- [${label || byDir[dir].title.split('｜')[0]}](${byDir[dir].loc}): ${byDir[dir].desc}` : '');
   const sec = (h, rows) => { const r = rows.filter(Boolean); return r.length ? `## ${h}\n\n${r.join('\n')}\n` : ''; };
   const langs = I18N.ORDER.filter((l) => l !== 'ja' && I18N.isLive(l) && urls.some((u) => u.dir === I18N.ROOT[l]));
   fs.writeFileSync(path.join(OUT, 'llms.txt'), [
     `# ${ORG.name}`,
     `> ${ORG.name}（${ORG.alternateName.join('・')}）は、愛知県名古屋市の登録支援機関・有料職業紹介事業者です。特定技能と技術・人文知識・国際業務（技人国）の外国人材を、日本企業へのご紹介から在留資格の手続き、入社後の定着支援まで一貫して支援します。`,
     [`- 所在地: 〒${ORG.address.postalCode} ${ORG.address.addressRegion}${ORG.address.addressLocality}${ORG.address.streetAddress}`,
-      `- 設立: ${ORG.foundingDate}`, ...ORG.hasCredential.map((c) => `- ${c.name}`),
+      `- 設立: ${ORG.foundingDate}`, `- 法人番号: ${ORG.taxID}`, ...ORG.hasCredential.map((c) => `- ${c.name}`),
       `- 代表者: ${ORG.founder.jobTitle} ${ORG.founder.name}`, `- 電話: 052-908-7944（平日 9:00〜18:00）／ 0120-300-832（通話無料）`, `- 公式サイト: ${SITE}/`].join('\n') + '\n',
     sec('会社について', [li('about/company/'), li('about/'), li('about/message/'), li('about/strength/'), li('case/'), li('about/sdgs/')]),
     sec('サービス（受入れ企業向け）', [li('service/'), li('service/tokutei-ginou/'), li('service/engineer/'), li('logistics/'), li('logistics/check/'), li('contact/')]),
