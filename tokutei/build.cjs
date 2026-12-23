@@ -770,7 +770,7 @@ fs.writeFileSync(path.join(OUT, 'sitemap.xml'), `<?xml version="1.0" encoding="U
   fs.writeFileSync(path.join(OUT, 'llms.txt'), [
     '# 特定技能ノート by BIGLIGHT',
     '> 特定技能・育成就労で外国人材を受け入れる日本企業のご担当者に向けて、制度改正、費用、在留資格の手続き、届出、定着と労務管理を、登録支援機関 BIGLIGHT株式会社（愛知県名古屋市）が実務の立場から解説するメディアです。数字は出入国在留管理庁・厚生労働省などの公表資料に基づき、出典と確認日を記事内に示しています。',
-    ['- 運営: BIGLIGHT株式会社（https://biglight.jp/）', ...ORG_LD.hasCredential.map((c) => `- ${c.name}`), `- 監修: ${ORG_LD.founder.name}（${ORG_LD.founder.jobTitle}）`, '- お問い合わせ: 0120-300-832（通話無料・平日 9:00〜18:00）／ https://biglight.jp/contact/', `- 新着記事の RSS: ${SITE}/feed.xml`].join('\n') + '\n',
+    ['- 運営: BIGLIGHT株式会社（https://biglight.jp/）', ...ORG_LD.hasCredential.map((c) => `- ${c.name}`), `- 法人番号: ${ORG_LD.taxID}`, `- 監修: ${ORG_LD.founder.name}（${ORG_LD.founder.jobTitle}）`, '- お問い合わせ: 0120-300-832（通話無料・平日 9:00〜18:00）／ https://biglight.jp/contact/', `- 新着記事の RSS: ${SITE}/feed.xml`].join('\n') + '\n',
     '## 記事\n\n' + arts.map((n) => `- [${n.title}](${SITE}/articles/${n.slug}/): ${n.desc}`).join('\n') + '\n',
     '## 記事カテゴリ\n\n' + [`- [記事一覧](${SITE}/articles/)`].concat(CATS.map((c) => `- [${c.name}](${SITE}/category/${c.id}/): ${CAT_SEO[c.id][1]}`)).join('\n') + '\n',
     '## 分野別（特定技能 全19分野）\n\n' + [`- [分野一覧](${SITE}/field/)`].concat(FIELDS.map((f) => `- [${f.name}](${SITE}/field/${f.slug}/)`)).join('\n') + '\n',
