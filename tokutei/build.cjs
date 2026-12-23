@@ -14,6 +14,10 @@ const MOVED = process.env.TOKUTEI_MOVED === '1';
 const INDEX = process.env.TOKUTEI_INDEX !== '0';
 const SITE = 'https://tokutei.biglight.jp';
 const CORP = 'https://biglight.jp';
+// 2026-12-23 一つの 組織ノード: biglight.jp と 同じ @id（https://biglight.jp/#org）・同じ 中身（redesign/seo.cjs の ORG）。
+// 解散した ベトナム子会社（subOrganization）は ここには 出さない。
+const ORG_LD = (() => { const o = Object.assign({ '@context': 'https://schema.org' }, require('../redesign/seo.cjs').ORG); delete o.subOrganization; return o; })();
+const ORG_ID = ORG_LD['@id'];
 const OUT = path.join(__dirname, 'dist');
 const SRC = path.join(__dirname, 'src');
 const NEWS_CORP = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'redesign', 'news.json'), 'utf8')).filter((n) => n.cat === 'HR Magazine');
@@ -143,6 +147,7 @@ function page({ url, title, desc, body, canonical, ld = [], og = '', noindex = f
 <meta property="og:image" content="${esc(ogImg)}">
 <meta property="og:locale" content="ja_JP">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" type="application/rss+xml" title="特定技能ノート" href="/feed.xml">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -150,7 +155,7 @@ function page({ url, title, desc, body, canonical, ld = [], og = '', noindex = f
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@500;700;800&family=Noto+Sans+JP:wght@400;500;700;900&display=swap">
 <link rel="stylesheet" href="/assets/tk.css?v=${CSSV}">
-${[{ '@context': 'https://schema.org', '@type': 'Organization', '@id': CORP + '/#organization', name: 'BIGLIGHT株式会社', url: CORP + '/', telephone: '+81-120-300-832', address: { '@type': 'PostalAddress', postalCode: '462-0007', addressRegion: '愛知県', addressLocality: '名古屋市北区', streetAddress: '如意一丁目112 A', addressCountry: 'JP' } }, { '@context': 'https://schema.org', '@type': 'WebSite', '@id': SITE + '/#website', name: '特定技能ノート', url: SITE + '/', publisher: { '@id': CORP + '/#organization' }, inLanguage: 'ja' }].concat(ld).map((j) => `<script type="application/ld+json">${JSON.stringify(j).replace(/</g, '\\u003c')}</script>`).join('\n')}
+${[ORG_LD, { '@context': 'https://schema.org', '@type': 'WebSite', '@id': SITE + '/#website', name: '特定技能ノート', alternateName: '特定技能ノート by BIGLIGHT', url: SITE + '/', publisher: { '@id': ORG_ID }, inLanguage: 'ja' }].concat(ld).map((j) => `<script type="application/ld+json">${JSON.stringify(j).replace(/</g, '\\u003c')}</script>`).join('\n')}
 </head>
 <body>
 <a class="skip" href="#main">本文へスキップ</a>
@@ -203,6 +208,7 @@ function footer() {
       <div><b>記事</b>${CATS.map((c) => `<a href="/category/${c.id}/">${c.name}</a>`).join('')}<a href="/articles/">記事一覧</a></div>
       <div><b>分野</b>${FIELDS.slice(0, 8).map((f) => `<a href="/field/${f.slug}/">${f.name}</a>`).join('')}<a href="/field/">全19分野</a></div>
       <div><b>サイト</b><a href="/support/">人材サポート</a>${FEED.length ? '<a href="/jisseki/">受入れ実績</a>' : ''}<a href="/data/">数字で見る</a><a href="/download/">資料ダウンロード</a><a href="/about/">運営会社・編集方針</a><a href="${CORP}/contact/">無料相談</a><a href="${CORP}/privacy/">プライバシーポリシー</a></div>
+      <div><b>BIGLIGHT</b><a href="${CORP}/">BIGLIGHT株式会社</a><a href="https://job.biglight.jp/">BIGLIGHT JOB（求人）</a><a href="https://academy.biglight.jp/">BIGLIGHT アカデミー</a></div>
     </nav>
   </div>
   <div class="wrap ft-c">© BIGLIGHT株式会社</div>
@@ -214,7 +220,7 @@ const label = (c) => `<span class="lb ${c.c}">${c.name}</span>`;
 function card(n) {
   const c = mainCat(n);
   return `<a class="card" href="/articles/${n.slug}/">
-    <div class="card-i"><img src="${esc(n.img)}" alt="" loading="lazy" width="640" height="360"></div>
+    <div class="card-i"><img src="${esc(n.img)}" alt="${esc(n.title)}" loading="lazy" width="640" height="360"></div>
     <div class="card-b"><div class="card-m">${label(c)}<time datetime="${iso(n.date)}">${n.date}</time></div><b>${esc(n.title)}</b></div>
   </a>`;
 }
@@ -228,7 +234,7 @@ const stats = () => `<div class="stats">
   <div class="st st-li"><span>取引企業</span><b>80<small>社+</small></b></div>
 </div><p class="st-n">※人材紹介実績・取引企業数は${COMM.TOTAL.asOf}時点　${COMM.NOTE}</p>`;
 const dlBand = (m) => `<section class="sec"><div class="wrap"><div class="band">
-  <div class="band-t">${matCover(m) ? `<img src="${matCover(m)}" alt="" width="150" height="106" loading="lazy">` : ''}<div><small>無料資料</small><b>${esc(m.name)}</b><p>${esc(m.desc)}</p></div></div>
+  <div class="band-t">${matCover(m) ? `<img src="${matCover(m)}" alt="${esc(m.name)}（無料資料）" width="150" height="106" loading="lazy">` : ''}<div><small>無料資料</small><b>${esc(m.name)}</b><p>${esc(m.desc)}</p></div></div>
   <a class="btn b-ye big" href="/download/?doc=${m.id}">${ICON.dl}無料でダウンロード</a>
 </div></div></section>`;
 const matById = (id) => MATS.find((m) => m.id === id) || MATS[0];
@@ -349,7 +355,7 @@ function cleanPlaceholders(html) {
 const HAS_NOTE = /【[^】]*(?:担当者|記入)[^】]*】/;
 // FAQ: câu trả lời còn ghi chú nội bộ = chưa viết xong → không hiện câu đó
 const cleanFaq = (faq) => (faq || []).filter(([q, a]) => !HAS_NOTE.test(q) && !HAS_NOTE.test(a));
-function fixBody(html) {
+function fixBody(html, title) {
   let b = cleanPlaceholders(html);
   // link nội bộ biglight.jp: bài HR Magazine → trang này; trang khác → biglight.jp
   const slugs = new Set(NEWS.map((n) => n.slug));
@@ -357,17 +363,18 @@ function fixBody(html) {
   b = b.replace(/href="\/(?!\/|articles\/|field\/|data\/|download\/|about\/|category\/|jisseki\/|support\/)/g, `href="${CORP}/`);
   b = b.replace(/<a href="https?:\/\/(?!tokutei\.biglight\.jp|biglight\.jp)/g, '<a target="_blank" rel="noopener" href="https://');
   b = b.replace(/<img /g, '<img loading="lazy" ');
+  if (title) b = b.replace(/<img\b[^>]*>/g, (m) => (/\salt="[^"]+"/.test(m) ? m : /\salt=""/.test(m) ? m.replace(/\salt=""/, ` alt="${esc(title)}"`) : m.replace(/<img /, `<img alt="${esc(title)}" `)));
   return b;
 }
 function midCta(m) {
-  return `<a class="acta" href="/download/?doc=${m.id}">${matCover(m) ? `<img src="${matCover(m)}" alt="" width="120" height="85" loading="lazy">` : ''}<span><small>無料資料</small><b>${esc(m.name)}</b><em>${esc(m.desc)}</em></span><span class="acta-go">受け取る${ICON.arrow}</span></a>`;
+  return `<a class="acta" href="/download/?doc=${m.id}">${matCover(m) ? `<img src="${matCover(m)}" alt="${esc(m.name)}（無料資料）" width="120" height="85" loading="lazy">` : ''}<span><small>無料資料</small><b>${esc(m.name)}</b><em>${esc(m.desc)}</em></span><span class="acta-go">受け取る${ICON.arrow}</span></a>`;
 }
 function article(n) {
   n = Object.assign({}, n, { faq: cleanFaq(n.faq) });
   const cs = catsOf(n), c = cs[0];
   const f = FIELDS.find((x) => x.re.test(n.title) && x.guide !== 'guide');
   const m = matById(f ? f.guide : 'guide');
-  let body = fixBody(n.body);
+  let body = fixBody(n.body, n.title);
   // chèn thẻ tài liệu trước h2 thứ 3 (sau phần mở đầu và 1–2 mục đầu)
   let k = 0; body = body.replace(/<h2/g, (x) => (++k === 3 ? midCta(m) + x : x));
   if (k < 3) body += midCta(m);
@@ -377,7 +384,7 @@ function article(n) {
   const can = MOVED || n.own ? SITE + url : `${CORP}/news/${n.slug}/`;
   const ld = [crumbsLd([[c.name, `/category/${c.id}/`], [n.title, url]]), {
     '@context': 'https://schema.org', '@type': 'Article', headline: n.title, description: n.desc, image: [n.img], datePublished: iso(n.date), dateModified: iso(n.mod || n.date),
-    author: [{ '@type': 'Person', '@id': CORP + '/about/message/#person', name: 'グエン・タン・トゥン', jobTitle: 'BIGLIGHT株式会社 代表取締役', url: CORP + '/about/message/', worksFor: { '@id': CORP + '/#organization' } }, { '@type': 'Organization', name: 'BIGLIGHT株式会社 編集部', url: SITE + '/about/' }], publisher: { '@id': CORP + '/#organization' }, mainEntityOfPage: can, inLanguage: 'ja', isPartOf: { '@id': SITE + '/#website' },
+    author: [{ '@type': 'Person', '@id': CORP + '/about/message/#person', name: 'グエン・タン・トゥン', jobTitle: 'BIGLIGHT株式会社 代表取締役', url: CORP + '/about/message/', worksFor: { '@id': ORG_ID } }, { '@type': 'Organization', name: 'BIGLIGHT株式会社 編集部', url: SITE + '/about/' }], publisher: { '@id': ORG_ID }, mainEntityOfPage: can, inLanguage: 'ja', isPartOf: { '@id': SITE + '/#website' },
   }];
   if (n.faq && n.faq.length) ld.push({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: n.faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) });
   return page({ url, title: `${n.title}｜特定技能ノート`, desc: n.desc, canonical: can, og: n.img, ld, noindex: !(MOVED || n.own), body: `
@@ -494,7 +501,7 @@ ${crumbs(crumb)}
   <form id="dlf" class="dlf" novalidate>
     <div class="dl-l">
       <p class="dl-s">✓ ご希望の資料を選んでください（複数可）</p>
-      <div class="mats">${MATS.map((m) => `<label class="mat"><input type="checkbox" name="item" value="${m.id}" data-name="${esc(m.name)}"><span class="mat-c">${matCover(m) ? `<img src="${matCover(m)}" alt="" width="120" height="85" loading="lazy">` : `<span class="mat-ph">${MARK(34)}</span>`}</span><span class="mat-t"><b>${esc(m.name)}</b><small>${esc(m.desc)}</small><em>${esc(m.meta)}　Web／PDF</em></span></label>`).join('')}</div>
+      <div class="mats">${MATS.map((m) => `<label class="mat"><input type="checkbox" name="item" value="${m.id}" data-name="${esc(m.name)}"><span class="mat-c">${matCover(m) ? `<img src="${matCover(m)}" alt="${esc(m.name)}（無料資料）" width="120" height="85" loading="lazy">` : `<span class="mat-ph">${MARK(34)}</span>`}</span><span class="mat-t"><b>${esc(m.name)}</b><small>${esc(m.desc)}</small><em>${esc(m.meta)}　Web／PDF</em></span></label>`).join('')}</div>
     </div>
     <div class="dl-r">
       <div class="steps"><span class="on">01<small>入力</small></span><i></i><span>02<small>送信</small></span><i></i><span>03<small>完了</small></span></div>
@@ -643,7 +650,7 @@ ${crumbs(crumb)}
 <section class="sec"><div class="wrap">
   <h2 class="h2c">現場での実技確認を行う主な分野</h2>
   <p class="sub">確認する内容は一例です。企業さまの現場の基準に合わせて決めます。</p>
-  <div class="spo">${ONSITE.map(([s, t, d]) => { const f = FIELDS.find((x) => x.slug === s) || {}; return `<a class="spo-i" href="/field/${s}/">${f.img ? `<img src="/img/${f.img}" alt="" width="400" height="266" loading="lazy">` : ''}<b>${t}</b><span>${d}</span></a>`; }).join('')}</div>
+  <div class="spo">${ONSITE.map(([s, t, d]) => { const f = FIELDS.find((x) => x.slug === s) || {}; return `<a class="spo-i" href="/field/${s}/">${f.img ? `<img src="/img/${f.img}" alt="${esc(t)}" width="400" height="266" loading="lazy">` : ''}<b>${t}</b><span>${d}</span></a>`; }).join('')}</div>
 </div></section>
 
 <section class="sec sec-cream"><div class="wrap narrow">
@@ -716,6 +723,11 @@ for (const p of PARTNERS.LIST) fs.copyFileSync(path.join(PARTNERS.DIR, p.f), pat
 for (const f of fs.readdirSync(path.join(__dirname, '..', 'redesign', 'src'))) if (/^[0-9a-f]{32}\.txt$/.test(f)) fs.copyFileSync(path.join(__dirname, '..', 'redesign', 'src', f), path.join(OUT, f));
 for (const f of ['favicon.svg', 'favicon-32.png', 'apple-touch-icon.png', 'og.png']) if (fs.existsSync(path.join(SRC, f))) fs.copyFileSync(path.join(SRC, f), path.join(OUT, f));
 
+// 2026-12-23 /favicon.ico（ブラウザ・検索エンジンが 既定で 取りに来る）: favicon-32.png を そのまま 包んだ ICO
+{ const png = fs.readFileSync(path.join(SRC, 'favicon-32.png')); const h = Buffer.alloc(22);
+  h.writeUInt16LE(0, 0); h.writeUInt16LE(1, 2); h.writeUInt16LE(1, 4); h[6] = 32; h[7] = 32; h[8] = 0; h[9] = 0; h.writeUInt16LE(1, 10); h.writeUInt16LE(32, 12); h.writeUInt32LE(png.length, 14); h.writeUInt32LE(22, 18);
+  fs.writeFileSync(path.join(OUT, 'favicon.ico'), Buffer.concat([h, png])); }
+
 const urls = [];
 // 2026-12-17 Bing: trang cố định (trang chủ, danh sách, 分野, data…) trước lấy ngày bài mới nhất → mỗi bài mới đổi lastmod của ~30 trang
 // và IndexNow gửi lại cả 30. Giờ băm phần <main> (như biglight.jp, redesign/seo.cjs): giống bản đang chạy → giữ ngày cũ, khác → hôm nay (JST).
@@ -747,6 +759,25 @@ add('/404.html', notFound());
 // bài chưa chuyển: không đưa vào sitemap (canonical đang ở biglight.jp)
 const sm = urls.filter(([u]) => MOVED || !u.startsWith('/articles/') || u === '/articles/' || OWN_SLUGS.has(u.split('/')[2]));
 fs.writeFileSync(path.join(OUT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${sm.map(([u, l]) => `<url><loc>${SITE}${u}</loc>${l ? `<lastmod>${l}</lastmod>` : ''}</url>`).join('\n')}\n</urlset>\n`);
+// 2026-12-23 RSS（新着記事 30 本）+ llms.txt（AI 向けの 案内）— 自動生成。index される 記事だけ。
+{ const xe = (t) => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  const rfc = (d) => new Date(iso(d) + 'T09:00:00+09:00').toUTCString().replace('GMT', '+0000');
+  const arts = NEWS.filter((n) => sm.some(([u]) => u === `/articles/${n.slug}/`));
+  const newest = arts.map((n) => n.mod || n.date).sort().pop();
+  fs.writeFileSync(path.join(OUT, 'feed.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">\n<channel>\n<title>特定技能ノート by BIGLIGHT</title>\n<link>${SITE}/</link>\n<description>受入れ企業のための特定技能・育成就労メディア（運営：BIGLIGHT株式会社）</description>\n<language>ja</language>\n<atom:link href="${SITE}/feed.xml" rel="self" type="application/rss+xml"/>\n${newest ? `<lastBuildDate>${rfc(newest)}</lastBuildDate>\n` : ''}` +
+    arts.slice(0, 30).map((n) => `<item><title>${xe(n.title)}</title><link>${SITE}/articles/${n.slug}/</link><guid isPermaLink="true">${SITE}/articles/${n.slug}/</guid><pubDate>${rfc(n.date)}</pubDate>${catsOf(n).map((c) => `<category>${xe(c.name)}</category>`).join('')}<description>${xe(n.desc)}</description></item>`).join('\n') + '\n</channel>\n</rss>\n');
+  const has = (u) => sm.some(([x]) => x === u);
+  fs.writeFileSync(path.join(OUT, 'llms.txt'), [
+    '# 特定技能ノート by BIGLIGHT',
+    '> 特定技能・育成就労で外国人材を受け入れる日本企業のご担当者に向けて、制度改正、費用、在留資格の手続き、届出、定着と労務管理を、登録支援機関 BIGLIGHT株式会社（愛知県名古屋市）が実務の立場から解説するメディアです。数字は出入国在留管理庁・厚生労働省などの公表資料に基づき、出典と確認日を記事内に示しています。',
+    ['- 運営: BIGLIGHT株式会社（https://biglight.jp/）', ...ORG_LD.hasCredential.map((c) => `- ${c.name}`), `- 監修: ${ORG_LD.founder.name}（${ORG_LD.founder.jobTitle}）`, '- お問い合わせ: 0120-300-832（通話無料・平日 9:00〜18:00）／ https://biglight.jp/contact/', `- 新着記事の RSS: ${SITE}/feed.xml`].join('\n') + '\n',
+    '## 記事\n\n' + arts.map((n) => `- [${n.title}](${SITE}/articles/${n.slug}/): ${n.desc}`).join('\n') + '\n',
+    '## 記事カテゴリ\n\n' + [`- [記事一覧](${SITE}/articles/)`].concat(CATS.map((c) => `- [${c.name}](${SITE}/category/${c.id}/): ${CAT_SEO[c.id][1]}`)).join('\n') + '\n',
+    '## 分野別（特定技能 全19分野）\n\n' + [`- [分野一覧](${SITE}/field/)`].concat(FIELDS.map((f) => `- [${f.name}](${SITE}/field/${f.slug}/)`)).join('\n') + '\n',
+    '## データ・資料\n\n' + [`- [数字で見る特定技能](${SITE}/data/): 分野別の在留者数・受入れ見込数`, has('/jisseki/') ? `- [受入れ実績](${SITE}/jisseki/): BIGLIGHT が支援した入社の実績（国籍・分野・都道府県）` : '', `- [人材サポート](${SITE}/support/): BIGLIGHT の採用・支援サービス`, `- [資料ダウンロード](${SITE}/download/): 特定技能ガイドなどの無料資料`, `- [運営会社・編集方針](${SITE}/about/)`].filter(Boolean).join('\n') + '\n',
+    '## 関連サイト\n\n- [BIGLIGHT株式会社](https://biglight.jp/): 運営会社の公式サイト（特定技能・技人国の人材紹介、登録支援機関）\n- [BIGLIGHT JOB](https://job.biglight.jp/): 外国人材向けの特定技能 求人サイト\n- [BIGLIGHT アカデミー](https://academy.biglight.jp/): 特定技能評価試験・日本語の学習サイト\n',
+  ].join('\n'));
+}
 fs.writeFileSync(path.join(OUT, '.pagehash.json'), JSON.stringify(HASHES, null, 1) + '\n');
 fs.writeFileSync(path.join(OUT, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`);
 // không deploy một trang gần như trống (admin không trả bài / file dữ liệu hỏng). Chạy tay ở máy: TOKUTEI_MIN_POSTS=0

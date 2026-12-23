@@ -14,6 +14,8 @@ const ORG = {
   image: 'https://biglight.jp/img/ogp.jpg',
   sameAs: ['https://www.facebook.com/biglight0812/', 'https://www.instagram.com/biglight_0812/', 'https://www.threads.com/@biglight_0812', 'https://x.com/biglight_jp'],
   telephone: '+81-52-908-7944',
+  // 2026-12-23 フリーダイヤル（特定技能ノートが 出している 番号）— 4 サイト共通の 組織ノード
+  contactPoint: [{ '@type': 'ContactPoint', telephone: '+81-120-300-832', contactType: 'customer service', areaServed: 'JP' }],
   faxNumber: '+81-52-908-7267',
   foundingDate: '2021-08-12',
   address: { '@type': 'PostalAddress', postalCode: '462-0007', addressRegion: '愛知県', addressLocality: '名古屋市北区', streetAddress: '如意一丁目112番地 A', addressCountry: 'JP' },
@@ -201,6 +203,7 @@ module.exports = function seo(pages, { OUT, SITE, ARTICLES, WEBP = {}, DATED = {
       `<meta property="og:locale" content="${L.og}">`,
       ...alts.filter((a) => a.l !== lang && a.l !== 'x-default').map((a) => `<meta property="og:locale:alternate" content="${I18N.LANGS[a.l].og}">`),
       `<meta name="twitter:card" content="summary_large_image">`,
+      ...(ja ? [`<link rel="alternate" type="application/rss+xml" title="BIGLIGHT株式会社 お知らせ" href="${SITE}/feed.xml">`] : []),
       ...(ogX ? [`<meta name="twitter:image" content="${ogImg}">`] : []),
       `<meta name="format-detection" content="telephone=no">`,
       `<script type="application/ld+json">${ld.replace(/</g, '\\u003c')}</script>`,
@@ -213,13 +216,42 @@ module.exports = function seo(pages, { OUT, SITE, ARTICLES, WEBP = {}, DATED = {
 
     fs.mkdirSync(path.dirname(path.join(OUT, f)), { recursive: true });
     fs.writeFileSync(path.join(OUT, f), html);
-    if (!noindex) urls.push({ alts, loc: url, pri: dir === '' ? '1.0' : (segs.length === 1 ? '0.8' : '0.6'), lastmod: art ? (art.mod > art.date ? art.mod : art.date).replace(/\./g, '-') : (DATED[dir] || pageDate(dir, html)) });
+    if (!noindex) urls.push({ dir, lang, title, desc, art, alts, loc: url, pri: dir === '' ? '1.0' : (segs.length === 1 ? '0.8' : '0.6'), lastmod: art ? (art.mod > art.date ? art.mod : art.date).replace(/\./g, '-') : (DATED[dir] || pageDate(dir, html)) });
   }
 
   // 5) sitemap + robots (bản chính thức; bản xem trước bị chặn bằng X-Robots-Tag ở Caddy)
   fs.writeFileSync(path.join(OUT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n` +
     urls.map((u) => `  <url><loc>${u.loc}</loc>${u.alts.map((a) => `<xhtml:link rel="alternate" hreflang="${a.l}" href="${SITE}/${a.dir}"/>`).join('')}${u.lastmod ? `<lastmod>${u.lastmod}</lastmod>` : ''}<priority>${u.pri}</priority></url>`).join('\n') + `\n</urlset>\n`);
+  // 6) 2026-12-23 RSS（お知らせ）+ llms.txt（AI 向けの 案内）— どちらも ここで 自動生成。手で 書かない。
+  const xe = (t) => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  const rfc = (d) => new Date(d + 'T09:00:00+09:00').toUTCString().replace('GMT', '+0000');
+  const feed = urls.filter((u) => u.art).sort((a, b) => (a.lastmod < b.lastmod ? 1 : -1)).slice(0, 30);
+  fs.writeFileSync(path.join(OUT, 'feed.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">\n<channel>\n<title>BIGLIGHT株式会社 お知らせ</title>\n<link>${SITE}/news/</link>\n<description>BIGLIGHT株式会社からのお知らせ（会社の新着情報・プレスリリース）</description>\n<language>ja</language>\n<atom:link href="${SITE}/feed.xml" rel="self" type="application/rss+xml"/>\n` +
+    (feed.length ? `<lastBuildDate>${rfc(feed[0].lastmod)}</lastBuildDate>\n` : '') +
+    feed.map((u) => `<item><title>${xe(u.art.title)}</title><link>${u.loc}</link><guid isPermaLink="true">${u.loc}</guid><pubDate>${rfc(u.art.date.replace(/\./g, '-'))}</pubDate><description>${xe(u.desc)}</description></item>`).join('\n') + `\n</channel>\n</rss>\n`);
+  const byDir = Object.fromEntries(urls.filter((u) => u.lang === 'ja').map((u) => [u.dir, u]));
+  const li = (dir, label) => (byDir[dir] ? `- [${label || byDir[dir].title.split('｜')[0]}](${byDir[dir].loc}): ${byDir[dir].desc.replace('ベトナム・ホーチミン市に子会社があります。', '')}` : '');
+  const sec = (h, rows) => { const r = rows.filter(Boolean); return r.length ? `## ${h}\n\n${r.join('\n')}\n` : ''; };
+  const langs = I18N.ORDER.filter((l) => l !== 'ja' && I18N.isLive(l) && urls.some((u) => u.dir === I18N.ROOT[l]));
+  fs.writeFileSync(path.join(OUT, 'llms.txt'), [
+    `# ${ORG.name}`,
+    `> ${ORG.name}（${ORG.alternateName.join('・')}）は、愛知県名古屋市の登録支援機関・有料職業紹介事業者です。特定技能と技術・人文知識・国際業務（技人国）の外国人材を、日本企業へのご紹介から在留資格の手続き、入社後の定着支援まで一貫して支援します。`,
+    [`- 所在地: 〒${ORG.address.postalCode} ${ORG.address.addressRegion}${ORG.address.addressLocality}${ORG.address.streetAddress}`,
+      `- 設立: ${ORG.foundingDate}`, ...ORG.hasCredential.map((c) => `- ${c.name}`),
+      `- 代表者: ${ORG.founder.jobTitle} ${ORG.founder.name}`, `- 電話: 052-908-7944（平日 9:00〜18:00）／ 0120-300-832（通話無料）`, `- 公式サイト: ${SITE}/`].join('\n') + '\n',
+    sec('会社について', [li('about/company/'), li('about/'), li('about/message/'), li('about/strength/'), li('case/'), li('about/sdgs/')]),
+    sec('サービス（受入れ企業向け）', [li('service/'), li('service/tokutei-ginou/'), li('service/engineer/'), li('logistics/'), li('logistics/check/'), li('contact/')]),
+    sec('対応分野（特定技能）', Object.keys(byDir).filter((d) => /^service\/field\/[^/]+\/$/.test(d)).map((d) => li(d))),
+    sec('外国人材・求職者向け', [
+      '- [BIGLIGHT JOB](https://job.biglight.jp/): 特定技能の求人サイト（求人検索・応募・履歴書作成）。アプリあり',
+      '- [BIGLIGHT アカデミー](https://academy.biglight.jp/): 特定技能評価試験・日本語の学習サイト。アプリあり',
+      li('product/'), li('recruit/'),
+      ...langs.map((l) => `- [${I18N.LANGS[l].name}](${SITE}/${I18N.ROOT[l]}): ${I18N.LANGS[l].name} 版の会社・サービス案内`)]),
+    sec('関連サイト', ['- [特定技能ノート](https://tokutei.biglight.jp/): 受入れ企業向けに特定技能・育成就労の制度と実務を解説するメディア（BIGLIGHT株式会社 運営）', li('news/')]),
+  ].filter(Boolean).join('\n'));
   fs.writeFileSync(path.join(__dirname, 'pagehash.json'), JSON.stringify(hashes, null, 1) + '\n');
   fs.writeFileSync(path.join(OUT, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`);
   return urls.length;
 };
+module.exports.ORG = ORG;   // tokutei/build.cjs dùng chung một nút tổ chức (@id https://biglight.jp/#org)
+
