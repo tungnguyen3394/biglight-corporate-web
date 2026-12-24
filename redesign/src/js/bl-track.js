@@ -104,6 +104,8 @@ var BLT=(function(){
   return {
     /** 直前に読んだ記事のパス（無ければ ''） */
     src:function(){return store('bl_src');},
+    /** 2026-12-24 流入元（BLSRC）＋ 覚えていれば 読んだ記事・utm_source。admin の /api/inquiry に src として 送る */
+    lead:function(){var o=window.BLSRC?BLSRC.get():{page:location.hostname+path};var s=store('bl_src');if(s&&!o.from)o.from='biglight.jp'+s;var u=store('bl_utm');if(u)o.utm=u;return o;},
     /** 送信が成功したときに呼ぶ。kind = form（無料相談）/ download（資料） */
     conv:function(kind){var src=store('bl_src');send(withUtm({e:'conv',p:path,k:kind,s:sid(),src:src}));ga('generate_lead',{method:kind,source_article:src});}
   };
@@ -145,6 +147,26 @@ var BLF=(function(){
   return {mount:mount};
 })();
 
+/* ===== 2026-12-24 流入元: 問い合わせが どの ページ・外部サイトから 来たかを フォームと 一緒に 送る =====
+   ・保存しない（Cookie・sessionStorage・localStorage を 使わない）。使うのは document.referrer と アドレスの ?from= ?ref= だけ。
+   ・送るのは パス（例 tokutei.biglight.jp/articles/xxx/）と 外部サイトの ホスト名（例 google.com）だけ。検索語・個人は 送らない。
+   ・フォーム（/contact/・/download/）へ 行く リンクを 押したとき、いまの ページを ?from= に、外から 来た サイトを ?ref= に 付けて 渡す。 */
+var BLSRC=(function(){
+  var H=location.hostname,P=location.pathname,from='',ref='';
+  function okFrom(t){t=String(t||'').toLowerCase();return /^([a-z0-9-]+\.)*biglight\.jp\/[a-z0-9\-_\/.%]*$/.test(t)&&t.length<=160?t:'';}
+  function okRef(t){t=String(t||'').toLowerCase().replace(/^www\./,'');return /^[a-z0-9-]+(\.[a-z0-9-]+)+$/.test(t)&&!/(^|\.)biglight\.jp$/.test(t)&&t.length<=80?t:'';}
+  try{var r=document.referrer?new URL(document.referrer):null;
+    if(r){if(/(^|\.)biglight\.jp$/.test(r.hostname)){if(r.hostname+r.pathname!==H+P)from=okFrom(r.hostname+r.pathname);}else ref=okRef(r.hostname);}}catch(e){}
+  try{var q=new URLSearchParams(location.search);from=okFrom(q.get('from'))||from;ref=okRef(q.get('ref'))||ref;}catch(e){}
+  function isForm(h,p){return (h==='biglight.jp'&&/^\/([a-z]{2}\/)?contact\//.test(p))||(h==='tokutei.biglight.jp'&&/^\/download\//.test(p));}
+  document.addEventListener('click',function(e){
+    var a=e.target&&e.target.closest?e.target.closest('a[href]'):null;if(!a||isForm(H,P))return;
+    try{var u=new URL(a.href);if(!isForm(u.hostname,u.pathname))return;
+      u.searchParams.set('from',H+P);if(ref)u.searchParams.set('ref',ref);a.href=u.toString();}catch(x){}
+  },true);
+  return {get:function(){var o={page:H+P};if(from)o.from=from;if(ref)o.ref=ref;return o;}};
+})();
+
 /* ===== Form 問い合わせ / 資料ダウンロード → admin.biglight.jp (giống web cũ) ===== */
 (function(){
   var API='https://admin.biglight.jp/api/';
@@ -158,7 +180,7 @@ var BLF=(function(){
     cf.addEventListener('submit',function(e){e.preventDefault();if(!check(cf)||btn.disabled)return;
       var v=vals(cf),g=cg.fields(),msg=v.message||'';var src=BLT.src();if(src)msg+='\n\n――\n参照した記事: https://biglight.jp'+src;
       var old=btn.innerHTML;btn.disabled=true;[].forEach.call(btn.querySelectorAll('.tx span'),function(x){x.textContent=L?L.sending:'送信中…';});if(!btn.querySelector('.tx'))btn.firstChild.nodeValue=L?L.sending:'送信中…';
-      fetch(API+'inquiry',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({company:v.company||'',name:v.name||'',email:v.email||'',tel:v.tel||'',kind:v.type||'',message:msg,website:v.website||'',ft:g.ft,turnstile:g.turnstile})})
+      fetch(API+'inquiry',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({company:v.company||'',name:v.name||'',email:v.email||'',tel:v.tel||'',kind:v.type||'',message:msg,website:v.website||'',ft:g.ft,turnstile:g.turnstile,src:BLT.lead()})})
         .then(function(r){return r.json().catch(function(){return {};}).then(function(j){if(!r.ok){var er=new Error(j.error||'failed');er.code=j.code;er.msg=j.error;throw er;}return j;});})
         .then(function(){BLT.conv('form');done(cf,document.getElementById('cf-done'));})
         .catch(function(er){btn.disabled=false;btn.innerHTML=old;cg.reset();
@@ -182,7 +204,7 @@ var BLF=(function(){
     /* ?doc=<id>: từ trang dịch vụ, chọn sẵn tài liệu */
     var dm=/[?&]doc=([a-z-]{2,30})/.exec(location.search);if(dm){var pre=df.querySelector('input[value="'+dm[1]+'"]');if(pre){var gp=pre.closest('.mtf')?df.querySelector('input[data-sub="'+pre.closest('.mtf').id+'"]'):null;if(gp&&!gp.checked)gp.click();if(!pre.checked)pre.click();}}
     var admin=function(v,g,kind,names){var msg='【資料請求】'+names.join('・');var src=BLT.src();if(src)msg+='\n\n――\n参照した記事: https://biglight.jp'+src;
-      return fetch(API+'inquiry',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({company:v.company||'',name:v.name||'',email:v.email||'',tel:v.tel||'未入力',kind:kind,message:msg,website:v.website||'',ft:g.ft,turnstile:g.turnstile})}).then(function(r){return r.ok;}).catch(function(){return false;});};
+      return fetch(API+'inquiry',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({company:v.company||'',name:v.name||'',email:v.email||'',tel:v.tel||'未入力',kind:kind,message:msg,website:v.website||'',ft:g.ft,turnstile:g.turnstile,src:BLT.lead()})}).then(function(r){return r.ok;}).catch(function(){return false;});};
     /* 2026-11-01 CEO: 資料はメールだけでお渡しする。画面にリンクは出さない */
     var finish=function(links,mailed,price){var m=document.getElementById('dl-msg');
       m.textContent=(links.length&&mailed?'ご入力のメールアドレスに資料をお送りしました。メールが届かない場合は、迷惑メールフォルダもご確認ください。':'内容を確認のうえ、担当者より3営業日以内に資料をお送りします。')+(links.length&&price?'料金のご案内は、担当者より別途お送りします。':'');

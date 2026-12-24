@@ -13,6 +13,26 @@ var TKT=(function(){
   return {conv:function(kind){var sid=(Date.now().toString(36)+Math.random().toString(36).slice(2,12)).replace(/[^a-z0-9]/g,'');post({e:'conv',p:path,k:kind,s:sid,src:src()});}};
 })();
 
+/* ===== 2026-12-24 流入元: 問い合わせが どの ページ・外部サイトから 来たかを フォームと 一緒に 送る =====
+   ・保存しない（Cookie・sessionStorage・localStorage を 使わない）。使うのは document.referrer と アドレスの ?from= ?ref= だけ。
+   ・送るのは パス（例 tokutei.biglight.jp/articles/xxx/）と 外部サイトの ホスト名（例 google.com）だけ。検索語・個人は 送らない。
+   ・フォーム（/contact/・/download/）へ 行く リンクを 押したとき、いまの ページを ?from= に、外から 来た サイトを ?ref= に 付けて 渡す。 */
+var BLSRC=(function(){
+  var H=location.hostname,P=location.pathname,from='',ref='';
+  function okFrom(t){t=String(t||'').toLowerCase();return /^([a-z0-9-]+\.)*biglight\.jp\/[a-z0-9\-_\/.%]*$/.test(t)&&t.length<=160?t:'';}
+  function okRef(t){t=String(t||'').toLowerCase().replace(/^www\./,'');return /^[a-z0-9-]+(\.[a-z0-9-]+)+$/.test(t)&&!/(^|\.)biglight\.jp$/.test(t)&&t.length<=80?t:'';}
+  try{var r=document.referrer?new URL(document.referrer):null;
+    if(r){if(/(^|\.)biglight\.jp$/.test(r.hostname)){if(r.hostname+r.pathname!==H+P)from=okFrom(r.hostname+r.pathname);}else ref=okRef(r.hostname);}}catch(e){}
+  try{var q=new URLSearchParams(location.search);from=okFrom(q.get('from'))||from;ref=okRef(q.get('ref'))||ref;}catch(e){}
+  function isForm(h,p){return (h==='biglight.jp'&&/^\/([a-z]{2}\/)?contact\//.test(p))||(h==='tokutei.biglight.jp'&&/^\/download\//.test(p));}
+  document.addEventListener('click',function(e){
+    var a=e.target&&e.target.closest?e.target.closest('a[href]'):null;if(!a||isForm(H,P))return;
+    try{var u=new URL(a.href);if(!isForm(u.hostname,u.pathname))return;
+      u.searchParams.set('from',H+P);if(ref)u.searchParams.set('ref',ref);a.href=u.toString();}catch(x){}
+  },true);
+  return {get:function(){var o={page:H+P};if(from)o.from=from;if(ref)o.ref=ref;return o;}};
+})();
+
 /* 特定技能ノート — menu điện thoại + form 資料請求.
    Form đi y như biglight.jp/contact/#request (redesign/src/js/bl-track.js):
    1) CRM POST /materials/request → CRM tạo link tài liệu và gửi mail cho khách, ghi vào 資料請求 (sales + admin xem chung)
@@ -67,7 +87,7 @@ var TKT=(function(){
 
   var admin=function(kind,names){
     var msg='【資料請求】'+names.join('・')+'\n分野：'+val('field')+'\n検討状況：'+val('stage')+'\n\n――\n特定技能ノート（tokutei.biglight.jp）から'+(document.referrer&&document.referrer.indexOf(location.origin)===0?'\n直前に見たページ：'+document.referrer:'');
-    return fetch(ADMIN+'inquiry',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({company:val('company'),name:val('name'),email:val('email'),tel:val('tel')||'未入力',kind:kind,message:msg,website:val('website'),ft:st.aft,turnstile:st.token})})
+    return fetch(ADMIN+'inquiry',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({company:val('company'),name:val('name'),email:val('email'),tel:val('tel')||'未入力',kind:kind,message:msg,website:val('website'),ft:st.aft,turnstile:st.token,src:BLSRC.get()})})
       .then(function(r){return r.ok;}).catch(function(){return false;});};
   var finish=function(mailed){
     TKT.conv('download');
