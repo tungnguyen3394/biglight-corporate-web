@@ -2566,11 +2566,11 @@ const fieldTiles = (r,all) => { const list = all.filter(f=>!f.isNew), nw = all.f
   return `<div class="ftiles">${list.map(f=>`<a class="ftile" href="${r}service/field/${f.slug}/index.html"><div class="im"><img src="${fieldImg(r,f)}" alt="${f.ja}"></div><div class="nm"><span>${f.ja}</span><small>${f.en}</small></div>${circ()}</a>`).join('')}</div>`
   + (nw.length ? `<div class="fnews">${nw.map(f=>`<a class="fnew" href="${r}service/field/${f.slug}/index.html"><div class="im"><img src="${fieldImg(r,f)}" alt="${f.ja}"></div><div class="tx"><span class="lb">NEW FIELD<small>${f.newLabel}</small></span><b>${f.ja}<small>${f.en}</small></b><p>${f.newText}</p></div>${circ()}</a>`).join('')}</div>` : ''); };
 // よくある質問 — 特定技能は biglight.jp/faq/ の文面そのまま、技人国は biglight.jp/service/jinzai-shoukai/ の記載から
-/* 2026-12-24 料金の目安（CEO）: 登録支援 月額 25,000円／1名。人材紹介は 分野で 変わる → 金額は 書かない。
+/* 2026-12-24 料金の目安（CEO）: 登録支援 月額 25,000円〜／1名（基本の金額。これより 高い 見積りも ある）。人材紹介は 分野で 変わる → 金額は 書かない。
    在留資格の 申請書類に かかる 費用は 載せない（CEO 指示）。金額を 変えるときは ここと seo.cjs の FEE だけ。 */
 const FEE_SHIEN = 25000, FEE_TAX = '税別', FEE_ASOF = '2026年12月';
 const FAQ_TG = [
-  ['登録支援の費用はいくらですか？',`登録支援（支援委託）は、特定技能外国人1名あたり月額${FEE_SHIEN.toLocaleString('ja-JP')}円（${FEE_TAX}）が目安です。義務的支援10項目をすべて含みます。人材紹介は完全成功報酬で、金額は分野・職種により異なるためお見積りいたします。`],
+  ['登録支援の費用はいくらですか？',`登録支援（支援委託）は、特定技能外国人1名あたり月額${FEE_SHIEN.toLocaleString('ja-JP')}円（${FEE_TAX}）からです。義務的支援10項目をすべて含みます。分野・就業場所・ご支援の内容に応じてお見積りします。人材紹介は完全成功報酬で、金額は分野・職種により異なるためお見積りいたします。`],
   ['技能実習と特定技能の違いは何ですか？','<p>技能実習は、外国人が日本で技能や知識を学ぶことを目的とした制度です。一方、特定技能は人手不足分野において即戦力となる外国人材を受け入れるための制度です。</p><p>また、現在は技能実習制度に代わる新制度として「育成就労制度」が創設され、育成就労から特定技能へとステップアップできる仕組みへ移行しています。</p><div class="fpath"><span>育成就労（最大3年）</span><i>→</i><span>特定技能1号（最大5年）</span><i>→</i><span class="hl">特定技能2号（更新制限なし）</span></div><p>特定技能2号へ移行した場合は、長期的な就労が可能となり、配偶者や子どもの帯同も認められます。</p><p>企業様にとっては、長期的な人材育成と安定した人材確保につながる制度です。</p>'],
   ['特定技能外国人を採用するにはどのくらい時間がかかりますか？','国内在住者の場合は約1～3ヶ月、海外からの採用の場合は約3～6ヶ月が一般的です。職種や在留資格の状況によって異なります。'],
   ['日本語能力はどの程度ありますか？','特定技能外国人は、日本語試験および技能試験に合格した人材です。日常業務に必要なコミュニケーション能力を有しています。'],
@@ -2704,11 +2704,11 @@ ${pageHead('Specified Skilled Worker','特定技能 採用支援',serviceTabs(r,
   <div class="ctable-wrap"><table class="ctable two-col">
     <thead><tr><th></th><th class="hl">料金</th><th>内容</th></tr></thead>
     <tbody>
-      <tr><th>登録支援<br><small>（支援委託）</small></th><td class="hl">月額 ${FEE_SHIEN.toLocaleString('ja-JP')}円<small>（${FEE_TAX}）・特定技能外国人1名あたり</small></td><td>法律で定められた義務的支援10項目をすべて代行します。母国語での相談対応、定期面談を含みます。</td></tr>
+      <tr><th>登録支援<br><small>（支援委託）</small></th><td class="hl">月額 ${FEE_SHIEN.toLocaleString('ja-JP')}円〜<small>（${FEE_TAX}）・特定技能外国人1名あたり</small></td><td>法律で定められた義務的支援10項目をすべて代行します。母国語での相談対応、定期面談を含みます。分野・就業場所・ご支援の内容に応じてお見積りします。</td></tr>
       <tr><th>人材紹介</th><td class="hl">完全成功報酬<br><small>金額は分野・職種により異なります</small></td><td>採用が決まるまで費用はかかりません。初期費用・着手金はありません。お見積りは無料です。</td></tr>
     </tbody>
   </table></div>
-  <p class="src">${FEE_ASOF}時点の目安です。受入れ人数やご支援の内容によって変わる場合があります。詳しくはお見積りいたします。</p>
+  <p class="src">${FEE_ASOF}時点の目安です。登録支援の料金は基本の金額で、分野・就業場所・受入れ人数・ご支援の内容によって変わります。詳しくはお見積りいたします。</p>
 </div></section>
 <section class="blk"><div class="wrap">
   <div class="lbl">Channel</div>
