@@ -475,6 +475,60 @@ ${crumbs(crumb)}
 ${dlBand(MATS[0])}` });
 }
 
+// ---------- 受入れ実績レポート（2026-12-24）: 四半期ごとの 集計。数字は すべて feed（CRM 雇用管理の 入社日）から 計算、手で 書かない ----------
+/* 期間 = いちばん 新しい 入社日が 入る 四半期の 初日 〜 その 入社日。feed は 新しい 60 行までなので、古い 四半期は 出さない。 */
+function reportData() {
+  if (!FEED.length) return null;
+  const last = FEED[0].date, y = +last.slice(0, 4), q = Math.floor((+last.slice(5, 7) - 1) / 3), m0 = q * 3 + 1;
+  const from = `${y}-${String(m0).padStart(2, '0')}-01`;
+  const rows = FEED.filter((x) => x.date >= from && x.date <= last);
+  const total = rows.reduce((a, x) => a + x.n, 0);
+  if (total < 10) return null;   // 少なすぎる 期間は 出さない
+  const by = (k) => { const o = {}; for (const x of rows) { const v = (k(x) || '').trim() || 'その他'; o[v] = (o[v] || 0) + x.n; } return Object.entries(o).sort((a, b) => (a[0] === 'その他') - (b[0] === 'その他') || b[1] - a[1] || (a[0] < b[0] ? -1 : 1)); };
+  const months = by((x) => x.date.slice(0, 7)).sort((a, b) => (a[0] < b[0] ? -1 : 1));
+  const jd = (d) => `${+d.slice(0, 4)}年${+d.slice(5, 7)}月${+d.slice(8, 10)}日`;
+  return { y, q: q + 1, from, last, total, rows, field: by((x) => x.field), nat: by((x) => x.nationality), pref: by((x) => x.pref), months,
+    label: `${y}年${m0}月〜${m0 + 2}月`, range: `${jd(from)}〜${jd(last)}`, pct: (v) => Math.round((v / total) * 1000) / 10 };
+}
+function reportPage(R) {
+  const S = GOV.ssw, url = '/jisseki/report/';
+  const tb = (head, list, extra) => `<div class="tbw"><table class="tb tb-n"><thead><tr><th>${head}</th><th>入社人数</th><th>割合</th>${extra ? `<th>${extra.h}</th>` : ''}</tr></thead><tbody>${list.map(([k, v]) => `<tr><td>${esc(k)}</td><td>${num(v)}名</td><td>${R.pct(v)}%</td>${extra ? `<td>${extra.f(k)}</td>` : ''}</tr>`).join('')}</tbody></table></div>`;
+  const top = (l) => l[0] ? `${l[0][0]}（${R.pct(l[0][1])}%）` : '';
+  const desc = `BIGLIGHT が支援した特定技能外国人材の入社は、${R.range}で${R.total}名。分野別は${top(R.field)}、国籍別は${top(R.nat)}が最多。分野・国籍・都道府県・月ごとの集計です。`;
+  const ld = [crumbsLd([['受入れ実績', '/jisseki/'], ['受入れ実績レポート', url]]), {
+    '@context': 'https://schema.org', '@type': 'Dataset', '@id': SITE + url + '#dataset', name: `BIGLIGHT 特定技能 受入れ実績レポート（${R.label}）`, description: desc, url: SITE + url,
+    temporalCoverage: `${R.from}/${R.last}`, dateModified: R.last, inLanguage: 'ja', spatialCoverage: { '@type': 'Country', name: '日本' },
+    creator: { '@id': 'https://biglight.jp/#org' }, publisher: { '@id': 'https://biglight.jp/#org' }, isAccessibleForFree: true,
+    variableMeasured: ['入社人数', '分野', '国籍', '都道府県', '入社月'], measurementTechnique: '自社の雇用管理システムに登録された入社日をもとに集計' }];
+  return page({ url, title: `特定技能 受入れ実績レポート（${R.label}）｜分野・国籍・都道府県別｜特定技能ノート`, desc, ld, body: `
+${crumbs([['受入れ実績', '/jisseki/'], ['受入れ実績レポート', '']])}
+<section class="ph"><div class="wrap"><h1>特定技能 受入れ実績レポート（${R.label}）</h1><p>BIGLIGHT が支援し、${R.range}に入社した特定技能外国人材は<b>${R.total}名</b>でした。分野別では${top(R.field)}、国籍別では${top(R.nat)}が最も多くなっています。</p></div></section>
+<section class="sec"><div class="wrap">
+  <div class="kpi kpi3">
+    <div class="st st-or"><span>入社人数</span><b>${num(R.total)}<small>名</small></b><em>${R.range}</em></div>
+    <div class="st st-bl"><span>分野</span><b>${R.field.length}<small>分野</small></b><em>最多 ${esc(R.field[0][0])}</em></div>
+    <div class="st st-li"><span>就業先の都道府県</span><b>${R.pref.filter(([k]) => k !== 'その他').length}<small>都府県</small></b><em>最多 ${esc(R.pref[0][0])}</em></div>
+  </div>
+  <h2 class="h2l">分野別</h2>
+  ${tb('分野', R.field)}
+  <h2 class="h2l">国籍別</h2>
+  ${tb('国籍', R.nat, { h: `全国の特定技能（${esc(S.asOf)}）`, f: (k) => (S.natPct[k] != null ? S.natPct[k] + '%' : '—') })}
+  <h2 class="h2l">就業先の都道府県別</h2>
+  ${tb('都道府県', R.pref)}
+  <h2 class="h2l">月別</h2>
+  ${tb('入社月', R.months.map(([k, v]) => [`${+k.slice(0, 4)}年${+k.slice(5, 7)}月`, v]))}
+  <h2 class="h2l">集計の方法</h2>
+  <table class="tb"><tbody>
+    <tr><th>対象</th><td>BIGLIGHT株式会社（登録支援機関 21登-006596）が支援し、期間中に入社した特定技能外国人材</td></tr>
+    <tr><th>期間</th><td>${R.range}（入社日ベース）。四半期の途中は速報値で、入社のたびに更新します</td></tr>
+    <tr><th>もとデータ</th><td>自社の雇用管理システムに登録された入社日・国籍・分野・就業先の都道府県</td></tr>
+    <tr><th>掲載しないもの</th><td>会社名・氏名。内定の段階は含みません</td></tr>
+  </tbody></table>
+  <p class="src">全国の国籍別割合の出典：<a href="${esc(S.url)}">${esc(S.src)}</a>。このページの数字は、出典を「BIGLIGHT株式会社 特定技能ノート」と明記のうえ引用できます。</p>
+  <div class="more more-2"><a class="btn b-ln" href="/jisseki/">入社の記録を1件ずつ見る${ICON.arrow}</a><a class="btn b-or" href="${CORP}/contact/">${ICON.chat}自社の受入れを相談する</a></div>
+</div></section>` });
+}
+
 // ---------- 受入れ実績 ----------
 function jissekiPage() {
   const crumb = [['受入れ実績', '']];
@@ -751,6 +805,8 @@ PAGE('/field/', fieldIndex());
 for (const f of FIELDS) PAGE(`/field/${f.slug}/`, fieldPage(f));
 PAGE('/data/', dataPage());
 if (FEED.length) add('/jisseki/', jissekiPage(), iso(FEED[0].date));
+const REPORT = process.env.TOKUTEI_REPORT === '1' ? reportData() : null;   // 2026-12-24: CEO の 確認が 済むまで 出さない（workflow の env で 1 に）
+if (REPORT) add('/jisseki/report/', reportPage(REPORT), iso(REPORT.last));
 PAGE('/support/', supportPage());
 PAGE('/download/', download());
 PAGE('/about/', about());
