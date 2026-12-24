@@ -189,6 +189,9 @@ module.exports = function seo(pages, { OUT, SITE, ARTICLES, WEBP = {}, DATED = {
     const qa = [...html.matchAll(/<details><summary><b>Q<\/b><span>([\s\S]*?)<\/span><i><\/i><\/summary><div class="ans"><b>A<\/b><div>([\s\S]*?)<\/div><\/div><\/details>/g)];
     if (qa.length) graph.push({ '@type': 'FAQPage', mainEntity: qa.map(([, q, a]) => ({ '@type': 'Question', name: strip(q), acceptedAnswer: { '@type': 'Answer', text: strip(a) } })) });
     if (JOBS[dir]) graph.push(JOBS[dir]);
+    // 2026-12-24 料金の目安（build.cjs の FEE_SHIEN と 同じ 金額）: 登録支援 月額 25,000円／1名
+    if (ja && dir === 'service/tokutei-ginou/') graph.push({ '@type': 'Service', '@id': url + '#shien', name: '登録支援（特定技能外国人の支援委託）', serviceType: '登録支援機関による義務的支援', provider: { '@id': 'https://biglight.jp/#org' }, areaServed: { '@type': 'Country', name: 'JP' },
+      offers: { '@type': 'Offer', url: url + '#fee', priceCurrency: 'JPY', price: 25000, priceSpecification: { '@type': 'UnitPriceSpecification', price: 25000, priceCurrency: 'JPY', valueAddedTaxIncluded: false, unitText: '特定技能外国人1名あたり・月額', billingDuration: 'P1M' } } });
     if (ja && dir === 'about/message/') { graph.push(PERSON); page.about = { '@id': PERSON['@id'] }; page.primaryImageOfPage = { '@type': 'ImageObject', url: PERSON.image, width: 1092, height: 1200 }; }
     const ld = JSON.stringify({ '@context': 'https://schema.org', '@graph': graph });
 
