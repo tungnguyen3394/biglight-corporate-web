@@ -93,6 +93,7 @@ const FIELDS = [
 });
 const NAVF = [['kaigo', '介護'], ['inshoku', '飲食料品製造'], ['kogyo', '工業製品製造'], ['kensetsu', '建設'], ['gaishoku', '外食']];
 const fieldArticles = (f) => NEWS.filter((n) => f.re.test(n.title));
+const FRICH = require('./fields.cjs').F;
 
 // ---------- tài liệu (CRM materials/request: id phải có trong MATERIALS của CRM) ----------
 const MATS = [
@@ -426,10 +427,33 @@ function fieldPage(f) {
   if (f.ik == null) notes.push('この分野は育成就労の対象外です（分野別運用方針）。');
   if (f.t1 === 0) notes.push(`${S.asOf}時点の在留者はまだいません。2026年1月の閣議決定で追加された分野です。`);
   const m = matById(f.guide);
-  return page({ url: `/field/${f.slug}/`, title: `特定技能「${f.name}」分野｜在留者数・受入れ見込数・充足率｜特定技能ノート`, desc: `特定技能「${f.name}」分野の1号在留者数は${num(f.t1)}人（${S.asOf}）、受入れ見込数は${num(f.cap)}人${f.pct != null ? `、充足率${f.pct}%` : ''}。関連する解説記事と受入れガイド。`, ld: [crumbsLd([['全19分野', '/field/'], [f.name, `/field/${f.slug}/`]])], body: `
+  const R = FRICH[f.slug];
+  const tb2 = (rows) => `<table class="tb tb-t"><tbody>${rows.map(([k, v]) => `<tr><th>${esc(k)}</th><td>${esc(v)}</td></tr>`).join('')}</tbody></table>`;
+  const ld = [crumbsLd([['全19分野', '/field/'], [f.name, `/field/${f.slug}/`]])];
+  if (R && R.faq && R.faq.length) ld.push({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: R.faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) });
+  const title = R ? `特定技能「${f.name}」分野｜任せられる仕事・試験・受入れ企業の条件｜特定技能ノート` : `特定技能「${f.name}」分野｜在留者数・受入れ見込数・充足率｜特定技能ノート`;
+  const desc = R ? `特定技能「${f.name}」分野で任せられる仕事、本人の試験と日本語の条件、受入れ企業の条件を、所管省庁の資料をもとに整理。1号在留者数は${num(f.t1)}人（${S.asOf}）、受入れ見込数は${num(f.cap)}人。` : `特定技能「${f.name}」分野の1号在留者数は${num(f.t1)}人（${S.asOf}）、受入れ見込数は${num(f.cap)}人${f.pct != null ? `、充足率${f.pct}%` : ''}。関連する解説記事と受入れガイド。`;
+  const rich = !R ? '' : `<section class="sec sec-cream"><div class="wrap">
+  <h2 class="h2c">任せられる仕事</h2>
+  ${tb2(R.work)}
+  ${R.workNote ? `<p class="note">${esc(R.workNote)}</p>` : ''}
+  <h2 class="h2c h2c-g">本人の条件</h2>
+  ${tb2(R.worker)}
+  <h2 class="h2c h2c-g">受入れ企業の条件</h2>
+  <p class="sub">どの分野にも共通する条件（雇用契約・支援計画など）に加えて、${esc(f.name)}分野で求められるものです。</p>
+  ${tb2(R.company)}
+  ${R.points && R.points.length ? `<h2 class="h2c h2c-g">受入れの前に確認すること</h2><ol class="fpt">${R.points.map((x) => `<li>${esc(x)}</li>`).join('')}</ol>` : ''}
+  <p class="src">出典：${R.src.map(([n, u]) => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(n)}</a>`).join('、')}。${R.verified.replace(/^(\d+)-0?(\d+)-0?(\d+)$/, '$1年$2月$3日')}に確認。制度は変わることがあるため、申請の前に最新の資料をご確認ください。</p>
+</div></section>
+<section class="sec"><div class="wrap">
+  <h2 class="h2c">${esc(f.name)}分野のよくある質問</h2>
+  <div class="afaq">${R.faq.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}</div>
+  <div class="more more-2"><a class="btn b-or" href="${CORP}/contact/">${ICON.chat}${esc(f.name)}分野の受入れを相談する</a><a class="btn b-ln" href="${CORP}/service/tokutei-ginou/#fee">登録支援の料金の目安を見る${ICON.arrow}</a></div>
+</div></section>`;
+  return page({ url: `/field/${f.slug}/`, title, desc, ld, body: `
 ${crumbs(crumb)}
 <section class="ph ph-f"><div class="wrap ph-fi">
-  <div><p class="eyebrow">特定技能 分野別</p><h1>特定技能「${esc(f.name)}」分野</h1><p>在留者数と受入れ見込数、関連する記事をまとめました。</p></div>
+  <div><p class="eyebrow">特定技能 分野別</p><h1>特定技能「${esc(f.name)}」分野</h1><p>${R ? esc(R.lead) : '在留者数と受入れ見込数、関連する記事をまとめました。'}</p></div>
   ${f.img ? `<img src="/img/${f.img}" alt="${esc(f.name)}分野の現場" width="700" height="466">` : ''}
 </div></section>
 <section class="sec"><div class="wrap">
@@ -448,6 +472,7 @@ ${crumbs(crumb)}
   <p class="src">出典：<a href="${esc(S.url)}">${esc(S.src)}</a>、<a href="${esc(S.cap.url)}">${esc(S.cap.src)}</a>。充足率は編集部計算。</p>
   ${`<div class="more more-2">${f.corp ? `<a class="btn b-ln" href="${f.corp}">BIGLIGHT の「${esc(f.name)}」受入れ支援を見る${ICON.arrow}</a>` : `<a class="btn b-or" href="${CORP}/contact/">${ICON.chat}${esc(f.name)}分野の受入れを相談する</a>`}${GOVL.FIELD[f.slug] ? `<a class="btn b-ln" href="${GOVL.FIELD[f.slug]}" target="_blank" rel="noopener">${GOVL.OWNER[f.slug]}の公式ページ${EXT}</a>` : ''}</div>`}
 </div></section>
+${rich}
 ${FEED.some((x) => x.field === f.name) ? `<section class="sec"><div class="wrap"><h2 class="h2c">${esc(f.name)}分野の受入れ実績</h2><p class="sub">${FEED_NOTE}</p>${feedList(FEED.filter((x) => x.field === f.name).slice(0, 6))}</div></section>` : ''}
 <section class="sec sec-cream"><div class="wrap"><h2 class="h2c">${arts.length ? esc(f.name) + '分野の記事' : '特定技能の新着記事'}</h2>${arts.length ? `<div class="cards">${arts.map(card).join('')}</div>` : `<div class="cards">${NEWS.slice(0, 3).map(card).join('')}</div><div class="more"><a class="btn b-ln" href="/articles/">記事一覧を見る${ICON.arrow}</a></div>`}</div></section>
 ${dlBand(m)}` });

@@ -532,3 +532,14 @@ a.lb:hover{filter:brightness(.95)}
   .bc a{padding:8px 0}
 }
 .bar-v small,.mat-m{font-size:12px}
+
+/* 分野ページの本文（任せられる仕事・本人の条件・受入れ企業の条件） */
+.h2c-g{margin-top:64px}
+.tb-t{max-width:920px;margin-left:auto;margin-right:auto}
+.tb-t th{width:30%}
+.tb-t td{line-height:1.8}
+.tb-t+.note,.tb-t~.src{max-width:920px;margin-left:auto;margin-right:auto}
+.fpt{max-width:920px;margin:24px auto 0;padding-left:1.4em;font-size:15.5px;line-height:1.9}
+.fpt li{margin:0 0 8px}
+.sec>.wrap>.afaq{max-width:920px;margin:24px auto 0}
+@media(max-width:760px){.h2c-g{margin-top:44px}.tb-t td{font-size:15px;font-weight:400}.tb-t th{width:auto}}
