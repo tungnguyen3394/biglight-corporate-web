@@ -39,12 +39,14 @@ const DIR = path.join(__dirname, 'src/img/partners');
 // ?v=<md5 8 ký tự>: ảnh được cache 30 ngày — đổi nội dung ảnh mà giữ tên file thì phải đổi v, không thì khách cũ vẫn thấy ảnh cũ
 const ver = (f) => require('crypto').createHash('md5').update(fs.readFileSync(path.join(DIR, f))).digest('hex').slice(0, 8);
 const size = (f) => { const b = fs.readFileSync(path.join(DIR, f)); return [b.readUInt32BE(16), b.readUInt32BE(20)]; };
+// 2026-12-26 trang chủ nhẹ hơn ~600 KB: nếu có mNN.webp (cùng kích thước điểm ảnh với mNN.png, redesign/tools/img-variants.sh) thì trang dùng bản WebP; PNG gốc vẫn giữ
+const web = (f) => { const w = f.replace(/\.png$/, '.webp'); return fs.existsSync(path.join(DIR, w)) ? w : f; };
 function html(r, lang) {
-  const imgs = (hide) => LIST.map((p) => { const [w, h] = size(p.f); return `<img loading="eager" src="${r}img/partners/${p.f}?v=${ver(p.f)}" alt="" style="--h:${p.h}px" width="${Math.round(w * p.h / h)}" height="${p.h}">`; }).join('');
+  const imgs = (hide) => LIST.map((p) => { const [w, h] = size(p.f); return `<img loading="eager" src="${r}img/partners/${web(p.f)}?v=${ver(web(p.f))}" alt="" style="--h:${p.h}px" width="${Math.round(w * p.h / h)}" height="${p.h}">`; }).join('');
   return `<section class="ptn" aria-label="${LABEL[lang] || LABEL.ja}"><div class="ptn-in">
   <div class="ptn-lb"><span class="en">PARTNERS</span><span class="ja">${LABEL[lang] || LABEL.ja}</span></div>
   <div class="ptn-vp"><div class="ptn-tr"><div class="ptn-g">${imgs(false)}</div><div class="ptn-g" aria-hidden="true">${imgs(true)}</div></div></div>
 </div></section>`;
 }
 
-module.exports = { LIST, LABEL, html, DIR };
+module.exports = { LIST, LABEL, html, DIR, web };

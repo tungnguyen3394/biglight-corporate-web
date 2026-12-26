@@ -26,6 +26,11 @@ const readData = (f) => { try { const j = JSON.parse(fs.readFileSync(path.join(_
 const jpd = (v) => (v ? new Date(new Date(v).getTime() + 9 * 3600e3).toISOString().slice(0, 10).replace(/-/g, '.') : '');
 const plain = (h) => String(h || '').replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
 const { cleanBody } = require('../redesign/fetch-news.cjs');
+// 2026-12-26 ảnh bìa bài viết về cùng tên miền (/img/cover/…) — tokutei/fetch-covers.cjs; ảnh nào chưa tải được thì giữ địa chỉ gốc. og:image / JSON-LD vẫn dùng địa chỉ gốc (n.img).
+const COVERS = require('./fetch-covers.cjs');
+try { require('child_process').execFileSync(process.execPath, [path.join(__dirname, 'fetch-covers.cjs')], { stdio: 'inherit', timeout: 180000 }); } catch (e) { console.warn('⚠ fetch-covers lỗi — dùng ảnh bìa ở địa chỉ gốc'); }
+const COVER_USED = new Set();
+const coverSrc = (u) => { const f = COVERS.nameOf(u); try { if (f && fs.statSync(path.join(COVERS.DIR, f)).size > 0) { COVER_USED.add(f); return '/img/cover/' + f; } } catch (e) {} return u; };
 const OWN = readData('posts.json').filter((p) => p && p.slug && p.title).map((p) => Object.assign(p, { body: cleanBody(p.body, String(p.title), String(p.slug)) })).map((p) => ({
   slug: String(p.slug), title: String(p.title), cat: '特定技能ノート', catId: String(p.category || 'tokutei'), own: true,
   // ngày sửa sớm hơn ngày đăng (bài hẹn giờ: sửa xong rồi mới tới giờ đăng) → coi như chưa sửa, không hiện 「更新」
@@ -126,6 +131,25 @@ const ICON = {
 };
 
 // ---------- khung trang ----------
+// 2026-12-26 LCP điện thoại (Lighthouse: /articles/ 5.1 s, FCP 2.4 s):
+//  · CSS Google Fonts (122 KB) không còn chặn lần vẽ đầu: <link rel="preload" as="style" id="gf"> → tk.js đổi thành stylesheet.
+//    CSP của site này: script-src 'self' (KHÔNG inline script, KHÔNG onload=) → phải làm trong tk.js; tắt JS thì <noscript> lo. Font vẫn y như cũ (display=swap).
+//  · ảnh fetchpriority="high" đầu tiên trong trang → <link rel="preload" as="image"> đầu <head>; ảnh ở biglight.jp (アイキャッチ) thì thêm preconnect
+//  · imgset(): ảnh /img/<tên>.webp có bản nhỏ <tên>-w<N>.webp (redesign/tools/img-variants.sh) → srcset
+const FONTS = 'https://fonts.googleapis.com/css2?family=Inter:wght@500;700;800&family=Noto+Sans+JP:wght@400;500;700;900&display=swap';
+const IMGSIZE = require('../redesign/imgsize.cjs');
+const imgset = (file, sizes) => { // file = tên trong tokutei/src/img
+  const dir = path.join(SRC, 'img'); const vs = IMGSIZE.variants(dir, file); if (!vs.length) return '';
+  return ` srcset="${vs.map((v) => `/img/${v.f} ${v.w}w`).concat(`/img/${file} ${IMGSIZE.size(path.join(dir, file))[0]}w`).join(', ')}" sizes="${sizes}"`;
+};
+function preloadImg(body) {
+  const img = body.match(/(<source [^>]*type="image\/webp"[^>]*>)?<img [^>]*fetchpriority="high"[^>]*>/); const tag = img ? img[1] || img[0] : ''; // <picture>: lấy <source> WebP
+  if (!tag) return '';
+  const at = (k) => { const x = tag.match(new RegExp('\\s' + k + '="([^"]*)"')); return x ? x[1] : ''; };
+  const src = at('src'), set = at('srcset');
+  const pc = src.startsWith(CORP + '/') ? `<link rel="preconnect" href="${CORP}">\n` : '';
+  return pc + `<link rel="preload" as="image"${/\ssizes=/.test(tag) && set ? ` imagesrcset="${set}" imagesizes="${at('sizes')}"` : ` href="${src || set}"`}${at('type') ? ` type="${at('type')}"` : ''} fetchpriority="high">\n`;
+}
 function page({ url, title, desc, body, canonical, ld = [], og = '', noindex = false }) {
   const can = canonical || SITE + url;
   const robots = INDEX && !noindex ? 'index,follow' : 'noindex,follow';
@@ -154,7 +178,8 @@ function page({ url, title, desc, body, canonical, ld = [], og = '', noindex = f
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="theme-color" content="#f08a24">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@500;700;800&family=Noto+Sans+JP:wght@400;500;700;900&display=swap">
+${preloadImg(body)}<link rel="preload" as="style" href="${FONTS}" id="gf">
+<noscript><link rel="stylesheet" href="${FONTS}"></noscript>
 <link rel="stylesheet" href="/assets/tk.css?v=${CSSV}">
 ${[ORG_LD, { '@context': 'https://schema.org', '@type': 'WebSite', '@id': SITE + '/#website', name: '特定技能ノート', alternateName: '特定技能ノート by BIGLIGHT', url: SITE + '/', publisher: { '@id': ORG_ID }, inLanguage: 'ja' }].concat(ld).map((j) => `<script type="application/ld+json">${JSON.stringify(j).replace(/</g, '\\u003c')}</script>`).join('\n')}
 </head>
@@ -218,10 +243,10 @@ function footer() {
 
 // ---------- mảnh dùng chung ----------
 const label = (c) => `<span class="lb ${c.c}">${c.name}</span>`;
-function card(n) {
+function card(n, lcp) { // lcp = thẻ đầu của trang danh sách: ảnh lớn nhất màn hình đầu trên điện thoại → tải ngay, ưu tiên cao
   const c = mainCat(n);
   return `<a class="card" href="/articles/${n.slug}/">
-    <div class="card-i"><img src="${esc(n.img)}" alt="${esc(n.title)}" loading="lazy" width="640" height="360"></div>
+    <div class="card-i"><img src="${esc(coverSrc(n.img))}" alt="${esc(n.title)}" ${lcp ? 'fetchpriority="high"' : 'loading="lazy"'} width="640" height="360"></div>
     <div class="card-b"><div class="card-m">${label(c)}<time datetime="${iso(n.date)}">${n.date}</time></div><b>${esc(n.title)}</b></div>
   </a>`;
 }
@@ -261,7 +286,7 @@ function feedTicker(items) {
 }
 function partnersStrip() {
   const dim = (f) => { const b = fs.readFileSync(path.join(PARTNERS.DIR, f)); return [b.readUInt32BE(16), b.readUInt32BE(20)]; };   // PNG IHDR
-  const imgs = () => PARTNERS.LIST.map((p) => { const [w, h] = dim(p.f); const hh = Math.round(p.h * 0.62); return `<img src="/img/partners/${p.f}" alt="" loading="eager" width="${Math.round(w * hh / h)}" height="${hh}" style="height:${hh}px;width:auto">`; }).join('');
+  const imgs = () => PARTNERS.LIST.map((p) => { const [w, h] = dim(p.f); const hh = Math.round(p.h * 0.62); return `<img src="/img/partners/${PARTNERS.web(p.f)}" alt="" loading="eager" width="${Math.round(w * hh / h)}" height="${hh}" style="height:${hh}px;width:auto">`; }).join('');
   return `<section class="ptn" aria-label="お取引企業"><div class="wrap ptn-in"><div class="ptn-lb"><b>お取引企業</b></div>
   <div class="ptn-vp"><div class="ptn-tr"><div class="ptn-g">${imgs()}</div><div class="ptn-g" aria-hidden="true">${imgs()}</div></div></div></div></section>`;
 }
@@ -279,7 +304,7 @@ function home() {
     ${stats()}
     <div class="cta2"><a class="btn b-or big" href="/download/">${ICON.dl}受入れガイドを無料で読む</a><a class="btn b-bl big" href="${CORP}/contact/">${ICON.chat}無料で相談する</a></div>
   </div>
-  <div class="hero-p"><picture><source srcset="/img/svc-ssw2.webp" type="image/webp"><img src="/img/svc-ssw2.jpg" alt="現場で笑顔を見せる外国人材" width="1500" height="1000" fetchpriority="high"></picture></div>
+  <div class="hero-p"><picture><source${imgset('svc-ssw2.webp', '(max-width:640px) calc(100vw - 48px), (max-width:900px) 40vw, 576px') || ' srcset="/img/svc-ssw2.webp"'} type="image/webp"><img src="/img/svc-ssw2.jpg" alt="現場で笑顔を見せる外国人材" width="1500" height="1000" fetchpriority="high"></picture></div>
 </div></section>
 ${partnersStrip()}
 ${FEED.length ? `<section class="sec"><div class="wrap">
@@ -293,7 +318,7 @@ ${supportBand()}
 <section class="sec sec-cream"><div class="wrap">
   <h2 class="h2c">新着記事</h2>
   <div class="lbs">${CATS.map((c) => `<a class="lb ${c.c}" href="/category/${c.id}/">${c.name}</a>`).join('')}</div>
-  <div class="cards">${list.map(card).join('')}</div>
+  <div class="cards">${list.map((n) => card(n)).join('')}</div>
   <div class="more"><a class="btn b-ln" href="/articles/">記事一覧を見る${ICON.arrow}</a></div>
 </div></section>
 
@@ -328,7 +353,7 @@ ${crumbs(crumb)}
 <section class="ph"><div class="wrap"><h1>${esc(h1)}</h1><p>${esc(desc)}</p>
   <div class="lbs lbs-l"><a class="lb lb-all${url === '/articles/' ? ' on' : ''}" href="/articles/">すべて</a>${CATS.map((c) => `<a class="lb ${c.c}${url === '/category/' + c.id + '/' ? ' on' : ''}" href="/category/${c.id}/">${c.name}</a>`).join('')}</div>
 </div></section>
-<section class="sec sec-cream"><div class="wrap">${items.length ? `<div class="cards">${items.map(card).join('')}</div>` : '<p class="empty">記事を準備しています。</p>'}</div></section>
+<section class="sec sec-cream"><div class="wrap">${items.length ? `<div class="cards">${items.map((n, i) => card(n, i === 0)).join('')}</div>` : '<p class="empty">記事を準備しています。</p>'}</div></section>
 ${dlBand(MATS[0])}`, ld: [crumbsLd(crumb.map(([t, u], i) => [t, u || (i === crumb.length - 1 ? url : '')]))] }); // 2026-12-26 SEO 監査: 最後 の 行 に URL が 無く、トップ を 指して いた
 }
 
@@ -397,7 +422,7 @@ ${crumbs(crumb)}
     <div class="art-d"><span>公開 <time datetime="${iso(n.date)}">${n.date}</time></span>${n.mod && n.mod !== n.date ? `<span>更新 <time datetime="${iso(n.mod)}">${n.mod}</time></span>` : ''}<span>${esc(n.read)}で読めます</span></div>
     <div class="by"><span class="by-i">${MARK(30)}</span><span><b>BIGLIGHT株式会社 編集部</b><small>監修：<a href="${CORP}/about/message/" style="font-size:inherit">グエン・タン・トゥン</a>（代表取締役）</small><small>登録支援機関 21登-006596 ／ 有料職業紹介事業 23-ユ-302414</small></span><a href="/about/#policy">編集方針</a></div>
   </header>
-  <div class="art-i"><img src="${esc(n.img)}" alt="${esc(n.title)}" width="1200" height="675" fetchpriority="high"></div>
+  <div class="art-i"><img src="${esc(coverSrc(n.img))}" alt="${esc(n.title)}" width="1200" height="675" fetchpriority="high"></div>
   <div class="ab">${body}</div>
   ${n.faq && n.faq.length ? `<section class="afaq"><h2>よくある質問</h2>${n.faq.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}</section>` : ''}
   <section class="cons">
@@ -406,7 +431,7 @@ ${crumbs(crumb)}
     <div class="cta2"><a class="btn b-or big" href="${CORP}/contact/">${ICON.chat}無料相談（BIGLIGHT公式サイト）</a><a class="btn b-wh big" href="/download/?doc=${m.id}">${ICON.dl}資料をダウンロード</a></div>
   </section>
 </article>
-<section class="sec sec-cream"><div class="wrap"><h2 class="h2c">関連する記事</h2><div class="cards">${rel.map(card).join('')}</div></div></section>` });
+<section class="sec sec-cream"><div class="wrap"><h2 class="h2c">関連する記事</h2><div class="cards">${rel.map((n) => card(n)).join('')}</div></div></section>` });
 }
 
 // ---------- 分野 ----------
@@ -454,7 +479,7 @@ function fieldPage(f) {
 ${crumbs(crumb)}
 <section class="ph ph-f"><div class="wrap ph-fi">
   <div><p class="eyebrow">特定技能 分野別</p><h1>特定技能「${esc(f.name)}」分野</h1><p>${R ? esc(R.lead) : '在留者数と受入れ見込数、関連する記事をまとめました。'}</p></div>
-  ${f.img ? `<img src="/img/${f.img}" alt="${esc(f.name)}分野の現場" width="700" height="466">` : ''}
+  ${f.img ? `<img src="/img/${f.img}"${imgset(f.img, '(max-width:640px) calc(100vw - 48px), (max-width:900px) 300px, 420px')} alt="${esc(f.name)}分野の現場" width="700" height="466" fetchpriority="high">` : ''}
 </div></section>
 <section class="sec"><div class="wrap">
   <div class="kpi">
@@ -474,7 +499,7 @@ ${crumbs(crumb)}
 </div></section>
 ${rich}
 ${FEED.some((x) => x.field === f.name) ? `<section class="sec"><div class="wrap"><h2 class="h2c">${esc(f.name)}分野の受入れ実績</h2><p class="sub">${FEED_NOTE}</p>${feedList(FEED.filter((x) => x.field === f.name).slice(0, 6))}</div></section>` : ''}
-<section class="sec sec-cream"><div class="wrap"><h2 class="h2c">${arts.length ? esc(f.name) + '分野の記事' : '特定技能の新着記事'}</h2>${arts.length ? `<div class="cards">${arts.map(card).join('')}</div>` : `<div class="cards">${NEWS.slice(0, 3).map(card).join('')}</div><div class="more"><a class="btn b-ln" href="/articles/">記事一覧を見る${ICON.arrow}</a></div>`}</div></section>
+<section class="sec sec-cream"><div class="wrap"><h2 class="h2c">${arts.length ? esc(f.name) + '分野の記事' : '特定技能の新着記事'}</h2>${arts.length ? `<div class="cards">${arts.map((n) => card(n)).join('')}</div>` : `<div class="cards">${NEWS.slice(0, 3).map((n) => card(n)).join('')}</div><div class="more"><a class="btn b-ln" href="/articles/">記事一覧を見る${ICON.arrow}</a></div>`}</div></section>
 ${dlBand(m)}` });
 }
 
@@ -743,7 +768,7 @@ fs.writeFileSync(path.join(OUT, 'assets', 'tk.css'), CSS);
 fs.writeFileSync(path.join(OUT, 'assets', 'tk.js'), JS);
 fs.cpSync(path.join(SRC, 'img'), path.join(OUT, 'img'), { recursive: true });
 fs.mkdirSync(path.join(OUT, 'img', 'partners'), { recursive: true });
-for (const p of PARTNERS.LIST) fs.copyFileSync(path.join(PARTNERS.DIR, p.f), path.join(OUT, 'img', 'partners', p.f));
+for (const p of PARTNERS.LIST) for (const f of new Set([p.f, PARTNERS.web(p.f)])) fs.copyFileSync(path.join(PARTNERS.DIR, f), path.join(OUT, 'img', 'partners', f));
 // khoá IndexNow (Bing…): dùng chung khoá với biglight.jp, file phải nằm ở gốc tên miền này
 for (const f of fs.readdirSync(path.join(__dirname, '..', 'redesign', 'src'))) if (/^[0-9a-f]{32}\.txt$/.test(f)) fs.copyFileSync(path.join(__dirname, '..', 'redesign', 'src', f), path.join(OUT, f));
 for (const f of ['favicon.svg', 'favicon-32.png', 'apple-touch-icon.png', 'og.png']) if (fs.existsSync(path.join(SRC, f))) fs.copyFileSync(path.join(SRC, f), path.join(OUT, f));
@@ -807,4 +832,7 @@ fs.writeFileSync(path.join(OUT, '.pagehash.json'), JSON.stringify(HASHES, null, 
 fs.writeFileSync(path.join(OUT, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`);
 // không deploy một trang gần như trống (admin không trả bài / file dữ liệu hỏng). Chạy tay ở máy: TOKUTEI_MIN_POSTS=0
 if (NEWS.length < Number(process.env.TOKUTEI_MIN_POSTS || 10)) { console.error('✗ chỉ có ' + NEWS.length + ' bài — dừng, không deploy'); process.exit(1); }
+// ảnh bìa đã dùng trong các trang vừa dựng (coverSrc) → /img/cover/
+fs.mkdirSync(path.join(OUT, 'img', 'cover'), { recursive: true });
+for (const f of COVER_USED) fs.copyFileSync(path.join(COVERS.DIR, f), path.join(OUT, 'img', 'cover', f));
 console.log(`tokutei: ${urls.length} trang, ${NEWS.length} bài (${OWN.length} bài viết ở admin), 受入れ実績 ${FEED.length}, MOVED=${MOVED}`);
