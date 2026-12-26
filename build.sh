@@ -562,7 +562,7 @@ OGTITLE='BIGLIGHT株式会社｜特定技能・技人国人材紹介・登録支
 OGDESC='ベトナム・インドネシア人材を中心に、特定技能・技人国人材のご紹介から定着支援までワンストップでサポート。外国人採用のパートナーとして企業様の人材課題を解決します。'
 build index.html \
   "BIGLIGHT株式会社｜特定技能・技人国の外国人材紹介・定着支援【名古屋】" \
-  "BIGLIGHT株式会社は、特定技能・技人国の外国人材を、採用から定着までワンストップでご紹介。完全成功報酬・最長1年保証、登録支援機関として名古屋・東海エリアの企業様を伴走支援します。" \
+  "BIGLIGHT株式会社は、特定技能・技人国の外国人材を、採用から定着までワンストップでご紹介。完全成功報酬。早期退職時の対応は、ご契約前に書面でご説明します。登録支援機関として名古屋・東海エリアの企業様を伴走支援します。" \
   "/" \
   hero.html issues.html solband.html home-service.html strength.html stats.html news.html cta.html nn-home.html
 OGTITLE=""; OGDESC=""

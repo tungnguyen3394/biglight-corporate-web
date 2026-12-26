@@ -158,6 +158,7 @@ ${pageHead('We are', 'Company profile', aboutTabs('company'))}
     <div><dt>Email</dt><dd><a class="bmail" data-u="ofni" data-d="pj.thgilgib" href="${L('contact/index.html')}">Contact form</a><small class="bmail-n">Please do not send sales or solicitation messages.</small></dd></div>
     <div><dt>Founded</dt><dd>August 12, 2021</dd></div>
     <div><dt>Capital</dt><dd>5,000,000 JPY</dd></div>
+    <div><dt>Corporate Number</dt><dd>1180001147458</dd></div>
     <div><dt>Business</dt><dd>Support for Specified Skilled Workers<br>Placement of highly skilled foreign professionals<br>Support apps (BIGLIGHT Portal / Academy / JOB)</dd></div>
     <div><dt>Licenses</dt><dd>Fee-charging employment placement business license No. 23-ユ-302414<br>Registered Support Organization No. 21登-006596</dd></div>
     <div><dt>Banks</dt><dd>Sumitomo Mitsui Banking Corporation<br>The Aichi Bank<br>The Chunichi Shinkin Bank</dd></div>

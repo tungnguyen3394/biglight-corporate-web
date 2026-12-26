@@ -155,6 +155,7 @@ ${pageHead('We are', 'Thông tin công ty', aboutTabs('company'))}
     <div><dt>Email</dt><dd><a class="bmail" data-u="ofni" data-d="pj.thgilgib" href="${L('contact/index.html')}">Biểu mẫu liên hệ</a><small class="bmail-n">Xin vui lòng không gửi liên hệ chào hàng, quảng cáo.</small></dd></div>
     <div><dt>Ngày thành lập</dt><dd>12/8/2021</dd></div>
     <div><dt>Vốn điều lệ</dt><dd>5.000.000 yên</dd></div>
+    <div><dt>Mã số pháp nhân (法人番号)</dt><dd>1180001147458</dd></div>
     <div><dt>Lĩnh vực kinh doanh</dt><dd>Hỗ trợ lao động Kỹ năng đặc định<br>Giới thiệu nhân lực nước ngoài trình độ cao<br>Cung cấp ứng dụng hỗ trợ (BIGLIGHT Portal / Academy / JOB)</dd></div>
     <div><dt>Giấy phép</dt><dd>Giấy phép kinh doanh giới thiệu việc làm có thu phí số 23-ユ-302414<br>Số đăng ký tổ chức hỗ trợ đăng ký 21登-006596</dd></div>
     <div><dt>Ngân hàng giao dịch</dt><dd>Ngân hàng Sumitomo Mitsui<br>Ngân hàng Aichi<br>Ngân hàng Chunichi Shinkin</dd></div>
