@@ -1966,7 +1966,6 @@ const numBand = () => `
   <div class="nums-g">
     <div><b>16<small>分野</small></b><span>特定技能の全分野に対応</span></div>
     <div><b>0<small>円</small></b><span>採用が決まるまで費用ゼロ<br>（完全成功報酬）</span></div>
-    <div><b>1<small>年</small></b><span>入社後の保証期間（最長）</span></div>
     <div><b>4<small>言語</small></b><span>母国語でサポート<br>ベトナム・インドネシア・ミャンマー・ネパール</span></div>
   </div>
 </div></div></section>`;
@@ -2181,6 +2180,7 @@ ${pageHead('We are','私たちについて',aboutTabs(r,'company'),'会社概要
     <div><dt>メール</dt><dd><a class="bmail" data-u="ofni" data-d="pj.thgilgib" href="${r}contact/index.html">お問い合わせフォーム</a><small class="bmail-n">営業・勧誘を目的としたご連絡はご遠慮ください</small></dd></div>
     <div><dt>設立年月日</dt><dd>2021年8月12日</dd></div>
     <div><dt>資本金</dt><dd>5,000,000円</dd></div>
+    <div><dt>法人番号</dt><dd>1180001147458</dd></div>
     <div><dt>事業内容</dt><dd>特定技能外国人支援事業<br>外国人高度人材紹介事業<br>支援アプリの導入・提供（BIGLIGHT ポータル／アカデミー／JOB）</dd></div>
     <div><dt>許可番号</dt><dd>有料職業紹介事業許可番号 / 23-ユ-302414<br>登録支援機関登録番号 / 21登-006596</dd></div>
     ${AICHI_SDGS.on?`<div><dt>認定・登録</dt><dd>愛知県SDGs登録制度「あいちSDGsパートナーズ」登録（${AICHI_SDGS.since}）</dd></div>`:''}

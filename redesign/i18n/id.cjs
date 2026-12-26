@@ -158,6 +158,7 @@ ${pageHead('We are', 'Profil perusahaan', aboutTabs('company'))}
     <div><dt>Email</dt><dd><a class="bmail" data-u="ofni" data-d="pj.thgilgib" href="${L('contact/index.html')}">Formulir kontak</a><small class="bmail-n">Mohon tidak mengirim pesan penjualan atau penawaran.</small></dd></div>
     <div><dt>Didirikan</dt><dd>12 Agustus 2021</dd></div>
     <div><dt>Modal</dt><dd>5.000.000 JPY</dd></div>
+    <div><dt>Nomor Badan Hukum (法人番号)</dt><dd>1180001147458</dd></div>
     <div><dt>Bidang usaha</dt><dd>Dukungan bagi Pekerja Berketerampilan Spesifik (Tokutei Ginou)<br>Penempatan tenaga profesional asing berkeahlian tinggi<br>Aplikasi pendukung (BIGLIGHT Portal / Academy / JOB)</dd></div>
     <div><dt>Izin</dt><dd>Izin usaha penempatan kerja berbayar No. 23-ユ-302414<br>Lembaga Pendukung Terdaftar No. 21登-006596</dd></div>
     <div><dt>Bank</dt><dd>Sumitomo Mitsui Banking Corporation<br>The Aichi Bank<br>The Chunichi Shinkin Bank</dd></div>
