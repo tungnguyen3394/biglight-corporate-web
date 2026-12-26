@@ -2063,7 +2063,7 @@ function home(){ const r='./'; return page({root:r,home:true,title:'BIGLIGHT株�
     <div class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
   </div>
   <div class="vis">
-    ${heroSlide('<img class="mt" src="'+r+'img/hero-meeting5.jpg" width="1600" height="892" alt="経営計画を共有するBIGLIGHTの社内会議">', true)}
+    ${heroSlide('<img class="mt" fetchpriority="high" src="'+r+'img/hero-meeting5.jpg" width="1600" height="892" alt="経営計画を共有するBIGLIGHTの社内会議">', true)}
     ${heroSlide(heroDev(r,'desk-job2.jpg','shot-job2.jpg','BIGLIGHT JOB の画面'), false, 'devs')}
     ${heroSlide(heroDev(r,'desk-academy.jpg','shot-academy.jpg','BIGLIGHT Academy の画面'), false, 'devs')}
   </div>

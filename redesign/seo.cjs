@@ -163,7 +163,8 @@ module.exports = function seo(pages, { OUT, SITE, ARTICLES, WEBP = {}, DATED = {
     // link ngoài → tab mới
     html = html.replace(/<a ([^>]*?)href="(https?:\/\/(?!(?:new\.)?biglight\.jp)[^"]+)"(?![^>]*target=)/g, '<a $1href="$2" target="_blank" rel="noopener"');
     // 1) URL sạch: ".../index.html" → ".../"
-    html = html.replace(/(href=")([^"#]*?)index\.html(#[^"]*)?"/g, (m, a, p, h) => `${a}${p || './'}${h || ''}"`);
+    // 2026-12-26 SEO 監査: ?t=job の ような 問い合わせ 付き の リンク（index.html?t=…）が 残って 301 を 1 回 通って いた
+    html = html.replace(/(href=")([^"#?]*?)index\.html([?#][^"]*)?"/g, (m, a, p, h) => `${a}${p || './'}${h || ''}"`);
 
     // 2) JSON-LD
     const graph = [ORG, WEBSITE];
