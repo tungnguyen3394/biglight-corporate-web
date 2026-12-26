@@ -329,7 +329,7 @@ ${crumbs(crumb)}
   <div class="lbs lbs-l"><a class="lb lb-all${url === '/articles/' ? ' on' : ''}" href="/articles/">すべて</a>${CATS.map((c) => `<a class="lb ${c.c}${url === '/category/' + c.id + '/' ? ' on' : ''}" href="/category/${c.id}/">${c.name}</a>`).join('')}</div>
 </div></section>
 <section class="sec sec-cream"><div class="wrap">${items.length ? `<div class="cards">${items.map(card).join('')}</div>` : '<p class="empty">記事を準備しています。</p>'}</div></section>
-${dlBand(MATS[0])}`, ld: [crumbsLd(crumb)] });
+${dlBand(MATS[0])}`, ld: [crumbsLd(crumb.map(([t, u], i) => [t, u || (i === crumb.length - 1 ? url : '')]))] }); // 2026-12-26 SEO 監査: 最後 の 行 に URL が 無く、トップ を 指して いた
 }
 
 // ---------- bài viết ----------
