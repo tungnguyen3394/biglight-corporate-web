@@ -17,7 +17,7 @@ const copies = {
 };
 Object.assign(copies,{'img/logo-s.webp':'img/logo-s.webp','img/recruit-movie.jpg':'img/recruit-movie.jpg','video/recruit-shigoto.mp4':'video/recruit-shigoto.mp4','img/rc-grain.webp':'img/rc-grain.webp','img/hero-meeting5.jpg':'img/hero-meeting5.jpg','img/recruit-team.jpg':'img/recruit-team.jpg','img/svc-ssw2.jpg':'img/svc-ssw2.jpg','img/engineer-cad.jpg':'img/engineer-cad.jpg','img/field-kogyo.jpg':'img/field-kogyo.jpg','img/field-kensetsu.jpg':'img/field-kensetsu.jpg','img/field-inshoku.jpg':'img/field-inshoku.jpg','img/field-gaishoku.jpg':'img/field-gaishoku.jpg','img/field-unso.jpg':'img/field-unso.jpg','img/field-soko.jpg':'img/field-soko.jpg','img/case-welding.jpg':'img/case-welding.jpg','img/og-image.jpg':'img/og-image.jpg','img/ogp.jpg':'img/ogp.jpg','img/aichi-sdgs-partners.jpg':'img/aichi-sdgs-partners.jpg','img/qr-contact.svg':'img/qr-contact.svg','favicon.ico':'favicon.ico','apple-touch-icon.png':'apple-touch-icon.png','icon-96.png':'icon-96.png','icon-48.png':'icon-48.png','icon-192.png':'icon-192.png','15fa251cf951639f3da79b4cc4db001c.txt':'15fa251cf951639f3da79b4cc4db001c.txt'});
 fs.mkdirSync(path.join(OUT,'img/sdg'),{recursive:true});for(const f of fs.readdirSync(path.join(__dirname,'src/img/sdg')).filter(f=>f.endsWith('.png')))fs.copyFileSync(path.join(__dirname,'src/img/sdg',f),path.join(OUT,'img/sdg',f));
-fs.mkdirSync(path.join(OUT,'img/partners'),{recursive:true});for(const f of fs.readdirSync(path.join(__dirname,'src/img/partners')).filter(f=>f.endsWith('.png')))fs.copyFileSync(path.join(__dirname,'src/img/partners',f),path.join(OUT,'img/partners',f));
+fs.mkdirSync(path.join(OUT,'img/partners'),{recursive:true});for(const f of fs.readdirSync(path.join(__dirname,'src/img/partners')).filter(f=>/\.(png|webp)$/.test(f)))fs.copyFileSync(path.join(__dirname,'src/img/partners',f),path.join(OUT,'img/partners',f));
 fs.mkdirSync(path.join(OUT,'img/people'),{recursive:true});for(const f of fs.readdirSync(path.join(__dirname,'src/img/people')).filter(f=>f.endsWith('.webp')))fs.copyFileSync(path.join(__dirname,'src/img/people',f),path.join(OUT,'img/people',f));
 { let out='';const N=34,S=80;const A=t=>330+110*Math.sin(t*Math.PI*1.9+0.2)-210*t, B=t=>330+110*Math.sin(t*Math.PI*1.9+2.9)-210*t+70*Math.sin(t*Math.PI);
   const mix=(a,b,k)=>a.map((v,i)=>Math.round(v+(b[i]-v)*k));const navy=[11,61,145],blue=[30,111,214],gold=[245,166,35];
@@ -30,6 +30,16 @@ for (const [s,d] of Object.entries(copies)) {
   const w = s.replace(/\.jpg$/, '.webp');
   if (w !== s && fs.existsSync(path.join(__dirname,'src',w))) { const dw = d.replace(/\.jpg$/, '.webp'); fs.copyFileSync(path.join(__dirname,'src',w), path.join(OUT,dw)); WEBP[d] = dw; }
   else fs.copyFileSync(path.join(__dirname,'src',s), path.join(OUT,d));
+}
+// 2026-12-26 ảnh đúng cỡ cho điện thoại: src/img/<tên>-w<N>.webp (redesign/tools/img-variants.sh) → chép sang dist theo TÊN ĐÍCH,
+// VARIANTS['img/x.webp'] = [['img/x-w800.webp',800],…,['img/x.webp',<rộng gốc>]] — seo.cjs gắn srcset cho thẻ <img> có sizes=…
+const IMGSIZE = require('./imgsize.cjs');
+const VARIANTS = {};
+for (const [s,d] of Object.entries(copies)) {
+  if (!/^img\/[^/]+\.(jpg|png|webp)$/.test(s)) continue;
+  const vs = IMGSIZE.variants(path.join(__dirname,'src/img'), path.basename(s)); if (!vs.length) continue;
+  const fin = WEBP[d] || d, db = d.replace(/\.[a-z]+$/, '');
+  VARIANTS[fin] = vs.map(v => { const o = db+'-w'+v.w+'.webp'; fs.copyFileSync(path.join(__dirname,'src/img',v.f), path.join(OUT,o)); return [o, v.w]; }).concat([[fin, IMGSIZE.size(path.join(OUT,fin))[0]]]);
 }
 
 // ---------- SNS (chân trang) ----------
@@ -2024,7 +2034,7 @@ const TK_LINK = `<a href="${TK_SITE}/articles/" target="_blank" rel="noopener">�
 const nimg = (img,r) => /^https?:\/\//.test(img) ? img : r+'img/'+img;
 const news = NEWS.map(n=>[n.date,n.cat,n.title,n.slug,n.img,!!n.pin]);
 const PIN = '<span class="pin"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true"><path fill="currentColor" d="M16 3l5 5-3.2 1.1-3.3 3.3.6 4.6-1.4 1.4-3.6-3.6L5 20l-1-1 5.2-5.1-3.6-3.6L7 8.9l4.6.6 3.3-3.3z"/></svg>固定</span>';
-const nitem = ([d,c,t,slug,img,pin],r='',th=false) => `<a class="nitem${th&&img?' has-th':''}" data-cat="${c}" href="${slug?(isMoved(c)?TK_SITE+'/articles/'+slug+'/':r+'news/'+slug+'/index.html'):'https://biglight.jp/news/'}">${th&&img?`<span class="th"><img src="${nimg(img,r)}" alt="${String(t).replace(/<[^>]+>/g,'').replace(/"/g,'&quot;')}" loading="lazy" decoding="async" width="160" height="84"></span>`:''}<div><div class="tt">${t}</div><div class="mt">${pin?PIN:''}${d}<b>${c}</b></div></div>${circ()}</a>`;
+const nitem = ([d,c,t,slug,img,pin],r='',th=false,eager=false) => `<a class="nitem${th&&img?' has-th':''}" data-cat="${c}" href="${slug?(isMoved(c)?TK_SITE+'/articles/'+slug+'/':r+'news/'+slug+'/index.html'):'https://biglight.jp/news/'}">${th&&img?`<span class="th"><img src="${nimg(img,r)}" alt="${String(t).replace(/<[^>]+>/g,'').replace(/"/g,'&quot;')}" loading="${eager?'eager':'lazy'}" decoding="async" sizes="(max-width:860px) 104px, 160px" width="160" height="84"></span>`:''}<div><div class="tt">${t}</div><div class="mt">${pin?PIN:''}${d}<b>${c}</b></div></div>${circ()}</a>`;
 
 const products = (r) => `
 <div class="rows" style="margin-top:60px">
@@ -2330,7 +2340,7 @@ function newsPage(){ const r='../'; return page({root:r,title:NEWS_H+'｜BIGLIGH
 <section class="ph"><div class="wrap news-side">
   <div><div class="phh"><span class="en" aria-hidden="true">News</span><h1 class="ja-lb">${NEWS_H}</h1></div>${dots}
     ${HAS_MAG?`<div class="filters" id="nf"><a class="on" href="#" data-f="">すべて</a><a href="#oshirase" data-f="お知らせ">お知らせ</a><a href="#magazine" data-f="HR Magazine">HR Magazine</a></div>`:`<div class="filters"><a class="on" href="${r}news/index.html">お知らせ</a>${TK_LINK}</div>`}</div>
-  <div><div class="nlist">${news.map(n=>nitem(n,r,true)).join('')}</div></div>
+  <div><div class="nlist">${news.map((n,i)=>nitem(n,r,true,i<3)).join('')}</div></div>
 </div></section>
 `});}
 
@@ -2560,7 +2570,8 @@ const serviceTabs = (r,on) => `<div class="tabs">
   <a href="${r}service/index.html#fields" class="${on==='field'?'on':''}">FIELDS <span class="ch">›</span></a>
   <a href="${r}case/index.html" class="${on==='case'?'on':''}">CASE <span class="ch">›</span></a>
 </div>`;
-const slant = (src,alt) => `<div class="slant"><div class="s"><img src="${src}" alt="${alt||''}"></div><div class="s"><img src="${src}" alt="${alt||''}"></div><div class="s"><img src="${src}" alt="${alt||''}"></div></div>`;
+// 2026-12-26 ảnh lớn đầu trang (LCP): tải ngay (không lazy), mảnh đầu fetchpriority="high"; sizes → seo.cjs gắn srcset bản -w800 cho điện thoại
+const slant = (src,alt) => `<div class="slant">${[0,1,2].map(i=>`<div class="s"><img loading="eager"${i?'':' fetchpriority="high"'} sizes="(max-width:1120px) 100vw, 1040px" src="${src}" alt="${alt||''}"></div>`).join('')}</div>`;
 // 主力4分野 = lưới ô ảnh; ngành mới (isNew) = 1 hàng kẻ ngang riêng bên dưới
 const fieldTiles = (r,all) => { const list = all.filter(f=>!f.isNew), nw = all.filter(f=>f.isNew);
   return `<div class="ftiles">${list.map(f=>`<a class="ftile" href="${r}service/field/${f.slug}/index.html"><div class="im"><img src="${fieldImg(r,f)}" alt="${f.ja}"></div><div class="nm"><span>${f.ja}</span><small>${f.en}</small></div>${circ()}</a>`).join('')}</div>`
@@ -3307,7 +3318,7 @@ SHIRYO.FIELDS.forEach(f=>{pages[`guide/field/${f.slug}/index.html`]=SHIRYO.field
 /* link trong thân trang (bài お知らせ, trang dịch vụ…) trỏ tới bài đã chuyển → địa chỉ mới, khỏi đi vòng qua 301 */
 if (MOVED_SLUGS.length) { const re = new RegExp('href="(?:https://biglight\\.jp/|/|(?:\\.\\./)+)?news/(' + MOVED_SLUGS.join('|') + ')/(?:index\\.html)?(#[^"]*)?"', 'g');
   for (const k of Object.keys(pages)) if (typeof pages[k] === 'string') pages[k] = pages[k].replace(re, (m, sl, h) => 'href="' + TK_SITE + '/articles/' + sl + '/' + (h || '') + '"'); }
-const nPages=require('./seo.cjs')(pages,{OUT,SITE,ARTICLES,WEBP,HAS_MAG,DATED:{'logistics/':LOGI.FACTS.updated,'logistics/check/':LOGI.FACTS.updated,'service/field/unso/':LOGI.FACTS.updated,'service/field/soko/':LOGI.FACTS.updated}});
+const nPages=require('./seo.cjs')(pages,{OUT,SITE,ARTICLES,WEBP,VARIANTS,HAS_MAG,DATED:{'logistics/':LOGI.FACTS.updated,'logistics/check/':LOGI.FACTS.updated,'service/field/unso/':LOGI.FACTS.updated,'service/field/soko/':LOGI.FACTS.updated}});
 /* 2026-11-01: admin.biglight.jp đọc danh sách này (資料一覧) để xem trực tiếp, kể cả tài liệu chưa hiện ở /contact/ */
 fs.writeFileSync(path.join(OUT,'materials.json'), JSON.stringify(MATERIALS.filter(m=>!m.manual&&!m.group).concat(SHIRYO.FIELDS.map(f=>({id:'field-'+f.slug,name:f.name+'ガイド',desc:f.sum,meta:`A4横 ${SHIRYO.fieldPages(f)}ページ　Web／PDF`,img:`material-field-${f.slug}.jpg`,url:`/guide/field/${f.slug}/`,ver:()=>FIELD_PDF(f.slug),live:true}))).map(m=>({id:m.id,name:m.name,desc:m.desc,meta:m.meta,live:!!m.live,url:SITE.replace(/\/$/,'')+m.url,pdf:SITE.replace(/\/$/,'')+m.ver(),thumb:SITE.replace(/\/$/,'')+'/img/'+m.img+'?v='+m.ver().split('?v=')[1]}))));
 console.log('pages',nPages);

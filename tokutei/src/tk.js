@@ -1,3 +1,6 @@
+/* 2026-12-26 Google Fonts không chặn lần vẽ đầu: <head> chỉ preload CSS font (<link rel="preload" as="style" id="gf">), ở đây mới gắn thành stylesheet.
+   CSP của site: script-src 'self' → không dùng được onload= hay script inline, nên làm trong file này. Tắt JS: <noscript> trong <head> lo. */
+(function(){var l=document.getElementById('gf');if(l)l.rel='stylesheet';})();
 /* Đếm lượt đọc bài → bấm nút → gửi 資料請求 (2026-12-17, CEO duyệt audit SEO): gửi về CRM api-crm.biglight.jp/mktbot/t
    giống biglight.jp (bl-track.js) nhưng KHÔNG dùng Cookie / sessionStorage / localStorage — chỉ gửi đường dẫn trang, nhãn nút, loại form.
    view = mở bài /articles/<slug>/ ; cta = bấm 資料 / 無料相談 / điện thoại trong bài ; conv = gửi form 資料請求 thành công.

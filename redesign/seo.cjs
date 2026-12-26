@@ -101,7 +101,7 @@ const esc = (t) => String(t).replace(/&/g, '&amp;').replace(/"/g, '&quot;').repl
 const strip = (h) => h.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
 
 // DATED: trang có「最終更新日」(facts.json) → dateModified trong JSON-LD + lastmod trong sitemap
-module.exports = function seo(pages, { OUT, SITE, ARTICLES, WEBP = {}, DATED = {}, HAS_MAG = true }) {
+module.exports = function seo(pages, { OUT, SITE, ARTICLES, WEBP = {}, VARIANTS = {}, DATED = {}, HAS_MAG = true }) {
   // 2026-12-12: bài HR Magazine sang 特定技能ノート → /news/ chỉ còn お知らせ
   if (!HAS_MAG) META['news/'] = ['お知らせ｜BIGLIGHT株式会社', 'BIGLIGHT株式会社からのお知らせ（会社の新着情報・プレスリリース）。特定技能・育成就労の制度解説や採用ノウハウの記事は、姉妹サイト「特定技能ノート」に掲載しています。'];
   const webp = (x) => { for (const [a, b] of Object.entries(WEBP)) x = x.split(a).join(b); return x; };
@@ -220,6 +220,31 @@ module.exports = function seo(pages, { OUT, SITE, ARTICLES, WEBP = {}, DATED = {
     // 4) ảnh ngoài màn hình đầu: lazy-load + decode async (ảnh hero giữ tải ngay)
     const heroEnd = html.indexOf('</section>', html.indexOf('<section class="hero">'));
     html = html.replace(/<img (?![^>]*loading=)/g, (m, off) => (html.indexOf('<section class="hero">') >= 0 && off < heroEnd) ? '<img decoding="async" ' : '<img loading="lazy" decoding="async" ');
+
+    // 5) 2026-12-26 LCP điện thoại (Lighthouse: trang chủ 4.4 s, 分野 3.0 s):
+    //    a) hero trang chủ (mọi ngôn ngữ): ảnh họp = fetchpriority="high" + sizes; ảnh 2 slide sau (đang ẩn) = fetchpriority="low" để không tranh băng thông
+    //       khung hero rộng 1373px thu theo --hs = min(1, vw/1120) → ảnh hiện rộng 123vw (tối đa 1374px); 2 thiết bị (đo bằng Chrome, có biến dạng 3D): máy tính ≤ 400px, điện thoại ≤ 150px; màn ≤ 860px thì 45vw / 23vw
+    //    b) thẻ <img> có sizes=… và có bản nhỏ (VARIANTS, build.cjs) → thêm srcset; không có bản nhỏ → bỏ sizes
+    //    c) ảnh fetchpriority="high" đầu tiên → <link rel="preload" as="image"> ngay đầu <head> (trình duyệt thấy ảnh trước khi đọc tới <body>); có srcset thì KHÔNG ghi href — Safari cũ không hiểu imagesrcset sẽ tải thừa ảnh lớn
+    const hs = html.indexOf('<section class="hero">');
+    if (hs >= 0) {
+      const he = html.indexOf('</section>', hs);
+      const hero = html.slice(hs, he)
+        .replace(/<img ([^>]*?)class="mt"(?: fetchpriority="high")?/g, '<img $1class="mt" fetchpriority="high" sizes="(max-width:1120px) 123vw, 1374px"')
+        .replace(/<div class="pf"><img /g, '<div class="pf"><img fetchpriority="low" sizes="(max-width:860px) 23vw, 150px" ')
+        .replace(/<div class="sc2"><img /g, '<div class="sc2"><img fetchpriority="low" sizes="(max-width:860px) 45vw, 400px" ');
+      html = html.slice(0, hs) + hero + html.slice(he);
+    }
+    html = html.replace(/<img [^>]*\ssizes="[^"]*"[^>]*>/g, (tag) => {
+      const m = tag.match(/\ssrc="([^"]*?)(img\/[^"?]+)"/); const vs = m && VARIANTS[m[2]];
+      if (!vs || /\ssrcset=/.test(tag)) return vs ? tag : tag.replace(/\ssizes="[^"]*"/, '');
+      return tag.replace(/\ssizes="/, ` srcset="${vs.map(([p, w]) => m[1] + p + ' ' + w + 'w').join(', ')}" sizes="`);
+    });
+    const lcp = html.match(/<img [^>]*fetchpriority="high"[^>]*>/);
+    if (lcp) {
+      const at = (k) => { const x = lcp[0].match(new RegExp('\\s' + k + '="([^"]*)"')); return x ? x[1] : ''; };
+      html = html.replace('<link rel="preconnect" href="https://fonts.googleapis.com">', `<link rel="preload" as="image"${at('srcset') ? ` imagesrcset="${at('srcset')}" imagesizes="${at('sizes')}"` : ` href="${at('src')}"`} fetchpriority="high">\n<link rel="preconnect" href="https://fonts.googleapis.com">`);
+    }
 
     fs.mkdirSync(path.dirname(path.join(OUT, f)), { recursive: true });
     fs.writeFileSync(path.join(OUT, f), html);
