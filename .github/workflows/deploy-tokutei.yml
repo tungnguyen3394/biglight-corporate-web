@@ -1,6 +1,6 @@
 # tokutei.biglight.jp — 特定技能ノート (tokutei/build.cjs, nhánh `redesign`), từ 2026-12-12.
 #   1. lấy /news/ gốc trên VPS (giống deploy-new.yml) → redesign/news.json (chỉ dùng trên runner, không commit)
-#   2. build + kiểm link/title/canonical/h1 + nginx -t
+#   2. build + kiểm link/title/canonical/h1 + tools/seo-check.cjs (description, noindex, sitemap, robots.txt) + nginx -t
 #   3. /var/www/biglight-tokutei + container biglight-tokutei (Caddy: tokutei.biglight.jp)
 #   4. đo tại VPS; sai → trả bản trước. HTTPS từ ngoài: chỉ đo khi DNS đã có (GoDaddy thêm tay).
 # Lịch: bản sao file này trên nhánh main (lịch chỉ chạy từ nhánh mặc định); chỉ deploy khi bài đổi.
@@ -14,6 +14,7 @@ on:
       - 'tokutei/**'
       - 'deploy/biglight-tokutei/**'
       - 'redesign/gov.json'
+      - 'tools/seo-check.cjs'
       - '.github/workflows/deploy-tokutei.yml'
   workflow_dispatch:
     inputs:
@@ -77,6 +78,7 @@ jobs:
       - name: Build + kiểm
         if: github.event_name != 'schedule' || steps.news.outputs.changed == '1'
         run: |
+          node tokutei/corplinks.cjs --selftest
           node tokutei/build.cjs
           cp /tmp/tokutei.sha256 tokutei/dist/.deploy.sha256
           node -e '
@@ -90,6 +92,9 @@ jobs:
               let t=u.startsWith("/")?path.join(D,u):path.join(path.dirname(p),u);if(u.endsWith("/")||!path.extname(t))t=path.join(t,"index.html");
               if(!fs.existsSync(t)){bad++;console.log("BROKEN",p,u);}}}}})(D);
           console.log("html",n,"problems",bad);if(bad||n<30)process.exit(1);'
+          # 2026-12-27 kiểm SEO trước khi deploy (sai → dừng): meta description, noindex, sitemap (XML, số URL, file, canonical), robots.txt
+          node tools/seo-check.test.cjs
+          node tools/seo-check.cjs tokutei/dist https://tokutei.biglight.jp 40
           docker run --rm -v "$PWD/deploy/biglight-tokutei/nginx:/etc/nginx/conf.d:ro" nginx:alpine nginx -t
 
       - name: Chuẩn bị thư mục + sao lưu bản đang chạy

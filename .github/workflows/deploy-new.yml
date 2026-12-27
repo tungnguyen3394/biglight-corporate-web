@@ -2,7 +2,7 @@
 # (trước đó là bản xem trước new.biglight.jp; new.biglight.jp nay 301 về biglight.jp).
 #
 #   1. lấy /news/ gốc từ web cũ trên VPS (admin.biglight.jp ghi bài vào /var/www/biglight/news) → news.json
-#   2. build trên runner + kiểm link nội bộ/title/canonical/h1 + nginx -t
+#   2. build trên runner + kiểm link nội bộ/title/canonical/h1 + tools/seo-check.cjs (description, noindex, sitemap, robots.txt) + nginx -t
 #   3. đưa bản build vào /var/www/biglight-new; container biglight-web-new giữ tên miền biglight.jp,
 #      container web cũ biglight-web vẫn chạy nhưng bỏ nhãn Caddy (ẩn, không xoá)
 #   4. đo tại VPS + HTTPS thật; sai → trả compose/nginx/bản build trước (_prev) cho CẢ HAI container và ĐỎ
@@ -18,6 +18,7 @@ on:
       - 'redesign/**'
       - 'deploy/biglight-web-new/**'
       - 'deploy/biglight-web/docker-compose.yml'
+      - 'tools/seo-check.cjs'
       - '.github/workflows/deploy-new.yml'
   workflow_dispatch:
     inputs:
@@ -135,6 +136,9 @@ jobs:
               let t=u.startsWith("/")?path.join(D,u):path.join(path.dirname(p),u);if(u.endsWith("/")||!path.extname(t))t=path.join(t,"index.html");
               if(!fs.existsSync(t)){bad++;console.log("BROKEN",p,u);}}}}})(D);
           console.log("html",n,"problems",bad);if(bad)process.exit(1);'
+          # 2026-12-27 kiểm SEO trước khi deploy (sai → dừng): meta description, noindex, sitemap (XML, số URL, file, canonical), robots.txt
+          node tools/seo-check.test.cjs
+          node tools/seo-check.cjs redesign/dist https://biglight.jp 100
           docker run --rm -v "$PWD/deploy/biglight-web-new/nginx:/etc/nginx/conf.d:ro" nginx:alpine nginx -t
 
       - name: Chuẩn bị thư mục + sao lưu bản đang chạy trên VPS
@@ -231,6 +235,12 @@ jobs:
           grep -qi '^HTTP/.* 200' /tmp/h.txt
           ! grep -qi '^x-robots-tag: noindex' /tmp/h.txt
           [ "$(curl -s -o /dev/null -w '%{http_code}' https://www.biglight.jp/)" = "301" ]
+          # 2026-12-27 www (cả http://) → MỘT lần 301 tới URL cuối https://biglight.jp/…/ (deploy/biglight-web-new/docker-compose.yml, caddy_1)
+          for i in $(seq 1 12); do
+            r=$(curl -s -o /dev/null -w '%{http_code} %{redirect_url}' http://www.biglight.jp/about/company || true); echo "http://www.biglight.jp/about/company → $r"
+            [ "$r" = "301 https://biglight.jp/about/company/" ] && break; sleep 5
+          done
+          [ "$r" = "301 https://biglight.jp/about/company/" ]
           for i in $(seq 1 12); do
             r=$(curl -s -o /dev/null -w '%{http_code} %{redirect_url}' https://new.biglight.jp/about/ || true); echo "new.biglight.jp → $r"
             [ "$r" = "301 https://biglight.jp/about/" ] && break; sleep 5

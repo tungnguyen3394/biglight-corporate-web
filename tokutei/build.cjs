@@ -46,6 +46,7 @@ const FEED = readData('feed.json').filter((x) => x && x.date && x.nationality &&
 const PARTNERS = require('../redesign/partners.cjs');
 const ILLU = require('./illu.cjs');
 const GOVL = require('./govlinks.cjs');
+const { corpSlash, corpDirs } = require('./corplinks.cjs'); const CORP_DIRS = corpDirs();
 const GOV = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'redesign', 'gov.json'), 'utf8'));
 const TEL = '0120-300-832', TELH = 'tel:0120300832';
 
@@ -227,7 +228,7 @@ function footer() {
   <div class="wrap ft-in">
     <div class="ft-l">
       <a class="logo logo-w" href="/">${MARK(40, '#ffffff', '#474645')}<span><b>特定技能ノート</b><small>by BIGLIGHT</small></span></a>
-      <p>運営：<a href="${CORP}/">BIGLIGHT株式会社</a>（愛知県名古屋市北区）<br>登録支援機関 21登-006596 ／ 有料職業紹介事業 23-ユ-302414</p>
+      <p>運営：<a href="${CORP}/">BIGLIGHT株式会社</a>（愛知県名古屋市北区）<br>登録支援機関 21登-006596 ／ 有料職業紹介事業 23-ユ-302414<br>法人番号 ${ORG_LD.taxID}</p>
       <a class="btn b-wh" href="${CORP}/service/tokutei-ginou/">BIGLIGHT の特定技能サービスを見る${ICON.arrow}</a>
     </div>
     <nav class="ft-n" aria-label="フッターメニュー">
@@ -387,6 +388,8 @@ function fixBody(html, title) {
   const slugs = new Set(NEWS.map((n) => n.slug));
   b = b.replace(/href="(?:https:\/\/biglight\.jp)?\/news\/([a-z0-9-]+)\/?(#[^"]*)?"/g, (m, s, h) => (slugs.has(s) ? `href="/articles/${s}/${h || ''}"` : `href="${CORP}/news/${s}/${h || ''}"`));
   b = b.replace(/href="\/(?!\/|articles\/|field\/|data\/|download\/|about\/|category\/|jisseki\/|support\/)/g, `href="${CORP}/`);
+  // 2026-12-26 https://biglight.jp/case → /case/ （「/」なし は 301 を 1 回 通る。biglight.jp に ある フォルダ だけ）
+  b = corpSlash(b, CORP_DIRS);
   b = b.replace(/<a href="https?:\/\/(?!tokutei\.biglight\.jp|biglight\.jp)/g, '<a target="_blank" rel="noopener" href="https://');
   b = b.replace(/<img /g, '<img loading="lazy" ');
   if (title) b = b.replace(/<img\b[^>]*>/g, (m) => (/\salt="[^"]+"/.test(m) ? m : /\salt=""/.test(m) ? m.replace(/\salt=""/, ` alt="${esc(title)}"`) : m.replace(/<img /, `<img alt="${esc(title)}" `)));
@@ -592,6 +595,7 @@ ${crumbs(crumb)}
     <tr><th>電話</th><td><a href="${TELH}">${TEL}</a>（通話無料　平日 9:00–18:00）</td></tr>
     <tr><th>設立</th><td>2021年</td></tr>
     <tr><th>許可・登録</th><td>登録支援機関 21登-006596<br>有料職業紹介事業 23-ユ-302414</td></tr>
+    <tr><th>法人番号</th><td>${ORG_LD.taxID}</td></tr>
     <tr><th>会社案内</th><td><a href="${CORP}/about/">${CORP}/about/</a></td></tr>
   </tbody></table>
   <h2 class="h2l" id="policy">編集方針</h2>

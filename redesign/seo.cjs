@@ -285,5 +285,6 @@ module.exports = function seo(pages, { OUT, SITE, ARTICLES, WEBP = {}, VARIANTS 
   fs.writeFileSync(path.join(OUT, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`);
   return urls.length;
 };
+module.exports.DIRS = Object.keys(META).filter(Boolean);   // thư mục của biglight.jp (tokutei/corplinks.cjs: thêm «/» cuối cho link trong bài)
 module.exports.ORG = ORG;   // tokutei/build.cjs dùng chung một nút tổ chức (@id https://biglight.jp/#org)
 

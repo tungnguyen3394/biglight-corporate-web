@@ -25,8 +25,17 @@ services:
       # 2026-10-12: chính sách bảo mật nội dung (đã thử 37 trang + form/bản đồ/Turnstile, không vi phạm). Thêm nguồn mới (vd. YouTube nhúng) thì sửa ở đây. Giá trị PHẢI bọc "\"…\"".
       caddy.header.?Content-Security-Policy: "\"default-src 'self'; script-src 'self' 'unsafe-inline' https://challenges.cloudflare.com https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://admin.biglight.jp https://api-crm.biglight.jp https://challenges.cloudflare.com https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com; frame-src https://www.google.com https://challenges.cloudflare.com; object-src 'none'; base-uri 'self'; form-action 'self' https://admin.biglight.jp; frame-ancestors 'self'; upgrade-insecure-requests\""
       caddy.header.?Permissions-Policy: "\"camera=(), microphone=(), geolocation=(), payment=(), usb=()\""
-      caddy_1: new.biglight.jp www.biglight.jp   # tên miền phụ → 301 về biglight.jp (một URL cho Google)
-      caddy_1.redir: "https://biglight.jp{uri} 301"
+      # tên miền phụ → 301 về biglight.jp (một URL cho Google).
+      # 2026-12-27 bớt bước chuyển: http://www… trước đây đi 308 → https://www → 301 → biglight.jp → 301 thêm «/» (3 bước).
+      #   · thêm địa chỉ http:// vào cùng khối: Caddy không tự chèn bước http→https cho www/new nữa, 301 thẳng về https://biglight.jp
+      #   · @dir: đường dẫn thư mục thiếu «/» cuối (/about/company) → thêm «/» ngay trong lần 301 này. Chỉ các mục cấp một
+      #     có thật trong bản build (redesign/dist) và chỉ khi không có ?query; còn lại giữ nguyên {uri} như cũ (nginx tự xử).
+      #     Thêm mục cấp một mới thì thêm vào danh sách (quên cũng không hỏng: chỉ thêm một bước 301).
+      caddy_1: new.biglight.jp www.biglight.jp http://new.biglight.jp http://www.biglight.jp
+      caddy_1.@dir.path_regexp: "^/(about|service|case|contact|news|recruit|guide|product|logistics|video|privacy|terms|antisocial|en|vi|id|my|bn|si|ne|km)(/[A-Za-z0-9_-]+)*$"
+      caddy_1.@dir.expression: '`{http.request.uri.query} == ""`'
+      caddy_1.redir_0: "@dir https://biglight.jp{path}/ 301"
+      caddy_1.redir_1: "https://biglight.jp{uri} 301"
     networks: [web]
 
 networks:
