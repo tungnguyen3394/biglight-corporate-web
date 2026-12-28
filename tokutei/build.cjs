@@ -33,6 +33,8 @@ const COVER_USED = new Set();
 const coverSrc = (u) => { const f = COVERS.nameOf(u); try { if (f && fs.statSync(path.join(COVERS.DIR, f)).size > 0) { COVER_USED.add(f); return '/img/cover/' + f; } } catch (e) {} return u; };
 const OWN = readData('posts.json').filter((p) => p && p.slug && p.title).map((p) => Object.assign(p, { body: cleanBody(p.body, String(p.title), String(p.slug)) })).map((p) => ({
   slug: String(p.slug), title: String(p.title), cat: '特定技能ノート', catId: String(p.category || 'tokutei'), own: true,
+  // 2026-12-28 admin の「SEOタイトル」= <title>・og:title（H1 と 構造化データ の headline は タイトル の まま）。「Noindex」= noindex + sitemap・RSS・llms.txt から 外す。
+  seo: String(p.seo_title || '').replace(/\s+/g, ' ').trim(), noidx: p.robots_index === false,
   // ngày sửa sớm hơn ngày đăng (bài hẹn giờ: sửa xong rồi mới tới giờ đăng) → coi như chưa sửa, không hiện 「更新」
   date: jpd(p.published_at), mod: jpd(p.updated_at) > jpd(p.published_at) ? jpd(p.updated_at) : jpd(p.published_at), desc: String(p.meta_description || p.excerpt || plain(p.body).slice(0, 110)),
   img: ((i) => (i ? (i.startsWith('/') ? CORP + i : i) : SITE + '/og.png'))(String(p.cover_image || p.og_image || '')),
@@ -416,7 +418,7 @@ function article(n) {
     author: [{ '@type': 'Person', '@id': CORP + '/about/message/#person', name: 'グエン・タン・トゥン', jobTitle: 'BIGLIGHT株式会社 代表取締役', url: CORP + '/about/message/', worksFor: { '@id': ORG_ID } }, { '@type': 'Organization', name: 'BIGLIGHT株式会社 編集部', url: SITE + '/about/' }], publisher: { '@id': ORG_ID }, mainEntityOfPage: can, inLanguage: 'ja', isPartOf: { '@id': SITE + '/#website' },
   }];
   if (n.faq && n.faq.length) ld.push({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: n.faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) });
-  return page({ url, title: `${n.title}｜特定技能ノート`, desc: n.desc, canonical: can, og: n.img, ld, noindex: !(MOVED || n.own), body: `
+  return page({ url, title: `${n.seo || n.title}｜特定技能ノート`, desc: n.desc, canonical: can, og: n.img, ld, noindex: !(MOVED || n.own) || !!n.noidx, body: `
 ${crumbs(crumb)}
 <article class="art wrap">
   <header class="art-h">
@@ -811,7 +813,8 @@ PAGE('/about/', about());
 add('/404.html', notFound());
 
 // bài chưa chuyển: không đưa vào sitemap (canonical đang ở biglight.jp)
-const sm = urls.filter(([u]) => MOVED || !u.startsWith('/articles/') || u === '/articles/' || OWN_SLUGS.has(u.split('/')[2]));
+const NOIDX = new Set(NEWS.filter((n) => n.noidx).map((n) => `/articles/${n.slug}/`));
+const sm = urls.filter(([u]) => !NOIDX.has(u) && (MOVED || !u.startsWith('/articles/') || u === '/articles/' || OWN_SLUGS.has(u.split('/')[2])));
 fs.writeFileSync(path.join(OUT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${sm.map(([u, l]) => `<url><loc>${SITE}${u}</loc>${l ? `<lastmod>${l}</lastmod>` : ''}</url>`).join('\n')}\n</urlset>\n`);
 // 2026-12-23 RSS（新着記事 30 本）+ llms.txt（AI 向けの 案内）— 自動生成。index される 記事だけ。
 { const xe = (t) => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
