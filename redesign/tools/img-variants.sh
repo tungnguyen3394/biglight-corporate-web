@@ -12,6 +12,9 @@ mk() { # mk <nguồn> <đích> <rộng> [chất lượng]
   cwebp -quiet -q "${4:-82}" -m 6 -sharp_yuv -resize "$3" 0 "$1" -o "$2"; echo "+ $2"
 }
 mk $R/hero-meeting5.jpg $R/hero-meeting5-w900.webp 900 78
+# 2026-12-28 điện thoại 390px × 2 cần 959px (ảnh hiện rộng 123vw) → bản 900 thiếu, trình duyệt lấy bản 1600 (128 KB). Thêm 1000 (máy ×2) và 1440 (máy ×3)
+mk $R/hero-meeting5.jpg $R/hero-meeting5-w1000.webp 1000 78
+mk $R/hero-meeting5.jpg $R/hero-meeting5-w1440.webp 1440 78
 mk $R/desk-job2.jpg     $R/desk-job2-w640.webp 640
 mk $R/shot-job2.jpg     $R/shot-job2-w320.webp 320
 for n in field-kogyo field-kensetsu field-inshoku field-gaishoku field-unso field-soko svc-ssw2 engineer-cad; do mk $R/$n.jpg $R/$n-w800.webp 800 74; done
