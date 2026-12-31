@@ -112,3 +112,10 @@ var BLSRC=(function(){
       .catch(function(){admin('資料請求（特定技能ノート）',names).then(function(ok){if(ok)finish(false);else fail(FAIL);});});
   });
 })();
+
+/* 2026-12-31 トップページ（スマホ）: 省庁の公式情報は 折りたたむ（HTML は <details open> — JS が 無い とき・PC は 開いたまま） */
+(function(){var d=document.querySelector('.gov-d');if(!d)return;var m=window.matchMedia('(max-width:640px)');if(m.matches)d.removeAttribute('open');})();
+/* 2026-12-31 Cookie の お知らせ（同意では なく 通知: このサイトは 解析・広告の Cookie を 使わない）。
+   「OK」を 押した 記録だけを localStorage（tk_ck）に 残す。保存できない ブラウザでは その ページを 閉じるまで 消すだけ。 */
+(function(){var b=document.getElementById('ck'),k=document.getElementById('ck-ok');if(!b||!k)return;var seen=false;try{seen=localStorage.getItem('tk_ck')==='1';}catch(e){}
+  if(seen)return;b.hidden=false;k.addEventListener('click',function(){b.hidden=true;try{localStorage.setItem('tk_ck','1');}catch(e){}});})();

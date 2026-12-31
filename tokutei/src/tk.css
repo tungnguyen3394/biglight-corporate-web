@@ -561,3 +561,37 @@ a.lb:hover{filter:brightness(.95)}
 @media(max-width:640px){.rs-toc ol{columns:1}.rs-key li{flex-direction:column;gap:2px}}
 
 .rs-cm{margin:0;padding:18px 22px;border:1px solid var(--line,#d9d9d9)}.rs-cm p{margin:0}.rs-cm footer{margin-top:12px;text-align:right;font-size:.9em}
+
+/* ===== 2026-12-31 トップページ スマホの 使いやすさ（audit 2026-12-31）+ Cookie の お知らせ ===== */
+.gov-d>summary{display:none}
+.ck{position:fixed;left:16px;right:16px;bottom:16px;z-index:40;max-width:760px;margin:0 auto;display:flex;align-items:center;gap:16px;padding:14px 18px;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 4px 18px rgba(0,0,0,.12)}
+.ck[hidden]{display:none}
+.ck p{margin:0;font-size:13px;line-height:1.7;color:var(--tx)}
+.ck button{flex:none;min-width:72px;min-height:44px;padding:0 18px;border:0;border-radius:999px;background:var(--ink);color:#fff;font:inherit;font-weight:700;font-size:14px;cursor:pointer;-webkit-user-select:none;user-select:none}
+@media (max-width:900px){
+  /* メニューは スクロールしても 上に 残る。開いた メニューは 画面の 中で スクロール */
+  .hd{position:sticky;top:0}
+  .hd2.open{max-height:calc(100dvh - 150px);overflow-y:auto;overscroll-behavior:contain}
+  /* 下の 固定バーに 同じ 2つの ボタンが ある → hero の ボタンは 出さない */
+  .hero .cta2{display:none}
+  .st-n{font-size:12px;text-align:left;margin-top:-10px}
+  .ck{left:8px;right:8px;bottom:calc(72px + env(safe-area-inset-bottom));padding:12px 14px;gap:12px}
+  .ck p{font-size:12px;line-height:1.6}
+}
+@media (max-width:640px){
+  .hm-news .cards>*:nth-child(n+4){display:none}
+  /* BIGLIGHT リサーチ の 一覧: 1行に 1調査（題名 → 数字 → 対象） */
+  .tb.tb-s,.tb-s tbody{display:block}.tb-s thead{display:none}
+  .tb-s tr{display:block;padding:14px 4px;border-bottom:1px solid var(--line)}
+  .tb-s td{display:block;padding:0;border:0}
+  .tb-s td:nth-child(1){font-size:15.5px;line-height:1.6}
+  .tb-s td:nth-child(2){margin-top:6px;font-size:17px;font-weight:700;color:var(--ink)}
+  .tb-s td:nth-child(3){font-size:13px;color:var(--sub)}
+  /* 省庁の公式情報: 折りたたみ */
+  .gov-d>summary{display:flex;align-items:center;justify-content:center;min-height:48px;margin:0 auto;max-width:320px;border:2px solid var(--ink);border-radius:999px;font-weight:700;font-size:15px;cursor:pointer;list-style:none;-webkit-user-select:none;user-select:none}
+  .gov-d>summary::-webkit-details-marker{display:none}
+  .gov-d[open]>summary{display:none}
+  .gov-d .govg{margin-top:0}
+  /* 受入れ実績の 分野タグ: 押しやすい 高さ */
+  .jl a.lb{display:inline-flex;align-items:center;min-height:44px}
+}
