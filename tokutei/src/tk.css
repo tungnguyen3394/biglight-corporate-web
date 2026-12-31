@@ -550,3 +550,12 @@ a.lb:hover{filter:brightness(.95)}
   .tb-k thead th{font-weight:700;font-size:12.5px}
   .tb-m td{font-size:15px;font-weight:400}
 }
+
+/* 2026-12-31 調査レポートの 型: 要点・目次・図の 題 */
+.rs-key{list-style:none;margin:28px 0 0;padding:0;display:grid;gap:10px}
+.rs-key li{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:0 0 10px;border-bottom:1px solid #eadfce}
+.rs-key b{font-size:17px;line-height:1.6}.rs-key a{font-size:13px;font-weight:700;white-space:nowrap}
+.rs-toc{margin:28px 0 0;font-size:14px}.rs-toc b{display:block;font-size:13px;color:var(--sub);margin-bottom:8px}
+.rs-toc ol{margin:0;padding-left:1.4em;columns:2;column-gap:40px}.rs-toc li{margin:0 0 6px;break-inside:avoid}
+.rs-fig{margin:0}.rs-fig figcaption{font-size:12px;color:var(--sub);margin-top:10px}
+@media(max-width:640px){.rs-toc ol{columns:1}.rs-key li{flex-direction:column;gap:2px}}
