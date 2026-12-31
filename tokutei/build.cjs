@@ -593,8 +593,16 @@ ${crumbs([['BIGLIGHT リサーチ', '/research/'], ['在留申請の日数', '']
   <div class="tbw"><table class="tb tb-n tb-k"><thead><tr><th>種類</th><th>件数</th><th>中央値</th><th>半数が収まる範囲</th></tr></thead><tbody>${X.kind.map(([k, n, m, a, b]) => `<tr><td>${esc(k)}</td><td>${n}件</td><td>${m}日</td><td>${a}〜${b}日</td></tr>`).join('')}</tbody></table></div>
   <h2 class="h2l">申請の方法別</h2>
   <div class="tbw"><table class="tb tb-n tb-k"><thead><tr><th>方法</th><th>件数</th><th>中央値</th></tr></thead><tbody>${X.method.map(([k, n, m]) => `<tr><td>${esc(k)}</td><td>${n}件</td><td>${m}日</td></tr>`).join('')}</tbody></table></div>
+  <h2 class="h2l">ケース別の目安（BIGLIGHT の実務）</h2>
+  <p>BIGLIGHT は、ご契約からおよそ1週間で企業側の必要書類をそろえ、オンラインで申請します。申請から許可までの期間は、受入れの経験と申請の進め方で変わります。</p>
+  <div class="tbw"><table class="tb tb-n tb-k"><thead><tr><th>ケース</th><th>申請から許可までの目安</th></tr></thead><tbody>
+    <tr><td>通常の進め方（先に特定活動を申請し、そのあと特定技能へ変更）</td><td>約1か月半</td></tr>
+    <tr><td>特定技能を直接申請（受入れ実績のある企業・書類がそろっている）</td><td>1か月強</td></tr>
+    <tr><td>特定技能の受入れが初めての企業</td><td>2〜3か月</td></tr>
+  </tbody></table></div>
+  <p class="src">目安は BIGLIGHT の担当者の実務にもとづくおおよその期間で、追加資料の求めがない場合です。上の集計（中央値${X.median}日）は、これらのケースを合わせた実測です。</p>
   <h2 class="h2l">受入れ企業の準備</h2>
-  <p>在留期間の更新は、在留期限のおおむね3か月前から申請できます。4件に1件は${X.p75}日を超えているため、期限の3か月前に書類の準備を始めると余裕を持てます。</p>
+  <p>在留期間の更新は、在留期限のおおむね3か月前から申請できます。4件に1件は${X.p75}日を超えているため、期限の3か月前に書類の準備を始めると余裕を持てます。初めて受け入れる企業は、入社希望日の3か月以上前にご相談ください。</p>
   ${rsMethod([['対象', `BIGLIGHT が申請を支援した在留申請（特定技能1号・2号、特定活動など）のうち、${span}に許可を受けた${X.n}件`], ['日数の数え方', '申請日から許可日までの暦日'], ['含まないもの', `${rsDate(RS.asOf)}時点で審査中の${X.pending}件。長くかかっている申請が含まれないため、実際の日数はこの集計より長くなる可能性があります`], ['公的な数字', '<a href="https://www.moj.go.jp/isa/applications/resources/nyuukokukanri07_00140.html">出入国在留管理庁「在留審査処理期間」</a>が全国の平均を公表しています'], ['データ', `<a href="${url}data.csv">CSV をダウンロード</a>`]])}
   ${rsCite('特定技能の在留申請 申請から許可までの日数', url)}
   <div class="more"><a class="btn b-or big" href="${CORP}/contact/">${ICON.chat}在留申請について相談する</a></div>
@@ -927,7 +935,7 @@ fs.writeFileSync(path.join(OUT, 'sitemap.xml'), `<?xml version="1.0" encoding="U
     '## 記事\n\n' + arts.map((n) => `- [${n.title}](${SITE}/articles/${n.slug}/): ${n.desc}`).join('\n') + '\n',
     '## 記事カテゴリ\n\n' + [`- [記事一覧](${SITE}/articles/)`].concat(CATS.map((c) => `- [${c.name}](${SITE}/category/${c.id}/): ${CAT_SEO[c.id][1]}`)).join('\n') + '\n',
     '## 分野別（特定技能 全19分野）\n\n' + [`- [分野一覧](${SITE}/field/)`].concat(FIELDS.map((f) => `- [${f.name}](${SITE}/field/${f.slug}/)`)).join('\n') + '\n',
-    '## データ・資料\n\n' + [`- [数字で見る特定技能](${SITE}/data/): 分野別の在留者数・受入れ見込数`, has('/jisseki/') ? `- [受入れ実績](${SITE}/jisseki/): BIGLIGHT が支援した入社の実績（国籍・分野・都道府県）` : '', ...(RS ? [`- [BIGLIGHT リサーチ](${SITE}/research/): 登録支援機関 BIGLIGHT の現場データ`, `- [在留申請の許可までの日数](${SITE}/research/zairyu-shinsa-nissu/): ${RS.shinsa.n}件の実測で中央値${RS.shinsa.median}日（半数は${RS.shinsa.p25}〜${RS.shinsa.p75}日）`, `- [支援中の特定技能外国人のデータ](${SITE}/research/ukeire-data/): ${RS.active.workers}名・${RS.active.companies}社の分野・地域・国籍・年齢・在籍期間`] : []), `- [人材サポート](${SITE}/support/): BIGLIGHT の採用・支援サービス`, `- [資料ダウンロード](${SITE}/download/): 特定技能ガイドなどの無料資料`, `- [運営会社・編集方針](${SITE}/about/)`].filter(Boolean).join('\n') + '\n',
+    '## データ・資料\n\n' + [`- [数字で見る特定技能](${SITE}/data/): 分野別の在留者数・受入れ見込数`, has('/jisseki/') ? `- [受入れ実績](${SITE}/jisseki/): BIGLIGHT が支援した入社の実績（国籍・分野・都道府県）` : '', ...(RS ? [`- [BIGLIGHT リサーチ](${SITE}/research/): 登録支援機関 BIGLIGHT の現場データ`, `- [在留申請の許可までの日数](${SITE}/research/zairyu-shinsa-nissu/): ${RS.shinsa.n}件の実測で中央値${RS.shinsa.median}日（半数は${RS.shinsa.p25}〜${RS.shinsa.p75}日）。目安は通常 約1か月半、受入れ実績のある企業の直接申請で1か月強、初めての企業で2〜3か月`, `- [支援中の特定技能外国人のデータ](${SITE}/research/ukeire-data/): ${RS.active.workers}名・${RS.active.companies}社の分野・地域・国籍・年齢・在籍期間`] : []), `- [人材サポート](${SITE}/support/): BIGLIGHT の採用・支援サービス`, `- [資料ダウンロード](${SITE}/download/): 特定技能ガイドなどの無料資料`, `- [運営会社・編集方針](${SITE}/about/)`].filter(Boolean).join('\n') + '\n',
     '## 関連サイト\n\n- [BIGLIGHT株式会社](https://biglight.jp/): 運営会社の公式サイト（特定技能・技人国の人材紹介、登録支援機関）\n- [BIGLIGHT JOB](https://job.biglight.jp/): 外国人材向けの特定技能 求人サイト\n- [BIGLIGHT アカデミー](https://academy.biglight.jp/): 特定技能評価試験・日本語の学習サイト\n',
   ].join('\n'));
 }
