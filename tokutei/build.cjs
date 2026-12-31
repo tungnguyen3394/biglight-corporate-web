@@ -316,6 +316,12 @@ ${FEED.length ? `<section class="sec"><div class="wrap">
   ${feedTicker(FEED.slice(0, 20))}
   <div class="more"><a class="btn b-ln" href="/jisseki/">受入れ実績をすべて見る${ICON.arrow}</a></div>
 </div></section>` : ''}
+${RS ? `<section class="sec"><div class="wrap">
+  <h2 class="h2c">BIGLIGHT リサーチ</h2>
+  <p class="sub">登録支援機関の現場で記録したデータを集計して公開しています（${rsDate(RS.asOf)}時点）。</p>
+  ${rsStrip()}
+  <div class="more"><a class="btn b-ln" href="/research/">調査をすべて見る${ICON.arrow}</a></div>
+</div></section>` : ''}
 ${supportBand()}
 
 <section class="sec sec-cream"><div class="wrap">
@@ -429,6 +435,7 @@ ${crumbs(crumb)}
   </header>
   <div class="art-i"><img src="${esc(coverSrc(n.img))}" alt="${esc(n.title)}" width="1200" height="675" fetchpriority="high"></div>
   <div class="ab">${body}</div>
+  ${rsForArticle(n.title)}
   ${n.faq && n.faq.length ? `<section class="afaq"><h2>よくある質問</h2>${n.faq.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}</section>` : ''}
   <section class="cons">
     <b>自社の分野で、いつまでに何人採れるか。<br>BIGLIGHT が無料で一緒に整理します。</b>
@@ -541,6 +548,7 @@ ${crumbs(crumb)}
 <section class="ph"><div class="wrap"><h1>最新の受入れ実績</h1><p>${FEED_NOTE}</p></div></section>
 <section class="sec"><div class="wrap">
   ${FEED.length ? `<div class="jsum"><div><b>入社 国籍別</b>${top(byNat)}</div><div><b>入社 分野別</b>${top(byField)}</div></div>${feedList(FEED)}` : '<p class="empty">実績を準備しています。</p>'}
+  ${RS ? `<p class="src">在籍中の${num(RS.active.workers)}名の分野・地域・国籍・年齢の内訳は<a href="/research/ukeire-data/">支援中の特定技能外国人のデータ</a>に、在留申請の許可までの日数は<a href="/research/zairyu-shinsa-nissu/">BIGLIGHT リサーチ</a>にまとめています。</p>` : ''}
   <div class="more"><a class="btn b-or big" href="${CORP}/contact/">${ICON.chat}自社の受入れを相談する</a></div>
 </div></section>
 ${dlBand(MATS[0])}` });
@@ -559,19 +567,43 @@ const rsLd = (url, name, desc, vars, cover) => ({ '@context': 'https://schema.or
 const rsCsv = (rows) => '\ufeff' + rows.map((r) => r.map((c) => (/[",\n]/.test(String(c)) ? '"' + String(c).replace(/"/g, '""') + '"' : c)).join(',')).join('\n') + '\n';
 // 推定を 含む 数字は「約◯割」で 出す（小数の ％ に すると、測った 数字に 見えて しまう）
 const rsWari = (n, t) => { const w = Math.round((n / t) * 10); return w < 1 ? '1割未満' : `約${w}割`; };
+// 2026-12-31 SEO・GEO: 4 ページ とも「誰が まとめたか・いつの 数字か」「よくある質問（FAQPage）」「ページの 更新日（WebPage）」を 持つ
+const rsBy = () => `<div class="by"><span class="by-i">${MARK(30)}</span><span><b>BIGLIGHT株式会社 編集部</b><small>監修：<a href="${CORP}/about/message/" style="font-size:inherit">グエン・タン・トゥン</a>（代表取締役）</small><small>登録支援機関 21登-006596 ／ 有料職業紹介事業 23-ユ-302414 ・ 集計日 <time datetime="${RS.asOf}">${rsDate(RS.asOf)}</time></small></span><a href="/about/#policy">編集方針</a></div>`;
+const rsFaq = (list) => `<section class="afaq"><h2>よくある質問</h2>${list.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}</section>`;
+const rsFaqLd = (list) => ({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: list.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) });
+const rsPageLd = (url, name, desc) => ({ '@context': 'https://schema.org', '@type': 'WebPage', '@id': SITE + url + '#webpage', url: SITE + url, name, description: desc, inLanguage: 'ja', dateModified: RS.asOf, author: { '@id': ORG_ID }, publisher: { '@id': ORG_ID }, isPartOf: { '@type': 'WebSite', url: SITE + '/' } });
+const RS_ISA = { henko: ['https://www.moj.go.jp/isa/applications/procedures/16-2.html', '1か月〜2か月'], koshin: ['https://www.moj.go.jp/isa/applications/procedures/16-3.html', '2週間〜1か月'] };   // 出入国在留管理庁 の 手続案内「標準処理期間」（2026-12-31 に 確認）
+const RS_RISHOKU = { url: 'https://www.moj.go.jp/isa/content/001428398.pdf', src: '出入国在留管理庁「特定技能制度運用状況」' };   // 記事「特定技能外国人が辞める本当の理由」と 同じ 資料
+// ページの 中から リサーチ へ 入る 帯（トップ・受入れ実績・記事の 下）
+const rsStrip = () => (RS ? `<div class="tbw"><table class="tb tb-n tb-k"><thead><tr><th>調査</th><th>主な数字</th><th>対象</th></tr></thead><tbody>${RS_PAGES.map((p) => `<tr><td><a href="${p.url}"><b>${esc(p.h)}</b></a></td><td>${esc(p.key)}</td><td>${esc(p.sub)}</td></tr>`).join('')}</tbody></table></div>` : '');
+const rsForArticle = (title) => { if (!RS) return ''; const t = String(title || '');
+  const pg = (RS.quit && /離職|定着|退職|辞め|転職/.test(t)) ? RS_PAGES.find((p) => /taishoku/.test(p.url)) : /在留|申請|ビザ|更新|手続|届出|スケジュール|流れ|期間/.test(t) ? RS_PAGES[0] : RS_PAGES[1];
+  return `<p class="src">BIGLIGHT の現場データ：<a href="${pg.url}">${esc(pg.h)}</a>（${esc(pg.key)}・${esc(pg.sub)}）。ほかの調査は<a href="/research/">BIGLIGHT リサーチ</a>へ。</p>`; };
 const RS_PAGES = RS ? [
   { url: '/research/zairyu-shinsa-nissu/', h: '特定技能の在留申請は、許可まで何日かかるか', key: `中央値 ${RS.shinsa.median}日`, sub: `${RS.shinsa.n}件の実測` },
   { url: '/research/ukeire-data/', h: 'BIGLIGHT が支援する特定技能外国人のデータ', key: `${num(RS.active.workers)}名・${num(RS.active.companies)}社`, sub: '分野・地域・国籍・年齢・在籍期間' },
 ].concat(RS.quit ? [{ url: '/research/taishoku-riyu/', h: '特定技能外国人は、なぜ退職するのか', key: `${RS.quit.reason[0][0]}が${rsWari(RS.quit.reason[0][1], RS.quit.n)}`, sub: `${num(RS.quit.n)}件・${RS.quit.est ? '担当者の見立て' : '退職時の記録'}` }] : []) : [];
 function researchIndex() {
   const desc = `登録支援機関 BIGLIGHT が支援の現場で記録したデータを集計して公開。在留申請の許可までの日数（中央値${RS.shinsa.median}日・${RS.shinsa.n}件）、支援中の${num(RS.active.workers)}名の分野・地域・国籍など。`;
-  return page({ url: '/research/', title: 'BIGLIGHT リサーチ｜登録支援機関の現場データで見る特定技能｜特定技能ノート', desc, ld: [crumbsLd([['BIGLIGHT リサーチ', '/research/']])], body: `
+  const faq = [
+    ['BIGLIGHT リサーチとは何ですか？', `登録支援機関・有料職業紹介事業者の BIGLIGHT株式会社が、支援の現場で記録したデータを集計して公開するページです。${rsDate(RS.asOf)}時点で${num(RS.active.companies)}社・${num(RS.active.workers)}名の支援の記録をもとにしています。`],
+    ['数字は引用できますか？', '出典（BIGLIGHT株式会社「調査名」、特定技能ノート、集計日、URL）を示せば、自由に引用できます。推定を含む調査は、ページの上でその旨を示しています。'],
+    ['国の統計と何が違いますか？', '国の統計は全国の合計です。BIGLIGHT リサーチは1社の記録ですが、申請から許可までの日数や在籍期間のように、国の統計では公表されていない数字を載せています。東海地方・製造業・ベトナム出身の方が多い構成です。'],
+    ['数字はいつ更新されますか？', '四半期ごとに更新します。URL は変えずに数字と集計日を更新します。'],
+  ];
+  return page({ url: '/research/', title: 'BIGLIGHT リサーチ｜登録支援機関の現場データで見る特定技能｜特定技能ノート', desc, ld: [crumbsLd([['BIGLIGHT リサーチ', '/research/']]), rsPageLd('/research/', 'BIGLIGHT リサーチ', desc), rsFaqLd(faq)], body: `
 ${crumbs([['BIGLIGHT リサーチ', '']])}
 <section class="ph"><div class="wrap"><h1>BIGLIGHT リサーチ</h1><p>登録支援機関 BIGLIGHT が、支援の現場で記録したデータを集計して公開します。</p></div></section>
 <section class="sec"><div class="wrap">
-  <div class="tbw"><table class="tb tb-n tb-k"><thead><tr><th>調査</th><th>主な数字</th><th>対象</th></tr></thead><tbody>${RS_PAGES.map((p) => `<tr><td><a href="${p.url}"><b>${esc(p.h)}</b></a></td><td>${esc(p.key)}</td><td>${esc(p.sub)}</td></tr>`).join('')}</tbody></table></div>
+  ${rsBy()}
+  <h2 class="h2l">公開している調査</h2>
+  ${rsStrip()}
   <p class="src">${rsDate(RS.asOf)}時点。国全体の数字は<a href="/data/">数字で見る特定技能</a>に、入社の記録は<a href="/jisseki/">受入れ実績</a>にまとめています。</p>
+  <h2 class="h2l">このページの数字について</h2>
+  <p>特定技能の受入れを検討する企業からは、「許可まで何日かかるのか」「どんな会社が何名くらい受け入れているのか」「入社した人はなぜ辞めるのか」という質問を多くいただきます。国の統計（<a href="${esc(GOV.ssw.url)}">${esc(GOV.ssw.src)}</a>）は在留者数の合計を示しますが、こうした実務の数字は公表されていません。</p>
+  <p>BIGLIGHT リサーチは、BIGLIGHT が${num(RS.active.companies)}社・${num(RS.active.workers)}名を支援するなかで記録したデータを、個人や会社が分からない形に集計して公開するものです。1社の記録であり全国を代表する数字ではありませんが、受入れの計画を立てるときの目安としてお使いください。</p>
   ${rsMethod([['データの元', 'BIGLIGHT株式会社が登録支援機関・有料職業紹介事業者として支援した方の、社内の業務記録'], ['公開する形', '件数と日数の集計だけ。氏名・会社名は載せず、10名未満の区分はほかの区分にまとめています'], ['読むときの注意', '全国の統計ではなく、BIGLIGHT 1社の記録です。東海地方・製造業・ベトナム出身の方が多い構成です'], ['更新', '四半期ごと。URL は変えずに数字を更新します']])}
+  ${rsFaq(faq)}
 </div></section>
 ${dlBand(MATS[0])}` });
 }
@@ -580,7 +612,16 @@ function researchShinsa() {
   const span = `${rsDate(X.from)}〜${rsDate(X.to)}`;
   const title = `特定技能の在留申請は許可まで何日かかるか｜${X.n}件の実測で中央値${X.median}日`;
   const desc = `BIGLIGHT が申請を支援し、${span}に許可を受けた在留申請${X.n}件の実測。申請から許可までの日数は中央値${X.median}日、半数は${X.p25}〜${X.p75}日。更新・変更の別、申請方法の別も掲載。`;
-  return page({ url, title: title + '｜特定技能ノート', desc, ld: [crumbsLd([['BIGLIGHT リサーチ', '/research/'], ['在留申請の日数', url]]), rsLd(url, '特定技能の在留申請 申請から許可までの日数（BIGLIGHT 実測）', desc, ['申請から許可までの日数（中央値）', '日数の分布', '申請の種類', '申請の方法'], `${X.from}/${X.to}`)], body: `
+  const kd = (re) => X.kind.find(([k]) => re.test(k)), kHen = kd(/変更/), kKo = kd(/更新/), mOn = X.method.find(([k]) => /オンライン/.test(k)), mTo = X.method.find(([k]) => /取次/.test(k));
+  const over = X.bucket.filter(([k]) => /61|91/.test(k)).reduce((a, [, n]) => a + n, 0);
+  const faq = [
+    ['特定技能の在留申請は、許可まで何日かかりますか？', `BIGLIGHT が申請を支援し、${span}に許可を受けた${X.n}件では、申請から許可までの日数は中央値${X.median}日でした。半数は${X.p25}〜${X.p75}日の間に収まっています。`],
+    ['入管の標準処理期間と比べてどうですか？', `出入国在留管理庁が示す標準処理期間は、在留資格変更が${RS_ISA.henko[1]}、在留期間更新が${RS_ISA.koshin[1]}です。BIGLIGHT の実測では${kHen ? `変更が中央値${kHen[2]}日` : ''}${kHen && kKo ? '、' : ''}${kKo ? `更新が中央値${kKo[2]}日` : ''}でした。標準処理期間は目安で、申請の内容や時期、追加資料の求めの有無で変わります。`],
+    ...(mOn && mTo ? [['オンライン申請のほうが早いですか？', `BIGLIGHT の実測では、オンライン申請${mOn[1]}件の中央値は${mOn[2]}日、窓口への取次${mTo[1]}件の中央値は${mTo[2]}日でした。`]] : []),
+    ['入社日はいつに設定すればよいですか？', '受入れ実績のある企業が特定技能を直接申請する場合は1か月強、先に特定活動を申請する通常の進め方で約1か月半、初めて受け入れる企業は2〜3か月が目安です。初めての企業は、入社希望日の3か月以上前にご相談ください。'],
+    ['在留期間の更新は、いつから準備すればよいですか？', `更新は在留期限のおおむね3か月前から申請できます。${X.n}件のうち${over}件（${rsPct(over, X.n)}%）は許可まで61日以上かかっているため、期限の3か月前に書類の準備を始めると余裕を持てます。`],
+  ];
+  return page({ url, title: title + '｜特定技能ノート', desc, ld: [crumbsLd([['BIGLIGHT リサーチ', '/research/'], ['在留申請の日数', url]]), rsPageLd(url, title, desc), rsFaqLd(faq), rsLd(url, '特定技能の在留申請 申請から許可までの日数（BIGLIGHT 実測）', desc, ['申請から許可までの日数（中央値）', '日数の分布', '申請の種類', '申請の方法'], `${X.from}/${X.to}`)], body: `
 ${crumbs([['BIGLIGHT リサーチ', '/research/'], ['在留申請の日数', '']])}
 <section class="ph"><div class="wrap"><p class="eyebrow">BIGLIGHT リサーチ</p><h1>特定技能の在留申請は、許可まで何日かかるか</h1><p>BIGLIGHT が申請を支援し、${span}に許可を受けた${X.n}件では、申請から許可までの日数は中央値${X.median}日でした。半数は${X.p25}〜${X.p75}日の間に収まっています。</p></div></section>
 <section class="sec"><div class="wrap">
@@ -589,12 +630,22 @@ ${crumbs([['BIGLIGHT リサーチ', '/research/'], ['在留申請の日数', '']
     <div class="st st-bl"><span>半数が収まる範囲</span><b>${X.p25}〜${X.p75}<small>日</small></b><em>25%点〜75%点</em></div>
     <div class="st st-li"><span>61日以上かかった割合</span><b>${rsPct(X.bucket.filter(([k]) => /61|91/.test(k)).reduce((a, [, n]) => a + n, 0), X.n)}<small>%</small></b><em>${X.bucket.filter(([k]) => /61|91/.test(k)).reduce((a, [, n]) => a + n, 0)}件</em></div>
   </div>
+  ${rsBy()}
   <h2 class="h2l">日数の分布</h2>
   ${rsBars(X.bucket, X.n, '件')}
   <h2 class="h2l">申請の種類別</h2>
   <div class="tbw"><table class="tb tb-n tb-k"><thead><tr><th>種類</th><th>件数</th><th>中央値</th><th>半数が収まる範囲</th></tr></thead><tbody>${X.kind.map(([k, n, m, a, b]) => `<tr><td>${esc(k)}</td><td>${n}件</td><td>${m}日</td><td>${a}〜${b}日</td></tr>`).join('')}</tbody></table></div>
   <h2 class="h2l">申請の方法別</h2>
   <div class="tbw"><table class="tb tb-n tb-k"><thead><tr><th>方法</th><th>件数</th><th>中央値</th></tr></thead><tbody>${X.method.map(([k, n, m]) => `<tr><td>${esc(k)}</td><td>${n}件</td><td>${m}日</td></tr>`).join('')}</tbody></table></div>
+  <h2 class="h2l">入管の標準処理期間との比較</h2>
+  <div class="tbw"><table class="tb tb-n tb-k"><thead><tr><th>申請の種類</th><th>入管の標準処理期間</th><th>BIGLIGHT の実測（中央値）</th></tr></thead><tbody>
+    <tr><td>在留資格変更</td><td><a href="${RS_ISA.henko[0]}">${RS_ISA.henko[1]}</a></td><td>${kHen ? `${kHen[2]}日（${kHen[1]}件）` : '—'}</td></tr>
+    <tr><td>在留期間更新</td><td><a href="${RS_ISA.koshin[0]}">${RS_ISA.koshin[1]}</a></td><td>${kKo ? `${kKo[2]}日（${kKo[1]}件）` : '—'}</td></tr>
+  </tbody></table></div>
+  <p class="src">標準処理期間：出入国在留管理庁の手続案内（<a href="${RS_ISA.henko[0]}">在留資格変更許可申請</a>・<a href="${RS_ISA.koshin[0]}">在留期間更新許可申請</a>）。標準処理期間は目安で、特定技能に限った数字ではありません。</p>
+  <h2 class="h2l">この数字の読み方</h2>
+  <p>中央値${X.median}日は、「半分の申請はこれより早く、半分はこれより遅く許可された」という意味です。平均ではなく中央値を使うのは、追加資料を求められた一部の申請が長くかかり、平均を押し上げるためです。</p>
+  <p>受入れ企業にとって大事なのは、遅いほうの数字です。4件に1件は${X.p75}日を超えており、${over}件（${rsPct(over, X.n)}%）は61日以上かかりました。入社日や在留期限から逆算するときは、中央値ではなく${X.p75}日以上を見込んで計画すると、予定がずれにくくなります。</p>
   <h2 class="h2l">ケース別の目安（BIGLIGHT の実務）</h2>
   <p>BIGLIGHT は、ご契約からおよそ1週間で企業側の必要書類をそろえ、オンラインで申請します。申請から許可までの期間は、受入れの経験と申請の進め方で変わります。</p>
   <div class="tbw"><table class="tb tb-n tb-k"><thead><tr><th>ケース</th><th>申請から許可までの目安</th></tr></thead><tbody>
@@ -606,7 +657,9 @@ ${crumbs([['BIGLIGHT リサーチ', '/research/'], ['在留申請の日数', '']
   <h2 class="h2l">受入れ企業の準備</h2>
   <p>在留期間の更新は、在留期限のおおむね3か月前から申請できます。4件に1件は${X.p75}日を超えているため、期限の3か月前に書類の準備を始めると余裕を持てます。初めて受け入れる企業は、入社希望日の3か月以上前にご相談ください。</p>
   ${rsMethod([['対象', `BIGLIGHT が申請を支援した在留申請（特定技能1号・2号、特定活動など）のうち、${span}に許可を受けた${X.n}件`], ['日数の数え方', '申請日から許可日までの暦日'], ['含まないもの', `${rsDate(RS.asOf)}時点で審査中の${X.pending}件。長くかかっている申請が含まれないため、実際の日数はこの集計より長くなる可能性があります`], ['公的な数字', '<a href="https://www.moj.go.jp/isa/applications/resources/nyuukokukanri07_00140.html">出入国在留管理庁「在留審査処理期間」</a>が全国の平均を公表しています'], ['データ', `<a href="${url}data.csv">CSV をダウンロード</a>`]])}
+  ${rsFaq(faq)}
   ${rsCite('特定技能の在留申請 申請から許可までの日数', url)}
+  <p class="src">関連：<a href="/research/ukeire-data/">支援中の特定技能外国人のデータ</a>／<a href="/research/">BIGLIGHT リサーチの一覧</a></p>
   <div class="more"><a class="btn b-or big" href="${CORP}/contact/">${ICON.chat}在留申請について相談する</a></div>
 </div></section>
 ${dlBand(MATS[0])}` });
@@ -617,7 +670,16 @@ function researchUkeire() {
   const top = A.field[0], vn = A.nat.find(([k]) => k === 'ベトナム');
   const desc = `${rsDate(RS.asOf)}時点で BIGLIGHT が支援する特定技能外国人は${num(T)}名・${num(A.companies)}社。分野は${top[0]}が${rsPct(top[1], T)}%。都道府県・国籍・年齢・在籍期間の内訳を、全国の数字と並べて掲載。`;
   const natRow = ([k, n]) => `<tr><td>${esc(k)}</td><td>${num(n)}名</td><td>${rsPct(n, T)}%</td><td>${S.natPct[k] != null ? S.natPct[k] + '%' : '—'}</td></tr>`;
-  return page({ url, title: title + '｜特定技能ノート', desc, ld: [crumbsLd([['BIGLIGHT リサーチ', '/research/'], ['支援中の方のデータ', url]]), rsLd(url, title, desc, ['分野', '都道府県', '国籍', '年齢', '在籍期間', '1社あたりの人数'], RS.asOf)], body: `
+  const small = A.perCo.filter(([k]) => /^1名|^2〜3名/.test(k)).reduce((a, [, n]) => a + n, 0), one = (A.perCo.find(([k]) => k === '1名') || [0, 0])[1];
+  const longT = A.tenure.filter(([k]) => /2〜3年|3年以上|2年以上/.test(k)).reduce((a, [, n]) => a + n, 0), second = A.field[1];
+  const faq = [
+    ['BIGLIGHT は何名の特定技能外国人を支援していますか？', `${rsDate(RS.asOf)}時点で、${num(A.companies)}社で働く${num(T)}名を支援しています。うち特定技能2号は${num(A.ssw2)}名です。`],
+    ['どの分野が多いですか？', `最も多いのは${top[0]}で${num(top[1])}名（${rsPct(top[1], T)}%）${second ? `、次いで${second[0]}が${num(second[1])}名（${rsPct(second[1], T)}%）` : ''}です。`],
+    ['1社で何名から受け入れられますか？', `1名から受け入れられます。BIGLIGHT が支援する${num(A.companies)}社のうち、${one ? `受入れが1名の企業は${one}社、` : ''}1〜3名の企業は${small}社（${rsPct(small, A.companies)}%）です。`],
+    ...(vn ? [['国籍の構成は全国と比べてどうですか？', `BIGLIGHT が支援する方はベトナム出身が${rsPct(vn[1], T)}%です。全国の特定技能在留者ではベトナムは${S.natPct['ベトナム']}%（${S.src}、${S.asOf}）で、BIGLIGHT はベトナム出身の方の割合が高い構成です。`]] : []),
+    ['入社した方はどのくらい働き続けていますか？', `いま在籍している${num(T)}名のうち、いまの会社で2年以上働いている方は${num(longT)}名（${rsPct(longT, T)}%）です。退職した方を含む定着率ではなく、在籍中の方の内訳です。`],
+  ];
+  return page({ url, title: title + '｜特定技能ノート', desc, ld: [crumbsLd([['BIGLIGHT リサーチ', '/research/'], ['支援中の方のデータ', url]]), rsPageLd(url, title, desc), rsFaqLd(faq), rsLd(url, title, desc, ['分野', '都道府県', '国籍', '年齢', '在籍期間', '1社あたりの人数'], RS.asOf)], body: `
 ${crumbs([['BIGLIGHT リサーチ', '/research/'], ['支援中の方のデータ', '']])}
 <section class="ph"><div class="wrap"><p class="eyebrow">BIGLIGHT リサーチ</p><h1>BIGLIGHT が支援する特定技能外国人のデータ</h1><p>${rsDate(RS.asOf)}時点で、BIGLIGHT は${num(A.companies)}社で働く${num(T)}名を支援しています。</p></div></section>
 <section class="sec"><div class="wrap">
@@ -626,6 +688,7 @@ ${crumbs([['BIGLIGHT リサーチ', '/research/'], ['支援中の方のデータ
     <div class="st st-bl"><span>受入れ企業</span><b>${num(A.companies)}<small>社</small></b><em>${A.pref.length - 1}県ほか</em></div>
     <div class="st st-li"><span>うち特定技能2号</span><b>${num(A.ssw2)}<small>名</small></b><em>${rsPct(A.ssw2, T)}%</em></div>
   </div>
+  ${rsBy()}
   <h2 class="h2l">分野別</h2>
   ${rsBars(A.field, T, '名')}
   <h2 class="h2l">都道府県別</h2>
@@ -639,8 +702,13 @@ ${crumbs([['BIGLIGHT リサーチ', '/research/'], ['支援中の方のデータ
   ${rsBars(A.tenure, T, '名', 'cool')}
   <h2 class="h2l">1社あたりの受入れ人数</h2>
   <div class="tbw"><table class="tb tb-n tb-k"><thead><tr><th>人数</th><th>企業数</th><th>割合</th></tr></thead><tbody>${A.perCo.map(([k, n]) => `<tr><td>${esc(k)}</td><td>${n}社</td><td>${rsPct(n, A.companies)}%</td></tr>`).join('')}</tbody></table></div>
+  <h2 class="h2l">この数字の読み方</h2>
+  <p>特定技能は大きな会社だけの制度ではありません。BIGLIGHT が支援する${num(A.companies)}社のうち${small}社（${rsPct(small, A.companies)}%）は、受入れが1〜3名です。まず1名から始め、現場が慣れてから人数を増やす企業が多くなっています。</p>
+  <p>全国の特定技能在留者は${num(S.total)}人（${esc(S.asOf)}）で、BIGLIGHT の${num(T)}名はその一部です。分野・地域・国籍の構成は全国と異なるため、自社と近い分野・地域の数字を目安としてご覧ください。全国の数字は<a href="/data/">数字で見る特定技能</a>にまとめています。</p>
   ${rsMethod([['対象', `${rsDate(RS.asOf)}時点で BIGLIGHT が支援し、受入れ企業に在籍している${num(T)}名（入社前・退職済みの方は含みません）`], ['分野・都道府県', '受入れ企業の分野と所在地'], ['在籍期間', 'いまの会社の入社日から数えた期間'], ['まとめた区分', '10名未満の国籍・都道府県・年齢は「その他」などにまとめています'], ['データ', `<a href="${url}data.csv">CSV をダウンロード</a>`]])}
+  ${rsFaq(faq)}
   ${rsCite('BIGLIGHT が支援する特定技能外国人のデータ', url)}
+  <p class="src">関連：<a href="/research/zairyu-shinsa-nissu/">在留申請の許可までの日数</a>／${RS.quit ? '<a href="/research/taishoku-riyu/">退職の理由</a>／' : ''}<a href="/jisseki/">最新の受入れ実績</a></p>
   <div class="more"><a class="btn b-or big" href="${CORP}/contact/">${ICON.chat}自社の受入れを相談する</a></div>
 </div></section>
 ${dlBand(MATS[0])}` });
@@ -680,20 +748,30 @@ function researchQuit() {
     has('賃金・収入') ? ['賃金の説明', '入社時に、残業代・手当・控除の計算を給与明細の見本で説明する。明細の見方を母語で渡す。想定と違うと感じた時点で、すぐ確認できる窓口を決めておく'] : null,
     has('帰国（本人の希望）') ? ['帰国の希望', '家族の事情による帰国は、まとまった休暇（一時帰国）で対応できる場合がある。退職の前に、休暇で戻れるかを本人と話す'] : null,
   ].filter(Boolean);
-  return page({ url, title: title + '｜特定技能ノート', desc, ld: [crumbsLd([['BIGLIGHT リサーチ', '/research/'], ['退職の理由', url]])], body: `
+  const faq = [
+    ['特定技能外国人が退職する理由で、最も多いのは何ですか？', `BIGLIGHT が支援し${span ? span + 'に' : ''}退職した${num(N)}件では、「${top[0]}」が${share(top[1])}で最も多くなりました。${Q.est ? '担当者の見立てによる推定です。' : ''}`],
+    ...(Q.est ? [['この数字は、退職した本人に聞いた結果ですか？', `いいえ。${allEst ? `${num(N)}件すべて` : `${num(N)}件のうち${num(Q.est)}件`}が、担当者が会社ごとの傾向を見立ててその割合を件数に当てはめた推定です。2026年12月から退職の手続きのときに理由を記録しており、記録が増えるにつれて実際の記録に置き換えます。`]] : []),
+    ['国の統計では、特定技能の離職率はどのくらいですか？', `${RS_RISHOKU.src}では、自己都合による離職率は全分野の平均で16.1%です。分野による差が大きく、宿泊は32.8%、介護は10.6%です。`],
+    ['退職を減らすために、企業は何から始めればよいですか？', '指示や注意の伝え方を見直すこと、入社時に給与明細の見本で賃金の計算を説明すること、定期面談で本人の話を母語で聞き取ることの3つです。帰国の希望は、一時帰国の休暇で対応できる場合があります。'],
+  ];
+  return page({ url, title: title + '｜特定技能ノート', desc, ld: [crumbsLd([['BIGLIGHT リサーチ', '/research/'], ['退職の理由', url]]), rsPageLd(url, title, desc), rsFaqLd(faq)], body: `
 ${crumbs([['BIGLIGHT リサーチ', '/research/'], ['退職の理由', '']])}
 <section class="ph"><div class="wrap"><p class="eyebrow">BIGLIGHT リサーチ</p><h1>特定技能外国人は、なぜ退職するのか</h1><p>BIGLIGHT が支援し、${span ? span + 'に' : ''}退職した${num(N)}件では、「${esc(top[0])}」が${share(top[1])}で最も多くなりました（${kind}）。</p></div></section>
 <section class="sec"><div class="wrap">
   ${basis}
+  ${rsBy()}
   <h2 class="h2l">理由の内訳</h2>
   ${bars}
   <p class="src">${rsDate(RS.asOf)}時点・${num(N)}件。${Q.est ? '推定を含むため、割合は「約◯割」で示しています。' : ''}</p>
+  <h2 class="h2l">国の統計との関係</h2>
+  <p><a href="${RS_RISHOKU.url}">${RS_RISHOKU.src}</a>では、特定技能外国人の自己都合による離職率は全分野の平均で16.1%です。国の資料は「どれだけ辞めたか」と「辞めたあとの行き先（帰国・転職・在留資格の変更）」を示しますが、「なぜ辞めたか」は示していません。このページは、その部分を登録支援機関の現場の見方で補うものです。</p>
   <h2 class="h2l">それぞれの理由の中身</h2>
   <div class="tbw"><table class="tb tb-m"><tbody>${Q.reason.map(([k]) => `<tr><th>${esc(k)}</th><td>${esc(RS_QUIT_DEF[k] || '')}</td></tr>`).join('')}</tbody></table></div>
   ${acts.length ? `<h2 class="h2l">受入れ企業ができること</h2>
   <div class="tbw"><table class="tb tb-m"><tbody>${acts.map(([k, v]) => `<tr><th>${k}</th><td>${v}</td></tr>`).join('')}</tbody></table></div>
   <p>離職率の公的なデータと、定着のために優先する対策は<a href="/articles/tokutei-ginou-rishokuritsu-teichaku-taisaku/">特定技能外国人が辞める本当の理由</a>にまとめています。</p>` : ''}
   ${rsMethod([['対象', `BIGLIGHT が支援し、${span ? span + 'に' : ''}受入れ企業を退職した方のうち、理由が入っている${num(N)}件（会社とのひも付けがない記録は含みません）`], ['数字の性質', Q.est ? `${allEst ? 'すべて' : `${num(Q.est)}件は`}担当者の見立てによる推定です。会社ごとに「どの理由が多いか」を担当者が判断し、その割合を件数に当てはめています` : '退職時に担当者が記録した理由の集計です'], ['理由の区分', '1件につき、最も大きい理由を1つ。BIGLIGHT の社内の区分です'], ['まとめた区分', '10件未満の理由は「その他」にまとめています'], ['これから', '2026年12月から、退職の手続きのときに担当者が理由を記録しています。記録が増えるにつれて、推定を実際の記録に置き換えます']])}
+  ${rsFaq(faq)}
   <h2 class="h2l">引用について</h2><p>出典を示せば引用できます。${Q.est ? '引用するときは、推定であることを合わせて示してください。' : ''}</p><p class="note">出典：BIGLIGHT株式会社「特定技能外国人が退職する理由（${kind}）」（特定技能ノート、${rsDate(RS.asOf)}時点）${SITE}${url}</p>
   <div class="more"><a class="btn b-or big" href="${CORP}/contact/">${ICON.chat}定着について相談する</a></div>
 </div></section>
