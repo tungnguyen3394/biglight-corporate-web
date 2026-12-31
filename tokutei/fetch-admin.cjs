@@ -1,6 +1,7 @@
 // Lấy dữ liệu 特定技能ノート từ admin.biglight.jp (API công khai, chỉ những gì đã công khai trên trang):
 //   /api/public/tokutei/posts → tokutei/data/posts.json  (bài viết ở tokutei.biglight.jp/admin, đã 公開)
 //   /api/public/tokutei/feed  → tokutei/data/feed.json   (受入れ実績 từ CRM 雇用管理, đã bỏ dòng 非表示)
+//   /api/public/tokutei/research → tokutei/data/research.json (BIGLIGHT リサーチ: số đã bấm 公開 ở admin)
 // Chạy trước build trong deploy-tokutei.yml. Lỗi mạng → giữ file cũ (nếu có), build vẫn chạy.
 const fs = require('fs'); const path = require('path');
 const BASE = process.env.ADMIN_PUBLIC || 'https://admin.biglight.jp';
@@ -21,4 +22,19 @@ async function grab(p, out, must) {
   }
 }
 // posts.json là nguồn bài chính: không lấy được và cũng không có bản cũ → thoát lỗi (deploy dừng, trang đang chạy giữ nguyên)
-(async () => { await grab('/api/public/tokutei/posts', 'posts.json', true); await grab('/api/public/tokutei/feed', 'feed.json'); if (FAIL) process.exit(1); })();
+// BIGLIGHT リサーチ: số tổng hợp đã bấm «公開» ở admin (một object, không phải items). Chưa công bố → ghi null → build không dựng mục /research/.
+async function grabResearch() {
+  const out = path.join(DIR, 'research.json');
+  try {
+    const r = await fetch(BASE + '/api/public/tokutei/research', { headers: { 'User-Agent': 'tokutei-build' }, signal: AbortSignal.timeout(20000) });
+    if (!r.ok) throw new Error('research ' + r.status);
+    const j = await r.json();
+    if (!('data' in j)) throw new Error('research không có data');
+    fs.writeFileSync(out, JSON.stringify(j.data || null, null, 1));
+    console.log('research.json:', j.data ? j.data.asOf : 'chưa công bố');
+  } catch (e) {
+    console.warn('⚠ không lấy được research (' + e.message + ') — giữ bản cũ');
+    if (!fs.existsSync(out)) fs.writeFileSync(out, 'null');
+  }
+}
+(async () => { await grab('/api/public/tokutei/posts', 'posts.json', true); await grab('/api/public/tokutei/feed', 'feed.json'); await grabResearch(); if (FAIL) process.exit(1); })();
