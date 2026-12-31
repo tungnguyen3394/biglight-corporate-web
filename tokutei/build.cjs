@@ -1111,9 +1111,13 @@ fs.writeFileSync(path.join(OUT, 'sitemap.xml'), `<?xml version="1.0" encoding="U
 { const xe = (t) => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
   const rfc = (d) => new Date(iso(d) + 'T09:00:00+09:00').toUTCString().replace('GMT', '+0000');
   const arts = NEWS.filter((n) => sm.some(([u]) => u === `/articles/${n.slug}/`));
-  const newest = arts.map((n) => n.mod || n.date).sort().pop();
+  const has0 = (u) => sm.some(([x]) => x === u);
+  const newest = arts.map((n) => iso(n.mod || n.date)).concat(RS ? [RS_PUB] : []).sort().pop();
   fs.writeFileSync(path.join(OUT, 'feed.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">\n<channel>\n<title>特定技能ノート by BIGLIGHT</title>\n<link>${SITE}/</link>\n<description>受入れ企業のための特定技能・育成就労メディア（運営：BIGLIGHT株式会社）</description>\n<language>ja</language>\n<atom:link href="${SITE}/feed.xml" rel="self" type="application/rss+xml"/>\n${newest ? `<lastBuildDate>${rfc(newest)}</lastBuildDate>\n` : ''}` +
-    arts.slice(0, 30).map((n) => `<item><title>${xe(n.title)}</title><link>${SITE}/articles/${n.slug}/</link><guid isPermaLink="true">${SITE}/articles/${n.slug}/</guid><pubDate>${rfc(n.date)}</pubDate>${catsOf(n).map((c) => `<category>${xe(c.name)}</category>`).join('')}<description>${xe(n.desc)}</description></item>`).join('\n') + '\n</channel>\n</rss>\n');
+    // 2026-12-31 BIGLIGHT リサーチ の 調査も フィードに 入れる（公開日 = RS_PUB）
+    arts.slice(0, 30).map((n) => ({ d: n.date, x: `<item><title>${xe(n.title)}</title><link>${SITE}/articles/${n.slug}/</link><guid isPermaLink="true">${SITE}/articles/${n.slug}/</guid><pubDate>${rfc(n.date)}</pubDate>${catsOf(n).map((c) => `<category>${xe(c.name)}</category>`).join('')}<description>${xe(n.desc)}</description></item>` }))
+      .concat(RS_PAGES.filter((p) => has0(p.url)).map((p) => ({ d: RS_PUB, x: `<item><title>${xe(p.h)}（BIGLIGHT リサーチ）</title><link>${SITE}${p.url}</link><guid isPermaLink="true">${SITE}${p.url}</guid><pubDate>${rfc(RS_PUB)}</pubDate><category>BIGLIGHT リサーチ</category><description>${xe(`${p.key}（${p.sub}）。BIGLIGHT株式会社が登録支援機関の現場の記録を集計した調査です。`)}</description></item>` })))
+      .sort((a, b) => (iso(a.d) < iso(b.d) ? 1 : iso(a.d) > iso(b.d) ? -1 : 0)).map((i) => i.x).join('\n') + '\n</channel>\n</rss>\n');
   const has = (u) => sm.some(([x]) => x === u);
   fs.writeFileSync(path.join(OUT, 'llms.txt'), [
     '# 特定技能ノート by BIGLIGHT',
