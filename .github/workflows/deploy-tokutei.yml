@@ -79,6 +79,10 @@ jobs:
         if: github.event_name != 'schedule' || steps.news.outputs.changed == '1'
         run: |
           node tokutei/corplinks.cjs --selftest
+          # 2026-12-31 BIGLIGHT リサーチ の 調査レポート（PDF）と 共有用の 画像。失敗しても deploy は 止めない（ファイルが 無ければ リンクも 付かない）
+          sudo apt-get install -y -qq fonts-noto-cjk >/dev/null 2>&1 || echo "::warning::không cài được fonts-noto-cjk"
+          npm ci --no-audit --no-fund >/dev/null 2>&1 || echo "::warning::npm ci lỗi — bỏ qua PDF"
+          node tokutei/research-pdf.cjs || echo "::warning::research-pdf lỗi — bỏ qua PDF"
           node tokutei/build.cjs
           cp /tmp/tokutei.sha256 tokutei/dist/.deploy.sha256
           node -e '
