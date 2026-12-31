@@ -2665,7 +2665,7 @@ ${pageHead('Specified Skilled Worker','特定技能 採用支援',serviceTabs(r,
   <div class="tx"><span class="en">MORE DETAIL</span><h2>特定技能を、もっと詳しく。</h2>
     <p>制度のしくみ、全19分野の要件、受入れの流れ、制度改正の最新情報。受入れ企業のための解説サイト「特定技能ノート」にまとめています。</p></div>
   <div class="ac"><a class="mainb" href="${TK_SITE}/"><span>特定技能ノートを見る</span><i aria-hidden="true">↗</i></a>
-    <div class="sub"><a href="${TK_SITE}/field/">全19分野</a><a href="${TK_SITE}/support/">人材サポート</a><a href="${TK_SITE}/articles/">記事一覧</a></div></div>
+    <div class="sub"><a href="${TK_SITE}/field/">全19分野</a><a href="${TK_SITE}/support/">人材サポート</a><a href="${TK_SITE}/research/">BIGLIGHT リサーチ</a><a href="${TK_SITE}/articles/">記事一覧</a></div></div>
 </div></div></section>
 <section class="blk"><div class="wrap">
   <div class="lbl">System</div>
