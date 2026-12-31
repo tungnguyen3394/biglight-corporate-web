@@ -530,7 +530,7 @@ ${crumbs(crumb)}
   <h2 class="h2l">分野別の充足率</h2>
   <div class="bars">${rows.filter((f) => f.pct != null).map(bar).join('')}</div>
   <h2 class="h2l">国籍別（上位）</h2>
-  <div class="tbw"><table class="tb tb-n"><thead><tr><th>国籍</th><th>人数</th><th>割合</th></tr></thead><tbody>${S.nat.slice(0, 6).map(([k, v]) => `<tr><td>${esc(k)}</td><td>${num(v)}人</td><td>${S.natPct[k] != null ? S.natPct[k] + '%' : '—'}</td></tr>`).join('')}</tbody></table></div>
+  <div class="tbw"><table class="tb tb-n tb-k"><thead><tr><th>国籍</th><th>人数</th><th>割合</th></tr></thead><tbody>${S.nat.slice(0, 6).map(([k, v]) => `<tr><td>${esc(k)}</td><td>${num(v)}人</td><td>${S.natPct[k] != null ? S.natPct[k] + '%' : '—'}</td></tr>`).join('')}</tbody></table></div>
   <p class="src">出典：<a href="${esc(S.url)}">${esc(S.src)}</a>、<a href="${esc(S.cap.url)}">${esc(S.cap.src)}</a>。充足率＝1号在留者数÷受入れ見込数（編集部計算）。</p>${RS ? '\n  <div class="more"><a class="btn b-ln" href="/research/">BIGLIGHT の現場データを見る' + ICON.arrow + '</a></div>' : ''}
 </div></section>
 ${dlBand(MATS[0])}` });
@@ -583,7 +583,7 @@ function rsWrap(html, keys) {
 }
 // 2026-12-31 代表コメント（CEO 承認済みの 文面: tokutei/research-comment.cjs）
 const RS_CM = require('./research-comment.cjs');
-const rsSohyo = (text, url) => { const c = RS_CM.comments(RS)[(/^\/research\/([a-z0-9-]+)\/$/.exec(url || '') || [])[1]]; return `<h2 class="h2l">総評</h2>${text.map((t) => `<p>${t}</p>`).join('')}<p class="src">BIGLIGHT株式会社 編集部</p>${c ? `<h2 class="h2l">代表コメント</h2><blockquote class="rs-cm"><p>${esc(c)}</p><footer>${esc(RS_CM.SIGN)}</footer></blockquote>` : ''}`; };
+const rsSohyo = (text, url) => { const c = RS_CM.comments(RS)[(/^\/research\/([a-z0-9-]+)\/$/.exec(url || '') || [])[1]]; return `<h2 class="h2l">総評</h2>${text.map((t) => `<p>${t}</p>`).join('')}<p class="src">BIGLIGHT株式会社 編集部</p>${c ? `<h2 class="h2l">代表コメント</h2><blockquote class="rs-cm"><p>${esc(c)}</p><footer>${RS_CM.SIGN.split(' ').map((t) => `<span>${esc(t)}</span>`).join(' ')}</footer></blockquote>` : ''}`; };
 // 2026-12-31 SEO・GEO: 4 ページ とも「誰が まとめたか・いつの 数字か」「よくある質問（FAQPage）」「ページの 更新日（WebPage）」を 持つ
 const rsBy = () => `<div class="by"><span class="by-i">${MARK(30)}</span><span><b>BIGLIGHT株式会社 編集部</b><small>監修：<a href="${CORP}/about/message/" style="font-size:inherit">グエン・タン・トゥン</a>（代表取締役）</small><small>登録支援機関 21登-006596 ／ 有料職業紹介事業 23-ユ-302414 ・ 公開 <time datetime="${RS_PUB}">${rsDate(RS_PUB)}</time> ・ 集計日 <time datetime="${RS.asOf}">${rsDate(RS.asOf)}</time></small></span><a href="/about/#policy">編集方針</a></div>`;
 const rsFaq = (list) => `<section class="afaq"><h2>よくある質問</h2>${list.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}</section>`;

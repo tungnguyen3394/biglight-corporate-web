@@ -617,3 +617,32 @@ a.lb:hover{filter:brightness(.95)}
 .h2c:not(:has(+ .sub)){margin-bottom:28px}
 .hm .hero-t{gap:28px}
 .hm .lead{color:var(--sub)}
+
+/* ===== 2026-12-31 スマホの 見た目 9点（audit 全ページ）===== */
+.rs-cm footer span{display:inline-block;white-space:nowrap}
+/* 人材サポートの hero も トップと 同じ（題名の 白い 帯なし・クリーム地） */
+.sp-hero{background:var(--cream)}
+.sp-hero h1{line-height:1.45}
+.sp-hero h1 span{background:none;border-radius:0;padding:0;margin:0}
+@media (max-width:900px){
+  a.lb{display:inline-flex;align-items:center;min-height:44px}
+}
+@media (max-width:640px){
+  /* 記事の 表: 3列までは 画面に 収める。4列以上は 横に 動かせる ことが 分かるよう 右端に 影 */
+  .ab table{min-width:0;font-size:13px}
+  .ab th,.ab td{padding:8px 9px}
+  .ab table:has(tr>:nth-child(4)){min-width:560px}
+  .ab .nbody-tablewrap:has(tr>:nth-child(4)),.ab .tablewrap:has(tr>:nth-child(4)){background:linear-gradient(to right,#fff 30%,rgba(255,255,255,0)) left center/40px 100% no-repeat local,linear-gradient(to left,#fff 30%,rgba(255,255,255,0)) right center/40px 100% no-repeat local,linear-gradient(to left,rgba(0,0,0,.16),rgba(0,0,0,0)) right center/14px 100% no-repeat scroll,#fff}
+  .ab .nbody-tablewrap:has(tr>:nth-child(4)) td,.ab .tablewrap:has(tr>:nth-child(4)) td{background:none}
+  /* 記事の 中の 資料の 案内: 表紙＋文字、ボタンは 下に 1本 */
+  .acta{display:grid;grid-template-columns:64px minmax(0,1fr);gap:12px 14px;align-items:center;padding:16px}
+  .acta img{width:64px}
+  .acta-go{grid-column:1/-1;justify-content:center;min-height:44px}
+  /* 3つの 数字: 1つ目を 横いっぱい、残り 2つを 並べる */
+  .kpi3 .st:first-child{grid-column:1/-1}
+  /* 編集部の 枠: 「編集方針」は 下の 行へ */
+  .by{flex-wrap:wrap;align-items:flex-start;row-gap:0}
+  .by>span:nth-child(2){flex:1 1 0;min-width:0}
+  .by>a{flex-basis:100%;margin-left:58px;min-height:44px;display:flex;align-items:center}
+}
+@media (max-width:760px){.tb.tb-k{width:100%}}
