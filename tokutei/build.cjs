@@ -668,7 +668,7 @@ function researchUkeire() {
   const A = RS.active, url = '/research/ukeire-data/', T = A.workers, S = GOV.ssw;
   const title = `BIGLIGHT が支援する特定技能外国人 ${num(T)}名のデータ（${rsDate(RS.asOf.slice(0, 7))}）`;
   const top = A.field[0], vn = A.nat.find(([k]) => k === 'ベトナム');
-  const desc = `${rsDate(RS.asOf)}時点で BIGLIGHT が支援する特定技能外国人は${num(T)}名・${num(A.companies)}社。分野は${top[0]}が${rsPct(top[1], T)}%。都道府県・国籍・年齢・在籍期間の内訳を、全国の数字と並べて掲載。`;
+  const desc = `${rsDate(RS.asOf)}時点で BIGLIGHT が支援する特定技能外国人は${num(T)}名・${num(A.companies)}社。分野は${top[0]}が${rsPct(top[1], T)}%。都道府県・国籍・年齢・性別・在籍期間の内訳を、全国の数字と並べて掲載。`;
   const natRow = ([k, n]) => `<tr><td>${esc(k)}</td><td>${num(n)}名</td><td>${rsPct(n, T)}%</td><td>${S.natPct[k] != null ? S.natPct[k] + '%' : '—'}</td></tr>`;
   const small = A.perCo.filter(([k]) => /^1名|^2〜3名/.test(k)).reduce((a, [, n]) => a + n, 0), one = (A.perCo.find(([k]) => k === '1名') || [0, 0])[1];
   const longT = A.tenure.filter(([k]) => /2〜3年|3年以上|2年以上/.test(k)).reduce((a, [, n]) => a + n, 0), second = A.field[1];
@@ -679,7 +679,7 @@ function researchUkeire() {
     ...(vn ? [['国籍の構成は全国と比べてどうですか？', `BIGLIGHT が支援する方はベトナム出身が${rsPct(vn[1], T)}%です。全国の特定技能在留者ではベトナムは${S.natPct['ベトナム']}%（${S.src}、${S.asOf}）で、BIGLIGHT はベトナム出身の方の割合が高い構成です。`]] : []),
     ['入社した方はどのくらい働き続けていますか？', `いま在籍している${num(T)}名のうち、いまの会社で2年以上働いている方は${num(longT)}名（${rsPct(longT, T)}%）です。退職した方を含む定着率ではなく、在籍中の方の内訳です。`],
   ];
-  return page({ url, title: title + '｜特定技能ノート', desc, ld: [crumbsLd([['BIGLIGHT リサーチ', '/research/'], ['支援中の方のデータ', url]]), rsPageLd(url, title, desc), rsFaqLd(faq), rsLd(url, title, desc, ['分野', '都道府県', '国籍', '年齢', '在籍期間', '1社あたりの人数'], RS.asOf)], body: `
+  return page({ url, title: title + '｜特定技能ノート', desc, ld: [crumbsLd([['BIGLIGHT リサーチ', '/research/'], ['支援中の方のデータ', url]]), rsPageLd(url, title, desc), rsFaqLd(faq), rsLd(url, title, desc, ['分野', '都道府県', '国籍', '年齢', '性別', '結婚の状況', '在籍期間', '1社あたりの人数'], RS.asOf)], body: `
 ${crumbs([['BIGLIGHT リサーチ', '/research/'], ['支援中の方のデータ', '']])}
 <section class="ph"><div class="wrap"><p class="eyebrow">BIGLIGHT リサーチ</p><h1>BIGLIGHT が支援する特定技能外国人のデータ</h1><p>${rsDate(RS.asOf)}時点で、BIGLIGHT は${num(A.companies)}社で働く${num(T)}名を支援しています。</p></div></section>
 <section class="sec"><div class="wrap">
@@ -698,6 +698,10 @@ ${crumbs([['BIGLIGHT リサーチ', '/research/'], ['支援中の方のデータ
   <p class="src">全国の割合：<a href="${esc(S.url)}">${esc(S.src)}</a>（${esc(S.asOf)}）。</p>
   <h2 class="h2l">年齢</h2>
   ${rsBars(A.age, T, '名')}
+  ${A.gender && A.gender.length ? `<h2 class="h2l">性別</h2>
+  ${rsBars(A.gender, T, '名', 'cool')}` : ''}
+  ${A.marital && A.marital.length ? `<h2 class="h2l">結婚の状況</h2>
+  ${rsBars(A.marital, T, '名')}` : ''}
   <h2 class="h2l">いまの会社での在籍期間</h2>
   ${rsBars(A.tenure, T, '名', 'cool')}
   <h2 class="h2l">1社あたりの受入れ人数</h2>
@@ -1044,7 +1048,7 @@ if (RS) {
   if (RS.quit) add('/research/taishoku-riyu/', researchQuit(), RS.asOf);
   const X = RS.shinsa, A = RS.active;
   fs.writeFileSync(path.join(OUT, 'research/zairyu-shinsa-nissu/data.csv'), rsCsv([['区分', '項目', '件数', '中央値（日）', '25%点（日）', '75%点（日）'], ['全体', '全体', X.n, X.median, X.p25, X.p75]].concat(X.kind.map(([k, n, m, a, b]) => ['申請の種類', k, n, m, a, b]), X.method.map(([k, n, m]) => ['申請の方法', k, n, m, '', '']), X.bucket.map(([k, n]) => ['日数の分布', k, n, '', '', '']))));
-  fs.writeFileSync(path.join(OUT, 'research/ukeire-data/data.csv'), rsCsv([['区分', '項目', '人数', '企業数'], ['全体', '支援中の方', A.workers, A.companies]].concat(A.field.map(([k, n, c]) => ['分野', k, n, c]), ...['pref', 'nat', 'age', 'tenure'].map((g) => A[g].map(([k, n]) => [{ pref: '都道府県', nat: '国籍', age: '年齢', tenure: '在籍期間' }[g], k, n, ''])), A.perCo.map(([k, n]) => ['1社あたりの人数', k, '', n]))));
+  fs.writeFileSync(path.join(OUT, 'research/ukeire-data/data.csv'), rsCsv([['区分', '項目', '人数', '企業数'], ['全体', '支援中の方', A.workers, A.companies]].concat(A.field.map(([k, n, c]) => ['分野', k, n, c]), ...['pref', 'nat', 'age', 'gender', 'marital', 'tenure'].map((g) => (A[g] || []).map(([k, n]) => [{ pref: '都道府県', nat: '国籍', age: '年齢', gender: '性別', marital: '結婚の状況', tenure: '在籍期間' }[g], k, n, ''])), A.perCo.map(([k, n]) => ['1社あたりの人数', k, '', n]))));
 }
 PAGE('/support/', supportPage());
 PAGE('/download/', download());
