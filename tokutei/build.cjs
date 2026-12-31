@@ -195,6 +195,7 @@ ${header()}
 ${body}
 </main>
 ${footer()}
+<div class="ck" id="ck" hidden role="region" aria-label="Cookie について"><p>当サイトは、アクセス解析・広告のための Cookie を使用していません。フォームの不正送信の防止とフォントの表示のために、外部サービスへ情報が送信されます。<a href="${CORP}/privacy/" target="_blank" rel="noopener">プライバシーポリシー</a></p><button type="button" id="ck-ok">OK</button></div>
 <div class="mbar"><a href="/download/" class="b-or">${ICON.dl}資料ダウンロード</a><a href="${CORP}/contact/" class="b-bl">${ICON.chat}無料相談</a></div>
 <script src="/assets/tk.js?v=${JSV}" defer></script>
 </body>
@@ -326,7 +327,7 @@ ${RS ? `<section class="sec"><div class="wrap">
 </div></section>` : ''}
 ${supportBand()}
 
-<section class="sec sec-cream"><div class="wrap">
+<section class="sec sec-cream hm-news"><div class="wrap">
   <h2 class="h2c">新着記事</h2>
   <div class="lbs">${CATS.map((c) => `<a class="lb ${c.c}" href="/category/${c.id}/">${c.name}</a>`).join('')}</div>
   <div class="cards">${list.map((n) => card(n)).join('')}</div>
@@ -601,7 +602,7 @@ const rsCatalogLd = () => ({ '@context': 'https://schema.org', '@type': 'DataCat
 const RS_ISA = { henko: ['https://www.moj.go.jp/isa/applications/procedures/16-2.html', '1か月〜2か月'], koshin: ['https://www.moj.go.jp/isa/applications/procedures/16-3.html', '2週間〜1か月'] };   // 出入国在留管理庁 の 手続案内「標準処理期間」（2026-12-31 に 確認）
 const RS_RISHOKU = { url: 'https://www.moj.go.jp/isa/content/001428398.pdf', src: '出入国在留管理庁「特定技能制度運用状況」' };   // 記事「特定技能外国人が辞める本当の理由」と 同じ 資料
 // ページの 中から リサーチ へ 入る 帯（トップ・受入れ実績・記事の 下）
-const rsStrip = () => (RS ? `<div class="tbw"><table class="tb tb-n tb-k"><thead><tr><th>調査</th><th>主な数字</th><th>対象</th></tr></thead><tbody>${RS_PAGES.map((p) => `<tr><td><a href="${p.url}"><b>${esc(p.h)}</b></a></td><td>${esc(p.key)}</td><td>${esc(p.sub)}</td></tr>`).join('')}</tbody></table></div>` : '');
+const rsStrip = () => (RS ? `<div class="tbw"><table class="tb tb-n tb-k tb-s"><thead><tr><th>調査</th><th>主な数字</th><th>対象</th></tr></thead><tbody>${RS_PAGES.map((p) => `<tr><td><a href="${p.url}"><b>${esc(p.h)}</b></a></td><td>${esc(p.key)}</td><td>${esc(p.sub)}</td></tr>`).join('')}</tbody></table></div>` : '');
 const rsForArticle = (title) => { if (!RS) return ''; const t = String(title || '');
   const pg = (RS.quit && /離職|定着|退職|辞め|転職/.test(t)) ? RS_PAGES.find((p) => /taishoku/.test(p.url)) : /在留|申請|ビザ|更新|手続|届出|スケジュール|流れ|期間/.test(t) ? RS_PAGES[0] : RS_PAGES[1];
   return `<p class="src">BIGLIGHT の現場データ：<a href="${pg.url}">${esc(pg.h)}</a>（${esc(pg.key)}・${esc(pg.sub)}）。ほかの調査は<a href="/research/">BIGLIGHT リサーチ</a>へ。</p>`; };
@@ -1023,10 +1024,10 @@ const GOV_IC = {
 function govBlock() {
   return `<section class="sec sec-cream gov" aria-labelledby="gov-h"><div class="wrap">
   <h2 class="h2c" id="gov-h">省庁の公式情報</h2>
-  <div class="govg">${GOVL.CARDS.map((c) => `<div class="gv${c.id === 'etc' ? ' gv-w' : ''}">
+  <details class="gov-d" open><summary>省庁別のリンクを開く</summary><div class="govg">${GOVL.CARDS.map((c) => `<div class="gv${c.id === 'etc' ? ' gv-w' : ''}">
     <div class="gv-h">${c.banner ? `<a class="gv-bn" href="${c.banner.top}" target="_blank" rel="noopener"><img src="/img/gov/${c.banner.f}" alt="${esc(c.name)}（公式サイト）" width="${c.banner.dw}" height="${c.banner.dh}" loading="lazy"></a><h3 class="vh">${esc(c.name)}</h3>` : `<span class="gv-i gv-${c.tone}"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${GOV_IC[c.icon]}</svg></span><div><h3>${esc(c.name)}</h3><small>${esc(c.role)}</small></div>`}</div>
     <ul>${c.links.map(([t, u]) => `<li><a href="${esc(u)}" target="_blank" rel="noopener"><span>${esc(t)}<span class="vh">（外部サイト）</span></span>${EXT}</a></li>`).join('')}</ul>
-  </div>`).join('')}</div>
+  </div>`).join('')}</div></details>
 </div></section>`;
 }
 function blBlock() {
