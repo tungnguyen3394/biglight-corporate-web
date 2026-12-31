@@ -640,7 +640,7 @@ ${crumbs([['BIGLIGHT リサーチ', '/research/'], ['在留申請の日数', '']
   ${rsBy()}
   <h2 class="h2l">日数の分布</h2>
   ${rsBars(X.bucket, X.n, '件')}
-  ${X.target && X.target.length ? `<h2 class="h2l">申請した在留資格</h2>
+  ${X.target && X.target.filter(([k]) => !/不明/.test(k)).length >= 2 ? `<h2 class="h2l">申請した在留資格</h2>
   ${rsBars(X.target, X.n, '件', 'cool')}` : ''}
   <h2 class="h2l">申請の種類別</h2>
   <div class="tbw"><table class="tb tb-n tb-k"><thead><tr><th>種類</th><th>件数</th><th>中央値</th><th>半数が収まる範囲</th></tr></thead><tbody>${X.kind.map(([k, n, m, a, b]) => `<tr><td>${esc(k)}</td><td>${n}件</td><td>${m}日</td><td>${a}〜${b}日</td></tr>`).join('')}</tbody></table></div>
@@ -1060,7 +1060,7 @@ if (RS) {
   add('/research/', researchIndex(), RS.asOf); add('/research/zairyu-shinsa-nissu/', researchShinsa(), RS.asOf); add('/research/ukeire-data/', researchUkeire(), RS.asOf);
   if (RS.quit) add('/research/taishoku-riyu/', researchQuit(), RS.asOf);
   const X = RS.shinsa, A = RS.active;
-  fs.writeFileSync(path.join(OUT, 'research/zairyu-shinsa-nissu/data.csv'), rsCsv([['区分', '項目', '件数', '中央値（日）', '25%点（日）', '75%点（日）'], ['全体', '全体', X.n, X.median, X.p25, X.p75]].concat(X.kind.map(([k, n, m, a, b]) => ['申請の種類', k, n, m, a, b]), X.method.map(([k, n, m]) => ['申請の方法', k, n, m, '', '']), (X.target || []).map(([k, n]) => ['申請した在留資格', k, n, '', '', '']), X.bucket.map(([k, n]) => ['日数の分布', k, n, '', '', '']))));
+  fs.writeFileSync(path.join(OUT, 'research/zairyu-shinsa-nissu/data.csv'), rsCsv([['区分', '項目', '件数', '中央値（日）', '25%点（日）', '75%点（日）'], ['全体', '全体', X.n, X.median, X.p25, X.p75]].concat(X.kind.map(([k, n, m, a, b]) => ['申請の種類', k, n, m, a, b]), X.method.map(([k, n, m]) => ['申請の方法', k, n, m, '', '']), ((X.target || []).filter(([k]) => !/不明/.test(k)).length >= 2 ? X.target : []).map(([k, n]) => ['申請した在留資格', k, n, '', '', '']), X.bucket.map(([k, n]) => ['日数の分布', k, n, '', '', '']))));
   fs.writeFileSync(path.join(OUT, 'research/ukeire-data/data.csv'), rsCsv([['区分', '項目', '人数', '企業数'], ['全体', '支援中の方', A.workers, A.companies]].concat(A.field.map(([k, n, c]) => ['分野', k, n, c]), ...['pref', 'nat', 'age', 'ageJoin', 'gender', 'marital', 'tenure'].map((g) => (A[g] || []).map(([k, n]) => [{ pref: '都道府県', nat: '国籍', age: '年齢', ageJoin: '入社時の年齢', gender: '性別', marital: '結婚の状況', tenure: '在籍期間' }[g], k, n, ''])), A.perCo.map(([k, n]) => ['1社あたりの人数', k, '', n]))));
 }
 PAGE('/support/', supportPage());
