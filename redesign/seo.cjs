@@ -84,6 +84,23 @@ const SHORT = new Set(['about/', 'about/message/', 'about/company/', 'service/',
 const JOBS = {
 };
 // Trang không công khai trên Google / sitemap (chỉ vào bằng nút trong trang): 会社案内 (CEO 2026-10-30), 特定技能ガイド (2026-11-01)
+// 2026-12-31 title / description của bản 8 tiếng vừa khung kết quả tìm kiếm
+function fitTitle(t) {
+  if (t.length <= 60) return t;
+  const m = t.match(/^(.+?)[:：៖] .+ \| (BIGLIGHT Co\., Ltd\.)$/); if (m) t = `${m[1]} | ${m[2]}`;   // "Careers: <khẩu hiệu> | …" → "Careers | …"
+  if (t.length > 60) t = t.replace('BIGLIGHT Co., Ltd.', 'BIGLIGHT');
+  if (t.length > 60) t = t.replace(/\s*[(（][^()（）]*[)）]\s*$/, '');
+  return t;
+}
+function fitDesc(d, max = 160, min = 70) {
+  if (d.length <= max) return d;
+  const ss = d.split(/(?<=[.!?。။।។])\s+/);
+  const take = (from) => { let o = ''; for (const x of ss.slice(from)) { if (o && o.length + 1 + x.length > max) break; o = (o + ' ' + x).trim(); } return o; };
+  for (const from of [0, 1]) { const o = take(from); if (o.length >= min && o.length <= max) return o; }
+  const whole = [take(0), take(1)].filter((o) => o.length >= 40 && o.length <= max).sort((x, y) => y.length - x.length)[0]; if (whole) return whole;   // câu trọn vẹn hơn là cắt giữa câu
+  const two = ss.slice(0, 2).join(' '); const cut = two.slice(0, max - 1); const i = Math.max(cut.lastIndexOf(', '), cut.lastIndexOf('၊'), cut.lastIndexOf('、'), cut.lastIndexOf('; '));
+  return (i > min ? cut.slice(0, i) : cut.slice(0, cut.lastIndexOf(' ') > min ? cut.lastIndexOf(' ') : cut.length)) + '…';
+}
 const NOINDEX = new Set(['about/profile/', 'guide/tokutei-ginou/', 'guide/preparation/', 'guide/logistics/', ...['kensetsu', 'kogyo', 'inshoku', 'gaishoku', 'unso', 'soko'].map(f => `guide/field/${f}/`)]);
 // Nút chọn tiếng: header (máy tính), menu điện thoại, chân trang. Chỉ tiếng đã duyệt (live) + tiếng của chính trang.
 const GLOBE = '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9.2"/><path d="M2.8 12h18.4M12 2.8c2.6 2.7 3.9 5.8 3.9 9.2s-1.3 6.5-3.9 9.2M12 2.8C9.4 5.5 8.1 8.6 8.1 12s1.3 6.5 3.9 9.2"/></svg>';
@@ -126,8 +143,10 @@ module.exports = function seo(pages, { OUT, SITE, ARTICLES, WEBP = {}, VARIANTS 
     const url = SITE + '/' + dir;
     const lang = I18N.langOf(dir), L = I18N.LANGS[lang], ja = lang === 'ja';
     const moved = I18N.MOVED[dir];
-    const noindex = NOINDEX.has(dir) || !I18N.isLive(lang) || !!moved;
-    let alts = I18N.alternates(dir).filter((a) => pages[a.dir + 'index.html']);   // chỉ trang thật sự có
+    // 2026-12-31 /<lang>/news/ (8 tiếng): danh sách chỉ dẫn tới bài tiếng Nhật, rất ít chữ → noindex, không vào sitemap, không hreflang. Bản tiếng Nhật giữ nguyên.
+    const thinNews = /^news\/$/.test(dir.slice(I18N.ROOT[lang].length));
+    const noindex = NOINDEX.has(dir) || !I18N.isLive(lang) || !!moved || (lang !== 'ja' && thinNews);
+    let alts = thinNews ? [] : I18N.alternates(dir).filter((a) => pages[a.dir + 'index.html']);   // chỉ trang thật sự có
     if (alts.filter((a) => a.l !== 'x-default').length < 2) alts = [];
     let title = (html.match(/<title>([^<]*)<\/title>/) || [])[1] || 'BIGLIGHT株式会社';
     let desc = (html.match(/<meta name="description" content="([^"]*)"/) || [])[1] || '';
@@ -148,6 +167,8 @@ module.exports = function seo(pages, { OUT, SITE, ARTICLES, WEBP = {}, VARIANTS 
       }
     }
     else if (desc.length < 70) { const lead = (html.match(/<p class="lead16">([\s\S]*?)<\/p>/) || [])[1]; if (lead) { const d = strip(lead); desc = d.length > 120 ? d.slice(0, 118) + '…' : d; } }
+    // 2026-12-31 8 tiếng: title ≤ 60, description ≤ 160 (Google cắt ngang nếu dài hơn). Cắt theo câu có sẵn, không viết lại câu chữ.
+    if (!ja) { title = fitTitle(title); desc = fitDesc(desc); }
     html = html.replace(/<title>[^<]*<\/title>/, '<title>' + esc(title) + '</title>').replace(/<meta name="description" content="[^"]*">/, '<meta name="description" content="' + esc(desc) + '">');
     const slug = (dir.match(/^news\/([^/]+)\/$/) || [])[1];
     const art = slug && ARTICLES[slug];
