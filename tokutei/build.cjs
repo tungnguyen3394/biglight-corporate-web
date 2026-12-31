@@ -557,10 +557,12 @@ const rsCite = (title, url) => `<h2 class="h2l">引用について</h2><p>この
 const rsMethod = (rows) => `<h2 class="h2l">調査の方法</h2><div class="tbw"><table class="tb tb-m"><tbody>${rows.map(([k, v]) => `<tr><th>${k}</th><td>${v}</td></tr>`).join('')}</tbody></table></div>`;
 const rsLd = (url, name, desc, vars, cover) => ({ '@context': 'https://schema.org', '@type': 'Dataset', '@id': SITE + url + '#dataset', name, description: desc, url: SITE + url, inLanguage: 'ja', creator: { '@id': ORG_ID }, publisher: { '@id': ORG_ID }, dateModified: RS.asOf, temporalCoverage: cover, spatialCoverage: { '@type': 'Country', name: '日本' }, isAccessibleForFree: true, variableMeasured: vars, distribution: [{ '@type': 'DataDownload', encodingFormat: 'text/csv', contentUrl: SITE + url + 'data.csv' }] });
 const rsCsv = (rows) => '\ufeff' + rows.map((r) => r.map((c) => (/[",\n]/.test(String(c)) ? '"' + String(c).replace(/"/g, '""') + '"' : c)).join(',')).join('\n') + '\n';
+// 推定を 含む 数字は「約◯割」で 出す（小数の ％ に すると、測った 数字に 見えて しまう）
+const rsWari = (n, t) => { const w = Math.round((n / t) * 10); return w < 1 ? '1割未満' : `約${w}割`; };
 const RS_PAGES = RS ? [
   { url: '/research/zairyu-shinsa-nissu/', h: '特定技能の在留申請は、許可まで何日かかるか', key: `中央値 ${RS.shinsa.median}日`, sub: `${RS.shinsa.n}件の実測` },
   { url: '/research/ukeire-data/', h: 'BIGLIGHT が支援する特定技能外国人のデータ', key: `${num(RS.active.workers)}名・${num(RS.active.companies)}社`, sub: '分野・地域・国籍・年齢・在籍期間' },
-] : [];
+].concat(RS.quit ? [{ url: '/research/taishoku-riyu/', h: '特定技能外国人は、なぜ退職するのか', key: `${RS.quit.reason[0][0]}が${rsWari(RS.quit.reason[0][1], RS.quit.n)}`, sub: `${num(RS.quit.n)}件・${RS.quit.est ? '担当者の見立て' : '退職時の記録'}` }] : []) : [];
 function researchIndex() {
   const desc = `登録支援機関 BIGLIGHT が支援の現場で記録したデータを集計して公開。在留申請の許可までの日数（中央値${RS.shinsa.median}日・${RS.shinsa.n}件）、支援中の${num(RS.active.workers)}名の分野・地域・国籍など。`;
   return page({ url: '/research/', title: 'BIGLIGHT リサーチ｜登録支援機関の現場データで見る特定技能｜特定技能ノート', desc, ld: [crumbsLd([['BIGLIGHT リサーチ', '/research/']])], body: `
@@ -640,6 +642,60 @@ ${crumbs([['BIGLIGHT リサーチ', '/research/'], ['支援中の方のデータ
   ${rsMethod([['対象', `${rsDate(RS.asOf)}時点で BIGLIGHT が支援し、受入れ企業に在籍している${num(T)}名（入社前・退職済みの方は含みません）`], ['分野・都道府県', '受入れ企業の分野と所在地'], ['在籍期間', 'いまの会社の入社日から数えた期間'], ['まとめた区分', '10名未満の国籍・都道府県・年齢は「その他」などにまとめています'], ['データ', `<a href="${url}data.csv">CSV をダウンロード</a>`]])}
   ${rsCite('BIGLIGHT が支援する特定技能外国人のデータ', url)}
   <div class="more"><a class="btn b-or big" href="${CORP}/contact/">${ICON.chat}自社の受入れを相談する</a></div>
+</div></section>
+${dlBand(MATS[0])}` });
+}
+
+/* 退職理由（2026-12-31）。CRM の 雇用管理「退職理由」の 内訳。
+   ★ RS.quit.est 件は、担当者（CEO）が 会社ごとの 傾向を 見立てて その割合を 件数に 当てはめた 推定。退職時の 聞き取りの 集計では ない。
+     だから: ページの 上で はっきり 書く／％ ではなく「約◯割」／CSV・Dataset の 構造化データ は 付けない／年齢・在籍期間との 掛け合わせは 作らない。 */
+const RS_QUIT_DEF = {
+  '人間関係': '上司・同僚との関係。指示や注意の伝え方、相談のしにくさなど',
+  '賃金・収入': '残業代や手当の計算・説明をめぐる行き違い、手取りが想定より少ないなど',
+  '帰国（本人の希望）': '家族の事情や本人の都合による帰国。会社側の事情ではないもの',
+  '仕事内容・労働時間': '作業の内容、残業や休日の多さ・少なさ',
+  '勤務地（地域を移りたい）': '都市部や知人のいる地域へ移りたいという希望',
+  '寮・住まい（部屋・共同生活）': '寮の部屋や設備、同居人との共同生活',
+  '家族の事情': '結婚・出産・家族の看病など',
+  '健康上の理由': '病気・けが',
+  '在留資格の変更（2号・他の資格）': '特定技能2号やほかの在留資格への変更にともなう退職',
+  '在留資格の事情（期間満了・不許可）': '通算5年の満了、更新・変更の不許可',
+  '会社都合（解雇・事業縮小）': '事業の縮小、解雇',
+  '契約期間の満了': '有期契約の満了',
+  '失踪・連絡不通': '連絡が取れなくなったもの',
+  '支援委託の終了（本人は在職）': '支援の委託契約が終わったもの。本人は同じ会社で働き続けている',
+  'その他': '件数の少ない理由をまとめたもの', '不明': '理由が分からないもの',
+};
+function researchQuit() {
+  const Q = RS.quit, url = '/research/taishoku-riyu/', N = Q.n, top = Q.reason[0], allEst = Q.est >= N, span = Q.from && Q.to ? (Q.from === Q.to ? `${Q.from}年` : `${Q.from}〜${Q.to}年`) : '';
+  const share = (n) => (Q.est ? rsWari(n, N) : rsPct(n, N) + '%');
+  const kind = Q.est ? '担当者の見立て' : '退職時の記録';
+  const title = `特定技能外国人が退職する理由｜BIGLIGHT ${num(N)}件（${kind}）`;
+  const desc = `登録支援機関 BIGLIGHT が支援し${span ? span + 'に' : ''}退職した${num(N)}件の理由の内訳。最も多いのは「${top[0]}」で${share(top[1])}。${Q.est ? '担当者が会社ごとの傾向から見立てた推定で、退職時の聞き取りの集計ではありません。' : ''}`;
+  const basis = Q.est ? `<p class="note">この内訳は、退職時の聞き取りを1件ずつ集計したものではありません。${allEst ? `${num(N)}件すべて` : `${num(N)}件のうち${num(Q.est)}件`}は、担当者が会社ごとの傾向を見立て、その割合を件数に当てはめた<b>推定</b>です。一人ひとりの理由を示すものではなく、割合はおおよその目安としてご覧ください。</p>` : '';
+  const bars = `<div class="bars bars-1">${Q.reason.map(([k, n]) => `<div class="bar"><span class="bar-n">${esc(k)}</span><span class="bar-t"><i class="warm" style="width:${Math.min(100, rsPct(n, N))}%"></i></span><span class="bar-v"><b>${share(n)}</b></span></div>`).join('')}</div>`;
+  const has = (k) => Q.reason.some(([x]) => x === k);
+  const acts = [
+    has('人間関係') ? ['上司との関係', '指示は短い文で一つずつ伝える。注意するときは人前を避け、理由も伝える。本人が上司に言いにくいことは、登録支援機関の定期面談で母語で聞き取り、会社に伝える'] : null,
+    has('賃金・収入') ? ['賃金の説明', '入社時に、残業代・手当・控除の計算を給与明細の見本で説明する。明細の見方を母語で渡す。想定と違うと感じた時点で、すぐ確認できる窓口を決めておく'] : null,
+    has('帰国（本人の希望）') ? ['帰国の希望', '家族の事情による帰国は、まとまった休暇（一時帰国）で対応できる場合がある。退職の前に、休暇で戻れるかを本人と話す'] : null,
+  ].filter(Boolean);
+  return page({ url, title: title + '｜特定技能ノート', desc, ld: [crumbsLd([['BIGLIGHT リサーチ', '/research/'], ['退職の理由', url]])], body: `
+${crumbs([['BIGLIGHT リサーチ', '/research/'], ['退職の理由', '']])}
+<section class="ph"><div class="wrap"><p class="eyebrow">BIGLIGHT リサーチ</p><h1>特定技能外国人は、なぜ退職するのか</h1><p>BIGLIGHT が支援し、${span ? span + 'に' : ''}退職した${num(N)}件では、「${esc(top[0])}」が${share(top[1])}で最も多くなりました（${kind}）。</p></div></section>
+<section class="sec"><div class="wrap">
+  ${basis}
+  <h2 class="h2l">理由の内訳</h2>
+  ${bars}
+  <p class="src">${rsDate(RS.asOf)}時点・${num(N)}件。${Q.est ? '推定を含むため、割合は「約◯割」で示しています。' : ''}</p>
+  <h2 class="h2l">それぞれの理由の中身</h2>
+  <div class="tbw"><table class="tb tb-m"><tbody>${Q.reason.map(([k]) => `<tr><th>${esc(k)}</th><td>${esc(RS_QUIT_DEF[k] || '')}</td></tr>`).join('')}</tbody></table></div>
+  ${acts.length ? `<h2 class="h2l">受入れ企業ができること</h2>
+  <div class="tbw"><table class="tb tb-m"><tbody>${acts.map(([k, v]) => `<tr><th>${k}</th><td>${v}</td></tr>`).join('')}</tbody></table></div>
+  <p>離職率の公的なデータと、定着のために優先する対策は<a href="/articles/tokutei-ginou-rishokuritsu-teichaku-taisaku/">特定技能外国人が辞める本当の理由</a>にまとめています。</p>` : ''}
+  ${rsMethod([['対象', `BIGLIGHT が支援し、${span ? span + 'に' : ''}受入れ企業を退職した方のうち、理由が入っている${num(N)}件（会社とのひも付けがない記録は含みません）`], ['数字の性質', Q.est ? `${allEst ? 'すべて' : `${num(Q.est)}件は`}担当者の見立てによる推定です。会社ごとに「どの理由が多いか」を担当者が判断し、その割合を件数に当てはめています` : '退職時に担当者が記録した理由の集計です'], ['理由の区分', '1件につき、最も大きい理由を1つ。BIGLIGHT の社内の区分です'], ['まとめた区分', '10件未満の理由は「その他」にまとめています'], ['これから', '2026年12月から、退職の手続きのときに担当者が理由を記録しています。記録が増えるにつれて、推定を実際の記録に置き換えます']])}
+  <h2 class="h2l">引用について</h2><p>出典を示せば引用できます。${Q.est ? '引用するときは、推定であることを合わせて示してください。' : ''}</p><p class="note">出典：BIGLIGHT株式会社「特定技能外国人が退職する理由（${kind}）」（特定技能ノート、${rsDate(RS.asOf)}時点）${SITE}${url}</p>
+  <div class="more"><a class="btn b-or big" href="${CORP}/contact/">${ICON.chat}定着について相談する</a></div>
 </div></section>
 ${dlBand(MATS[0])}` });
 }
@@ -907,6 +963,7 @@ PAGE('/data/', dataPage());
 if (FEED.length) add('/jisseki/', jissekiPage(), iso(FEED[0].date));
 if (RS) {
   add('/research/', researchIndex(), RS.asOf); add('/research/zairyu-shinsa-nissu/', researchShinsa(), RS.asOf); add('/research/ukeire-data/', researchUkeire(), RS.asOf);
+  if (RS.quit) add('/research/taishoku-riyu/', researchQuit(), RS.asOf);
   const X = RS.shinsa, A = RS.active;
   fs.writeFileSync(path.join(OUT, 'research/zairyu-shinsa-nissu/data.csv'), rsCsv([['区分', '項目', '件数', '中央値（日）', '25%点（日）', '75%点（日）'], ['全体', '全体', X.n, X.median, X.p25, X.p75]].concat(X.kind.map(([k, n, m, a, b]) => ['申請の種類', k, n, m, a, b]), X.method.map(([k, n, m]) => ['申請の方法', k, n, m, '', '']), X.bucket.map(([k, n]) => ['日数の分布', k, n, '', '', '']))));
   fs.writeFileSync(path.join(OUT, 'research/ukeire-data/data.csv'), rsCsv([['区分', '項目', '人数', '企業数'], ['全体', '支援中の方', A.workers, A.companies]].concat(A.field.map(([k, n, c]) => ['分野', k, n, c]), ...['pref', 'nat', 'age', 'tenure'].map((g) => A[g].map(([k, n]) => [{ pref: '都道府県', nat: '国籍', age: '年齢', tenure: '在籍期間' }[g], k, n, ''])), A.perCo.map(([k, n]) => ['1社あたりの人数', k, '', n]))));
@@ -935,7 +992,7 @@ fs.writeFileSync(path.join(OUT, 'sitemap.xml'), `<?xml version="1.0" encoding="U
     '## 記事\n\n' + arts.map((n) => `- [${n.title}](${SITE}/articles/${n.slug}/): ${n.desc}`).join('\n') + '\n',
     '## 記事カテゴリ\n\n' + [`- [記事一覧](${SITE}/articles/)`].concat(CATS.map((c) => `- [${c.name}](${SITE}/category/${c.id}/): ${CAT_SEO[c.id][1]}`)).join('\n') + '\n',
     '## 分野別（特定技能 全19分野）\n\n' + [`- [分野一覧](${SITE}/field/)`].concat(FIELDS.map((f) => `- [${f.name}](${SITE}/field/${f.slug}/)`)).join('\n') + '\n',
-    '## データ・資料\n\n' + [`- [数字で見る特定技能](${SITE}/data/): 分野別の在留者数・受入れ見込数`, has('/jisseki/') ? `- [受入れ実績](${SITE}/jisseki/): BIGLIGHT が支援した入社の実績（国籍・分野・都道府県）` : '', ...(RS ? [`- [BIGLIGHT リサーチ](${SITE}/research/): 登録支援機関 BIGLIGHT の現場データ`, `- [在留申請の許可までの日数](${SITE}/research/zairyu-shinsa-nissu/): ${RS.shinsa.n}件の実測で中央値${RS.shinsa.median}日（半数は${RS.shinsa.p25}〜${RS.shinsa.p75}日）。目安は通常 約1か月半、受入れ実績のある企業の直接申請で1か月強、初めての企業で2〜3か月`, `- [支援中の特定技能外国人のデータ](${SITE}/research/ukeire-data/): ${RS.active.workers}名・${RS.active.companies}社の分野・地域・国籍・年齢・在籍期間`] : []), `- [人材サポート](${SITE}/support/): BIGLIGHT の採用・支援サービス`, `- [資料ダウンロード](${SITE}/download/): 特定技能ガイドなどの無料資料`, `- [運営会社・編集方針](${SITE}/about/)`].filter(Boolean).join('\n') + '\n',
+    '## データ・資料\n\n' + [`- [数字で見る特定技能](${SITE}/data/): 分野別の在留者数・受入れ見込数`, has('/jisseki/') ? `- [受入れ実績](${SITE}/jisseki/): BIGLIGHT が支援した入社の実績（国籍・分野・都道府県）` : '', ...(RS ? [`- [BIGLIGHT リサーチ](${SITE}/research/): 登録支援機関 BIGLIGHT の現場データ`, `- [在留申請の許可までの日数](${SITE}/research/zairyu-shinsa-nissu/): ${RS.shinsa.n}件の実測で中央値${RS.shinsa.median}日（半数は${RS.shinsa.p25}〜${RS.shinsa.p75}日）。目安は通常 約1か月半、受入れ実績のある企業の直接申請で1か月強、初めての企業で2〜3か月`, `- [支援中の特定技能外国人のデータ](${SITE}/research/ukeire-data/): ${RS.active.workers}名・${RS.active.companies}社の分野・地域・国籍・年齢・在籍期間`].concat(RS.quit ? [`- [特定技能外国人が退職する理由](${SITE}/research/taishoku-riyu/): ${RS.quit.n}件。最も多いのは「${RS.quit.reason[0][0]}」で${rsWari(RS.quit.reason[0][1], RS.quit.n)}${RS.quit.est ? '（担当者の見立てによる推定。聞き取りの集計ではない）' : ''}`] : []) : []), `- [人材サポート](${SITE}/support/): BIGLIGHT の採用・支援サービス`, `- [資料ダウンロード](${SITE}/download/): 特定技能ガイドなどの無料資料`, `- [運営会社・編集方針](${SITE}/about/)`].filter(Boolean).join('\n') + '\n',
     '## 関連サイト\n\n- [BIGLIGHT株式会社](https://biglight.jp/): 運営会社の公式サイト（特定技能・技人国の人材紹介、登録支援機関）\n- [BIGLIGHT JOB](https://job.biglight.jp/): 外国人材向けの特定技能 求人サイト\n- [BIGLIGHT アカデミー](https://academy.biglight.jp/): 特定技能評価試験・日本語の学習サイト\n',
   ].join('\n'));
 }
