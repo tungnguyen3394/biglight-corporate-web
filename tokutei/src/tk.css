@@ -612,3 +612,8 @@ a.lb:hover{filter:brightness(.95)}
   .hm .st-n{margin-top:-8px}
 }
 @media (max-width:640px){.hm .hero-p img{aspect-ratio:16/9;border-radius:20px}.hm h1{font-size:min(6.6vw,30px)}}
+
+/* ===== 2026-12-31 トップを 最小限に（CEO: 文字が 多い）: 見出しの 下の 説明文を やめた ぶん、見出しの 下の 余白を そろえる ===== */
+.h2c:not(:has(+ .sub)){margin-bottom:28px}
+.hm .hero-t{gap:28px}
+.hm .lead{color:var(--sub)}

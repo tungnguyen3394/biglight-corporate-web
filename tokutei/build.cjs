@@ -211,10 +211,9 @@ function header() {
   return `<header class="hd">
   <div class="hd1 wrap">
     <a class="logo" href="/" aria-label="特定技能ノート トップへ">${MARK(44)}<span><b>特定技能ノート</b><small>by BIGLIGHT</small></span></a>
-    <span class="tag">受入れ企業のための特定技能・育成就労メディア</span>
     <div class="hd-r">
       <a class="hd-tel" href="${TELH}"><b>${ICON.tel}${TEL}</b><small>通話無料　平日 9:00–18:00</small></a>
-      <a class="btn b-or" href="/download/">${ICON.dl}資料ダウンロード<small>［無料］</small></a>
+      <a class="btn b-or" href="/download/">${ICON.dl}資料ダウンロード</a>
       <a class="btn b-bl" href="${CORP}/contact/">${ICON.chat}無料相談</a>
     </div>
     <button class="menu-b" type="button" aria-label="メニュー" aria-expanded="false" aria-controls="mnav">${ICON.menu}</button>
@@ -306,22 +305,19 @@ function home() {
 <section class="hero hm"><div class="wrap hero-in">
   <div class="hero-t">
     <h1><span>外国人材の受入れを、</span><br><span>現場の言葉で<em>わかりやすく</em>。</span></h1>
-    <p class="lead">特定技能・育成就労の制度、費用、手続き、定着のコツを、登録支援機関の実務から解説します。</p>
+    <p class="lead">特定技能・育成就労を、登録支援機関の実務から解説します。</p>
     ${stats()}
-    <div class="cta2"><a class="btn b-or big" href="/download/">${ICON.dl}受入れガイドを無料で読む</a><a class="btn b-bl big" href="${CORP}/contact/">${ICON.chat}無料で相談する</a></div>
   </div>
   <div class="hero-p"><picture><source${imgset('svc-ssw2.webp', '(max-width:640px) calc(100vw - 48px), (max-width:900px) 40vw, 576px') || ' srcset="/img/svc-ssw2.webp"'} type="image/webp"><img src="/img/svc-ssw2.jpg" alt="現場で笑顔を見せる外国人材" width="1500" height="1000" fetchpriority="high"></picture></div>
 </div></section>
 ${partnersStrip()}
 ${FEED.length ? `<section class="sec"><div class="wrap">
   <h2 class="h2c">最新の受入れ実績</h2>
-  <p class="sub">${FEED_NOTE}</p>
   ${feedTicker(FEED.slice(0, 20))}
   <div class="more"><a class="btn b-ln" href="/jisseki/">受入れ実績をすべて見る${ICON.arrow}</a></div>
 </div></section>` : ''}
 ${RS ? `<section class="sec"><div class="wrap">
   <h2 class="h2c">BIGLIGHT リサーチ</h2>
-  <p class="sub">登録支援機関の現場で記録したデータを集計して公開しています（${rsDate(RS.asOf)}時点）。</p>
   ${rsStrip()}
   <div class="more"><a class="btn b-ln" href="/research/">調査をすべて見る${ICON.arrow}</a></div>
 </div></section>` : ''}
@@ -341,7 +337,7 @@ ${supportBand()}
 
 <section class="sec sec-cream"><div class="wrap">
   <h2 class="h2c">受入れ見込数に近い分野</h2>
-  <p class="sub">1号の在留者数 ÷ 受入れ見込数（${esc(S.asOf)}）。上限に達すると新規の受入れが止まります。</p>
+  <p class="sub">1号の在留者数 ÷ 受入れ見込数（${esc(S.asOf)}）</p>
   <div class="bars">${top.map((f) => bar(f)).join('')}</div>
   <p class="src">出典：<a href="${esc(S.url)}">${esc(S.src)}</a>、<a href="${esc(S.cap.url)}">${esc(S.cap.src)}</a></p>
   <div class="more"><a class="btn b-ln" href="/data/">19分野すべての数字を見る${ICON.arrow}</a></div>
@@ -1044,7 +1040,6 @@ function blBlock() {
 function supportBand() {
   return `<section class="sec sec-blue"><div class="wrap">
   <h2 class="h2c">BIGLIGHT の人材サポート</h2>
-  <p class="sub">採用は BIGLIGHT JOB、入社後は BIGLIGHT アプリ。面接から入社のあとまで、外国人材を支えます。</p>
   <div class="spc">${[SUP[0], SUP[2]].map((s) => `<a class="spc-i" href="/support/#${s.id}-d"><div class="spc-p">${s.il()}</div><span class="lb ${s.c}">${s.t}</span><p>${esc(s.lead)}</p></a>`).join('')}<a class="spc-i" href="/support/#h24"><div class="spc-p">${ILLU.support24()}</div><span class="lb c-blue">24時間の母国語相談</span><p>夜間・休日も、本人は BIGLIGHT アプリと電話で担当者に相談できます。</p></a></div>
   <div class="more"><a class="btn b-ln" href="/support/">サポートの流れをすべて見る${ICON.arrow}</a></div>
 </div></section>`;
