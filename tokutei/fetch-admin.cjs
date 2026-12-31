@@ -30,7 +30,8 @@ async function grabResearch() {
     if (!r.ok) throw new Error('research ' + r.status);
     const j = await r.json();
     if (!('data' in j)) throw new Error('research không có data');
-    fs.writeFileSync(out, JSON.stringify(j.data || null, null, 1));
+    // history = số chính của từng quý (admin lưu mỗi lần công bố) → build dựng bảng «これまでの推移» khi có từ 2 quý
+    fs.writeFileSync(out, JSON.stringify(j.data ? Object.assign({}, j.data, { history: Array.isArray(j.history) ? j.history : [] }) : null, null, 1));
     console.log('research.json:', j.data ? j.data.asOf : 'chưa công bố');
   } catch (e) {
     console.warn('⚠ không lấy được research (' + e.message + ') — giữ bản cũ');

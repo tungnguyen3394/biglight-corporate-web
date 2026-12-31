@@ -572,6 +572,12 @@ const rsBy = () => `<div class="by"><span class="by-i">${MARK(30)}</span><span><
 const rsFaq = (list) => `<section class="afaq"><h2>よくある質問</h2>${list.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}</section>`;
 const rsFaqLd = (list) => ({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: list.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) });
 const rsPageLd = (url, name, desc) => ({ '@context': 'https://schema.org', '@type': 'WebPage', '@id': SITE + url + '#webpage', url: SITE + url, name, description: desc, inLanguage: 'ja', dateModified: RS.asOf, author: { '@id': ORG_ID }, publisher: { '@id': ORG_ID }, isPartOf: { '@type': 'WebSite', url: SITE + '/' } });
+// 四半期ごとの 推移（admin が 公開の たびに 残す）。2 四半期 たまってから 出す。URL は 変えず、同じ ページに 表で 足す（古い 数字の ページを 別に 作らない）
+const RS_HIST = RS && Array.isArray(RS.history) ? RS.history.filter((h) => h && /^\d{4}-Q[1-4]$/.test(h.q)) : [];
+const rsQ = (q) => `${q.slice(0, 4)}年 第${q.slice(6)}四半期`;
+const rsHist = (cols) => (RS_HIST.length >= 2 ? `<h2 class="h2l">これまでの推移</h2><div class="tbw"><table class="tb tb-n tb-k"><thead><tr><th>時点</th>${cols.map(([h]) => `<th>${h}</th>`).join('')}</tr></thead><tbody>${RS_HIST.slice().reverse().map((h) => `<tr><td>${rsQ(h.q)}</td>${cols.map(([, f]) => `<td>${f(h)}</td>`).join('')}</tr>`).join('')}</tbody></table></div><p class="src">各四半期の公開時点の数字です。</p>` : '');
+// 一覧ページ の 構造化データ: 調査の 一覧（DataCatalog）。数字の ページは Dataset、見立ての ページは WebPage
+const rsCatalogLd = () => ({ '@context': 'https://schema.org', '@type': 'DataCatalog', '@id': SITE + '/research/#catalog', name: 'BIGLIGHT リサーチ', description: '登録支援機関 BIGLIGHT が支援の現場で記録したデータの集計', url: SITE + '/research/', inLanguage: 'ja', publisher: { '@id': ORG_ID }, dateModified: RS.asOf, dataset: RS_PAGES.filter((p) => !/taishoku/.test(p.url)).map((p) => ({ '@type': 'Dataset', '@id': SITE + p.url + '#dataset', name: p.h, url: SITE + p.url })) });
 const RS_ISA = { henko: ['https://www.moj.go.jp/isa/applications/procedures/16-2.html', '1か月〜2か月'], koshin: ['https://www.moj.go.jp/isa/applications/procedures/16-3.html', '2週間〜1か月'] };   // 出入国在留管理庁 の 手続案内「標準処理期間」（2026-12-31 に 確認）
 const RS_RISHOKU = { url: 'https://www.moj.go.jp/isa/content/001428398.pdf', src: '出入国在留管理庁「特定技能制度運用状況」' };   // 記事「特定技能外国人が辞める本当の理由」と 同じ 資料
 // ページの 中から リサーチ へ 入る 帯（トップ・受入れ実績・記事の 下）
@@ -591,7 +597,7 @@ function researchIndex() {
     ['国の統計と何が違いますか？', '国の統計は全国の合計です。BIGLIGHT リサーチは1社の記録ですが、申請から許可までの日数や在籍期間のように、国の統計では公表されていない数字を載せています。東海地方・製造業・ベトナム出身の方が多い構成です。'],
     ['数字はいつ更新されますか？', '四半期ごとに更新します。URL は変えずに数字と集計日を更新します。'],
   ];
-  return page({ url: '/research/', title: 'BIGLIGHT リサーチ｜登録支援機関の現場データで見る特定技能｜特定技能ノート', desc, ld: [crumbsLd([['BIGLIGHT リサーチ', '/research/']]), rsPageLd('/research/', 'BIGLIGHT リサーチ', desc), rsFaqLd(faq)], body: `
+  return page({ url: '/research/', title: 'BIGLIGHT リサーチ｜登録支援機関の現場データで見る特定技能｜特定技能ノート', desc, ld: [crumbsLd([['BIGLIGHT リサーチ', '/research/']]), rsPageLd('/research/', 'BIGLIGHT リサーチ', desc), rsCatalogLd(), rsFaqLd(faq)], body: `
 ${crumbs([['BIGLIGHT リサーチ', '']])}
 <section class="ph"><div class="wrap"><h1>BIGLIGHT リサーチ</h1><p>登録支援機関 BIGLIGHT が、支援の現場で記録したデータを集計して公開します。</p></div></section>
 <section class="sec"><div class="wrap">
@@ -599,6 +605,7 @@ ${crumbs([['BIGLIGHT リサーチ', '']])}
   <h2 class="h2l">公開している調査</h2>
   ${rsStrip()}
   <p class="src">${rsDate(RS.asOf)}時点。国全体の数字は<a href="/data/">数字で見る特定技能</a>に、入社の記録は<a href="/jisseki/">受入れ実績</a>にまとめています。</p>
+  ${rsHist([['支援中の方', (h) => num(h.workers) + '名'], ['受入れ企業', (h) => num(h.companies) + '社'], ['在留申請の中央値', (h) => h.median + '日（' + h.shinsaN + '件）']])}
   <h2 class="h2l">このページの数字について</h2>
   <p>特定技能の受入れを検討する企業からは、「許可まで何日かかるのか」「どんな会社が何名くらい受け入れているのか」「入社した人はなぜ辞めるのか」という質問を多くいただきます。国の統計（<a href="${esc(GOV.ssw.url)}">${esc(GOV.ssw.src)}</a>）は在留者数の合計を示しますが、こうした実務の数字は公表されていません。</p>
   <p>BIGLIGHT リサーチは、BIGLIGHT が${num(RS.active.companies)}社・${num(RS.active.workers)}名を支援するなかで記録したデータを、個人や会社が分からない形に集計して公開するものです。1社の記録であり全国を代表する数字ではありませんが、受入れの計画を立てるときの目安としてお使いください。</p>
@@ -633,10 +640,13 @@ ${crumbs([['BIGLIGHT リサーチ', '/research/'], ['在留申請の日数', '']
   ${rsBy()}
   <h2 class="h2l">日数の分布</h2>
   ${rsBars(X.bucket, X.n, '件')}
+  ${X.target && X.target.length ? `<h2 class="h2l">申請した在留資格</h2>
+  ${rsBars(X.target, X.n, '件', 'cool')}` : ''}
   <h2 class="h2l">申請の種類別</h2>
   <div class="tbw"><table class="tb tb-n tb-k"><thead><tr><th>種類</th><th>件数</th><th>中央値</th><th>半数が収まる範囲</th></tr></thead><tbody>${X.kind.map(([k, n, m, a, b]) => `<tr><td>${esc(k)}</td><td>${n}件</td><td>${m}日</td><td>${a}〜${b}日</td></tr>`).join('')}</tbody></table></div>
   <h2 class="h2l">申請の方法別</h2>
   <div class="tbw"><table class="tb tb-n tb-k"><thead><tr><th>方法</th><th>件数</th><th>中央値</th></tr></thead><tbody>${X.method.map(([k, n, m]) => `<tr><td>${esc(k)}</td><td>${n}件</td><td>${m}日</td></tr>`).join('')}</tbody></table></div>
+  ${rsHist([['件数', (h) => h.shinsaN + '件'], ['中央値', (h) => h.median + '日'], ['半数が収まる範囲', (h) => h.p25 + '〜' + h.p75 + '日']])}
   <h2 class="h2l">入管の標準処理期間との比較</h2>
   <div class="tbw"><table class="tb tb-n tb-k"><thead><tr><th>申請の種類</th><th>入管の標準処理期間</th><th>BIGLIGHT の実測（中央値）</th></tr></thead><tbody>
     <tr><td>在留資格変更</td><td><a href="${RS_ISA.henko[0]}">${RS_ISA.henko[1]}</a></td><td>${kHen ? `${kHen[2]}日（${kHen[1]}件）` : '—'}</td></tr>
@@ -698,6 +708,8 @@ ${crumbs([['BIGLIGHT リサーチ', '/research/'], ['支援中の方のデータ
   <p class="src">全国の割合：<a href="${esc(S.url)}">${esc(S.src)}</a>（${esc(S.asOf)}）。</p>
   <h2 class="h2l">年齢</h2>
   ${rsBars(A.age, T, '名')}
+  ${A.ageJoin && A.ageJoin.length ? `<h2 class="h2l">いまの会社に入社したときの年齢</h2>
+  ${rsBars(A.ageJoin, T, '名', 'cool')}` : ''}
   ${A.gender && A.gender.length ? `<h2 class="h2l">性別</h2>
   ${rsBars(A.gender, T, '名', 'cool')}` : ''}
   ${A.marital && A.marital.length ? `<h2 class="h2l">結婚の状況</h2>
@@ -706,6 +718,7 @@ ${crumbs([['BIGLIGHT リサーチ', '/research/'], ['支援中の方のデータ
   ${rsBars(A.tenure, T, '名', 'cool')}
   <h2 class="h2l">1社あたりの受入れ人数</h2>
   <div class="tbw"><table class="tb tb-n tb-k"><thead><tr><th>人数</th><th>企業数</th><th>割合</th></tr></thead><tbody>${A.perCo.map(([k, n]) => `<tr><td>${esc(k)}</td><td>${n}社</td><td>${rsPct(n, A.companies)}%</td></tr>`).join('')}</tbody></table></div>
+  ${rsHist([['支援中の方', (h) => num(h.workers) + '名'], ['受入れ企業', (h) => num(h.companies) + '社'], ['うち特定技能2号', (h) => num(h.ssw2) + '名']])}
   <h2 class="h2l">この数字の読み方</h2>
   <p>特定技能は大きな会社だけの制度ではありません。BIGLIGHT が支援する${num(A.companies)}社のうち${small}社（${rsPct(small, A.companies)}%）は、受入れが1〜3名です。まず1名から始め、現場が慣れてから人数を増やす企業が多くなっています。</p>
   <p>全国の特定技能在留者は${num(S.total)}人（${esc(S.asOf)}）で、BIGLIGHT の${num(T)}名はその一部です。分野・地域・国籍の構成は全国と異なるため、自社と近い分野・地域の数字を目安としてご覧ください。全国の数字は<a href="/data/">数字で見る特定技能</a>にまとめています。</p>
@@ -1047,8 +1060,8 @@ if (RS) {
   add('/research/', researchIndex(), RS.asOf); add('/research/zairyu-shinsa-nissu/', researchShinsa(), RS.asOf); add('/research/ukeire-data/', researchUkeire(), RS.asOf);
   if (RS.quit) add('/research/taishoku-riyu/', researchQuit(), RS.asOf);
   const X = RS.shinsa, A = RS.active;
-  fs.writeFileSync(path.join(OUT, 'research/zairyu-shinsa-nissu/data.csv'), rsCsv([['区分', '項目', '件数', '中央値（日）', '25%点（日）', '75%点（日）'], ['全体', '全体', X.n, X.median, X.p25, X.p75]].concat(X.kind.map(([k, n, m, a, b]) => ['申請の種類', k, n, m, a, b]), X.method.map(([k, n, m]) => ['申請の方法', k, n, m, '', '']), X.bucket.map(([k, n]) => ['日数の分布', k, n, '', '', '']))));
-  fs.writeFileSync(path.join(OUT, 'research/ukeire-data/data.csv'), rsCsv([['区分', '項目', '人数', '企業数'], ['全体', '支援中の方', A.workers, A.companies]].concat(A.field.map(([k, n, c]) => ['分野', k, n, c]), ...['pref', 'nat', 'age', 'gender', 'marital', 'tenure'].map((g) => (A[g] || []).map(([k, n]) => [{ pref: '都道府県', nat: '国籍', age: '年齢', gender: '性別', marital: '結婚の状況', tenure: '在籍期間' }[g], k, n, ''])), A.perCo.map(([k, n]) => ['1社あたりの人数', k, '', n]))));
+  fs.writeFileSync(path.join(OUT, 'research/zairyu-shinsa-nissu/data.csv'), rsCsv([['区分', '項目', '件数', '中央値（日）', '25%点（日）', '75%点（日）'], ['全体', '全体', X.n, X.median, X.p25, X.p75]].concat(X.kind.map(([k, n, m, a, b]) => ['申請の種類', k, n, m, a, b]), X.method.map(([k, n, m]) => ['申請の方法', k, n, m, '', '']), (X.target || []).map(([k, n]) => ['申請した在留資格', k, n, '', '', '']), X.bucket.map(([k, n]) => ['日数の分布', k, n, '', '', '']))));
+  fs.writeFileSync(path.join(OUT, 'research/ukeire-data/data.csv'), rsCsv([['区分', '項目', '人数', '企業数'], ['全体', '支援中の方', A.workers, A.companies]].concat(A.field.map(([k, n, c]) => ['分野', k, n, c]), ...['pref', 'nat', 'age', 'ageJoin', 'gender', 'marital', 'tenure'].map((g) => (A[g] || []).map(([k, n]) => [{ pref: '都道府県', nat: '国籍', age: '年齢', ageJoin: '入社時の年齢', gender: '性別', marital: '結婚の状況', tenure: '在籍期間' }[g], k, n, ''])), A.perCo.map(([k, n]) => ['1社あたりの人数', k, '', n]))));
 }
 PAGE('/support/', supportPage());
 PAGE('/download/', download());
