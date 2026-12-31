@@ -584,7 +584,9 @@ function rsWrap(html, keys) {
   const key = (keys || []).filter(([, t]) => ids[t]).map(([txt, t]) => `<li><b>${esc(txt)}</b><a href="#${ids[t]}">詳しく見る</a></li>`).join('');
   return html.replace('<!--rs-top-->', `${key ? `<ul class="rs-key">${key}</ul>` : ''}<nav class="rs-toc" aria-label="目次"><b>目次</b><ol>${toc}</ol></nav>`);
 }
-const rsSohyo = (text) => `<h2 class="h2l">総評</h2>${text.map((t) => `<p>${t}</p>`).join('')}<p class="src">BIGLIGHT株式会社 編集部</p>`;
+// 2026-12-31 代表コメント（CEO 承認済みの 文面: tokutei/research-comment.cjs）
+const RS_CM = require('./research-comment.cjs');
+const rsSohyo = (text, url) => { const c = RS_CM.comments(RS)[(/^\/research\/([a-z0-9-]+)\/$/.exec(url || '') || [])[1]]; return `<h2 class="h2l">総評</h2>${text.map((t) => `<p>${t}</p>`).join('')}<p class="src">BIGLIGHT株式会社 編集部</p>${c ? `<h2 class="h2l">代表コメント</h2><blockquote class="rs-cm"><p>${esc(c)}</p><footer>${esc(RS_CM.SIGN)}</footer></blockquote>` : ''}`; };
 // 2026-12-31 SEO・GEO: 4 ページ とも「誰が まとめたか・いつの 数字か」「よくある質問（FAQPage）」「ページの 更新日（WebPage）」を 持つ
 const rsBy = () => `<div class="by"><span class="by-i">${MARK(30)}</span><span><b>BIGLIGHT株式会社 編集部</b><small>監修：<a href="${CORP}/about/message/" style="font-size:inherit">グエン・タン・トゥン</a>（代表取締役）</small><small>登録支援機関 21登-006596 ／ 有料職業紹介事業 23-ユ-302414 ・ 公開 <time datetime="${RS_PUB}">${rsDate(RS_PUB)}</time> ・ 集計日 <time datetime="${RS.asOf}">${rsDate(RS.asOf)}</time></small></span><a href="/about/#policy">編集方針</a></div>`;
 const rsFaq = (list) => `<section class="afaq"><h2>よくある質問</h2>${list.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}</section>`;
@@ -688,7 +690,7 @@ ${crumbs([['BIGLIGHT リサーチ', '/research/'], ['在留申請の日数', '']
   <p class="src">目安は BIGLIGHT の担当者の実務にもとづくおおよその期間で、追加資料の求めがない場合です。上の集計（中央値${X.median}日）は、これらのケースを合わせた実測です。</p>
   <h2 class="h2l">受入れ企業の準備</h2>
   <p>在留期間の更新は、在留期限のおおむね3か月前から申請できます。4件に1件は${X.p75}日を超えているため、期限の3か月前に書類の準備を始めると余裕を持てます。初めて受け入れる企業は、入社希望日の3か月以上前にご相談ください。</p>
-  ${rsSohyo(sohyo)}
+  ${rsSohyo(sohyo, url)}
   ${rsMethod(url, [['対象', `BIGLIGHT が申請を支援した在留申請（特定技能1号・2号、特定活動など）のうち、${span}に許可を受けた${X.n}件`], ['日数の数え方', '申請日から許可日までの暦日'], ['含まないもの', `${rsDate(RS.asOf)}時点で審査中の${X.pending}件。長くかかっている申請が含まれないため、実際の日数はこの集計より長くなる可能性があります`], ['公的な数字', '<a href="https://www.moj.go.jp/isa/applications/resources/nyuukokukanri07_00140.html">出入国在留管理庁「在留審査処理期間」</a>が全国の平均を公表しています'], ['データ', `<a href="${url}data.csv">CSV をダウンロード</a>`]])}
   ${rsFaq(faq)}
   ${rsCite('特定技能の在留申請 申請から許可までの日数', url)}
@@ -750,7 +752,7 @@ ${crumbs([['BIGLIGHT リサーチ', '/research/'], ['支援中の方のデータ
   <h2 class="h2l">この数字の読み方</h2>
   <p>特定技能は大きな会社だけの制度ではありません。BIGLIGHT が支援する${num(A.companies)}社のうち${small}社（${rsPct(small, A.companies)}%）は、受入れが1〜3名です。まず1名から始め、現場が慣れてから人数を増やす企業が多くなっています。</p>
   <p>全国の特定技能在留者は${num(S.total)}人（${esc(S.asOf)}）で、BIGLIGHT の${num(T)}名はその一部です。分野・地域・国籍の構成は全国と異なるため、自社と近い分野・地域の数字を目安としてご覧ください。全国の数字は<a href="/data/">数字で見る特定技能</a>にまとめています。</p>
-  ${rsSohyo(sohyo)}
+  ${rsSohyo(sohyo, url)}
   ${rsMethod(url, [['対象', `${rsDate(RS.asOf)}時点で BIGLIGHT が支援し、受入れ企業に在籍している${num(T)}名（入社前・退職済みの方は含みません）`], ['分野・都道府県', '受入れ企業の分野と所在地'], ['在籍期間', 'いまの会社の入社日から数えた期間'], ['まとめた区分', '10名未満の国籍・都道府県・年齢は「その他」などにまとめています'], ['データ', `<a href="${url}data.csv">CSV をダウンロード</a>`]])}
   ${rsFaq(faq)}
   ${rsCite('BIGLIGHT が支援する特定技能外国人のデータ', url)}
@@ -820,7 +822,7 @@ ${crumbs([['BIGLIGHT リサーチ', '/research/'], ['退職の理由', '']])}
   ${acts.length ? `<h2 class="h2l">受入れ企業ができること</h2>
   <div class="tbw"><table class="tb tb-m"><tbody>${acts.map(([k, v]) => `<tr><th>${k}</th><td>${v}</td></tr>`).join('')}</tbody></table></div>
   <p>離職率の公的なデータと、定着のために優先する対策は<a href="/articles/tokutei-ginou-rishokuritsu-teichaku-taisaku/">特定技能外国人が辞める本当の理由</a>にまとめています。</p>` : ''}
-  ${rsSohyo(sohyo)}
+  ${rsSohyo(sohyo, url)}
   ${rsMethod(url, [['対象', `BIGLIGHT が支援し、${span ? span + 'に' : ''}受入れ企業を退職した方のうち、理由が入っている${num(N)}件（会社とのひも付けがない記録は含みません）`], ['数字の性質', Q.est ? `${allEst ? 'すべて' : `${num(Q.est)}件は`}担当者の見立てによる推定です。会社ごとに「どの理由が多いか」を担当者が判断し、その割合を件数に当てはめています` : '退職時に担当者が記録した理由の集計です'], ['理由の区分', '1件につき、最も大きい理由を1つ。BIGLIGHT の社内の区分です'], ['まとめた区分', '10件未満の理由は「その他」にまとめています'], ['これから', '2026年12月から、退職の手続きのときに担当者が理由を記録しています。記録が増えるにつれて、推定を実際の記録に置き換えます']])}
   ${rsFaq(faq)}
   <h2 class="h2l">引用について</h2><p>出典を示せば引用できます。${Q.est ? '引用するときは、推定であることを合わせて示してください。' : ''}</p><p class="note">出典：BIGLIGHT株式会社「特定技能外国人が退職する理由（${kind}）」（特定技能ノート、${rsDate(RS.asOf)}時点）${SITE}${url}</p>

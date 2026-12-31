@@ -84,12 +84,14 @@ p{margin:0 0 6pt;text-align:justify}
 .tx td:first-child{white-space:nowrap}.tx td{text-align:left}
 .kv th{width:24%;background:#e6e6e6;font-weight:700;text-align:left}
 .note{font-size:8.5pt;margin:4pt 0 0}
+.sg{text-align:right;font-size:10pt}
 .src{text-align:left;padding-left:2em;font-size:9.5pt}
 .ct{margin-top:22pt;border:1px solid #000;padding:8pt 14pt;font-size:9.5pt;break-inside:avoid}.ct b{display:block;margin-bottom:2pt}
 .end{margin-top:14pt;text-align:right;font-size:10pt}`;
 
 function html(r, RS) {
   const asOf = jdate(RS.asOf); const url = `${SITE}/research/${r.slug}/`;
+  const CM = require('./research-comment.cjs'); const cm = CM.comments(RS)[r.slug];
   return `<!doctype html><html lang="ja"><head><meta charset="utf-8"><title>${esc(r.title)}｜BIGLIGHT リサーチ</title><style>${CSS}</style></head><body>
 <div class="hd"><span>BIGLIGHT リサーチ　調査レポート</span><span>${asOf}<br>BIGLIGHT株式会社</span></div>
 <p class="kind">調査レポート</p>
@@ -103,7 +105,10 @@ ${r.notice ? `<div class="nt">【ご注意】${esc(r.notice)}</div>` : ''}
 ${r.body}
 <h2>３．総評</h2>
 ${r.sohyo.map((t) => `<p>　${esc(t)}</p>`).join('')}
-<h2>４．利用上の注意</h2>
+${cm ? `<h2>４．代表コメント</h2>
+<p>　${esc(cm)}</p>
+<p class="sg">${esc(CM.SIGN)}</p>` : ''}
+<h2>${cm ? '５' : '４'}．利用上の注意</h2>
 <p>　本レポートは、BIGLIGHT株式会社1社の業務記録を集計したものであり、全国の状況を代表するものではない。氏名・会社名は掲載せず、件数の少ない区分はほかの区分にまとめている。数字は四半期ごとに更新する。</p>
 <p>　本レポートの数字は、出典を示せば引用できる。出典の表記例は次のとおり。</p>
 <p class="src">BIGLIGHT株式会社「${esc(r.title)}」（特定技能ノート、${asOf}時点）<br>${url}</p>
