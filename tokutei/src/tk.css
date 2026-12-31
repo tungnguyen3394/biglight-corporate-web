@@ -543,3 +543,10 @@ a.lb:hover{filter:brightness(.95)}
 .fpt li{margin:0 0 8px}
 .sec>.wrap>.afaq{max-width:920px;margin:24px auto 0}
 @media(max-width:760px){.h2c-g{margin-top:44px}.tb-t td{font-size:15px;font-weight:400}.tb-t th{width:auto}}
+/* 2026-12-31 BIGLIGHT リサーチ: bảng nhiều cột giữ nguyên dạng bảng trên điện thoại (.tb-k); bảng 調査の方法 chữ thường (.tb-m) */
+@media(max-width:760px){
+  .tb.tb-k{display:table}.tb-k thead{display:table-header-group}.tb-k tbody{display:table-row-group}.tb-k tr{display:table-row}
+  .tb-k th,.tb-k td{display:table-cell;padding:10px;font-size:14px;font-weight:400;border-bottom:1px solid var(--line)}
+  .tb-k thead th{font-weight:700;font-size:12.5px}
+  .tb-m td{font-size:15px;font-weight:400}
+}
