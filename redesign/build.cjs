@@ -7,13 +7,13 @@ for (const d of ['terms','antisocial','optout','css','js','img','about','about/m
 
 // ---------- assets ----------
 const copies = {
-  'img/logo-mark.png':'img/logo.png','img/wordmark.png':'img/wordmark.png','img/engineer.jpg':'img/engineer.jpg','img/desk-portal.jpg':'img/desk-portal.jpg','img/news-kokunai.jpg':'img/news-kokunai.jpg','img/news-renewal.jpg':'img/news-renewal.jpg','img/news-nhk-kojima.jpg':'img/news-nhk-kojima.jpg','img/news-nhk-kojima-1.jpg':'img/news-nhk-kojima-1.jpg','img/news-nhk-kojima-2.jpg':'img/news-nhk-kojima-2.jpg','img/news-nhk-kojima-3.jpg':'img/news-nhk-kojima-3.jpg','img/news-nhk-kojima-4.jpg':'img/news-nhk-kojima-4.jpg','img/news-renewal-2026.jpg':'img/news-renewal-2026.jpg','img/news-renewal-2026-vi.jpg':'img/news-renewal-2026-vi.jpg','img/illu-culture-1.svg':'img/illu-culture-1.svg','img/illu-culture-2.svg':'img/illu-culture-2.svg','img/illu-culture-3.svg':'img/illu-culture-3.svg','img/illu-mission.svg':'img/illu-mission.svg','img/illu-vision.svg':'img/illu-vision.svg','img/mark-alpha.png':'img/mark.png','img/icon-portal.png':'img/icon-portal.png','img/icon-academy.png':'img/icon-academy.png','img/icon-job.png':'img/icon-job.png',
+  'img/logo-mark.png':'img/logo.png','img/wordmark.png':'img/wordmark.png','img/wordmark-s.webp':'img/wordmark-s.webp','img/engineer.jpg':'img/engineer.jpg','img/desk-portal.jpg':'img/desk-portal.jpg','img/news-kokunai.jpg':'img/news-kokunai.jpg','img/news-renewal.jpg':'img/news-renewal.jpg','img/news-nhk-kojima.jpg':'img/news-nhk-kojima.jpg','img/news-nhk-kojima-1.jpg':'img/news-nhk-kojima-1.jpg','img/news-nhk-kojima-2.jpg':'img/news-nhk-kojima-2.jpg','img/news-nhk-kojima-3.jpg':'img/news-nhk-kojima-3.jpg','img/news-nhk-kojima-4.jpg':'img/news-nhk-kojima-4.jpg','img/news-renewal-2026.jpg':'img/news-renewal-2026.jpg','img/news-renewal-2026-vi.jpg':'img/news-renewal-2026-vi.jpg','img/illu-culture-1.svg':'img/illu-culture-1.svg','img/illu-culture-2.svg':'img/illu-culture-2.svg','img/illu-culture-3.svg':'img/illu-culture-3.svg','img/illu-mission.svg':'img/illu-mission.svg','img/illu-vision.svg':'img/illu-vision.svg','img/mark-alpha.png':'img/mark.png','img/icon-portal.png':'img/icon-portal.png','img/icon-academy.png':'img/icon-academy.png','img/icon-job.png':'img/icon-job.png',
   'img/recruit-1.jpg':'img/team.jpg','img/hero-team.jpg':'img/hero-team.jpg','img/ceo-full.jpg':'img/ceo.jpg','img/ceo-ogp.jpg':'img/ceo-ogp.jpg',
   'img/hero-kensetsu.jpg':'img/svc-kensetsu.jpg','img/hero-gaishoku.jpg':'img/svc-gaishoku.jpg','img/hero-inshokuryohin.jpg':'img/svc-seizo.jpg',
   'img/staff-1.jpg':'img/staff-1.jpg','img/staff-2.jpg':'img/staff-2.jpg','img/staff-3.jpg':'img/staff-3.jpg',
   'img/recruit-bg.jpg':'img/field/kogyo.jpg','img/recruit-3.jpg':'img/office-hcm.jpg','img/recruit-2.jpg':'img/office-nagoya.jpg',
   'img/desk-academy.jpg':'img/desk-academy.jpg','img/desk-job2.jpg':'img/desk-job2.jpg','img/shot-portal-916.jpg':'img/shot-portal.jpg','img/shot-academy.jpg':'img/shot-academy.jpg','img/shot-job2.jpg':'img/shot-job2.jpg',
-  'badges/apple-ja.svg':'img/badge-appstore.svg','badges/google-ja.png':'img/badge-googleplay.png',
+  'badges/apple-ja.svg':'img/badge-appstore.svg','badges/google-ja.png':'img/badge-googleplay.png','badges/google-ja.webp':'img/badge-googleplay.webp',
 };
 Object.assign(copies,{'img/logo-s.webp':'img/logo-s.webp','img/recruit-movie.jpg':'img/recruit-movie.jpg','video/recruit-shigoto.mp4':'video/recruit-shigoto.mp4','img/rc-grain.webp':'img/rc-grain.webp','img/hero-meeting5.jpg':'img/hero-meeting5.jpg','img/recruit-team.jpg':'img/recruit-team.jpg','img/svc-ssw2.jpg':'img/svc-ssw2.jpg','img/engineer-cad.jpg':'img/engineer-cad.jpg','img/field-kogyo.jpg':'img/field-kogyo.jpg','img/field-kensetsu.jpg':'img/field-kensetsu.jpg','img/field-inshoku.jpg':'img/field-inshoku.jpg','img/field-gaishoku.jpg':'img/field-gaishoku.jpg','img/field-unso.jpg':'img/field-unso.jpg','img/field-soko.jpg':'img/field-soko.jpg','img/case-welding.jpg':'img/case-welding.jpg','img/og-image.jpg':'img/og-image.jpg','img/ogp.jpg':'img/ogp.jpg','img/aichi-sdgs-partners.jpg':'img/aichi-sdgs-partners.jpg','img/qr-contact.svg':'img/qr-contact.svg','favicon.ico':'favicon.ico','apple-touch-icon.png':'apple-touch-icon.png','icon-96.png':'icon-96.png','icon-48.png':'icon-48.png','icon-192.png':'icon-192.png','15fa251cf951639f3da79b4cc4db001c.txt':'15fa251cf951639f3da79b4cc4db001c.txt'});
 fs.mkdirSync(path.join(OUT,'img/sdg'),{recursive:true});for(const f of fs.readdirSync(path.join(__dirname,'src/img/sdg')).filter(f=>f.endsWith('.png')))fs.copyFileSync(path.join(__dirname,'src/img/sdg',f),path.join(OUT,'img/sdg',f));
@@ -93,7 +93,7 @@ h1,h2,h3,h4,p{margin:0}
 .hd .logo img{height:44px;width:auto}
 .hd .logo img.wm{height:15px}
 .ft .logo{display:flex;align-items:center;gap:12px}
-.ft .logo img.wm{height:18px}
+.ft .logo img.wm{height:18px;width:auto}
 .hd .brand{display:flex;align-items:center;gap:22px}
 .sdgs-mark{display:flex;align-items:center;gap:9px;padding-left:22px;border-left:1px solid var(--line);height:34px}
 .sdgs-mark .wheel{width:32px;height:32px;flex:none;transition:transform 1.2s cubic-bezier(.2,.6,.2,1)}
@@ -695,6 +695,8 @@ html.js .slant.in .s{opacity:1;transform:none}
 /* ===== EFFECTS (Guidable式) — nội dung luôn hiện khi không có JS / giảm chuyển động ===== */
 @keyframes pagein{from{opacity:0}to{opacity:1}}
 html.js body{animation:pagein .6s ease both}
+/* 2027-01-01 trang chủ trên điện thoại: màn mở đầu trắng đã che cả trang → bỏ fade của body (trình duyệt không tính ảnh vẽ lúc opacity 0 → LCP bị lùi 1 giây) */
+@media (max-width:860px){html.js.home body{animation:none}}
 html.js .fx{opacity:0;transform:translateY(26px);transition:opacity .9s cubic-bezier(.2,.6,.2,1),transform .9s cubic-bezier(.2,.6,.2,1)}
 html.js .fx.in{opacity:1;transform:none}
 html.js .fx img.photo{transform:scale(1.05);transition:transform 1.4s cubic-bezier(.2,.6,.2,1)}
@@ -1776,7 +1778,8 @@ const js = `
     wipes.forEach(function(e){e.parentNode._wipe=e;wio.observe(e.parentNode);});} else wipes.forEach(function(e){e.classList.add('in');});
   /* fade-in khi cuộn */
   var sel='.crow, .art>*, .reasons .rs, .sysck li, .vcat>div, .ctable-wrap, .kstats>div, .ccard, .ckpi>div, .chead>*, .cvoice, .illu, .sec-head>*, .fstats>div, .froutes>div, .fwork>div, .frules>div, .fcareer>div, .fnotice, .fnew, .froad .ln, .fnote,.row, .prow, .nitem, .blk .lbl, .two>*, .vals>div, .flow>div, .sdg>div, .svc .num, .svc .g>*, .dl>div, .cbox, .ph .en, .ph .ja-lb, .ph .dots, .tabs, .lead28, .lead16, .message>.wrap>*, .band, .msg-body, .form>*, .filters, .pager, .more-r, .vs, .vlbl, .chars, .slant, .ftile, .sup10>div, .jobs4>div, .faq, .fnav, .pic, .cul>*, .voice>*, .steps>div, .strip img, .req>div, .rc-in';
-  var els=[].slice.call(document.querySelectorAll(sel));
+  var SP=matchMedia('(max-width:860px)').matches;
+  var els=[].slice.call(document.querySelectorAll(sel)).filter(function(e){return !(SP&&e.matches('.hero .sl.on img'));});
   els.forEach(function(e){e.classList.add('fx');});
   if('IntersectionObserver' in window){
     var io=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){var e=x.target;var sib=[].slice.call(e.parentNode.children).filter(function(c){return c.classList.contains('fx')&&!c.classList.contains('in');});var i=sib.indexOf(e);e.style.transitionDelay=(Math.max(0,i)*90)+'ms';e.classList.add('in');io.unobserve(e);}});},{rootMargin:'0px 0px -8% 0px',threshold:0.05});
@@ -1826,7 +1829,8 @@ const js = `
   var hs=document.querySelectorAll('.hero .sl');
   if(hs.length){var hc=0,ht;function hgo(n){var old=hs[hc];old.classList.remove('on');old.classList.add('out');hc=(n+hs.length)%hs.length;var nw=hs[hc];setTimeout(function(){old.classList.remove('out');nw.classList.add('on');},1450);}
     /* lần đầu: ảnh vào lúc 3.4s như Guidable */
-    hs[0].classList.remove('on');setTimeout(function(){hs[0].classList.add('on');},matchMedia('(prefers-reduced-motion: reduce)').matches?0:2700);
+    /* 2027-01-01 điện thoại: không giữ ảnh 2,7 giây nữa — ảnh có sẵn dưới màn mở đầu, màn mở là thấy (LCP). Máy tính giữ nguyên hiệu ứng */
+    if(!SP){hs[0].classList.remove('on');setTimeout(function(){hs[0].classList.add('on');},matchMedia('(prefers-reduced-motion: reduce)').matches?0:2700);}
     if(!matchMedia('(prefers-reduced-motion: reduce)').matches) setTimeout(function(){ht=setInterval(function(){hgo(hc+1);},4200);},2700);}
   /* v8: parallax ảnh khi cuộn */
   var pars=[].slice.call(document.querySelectorAll('.cul .ph-col img, .pic .main img, .slant .s img, .msg-photo'));
@@ -1899,7 +1903,7 @@ function page(o) { if (o.lang && o.lang !== 'ja') return CHROME.page(o);
   const r = root;
   const nav = `
   <header class="hd">
-    <div class="brand"><a class="logo" href="${r}index.html"><img src="${r}img/logo-s.webp" alt="BIGLIGHT ロゴマーク" width="44" height="44"><img class="wm" src="${r}img/wordmark.png" alt="BIGLIGHT株式会社"></a>${sdgMark(r)}</div>
+    <div class="brand"><a class="logo" href="${r}index.html"><img src="${r}img/logo-s.webp" alt="BIGLIGHT ロゴマーク" width="44" height="44"><img class="wm" src="${r}img/wordmark-s.webp" width="320" height="55" alt="BIGLIGHT株式会社"></a>${sdgMark(r)}</div>
     <nav aria-label="メインメニュー">
       <div class="dd"><a href="${r}about/index.html"><span class="nt">ABOUT<small>私たちについて</small></span> <span class="chev"></span></a>
         <div class="menu"><div>
@@ -1937,7 +1941,7 @@ function page(o) { if (o.lang && o.lang !== 'ja') return CHROME.page(o);
   const footer = `
   <footer class="ft"><div class="wrap">
     <div class="top">
-      <div class="fb"><a class="logo" href="${r}index.html"><img src="${r}img/logo-s.webp" alt="BIGLIGHT ロゴマーク" width="44" height="44"><img class="wm" src="${r}img/wordmark.png" alt="BIGLIGHT"></a>
+      <div class="fb"><a class="logo" href="${r}index.html"><img src="${r}img/logo-s.webp" alt="BIGLIGHT ロゴマーク" width="44" height="44"><img class="wm" src="${r}img/wordmark-s.webp" width="320" height="55" alt="BIGLIGHT"></a>
         <p class="addr">〒462-0007 愛知県名古屋市北区如意一丁目112番地 A<span class="tel">　TEL <a class="telk" href="tel:0529087944">052-908-7944</a>　FAX 052-908-7267</span></p>
         ${snsHtml()}${glbHtml()}<!--LSWF-->${AICHI_SDGS.on?`<a class="sdgp" href="${AICHI_SDGS.url}"><img src="${r}img/aichi-sdgs-partners.jpg" alt="${AICHI_SDGS.alt}" width="1195" height="219" loading="lazy"></a>`:''}</div>
       <nav class="fsite" aria-label="サイトマップ"><div><a class="h" href="${r}about/index.html">ABOUT</a><button class="tg" type="button" aria-label="開く" aria-expanded="false"></button><a href="${r}about/index.html#mission">Mission</a><a href="${r}about/message/index.html">Message</a><a href="${r}about/strength/index.html">Strength</a><a href="${r}about/company/index.html">Company</a><a href="${r}about/sdgs/index.html">SDGs</a></div><div><a class="h" href="${r}service/index.html">SERVICE</a><button class="tg" type="button" aria-label="開く" aria-expanded="false"></button><a href="${r}service/tokutei-ginou/index.html">Specified Skilled Worker</a><a href="${r}service/engineer/index.html">Engineer</a><a href="${r}service/field/kogyo/index.html">Manufacturing</a><a href="${r}service/field/kensetsu/index.html">Construction</a><a href="${r}service/field/inshoku/index.html">Food Manufacturing</a><a href="${r}service/field/gaishoku/index.html">Food Service</a><a href="${r}service/field/unso/index.html">Transportation</a><a href="${r}service/field/soko/index.html">Logistics Warehouse</a><a href="${r}logistics/index.html">Logistics</a><a href="${r}case/index.html">Case</a></div><div><a class="h" href="${r}product/index.html">PRODUCT</a><button class="tg" type="button" aria-label="開く" aria-expanded="false"></button><a href="${r}product/index.html#portal">Portal</a><a href="${r}product/index.html#academy">Academy</a><a href="${r}product/index.html#job">JOB</a></div><div><a class="h" href="${r}news/index.html">NEWS</a></div><div><a class="h" href="${r}recruit/index.html">RECRUIT</a><button class="tg" type="button" aria-label="開く" aria-expanded="false"></button><a href="${r}recruit/index.html#culture">Culture</a><a href="${r}recruit/index.html#voice">Interview</a><a href="${r}recruit/index.html#req">Requirements</a></div><div><a class="h" href="${r}contact/index.html">CONTACT</a><button class="tg" type="button" aria-label="開く" aria-expanded="false"></button><a href="${r}contact/index.html">Contact</a><a href="${r}contact/index.html#request">Request</a></div></nav>
@@ -1956,7 +1960,7 @@ function page(o) { if (o.lang && o.lang !== 'ja') return CHROME.page(o);
 <!--SEO-->
 <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48"><link rel="icon" type="image/png" sizes="48x48" href="/icon-48.png"><link rel="icon" type="image/png" sizes="96x96" href="/icon-96.png"><link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><meta name="theme-color" content="#0b3d91">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Roboto:wght@300;500;700&display=swap" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Roboto:wght@300;500;700&display=swap"></noscript>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400..700&family=Roboto:wght@300;500;700&display=swap" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400..700&family=Roboto:wght@300;500;700&display=swap"></noscript>
 <link rel="stylesheet" href="${r}css/site.css?v=__CSSV__">
 ${CONSENT_HEAD(home)}
 </head><body>
@@ -2041,17 +2045,17 @@ const products = (r) => `
   <div class="prow" data-hv="${r}img/shot-portal.jpg" data-type="dev" data-lap="${r}img/desk-portal.jpg" data-ph="${r}img/shot-portal.jpg" data-cap="BIGLIGHT Portal · Web / iPhone" data-href="${r}product/index.html#portal">
     <div class="head"><img src="${r}img/icon-portal.png" alt="BIGLIGHT ポータル アプリアイコン"><div class="nm">BIGLIGHT ポータル<small>Portal · for companies &amp; workers</small></div></div>
     <div class="ds"><span class="for">企業様・外国人材向け</span>在留資格・提出書類・連絡・定期面談を、企業と本人がひとつの画面で。</div>
-    <div class="store"><div class="badges"><a href="https://apps.apple.com/jp/app/biglight/id6804992207"><img src="${r}img/badge-appstore.svg" alt="App Storeからダウンロード"></a><a href="https://play.google.com/store/apps/details?id=jp.biglight.app"><img class="gp" src="${r}img/badge-googleplay.png" alt="Google Play で手に入れよう"></a></div></div>
+    <div class="store"><div class="badges"><a href="https://apps.apple.com/jp/app/biglight/id6804992207"><img src="${r}img/badge-appstore.svg" alt="App Storeからダウンロード"></a><a href="https://play.google.com/store/apps/details?id=jp.biglight.app"><img class="gp" src="${r}img/badge-googleplay.webp" alt="Google Play で手に入れよう"></a></div></div>
   </div>
   <div class="prow" data-hv="${r}img/shot-academy.jpg" data-type="dev" data-lap="${r}img/desk-academy.jpg" data-ph="${r}img/shot-academy.jpg" data-cap="BIGLIGHT Academy · Web / iPhone" data-href="${r}product/index.html#academy">
     <div class="head"><img src="${r}img/icon-academy.png" alt="BIGLIGHT アカデミー アプリアイコン"><div class="nm">BIGLIGHT アカデミー<small>Academy · for workers</small></div></div>
     <div class="ds"><span class="for">外国人材向け</span>特定技能試験の対策を、ベトナム語・インドネシア語・ミャンマー語・ネパール語で。</div>
-    <div class="store"><div class="badges"><a href="https://apps.apple.com/jp/app/id6816712170"><img src="${r}img/badge-appstore.svg" alt="App Storeからダウンロード"></a><a href="https://play.google.com/store/apps/details?id=jp.biglight.academy"><img class="gp" src="${r}img/badge-googleplay.png" alt="Google Play で手に入れよう"></a></div></div>
+    <div class="store"><div class="badges"><a href="https://apps.apple.com/jp/app/id6816712170"><img src="${r}img/badge-appstore.svg" alt="App Storeからダウンロード"></a><a href="https://play.google.com/store/apps/details?id=jp.biglight.academy"><img class="gp" src="${r}img/badge-googleplay.webp" alt="Google Play で手に入れよう"></a></div></div>
   </div>
   <div class="prow" data-hv="${r}img/shot-job2.jpg" data-type="dev" data-lap="${r}img/desk-job2.jpg" data-ph="${r}img/shot-job2.jpg" data-cap="BIGLIGHT JOB · Web / iPhone" data-href="${r}product/index.html#job">
     <div class="head"><img src="${r}img/icon-job.png" alt="BIGLIGHT JOB アプリアイコン"><div class="nm">BIGLIGHT JOB<small>Job · for job seekers</small></div></div>
     <div class="ds"><span class="for">求職者・採用企業向け</span>特定技能専門の求人サイト。履歴書作成から面接、入社後フォローまで。</div>
-    <div class="store"><div class="badges"><a href="https://apps.apple.com/jp/app/biglight-job/id6814082285"><img src="${r}img/badge-appstore.svg" alt="App Store からダウンロード"></a><a href="https://play.google.com/store/apps/details?id=jp.biglight.job"><img class="gp" src="${r}img/badge-googleplay.png" alt="Google Play で手に入れよう"></a></div></div>
+    <div class="store"><div class="badges"><a href="https://apps.apple.com/jp/app/biglight-job/id6814082285"><img src="${r}img/badge-appstore.svg" alt="App Store からダウンロード"></a><a href="https://play.google.com/store/apps/details?id=jp.biglight.job"><img class="gp" src="${r}img/badge-googleplay.webp" alt="Google Play で手に入れよう"></a></div></div>
   </div>
 </div>`;
 
@@ -2308,7 +2312,7 @@ ${pageHead('Product','アプリ')}
   <div class="g">
     <div><div class="ic"><img src="${r}img/icon-portal.png" alt="BIGLIGHT ポータル アプリアイコン"><h2>BIGLIGHT ポータル<small>Portal</small></h2></div>
       <p class="ds">在留資格・提出書類・連絡・定期面談・年末調整などの支援業務を、企業と本人がひとつの画面で。書類の期限管理、担当者とのメッセージ、在留カードのスキャン読み取りに対応。</p>
-      <div class="acts"><div>企業様・外国人材向け${pill('ポータルを開く','https://portal.biglight.jp/')}</div></div><div class="badges pb"><a href="https://apps.apple.com/jp/app/biglight/id6804992207"><img src="${r}img/badge-appstore.svg" alt="App Store"></a><a href="https://play.google.com/store/apps/details?id=jp.biglight.app"><img class="gp" src="${r}img/badge-googleplay.png" alt="Google Play"></a></div></div>
+      <div class="acts"><div>企業様・外国人材向け${pill('ポータルを開く','https://portal.biglight.jp/')}</div></div><div class="badges pb"><a href="https://apps.apple.com/jp/app/biglight/id6804992207"><img src="${r}img/badge-appstore.svg" alt="App Store"></a><a href="https://play.google.com/store/apps/details?id=jp.biglight.app"><img class="gp" src="${r}img/badge-googleplay.webp" alt="Google Play"></a></div></div>
     <div class="store" style="justify-content:flex-start;gap:40px;flex-wrap:wrap"><div class="devwrap">${dev(r,'desk-portal.jpg','shot-portal.jpg')}</div></div>
   </div>
 </div></section>
@@ -2318,7 +2322,7 @@ ${pageHead('Product','アプリ')}
   <div class="g">
     <div><div class="ic"><img src="${r}img/icon-academy.png" alt="BIGLIGHT アカデミー アプリアイコン"><h2>BIGLIGHT アカデミー<small>Academy</small></h2></div>
       <p class="ds">特定技能試験の対策アプリ。分野別の問題・単語・文法・模擬試験を、ベトナム語・インドネシア語・ミャンマー語・ネパール語で学べます。ふりがな付きで、スキマ時間に。</p>
-      <div class="acts"><div>外国人材向け${pill('アカデミーを開く','https://academy.biglight.jp/')}</div></div><div class="badges pb"><a href="https://apps.apple.com/jp/app/id6816712170"><img src="${r}img/badge-appstore.svg" alt="App Store"></a><a href="https://play.google.com/store/apps/details?id=jp.biglight.academy"><img class="gp" src="${r}img/badge-googleplay.png" alt="Google Play"></a></div></div>
+      <div class="acts"><div>外国人材向け${pill('アカデミーを開く','https://academy.biglight.jp/')}</div></div><div class="badges pb"><a href="https://apps.apple.com/jp/app/id6816712170"><img src="${r}img/badge-appstore.svg" alt="App Store"></a><a href="https://play.google.com/store/apps/details?id=jp.biglight.academy"><img class="gp" src="${r}img/badge-googleplay.webp" alt="Google Play"></a></div></div>
     <div class="store" style="justify-content:flex-start;gap:40px;flex-wrap:wrap"><div class="devwrap">${dev(r,'desk-academy.jpg','shot-academy.jpg')}</div></div>
   </div>
 </div></section>
@@ -2328,7 +2332,7 @@ ${pageHead('Product','アプリ')}
   <div class="g">
     <div><div class="ic"><img src="${r}img/icon-job.png" alt="BIGLIGHT JOB アプリアイコン"><h2>BIGLIGHT JOB<small>Job</small></h2></div>
       <p class="ds">特定技能専門の求人サイト。製造・建設・外食など全国の求人検索から、多言語の履歴書作成、面接練習、ビザ申請、入社後フォローまで。企業様は求人掲載・応募管理に。</p>
-      <div class="acts"><div>求職者・採用企業向け${pill('JOB を開く','https://job.biglight.jp/')}</div></div><div class="badges pb"><a href="https://apps.apple.com/jp/app/biglight-job/id6814082285"><img src="${r}img/badge-appstore.svg" alt="App Store からダウンロード"></a><a href="https://play.google.com/store/apps/details?id=jp.biglight.job"><img class="gp" src="${r}img/badge-googleplay.png" alt="Google Play"></a></div></div>
+      <div class="acts"><div>求職者・採用企業向け${pill('JOB を開く','https://job.biglight.jp/')}</div></div><div class="badges pb"><a href="https://apps.apple.com/jp/app/biglight-job/id6814082285"><img src="${r}img/badge-appstore.svg" alt="App Store からダウンロード"></a><a href="https://play.google.com/store/apps/details?id=jp.biglight.job"><img class="gp" src="${r}img/badge-googleplay.webp" alt="Google Play"></a></div></div>
     <div class="store" style="justify-content:flex-start;gap:40px;flex-wrap:wrap"><div class="devwrap">${dev(r,'desk-job2.jpg','shot-job2.jpg')}</div></div>
   </div>
 </div></section>

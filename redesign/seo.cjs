@@ -263,13 +263,14 @@ module.exports = function seo(pages, { OUT, SITE, ARTICLES, WEBP = {}, VARIANTS 
     });
     // 6) 2026-12-28 LCP điện thoại (đo 3.6 s): ảnh 2 slide sau + logo お取引企業 vẫn tải cùng lúc với ảnh họp (nginx không xếp hàng theo fetchpriority) →
     //    giữ chỗ bằng ảnh 1×1 trong, địa chỉ thật ở data-ds / data-dss; đoạn mã cuối trang gắn lại NGAY khi ảnh họp tải xong (chậm nhất 4 giây). width/height giữ nguyên → không giật trang
+    //    2027-01-01 logo お取引企業 (~200 KB): thêm điều kiện «dải logo đã tới gần màn hình»
     if (hs >= 0) {
       const PX = 'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==';
       const hold = (tag) => /\sdata-ds=/.test(tag) ? tag : tag.replace(/\ssrcset="([^"]*)"/, ' data-dss="$1"').replace(/\ssrc="([^"]*)"/, ` data-ds="$1" src="${PX}"`);
       const he2 = html.indexOf('</section>', hs);
       html = html.slice(0, hs) + html.slice(hs, he2).replace(/<img [^>]*fetchpriority="low"[^>]*>/g, hold) + html.slice(he2);
       html = html.replace(/<img loading="eager" src="[^"]*img\/partners\/[^>]*>/g, hold);
-      if (/\sdata-ds="/.test(html)) html = html.replace('</body>', `<script>(function(){var h=document.querySelector('.hero img[fetchpriority="high"]'),d=0;function go(){if(d)return;d=1;[].forEach.call(document.querySelectorAll('img[data-ds]'),function(i){var s=i.getAttribute('data-dss');if(s)i.srcset=s;i.src=i.getAttribute('data-ds')})}if(!h||(h.complete&&h.naturalWidth))go();else{h.addEventListener('load',go);h.addEventListener('error',go);setTimeout(go,4000)}})()</script>\n</body>`);
+      if (/\sdata-ds="/.test(html)) html = html.replace('</body>', `<script>(function(){var h=document.querySelector('.hero img[fetchpriority="high"]'),d=0;function go(){if(d)return;d=1;function set(q){[].forEach.call(document.querySelectorAll(q),function(i){var s=i.getAttribute('data-dss');if(s)i.srcset=s;i.src=i.getAttribute('data-ds')})}set('.hero img[data-ds]');var p=document.querySelector('.ptn');if(!p||!('IntersectionObserver' in window))return set('.ptn img[data-ds]');var o=new IntersectionObserver(function(e){if(e.some(function(x){return x.isIntersecting})){o.disconnect();set('.ptn img[data-ds]')}},{rootMargin:'200px 0px'});o.observe(p)}if(!h||(h.complete&&h.naturalWidth))go();else{h.addEventListener('load',go);h.addEventListener('error',go);setTimeout(go,4000)}})()</script>\n</body>`);
     }
     const lcp = html.match(/<img [^>]*fetchpriority="high"[^>]*>/);
     if (lcp) {

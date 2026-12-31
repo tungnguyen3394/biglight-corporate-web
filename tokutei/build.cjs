@@ -139,7 +139,8 @@ const ICON = {
 //    CSP của site này: script-src 'self' (KHÔNG inline script, KHÔNG onload=) → phải làm trong tk.js; tắt JS thì <noscript> lo. Font vẫn y như cũ (display=swap).
 //  · ảnh fetchpriority="high" đầu tiên trong trang → <link rel="preload" as="image"> đầu <head>; ảnh ở biglight.jp (アイキャッチ) thì thêm preconnect
 //  · imgset(): ảnh /img/<tên>.webp có bản nhỏ <tên>-w<N>.webp (redesign/tools/img-variants.sh) → srcset
-const FONTS = 'https://fonts.googleapis.com/css2?family=Inter:wght@500;700;800&family=Noto+Sans+JP:wght@400;500;700;900&display=swap';
+//  · 2027-01-01 Noto Sans JP は 太さを 範囲（400..900）で 指定: 字の ファイルは 同じまま、CSS だけ 125 KB → 32 KB（太さを 並べると 同じ 定義が 4 回 くり返される）
+const FONTS = 'https://fonts.googleapis.com/css2?family=Inter:wght@500;700;800&family=Noto+Sans+JP:wght@400..900&display=swap';
 const IMGSIZE = require('../redesign/imgsize.cjs');
 const imgset = (file, sizes) => { // file = tên trong tokutei/src/img
   const dir = path.join(SRC, 'img'); const vs = IMGSIZE.variants(dir, file); if (!vs.length) return '';
@@ -289,9 +290,11 @@ function feedTicker(items) {
   const l = feedList(items);
   return `<div class="jt"><div class="jt-tr" style="animation-duration:${items.length * 4}s">${l}${l.replace('<ul class="jl">', '<ul class="jl" aria-hidden="true">').replace(/<a /g, '<a tabindex="-1" ')}</div></div>`;
 }
+// 2027-01-01 LCP: ロゴ 18 枚（約 200 KB）が 最初の 写真と 回線を 取り合っていた → 場所だけ 取って おき、写真の あと・近くまで 来たら tk.js が 読む
 function partnersStrip() {
+  const PX = 'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==';
   const dim = (f) => { const b = fs.readFileSync(path.join(PARTNERS.DIR, f)); return [b.readUInt32BE(16), b.readUInt32BE(20)]; };   // PNG IHDR
-  const imgs = () => PARTNERS.LIST.map((p) => { const [w, h] = dim(p.f); const hh = Math.round(p.h * 0.62); return `<img src="/img/partners/${PARTNERS.web(p.f)}" alt="" loading="eager" width="${Math.round(w * hh / h)}" height="${hh}" style="height:${hh}px;width:auto">`; }).join('');
+  const imgs = () => PARTNERS.LIST.map((p) => { const [w, h] = dim(p.f); const hh = Math.round(p.h * 0.62); const ww = Math.round(w * hh / h); return `<img src="${PX}" data-ds="/img/partners/${PARTNERS.web(p.f)}" alt="" width="${ww}" height="${hh}" style="height:${hh}px;width:${ww}px">`; }).join('');
   return `<section class="ptn" aria-label="お取引企業"><div class="wrap ptn-in"><div class="ptn-lb"><b>お取引企業</b></div>
   <div class="ptn-vp"><div class="ptn-tr"><div class="ptn-g">${imgs()}</div><div class="ptn-g" aria-hidden="true">${imgs()}</div></div></div></div></section>`;
 }
@@ -565,7 +568,8 @@ const rsCite = (title, url) => `<h2 class="h2l">引用について</h2><p>この
 const RS_OUT = path.join(__dirname, 'data', 'research-out');
 const rsFile = (url, ext) => { const m = /^\/research\/([a-z0-9-]+)\/$/.exec(url || ''); const f = m && path.join(RS_OUT, m[1] + ext); return f && fs.existsSync(f) ? f : ''; };
 const rsMethod = (url, rows0) => { const rows = rsFile(url, '.pdf') ? rows0.concat([['調査レポート', `<a href="${url}report.pdf">PDF をダウンロード</a>（A4）`]]) : rows0; return `<h2 class="h2l">調査の方法</h2><div class="tbw"><table class="tb tb-m"><tbody>${rows.map(([k, v]) => `<tr><th>${k}</th><td>${v}</td></tr>`).join('')}</tbody></table></div>`; };
-const rsLd = (url, name, desc, vars, cover) => ({ '@context': 'https://schema.org', '@type': 'Dataset', '@id': SITE + url + '#dataset', name, description: desc, url: SITE + url, inLanguage: 'ja', creator: { '@id': ORG_ID }, publisher: { '@id': ORG_ID }, dateModified: RS.asOf, temporalCoverage: cover, spatialCoverage: { '@type': 'Country', name: '日本' }, isAccessibleForFree: true, variableMeasured: vars, distribution: [{ '@type': 'DataDownload', encodingFormat: 'text/csv', contentUrl: SITE + url + 'data.csv' }] });
+const RS_DS = {};   // 各調査の Dataset。一覧（DataCatalog）は ここから 同じ 内容を 出す → 説明の 抜け・食い違いが 起きない
+const rsLd = (url, name, desc, vars, cover) => (RS_DS[url] = { '@context': 'https://schema.org', '@type': 'Dataset', '@id': SITE + url + '#dataset', name, description: desc, url: SITE + url, inLanguage: 'ja', creator: { '@id': ORG_ID }, publisher: { '@id': ORG_ID }, dateModified: RS.asOf, temporalCoverage: cover, spatialCoverage: { '@type': 'Country', name: '日本' }, isAccessibleForFree: true, variableMeasured: vars, distribution: [{ '@type': 'DataDownload', encodingFormat: 'text/csv', contentUrl: SITE + url + 'data.csv' }] });
 const rsCsv = (rows) => '\ufeff' + rows.map((r) => r.map((c) => (/[",\n]/.test(String(c)) ? '"' + String(c).replace(/"/g, '""') + '"' : c)).join(',')).join('\n') + '\n';
 // 推定を 含む 数字は「約◯割」で 出す（小数の ％ に すると、測った 数字に 見えて しまう）
 const rsWari = (n, t) => { const w = Math.round((n / t) * 10); return w < 1 ? '1割未満' : `約${w}割`; };
@@ -594,7 +598,8 @@ const RS_HIST = RS && Array.isArray(RS.history) ? RS.history.filter((h) => h && 
 const rsQ = (q) => `${q.slice(0, 4)}年 第${q.slice(6)}四半期`;
 const rsHist = (cols) => (RS_HIST.length >= 2 ? `<h2 class="h2l">これまでの推移</h2><div class="tbw"><table class="tb tb-n tb-k"><thead><tr><th>時点</th>${cols.map(([h]) => `<th>${h}</th>`).join('')}</tr></thead><tbody>${RS_HIST.slice().reverse().map((h) => `<tr><td>${rsQ(h.q)}</td>${cols.map(([, f]) => `<td>${f(h)}</td>`).join('')}</tr>`).join('')}</tbody></table></div><p class="src">各四半期の公開時点の数字です。</p>` : '');
 // 一覧ページ の 構造化データ: 調査の 一覧（DataCatalog）。数字の ページは Dataset、見立ての ページは WebPage
-const rsCatalogLd = () => ({ '@context': 'https://schema.org', '@type': 'DataCatalog', '@id': SITE + '/research/#catalog', name: 'BIGLIGHT リサーチ', description: '登録支援機関 BIGLIGHT が支援の現場で記録したデータの集計', url: SITE + '/research/', inLanguage: 'ja', publisher: { '@id': ORG_ID }, dateModified: RS.asOf, dataset: RS_PAGES.filter((p) => !/taishoku/.test(p.url)).map((p) => ({ '@type': 'Dataset', '@id': SITE + p.url + '#dataset', name: p.h, url: SITE + p.url })) });
+// 2027-01-01 Search Console「description がありません」: 一覧の Dataset にも 説明・作成者が 必須 → 各調査の Dataset を そのまま 入れる（調査ページを 先に 作ること）
+const rsCatalogLd = () => ({ '@context': 'https://schema.org', '@type': 'DataCatalog', '@id': SITE + '/research/#catalog', name: 'BIGLIGHT リサーチ', description: '登録支援機関 BIGLIGHT が支援の現場で記録したデータの集計', url: SITE + '/research/', inLanguage: 'ja', publisher: { '@id': ORG_ID }, dateModified: RS.asOf, dataset: RS_PAGES.filter((p) => RS_DS[p.url]).map((p) => { const { '@context': _c, ...d } = RS_DS[p.url]; return d; }) });
 const RS_ISA = { henko: ['https://www.moj.go.jp/isa/applications/procedures/16-2.html', '1か月〜2か月'], koshin: ['https://www.moj.go.jp/isa/applications/procedures/16-3.html', '2週間〜1か月'] };   // 出入国在留管理庁 の 手続案内「標準処理期間」（2026-12-31 に 確認）
 const RS_RISHOKU = { url: 'https://www.moj.go.jp/isa/content/001428398.pdf', src: '出入国在留管理庁「特定技能制度運用状況」' };   // 記事「特定技能外国人が辞める本当の理由」と 同じ 資料
 // ページの 中から リサーチ へ 入る 帯（トップ・受入れ実績・記事の 下）
@@ -1091,7 +1096,8 @@ for (const f of FIELDS) PAGE(`/field/${f.slug}/`, fieldPage(f));
 PAGE('/data/', dataPage());
 if (FEED.length) add('/jisseki/', jissekiPage(), iso(FEED[0].date));
 if (RS) {
-  add('/research/', researchIndex(), RS.asOf); add('/research/zairyu-shinsa-nissu/', researchShinsa(), RS.asOf); add('/research/ukeire-data/', researchUkeire(), RS.asOf);
+  const pShinsa = researchShinsa(), pUkeire = researchUkeire();   // 一覧より 先に 作る（RS_DS）
+  add('/research/', researchIndex(), RS.asOf); add('/research/zairyu-shinsa-nissu/', pShinsa, RS.asOf); add('/research/ukeire-data/', pUkeire, RS.asOf);
   if (RS.quit) add('/research/taishoku-riyu/', researchQuit(), RS.asOf);
   for (const u of RS_PAGES.map((p) => p.url)) { const a = rsFile(u, '.pdf'), b = rsFile(u, '.png'); if (a) fs.copyFileSync(a, path.join(OUT, u, 'report.pdf')); if (b) fs.copyFileSync(b, path.join(OUT, u, 'og.png')); }
   const X = RS.shinsa, A = RS.active;
