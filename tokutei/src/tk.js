@@ -1,6 +1,19 @@
 /* 2026-12-26 Google Fonts không chặn lần vẽ đầu: <head> chỉ preload CSS font (<link rel="preload" as="style" id="gf">), ở đây mới gắn thành stylesheet.
    CSP của site: script-src 'self' → không dùng được onload= hay script inline, nên làm trong file này. Tắt JS: <noscript> trong <head> lo. */
-(function(){var l=document.getElementById('gf');if(l)l.rel='stylesheet';})();
+/* 2027-01-01 ảnh chính (fetchpriority="high") tải xong mới gắn font, chậm nhất 2,5 giây: file chữ không tranh đường truyền với ảnh (LCP) */
+(function(){var l=document.getElementById('gf'),h=document.querySelector('img[fetchpriority="high"]');if(!l)return;
+  function on(){l.rel='stylesheet';}
+  if(!h||h.complete)on();else{h.addEventListener('load',on);h.addEventListener('error',on);setTimeout(on,2500);}})();
+/* 2027-01-01 お取引企業 の ロゴ（img[data-ds]）: 最初の 写真を 読み終えて（遅くとも 4 秒）、帯が 近くに 来てから まとめて 読む。
+   横に 流れる 帯なので 1 枚ずつの lazy は 使わない（右から 来る ロゴが 空に 見える） */
+(function(){
+  var im=[].slice.call(document.querySelectorAll('.ptn img[data-ds]'));if(!im.length)return;
+  function load(){im.forEach(function(i){i.src=i.getAttribute('data-ds');i.removeAttribute('data-ds');});im=[];}
+  function watch(){if(!('IntersectionObserver' in window))return load();
+    var o=new IntersectionObserver(function(e){if(e.some(function(x){return x.isIntersecting;})){o.disconnect();load();}},{rootMargin:'200px 0px'});o.observe(document.querySelector('.ptn'));}
+  var h=document.querySelector('img[fetchpriority="high"]'),d=0;function go(){if(!d){d=1;watch();}}
+  if(!h||h.complete)go();else{h.addEventListener('load',go);h.addEventListener('error',go);setTimeout(go,4000);}
+})();
 /* Đếm lượt đọc bài → bấm nút → gửi 資料請求 (2026-12-17, CEO duyệt audit SEO): gửi về CRM api-crm.biglight.jp/mktbot/t
    giống biglight.jp (bl-track.js) nhưng KHÔNG dùng Cookie / sessionStorage / localStorage — chỉ gửi đường dẫn trang, nhãn nút, loại form.
    view = mở bài /articles/<slug>/ ; cta = bấm 資料 / 無料相談 / điện thoại trong bài ; conv = gửi form 資料請求 thành công.

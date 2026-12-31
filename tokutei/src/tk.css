@@ -64,7 +64,7 @@ h1,h2,h3{color:var(--ink);line-height:1.5}
 .st{background:#fff;border:2px solid var(--or);border-radius:20px;padding:12px 16px;text-align:center;display:flex;flex-direction:column;justify-content:center}
 .st span{font-size:12px;font-weight:700;color:var(--sub)}
 .st b{font-family:var(--en);font-size:40px;font-weight:800;line-height:1.2;color:var(--or-d)}
-.st b small{font-family:var(--jp);font-size:15px;margin-left:2px}
+.st b small{font-family:var(--jp);font-size:15px;font-weight:900;margin-left:2px}
 .st em{font-style:normal;font-size:11px;color:var(--sub)}
 .st-bl{border-color:var(--bl)}.st-bl b{color:var(--bl-d)}
 .st-li{border-color:var(--li)}.st-li b{color:var(--li-d)}

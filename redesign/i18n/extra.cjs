@@ -147,7 +147,7 @@ module.exports = (H) => {
   <div class="g">
     <div><div class="ic"><img src="/img/${a.icon}" alt="${a.name} ${esc(t.icon)}"><h2>${a.name}<small>${a.en}</small></h2></div>
       <p class="ds">${ds}</p>
-      <div class="acts"><div>${aud}${pill(btn, a.url)}</div></div><div class="badges pb"><a href="${a.ios}"><img src="/img/badge-appstore.svg" alt="App Store"></a><a href="${a.gp}"><img class="gp" src="/img/badge-googleplay.png" alt="Google Play"></a></div></div>
+      <div class="acts"><div>${aud}${pill(btn, a.url)}</div></div><div class="badges pb"><a href="${a.ios}"><img src="/img/badge-appstore.svg" alt="App Store"></a><a href="${a.gp}"><img class="gp" src="/img/badge-googleplay.webp" alt="Google Play"></a></div></div>
     <div class="store" style="justify-content:flex-start;gap:40px;flex-wrap:wrap"><div class="devwrap"><div class="dev"><div class="lap"><div class="scr"><img src="/img/${a.lap}" alt="${a.name} ${esc(t.pc)}"></div><div class="base"></div></div><div class="iph"><img src="/img/${a.ph}" alt="${a.name} ${esc(t.sp)}"></div></div></div></div>
   </div>
 </div></section>`; }).join('');

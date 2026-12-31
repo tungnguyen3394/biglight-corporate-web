@@ -16,11 +16,11 @@ module.exports = ({ CONSENT_HEAD, snsHtml, sdgWheel, AICHI_SDGS }) => {
     const L = LANGS[lang];
     const ct = contactHref(lang), B = baseOf(lang);
     const sub = L.navSub || ['About us', 'Our services', 'Careers', 'Apps', 'News'];
-    const fonts = `https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Roboto:wght@300;500;700&family=${L.font}&display=swap`;
+    const fonts = `https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400..700&family=Roboto:wght@300;500;700&family=${L.font}&display=swap`;
     const tg = `<button class="tg" type="button" aria-label="${L.open}" aria-expanded="false"></button>`;
     const nav = `
   <header class="hd">
-    <div class="brand"><a class="logo" href="${B}index.html"><img src="/img/logo-s.webp" alt="BIGLIGHT logo" width="44" height="44"><img class="wm" src="/img/wordmark.png" alt="BIGLIGHT Co., Ltd."></a><a class="sdgs-mark" href="/about/sdgs/index.html" aria-label="SDGs (Japanese)">${sdgWheel}<span>SUSTAINABLE<br>DEVELOPMENT<br>GOALS</span></a></div>
+    <div class="brand"><a class="logo" href="${B}index.html"><img src="/img/logo-s.webp" alt="BIGLIGHT logo" width="44" height="44"><img class="wm" src="/img/wordmark-s.webp" width="320" height="55" alt="BIGLIGHT Co., Ltd."></a><a class="sdgs-mark" href="/about/sdgs/index.html" aria-label="SDGs (Japanese)">${sdgWheel}<span>SUSTAINABLE<br>DEVELOPMENT<br>GOALS</span></a></div>
     <nav aria-label="Main menu">
       <div class="dd"><a href="${B}about/index.html">ABOUT <span class="chev"></span></a>
         <div class="menu"><div>
@@ -50,7 +50,7 @@ module.exports = ({ CONSENT_HEAD, snsHtml, sdgWheel, AICHI_SDGS }) => {
     const footer = `
   <footer class="ft"><div class="wrap">
     <div class="top">
-      <div class="fb"><a class="logo" href="${B}index.html"><img src="/img/logo-s.webp" alt="BIGLIGHT logo" width="44" height="44"><img class="wm" src="/img/wordmark.png" alt="BIGLIGHT"></a>
+      <div class="fb"><a class="logo" href="${B}index.html"><img src="/img/logo-s.webp" alt="BIGLIGHT logo" width="44" height="44"><img class="wm" src="/img/wordmark-s.webp" width="320" height="55" alt="BIGLIGHT"></a>
         <p class="addr">BIGLIGHT Co., Ltd.（BIGLIGHT株式会社）<br>${ADDR_EN}<span class="tel">　TEL <a class="telk" href="tel:+81529087944">+81-52-908-7944</a></span></p>
         ${snsHtml()}<p class="glb"><span>BIGLIGHT</span><a href="https://job.biglight.jp/">BIGLIGHT JOB<i aria-hidden="true">↗</i></a><a href="https://academy.biglight.jp/">BIGLIGHT Academy<i aria-hidden="true">↗</i></a></p><!--LSWF-->${aichi.on ? `<a class="sdgp" href="${aichi.url}"><img src="/img/aichi-sdgs-partners.jpg" alt="AICHI SDGs PARTNERS" width="1195" height="219" loading="lazy"></a>` : ''}</div>
       <nav class="fsite" aria-label="Site map"><div><a class="h" href="${B}about/index.html">ABOUT</a>${tg}<a href="${B}about/index.html#mission">Mission</a><a href="${B}about/message/index.html">Message</a><a href="${B}about/company/index.html">Company</a></div><div><a class="h" href="${B}service/index.html">SERVICE</a>${tg}<a href="${B}service/tokutei-ginou/index.html">Specified Skilled Worker</a><a href="${B}service/engineer/index.html">Engineer</a><a href="${B}service/index.html#fields">Fields</a></div><div><a class="h" href="${B}product/index.html">PRODUCT</a><a href="${B}product/index.html#portal">Portal</a><a href="${B}product/index.html#academy">Academy</a><a href="${B}product/index.html#job">JOB</a></div><div><a class="h" href="${B}news/index.html">NEWS</a></div><div><a class="h" href="${B}recruit/index.html">RECRUIT</a></div><div><a class="h" href="${ct}">CONTACT</a></div></nav>
