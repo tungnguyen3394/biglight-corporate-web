@@ -116,7 +116,7 @@ function ogHtml(r, RS) {
 *{box-sizing:border-box}body{margin:0;width:1200px;height:630px;background:#fff;color:#000;font-family:"Noto Sans CJK JP","Noto Sans JP","Hiragino Sans","Yu Gothic",sans-serif}
 .f{position:absolute;inset:28px;border:2px solid #000;padding:44px 56px;display:flex;flex-direction:column}
 .k{font-size:24px;letter-spacing:.2em;border-bottom:1px solid #000;padding-bottom:14px;display:flex;justify-content:space-between}
-h1{font-family:"Noto Serif CJK JP","Noto Serif JP","Hiragino Mincho ProN","Yu Mincho",serif;font-size:52px;line-height:1.45;margin:34px 0 0;font-weight:700}
+h1{font-family:"Noto Serif CJK JP","Noto Serif JP","Hiragino Mincho ProN","Yu Mincho",serif;font-size:50px;line-height:1.45;margin:34px 0 0;font-weight:700;text-wrap:balance;word-break:auto-phrase}
 .n{margin-top:auto;font-size:40px;font-weight:700;line-height:1.5}.n small{display:block;font-size:26px;font-weight:400}
 .b{margin-top:18px;font-size:22px;display:flex;justify-content:space-between}
 </style></head><body><div class="f"><div class="k"><span>BIGLIGHT リサーチ　調査レポート</span><span>${jdate(RS.asOf)}</span></div><h1>${esc(r.title)}</h1><div class="n">${esc(r.og[0])}<small>${esc(r.og[1])}</small></div><div class="b"><span>BIGLIGHT株式会社（登録支援機関）</span><span>tokutei.biglight.jp/research/</span></div></div></body></html>`;
