@@ -595,3 +595,20 @@ a.lb:hover{filter:brightness(.95)}
   /* 受入れ実績の 分野タグ: 押しやすい 高さ */
   .jl a.lb{display:inline-flex;align-items:center;min-height:44px}
 }
+
+/* ===== 2026-12-31 トップの hero を すっきり（CEO 承認）: 色は オレンジ と 墨 の 2色。題名は 白い 帯なし、数字は 枠なし、注記は 1行 ===== */
+.hm{background:var(--cream)}
+.hm h1{line-height:1.45}
+.hm h1 span{background:none;border-radius:0;padding:0;margin:0}
+.hm .stats{gap:8px 32px;max-width:520px}
+.hm .st{background:none;border:0;border-radius:0;padding:0;text-align:left}
+.hm .st b{color:var(--ink)}
+.hm .st-n{margin:-12px 0 0;font-size:12px;text-align:left}
+@media (max-width:900px){
+  .hm .hero-in{padding-top:28px;padding-bottom:32px;gap:22px}
+  .hm .hero-t{gap:18px}
+  .hm .stats{gap:8px 14px;max-width:none}
+  .hm .stats .st{padding:0}
+  .hm .st-n{margin-top:-8px}
+}
+@media (max-width:640px){.hm .hero-p img{aspect-ratio:16/9;border-radius:20px}.hm h1{font-size:min(6.6vw,30px)}}

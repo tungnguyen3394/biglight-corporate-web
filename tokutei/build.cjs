@@ -264,7 +264,7 @@ const stats = () => `<div class="stats">
   <div class="st st-or"><span>運営コミュニティ</span><b>${COMM.TOTAL.n}<small>${COMM.TOTAL.u}</small></b></div>
   <div class="st st-bl"><span>人材紹介実績</span><b>600<small>名+</small></b></div>
   <div class="st st-li"><span>取引企業</span><b>80<small>社+</small></b></div>
-</div><p class="st-n">※人材紹介実績・取引企業数は${COMM.TOTAL.asOf}時点　${COMM.NOTE}</p>`;
+</div><p class="st-n">${COMM.TOTAL.asOf}時点　<a href="/about/#numbers">数字について</a></p>`;
 const dlBand = (m) => `<section class="sec"><div class="wrap"><div class="band">
   <div class="band-t">${matCover(m) ? `<img src="${matCover(m)}" alt="${esc(m.name)}（無料資料）" width="150" height="106" loading="lazy">` : ''}<div><small>無料資料</small><b>${esc(m.name)}</b><p>${esc(m.desc)}</p></div></div>
   <a class="btn b-ye big" href="/download/?doc=${m.id}">${ICON.dl}無料でダウンロード</a>
@@ -303,7 +303,7 @@ function home() {
   const S = GOV.ssw;
   const top = FIELDS.filter((f) => f.pct != null && f.cap).sort((a, b) => b.pct - a.pct).slice(0, 5);
   return page({ url: '/', title: '特定技能ノート｜受入れ企業のための特定技能・育成就労メディア by BIGLIGHT', desc: '特定技能・育成就労の制度、費用、届出、定着のコツを、名古屋の登録支援機関 BIGLIGHT が実務から解説。19分野の受入れ状況と無料の受入れガイドも。', body: `
-<section class="hero"><div class="wrap hero-in">
+<section class="hero hm"><div class="wrap hero-in">
   <div class="hero-t">
     <h1><span>外国人材の受入れを、</span><br><span>現場の言葉で<em>わかりやすく</em>。</span></h1>
     <p class="lead">特定技能・育成就労の制度、費用、手続き、定着のコツを、登録支援機関の実務から解説します。</p>
@@ -886,6 +886,8 @@ ${crumbs(crumb)}
     <tr><th>法人番号</th><td>${ORG_LD.taxID}</td></tr>
     <tr><th>会社案内</th><td><a href="${CORP}/about/">${CORP}/about/</a></td></tr>
   </tbody></table>
+  <h2 class="h2l" id="numbers">掲載している数字について</h2>
+  <p>トップページの「人材紹介実績」「取引企業」は、${COMM.TOTAL.asOf}時点の数字です。${COMM.NOTE}</p>
   <h2 class="h2l" id="policy">編集方針</h2>
   <ul class="pol">
     <li>読者は、特定技能・育成就労で外国人材を受け入れる企業のご担当者です。</li>
