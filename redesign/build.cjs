@@ -3202,12 +3202,13 @@ const MATERIALS=[
 // ---------- NEWS ARTICLE (demo: 2 bài thật từ biglight.jp/news/; bản thật do admin.biglight.jp sinh) ----------
 const ARTICLES = Object.fromEntries(NEWS.map(n=>[n.slug,n]));
 function article(slug){ const A=ARTICLES[slug]; const r='../../'; const others=news.filter(n=>n[3]!==slug).slice(0,3);
- return page({root:r,title:A.title+'｜BIGLIGHT株式会社',desc:A.desc,body:`
+ /* 2027-01-01 管理画面の「SEOタイトル」= <title>・og:title（H1 と 構造化データの headline は タイトルの まま）。社名が 無ければ 足す。「Alt」= 画像の alt。 */
+ return page({root:r,title:(A.seo?(/BIGLIGHT/.test(A.seo)?A.seo:A.seo+'｜BIGLIGHT株式会社'):A.title+'｜BIGLIGHT株式会社'),desc:A.desc,body:`
 <section class="ph"><div class="wrap news-side">
   <div><div class="phh"><span class="en">News</span><span class="ja-lb">お知らせ</span></div>${dots}
     ${HAS_MAG?`<div class="filters"><a href="${r}news/index.html">すべて</a><a class="${A.cat==='お知らせ'?'on':''}" href="${r}news/index.html#oshirase">お知らせ</a><a class="${A.cat==='HR Magazine'?'on':''}" href="${r}news/index.html#magazine">HR Magazine</a></div>`:`<div class="filters"><a class="on" href="${r}news/index.html">お知らせ</a>${TK_LINK}</div>`}</div>
   <article class="art">
-    <div class="thumb"><img src="${nimg(A.img,r)}" alt="${A.title}"></div>
+    <div class="thumb"><img src="${nimg(A.img,r)}" alt="${String(A.alt||A.title).replace(/"/g,'&quot;')}"></div>
     <h1 class="art-h">${A.title}</h1>
     <div class="meta">${A.date}<b>${A.cat}</b><span>${A.read}で読めます</span></div>
     <div class="body">${A.body}</div>
@@ -3305,7 +3306,11 @@ pages['guide/logistics/index.html']=SHIRYO.logistics({ page, pageHead, pill, PDF
 NEWS.filter(n=>!isMoved(n.cat)).forEach(n=>{pages['news/'+n.slug+'/index.html']=article(n.slug);});
 { const inc = path.join(__dirname, '..', 'deploy', 'biglight-web-new', 'nginx', 'news-moved.inc');
   fs.writeFileSync(inc, '# TỰ SINH bởi redesign/build.cjs — đừng sửa tay. Bài HR Magazine đã chuyển sang 特定技能ノート (2026-12-12).\n' +
-    (MOVED_SLUGS.length ? 'location ~ "^/news/(' + MOVED_SLUGS.join('|') + ')(?:/(?:index\\.html)?)?$" { return 301 ' + TK_SITE + '/articles/$1/; }\n' : '')); }
+    (MOVED_SLUGS.length ? 'location ~ "^/news/(' + MOVED_SLUGS.join('|') + ')(?:/(?:index\\.html)?)?$" { return 301 ' + TK_SITE + '/articles/$1/; }\n' : '') +
+    /* 2027-01-01 管理画面で 公開中の 記事の スラッグ・掲載先を 変えた とき: 古い URL → いまの URL（fetch-news.cjs が news-redirects.json に 書く）。いま ある 記事の URL と 固定の 一覧は 触らない。 */
+    (() => { let red = []; try { red = JSON.parse(fs.readFileSync(path.join(__dirname,'news-redirects.json'),'utf8')); } catch (e) {}
+      return red.filter(x => x && x.site === 'corp' && /^[a-z0-9-]+$/.test(x.from) && /^[a-z0-9-]+$/.test(x.to) && !NEWS.some(n => n.slug === x.from) && !MOVED_SLUGS.includes(x.from))
+        .map(x => 'location ~ "^/news/' + x.from + '(?:/(?:index\\.html)?)?$" { return 301 ' + (x.to_site === 'tokutei' ? TK_SITE + '/articles/' + x.to + '/' : '/news/' + x.to + '/') + '; }\n').join(''); })()); }
 
 pages['404.html']=page({root:'/',title:'ページが見つかりません｜BIGLIGHT株式会社',desc:'お探しのページは見つかりませんでした。',body:`
 <section class="ph"><div class="wrap"><div class="phh"><span class="en" aria-hidden="true">404</span><h1 class="ja-lb">ページが見つかりません</h1></div>${dots}</div></section>
