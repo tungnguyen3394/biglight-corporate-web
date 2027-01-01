@@ -145,7 +145,9 @@ module.exports = function seo(pages, { OUT, SITE, ARTICLES, WEBP = {}, VARIANTS 
     const moved = I18N.MOVED[dir];
     // 2026-12-31 /<lang>/news/ (8 tiếng): danh sách chỉ dẫn tới bài tiếng Nhật, rất ít chữ → noindex, không vào sitemap, không hreflang. Bản tiếng Nhật giữ nguyên.
     const thinNews = /^news\/$/.test(dir.slice(I18N.ROOT[lang].length));
-    const noindex = NOINDEX.has(dir) || !I18N.isLive(lang) || !!moved || (lang !== 'ja' && thinNews);
+    // 2027-01-01 管理画面で「Noindex」に した お知らせ（news.json の noidx）→ noindex・sitemap と RSS から 外す
+    const artNoidx = !!((ARTICLES[(dir.match(/^news\/([^/]+)\/$/) || [])[1]] || {}).noidx);
+    const noindex = NOINDEX.has(dir) || !I18N.isLive(lang) || !!moved || (lang !== 'ja' && thinNews) || artNoidx;
     let alts = thinNews ? [] : I18N.alternates(dir).filter((a) => pages[a.dir + 'index.html']);   // chỉ trang thật sự có
     if (alts.filter((a) => a.l !== 'x-default').length < 2) alts = [];
     let title = (html.match(/<title>([^<]*)<\/title>/) || [])[1] || 'BIGLIGHT株式会社';

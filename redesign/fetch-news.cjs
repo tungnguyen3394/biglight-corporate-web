@@ -82,6 +82,22 @@ if (require.main === module) (async () => {
     for (const s of slugs) { try { items.push(await article(s)); } catch (e) { console.warn('skip', s, e.message); } }
     // 2026-12-12: biglight.jp chỉ còn お知らせ (bài HR Magazine sang 特定技能ノート) → ít bài là bình thường; chỉ dừng khi không đọc được bài nào
     if (!items.length && slugs.length) throw new Error('không đọc được bài nào (' + slugs.length + ' link)');
+    /* 2027-01-01: HTML から 読めない 項目を 管理画面の 公開 API から 足す（SEOタイトル・Noindex・画像の Alt・固定）。
+       読めない ときは 足さずに 続ける（記事は これまで どおり 出る）。古い URL → いまの URL の 一覧も ここで 取る（build.cjs が 301 に する）。 */
+    const ADMIN = process.env.ADMIN_PUBLIC || 'https://admin.biglight.jp';
+    const aj = async (p) => { const r = await fetch(ADMIN + p, { headers: { 'User-Agent': 'BIGLIGHT-redesign-build' }, signal: AbortSignal.timeout(20000) }); if (!r.ok) throw new Error(p + ' ' + r.status); return r.json(); };
+    try {
+      const meta = new Map(((await aj('/api/public/corp/posts')).items || []).map((p) => [p.slug, p]));
+      for (const it of items) { const m = meta.get(it.slug); if (!m) continue;
+        const seo = String(m.seo_title || '').replace(/\s+/g, ' ').trim(), alt = String(m.cover_alt || '').replace(/\s+/g, ' ').trim();
+        if (seo) it.seo = seo; if (alt) it.alt = alt; if (m.robots_index === false) it.noidx = true; if (m.pinned === true) it.pin = true; }
+      console.log('admin meta:', meta.size);
+    } catch (e) { console.warn('⚠ không đọc được /api/public/corp/posts (' + e.message + ') — bỏ qua SEOタイトル/Noindex/Alt/固定'); }
+    try {
+      const red = ((await aj('/api/public/redirects')).items || []).filter((x) => x && /^[a-z0-9-]+$/.test(x.from) && /^[a-z0-9-]+$/.test(x.to) && ['corp', 'tokutei'].includes(x.site) && ['corp', 'tokutei'].includes(x.to_site));
+      fs.writeFileSync(path.join(__dirname, 'news-redirects.json'), JSON.stringify(red, null, 1));
+      console.log('redirects:', red.length);
+    } catch (e) { console.warn('⚠ không đọc được /api/public/redirects (' + e.message + ') — giữ bản cũ'); }
     items.sort((x, y) => (y.date > x.date ? 1 : y.date < x.date ? -1 : 0));
     fs.writeFileSync(OUT, JSON.stringify(items, null, 1));
     console.log('news:', items.length, 'bài');

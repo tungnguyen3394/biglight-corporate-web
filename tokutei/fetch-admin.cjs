@@ -38,4 +38,5 @@ async function grabResearch() {
     if (!fs.existsSync(out)) fs.writeFileSync(out, 'null');
   }
 }
-(async () => { await grab('/api/public/tokutei/posts', 'posts.json', true); await grab('/api/public/tokutei/feed', 'feed.json'); await grabResearch(); if (FAIL) process.exit(1); })();
+// redirects.json: bài đang đăng bị đổi slug / đổi 掲載先 ở admin → URL cũ → URL mới (build.cjs sinh luật 301)
+(async () => { await grab('/api/public/tokutei/posts', 'posts.json', true); await grab('/api/public/tokutei/feed', 'feed.json'); await grab('/api/public/redirects', 'redirects.json'); await grabResearch(); if (FAIL) process.exit(1); })();

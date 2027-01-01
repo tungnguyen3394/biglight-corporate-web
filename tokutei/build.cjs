@@ -35,6 +35,8 @@ const OWN = readData('posts.json').filter((p) => p && p.slug && p.title).map((p)
   slug: String(p.slug), title: String(p.title), cat: '特定技能ノート', catId: String(p.category || 'tokutei'), own: true,
   // 2026-12-28 admin の「SEOタイトル」= <title>・og:title（H1 と 構造化データ の headline は タイトル の まま）。「Noindex」= noindex + sitemap・RSS・llms.txt から 外す。
   seo: String(p.seo_title || '').replace(/\s+/g, ' ').trim(), noidx: p.robots_index === false,
+  // 2027-01-01 管理画面の「Alt テキスト」= 記事の 先頭の 画像の alt（空なら タイトル）
+  alt: String(p.cover_alt || '').replace(/\s+/g, ' ').trim(),
   // ngày sửa sớm hơn ngày đăng (bài hẹn giờ: sửa xong rồi mới tới giờ đăng) → coi như chưa sửa, không hiện 「更新」
   date: jpd(p.published_at), mod: jpd(p.updated_at) > jpd(p.published_at) ? jpd(p.updated_at) : jpd(p.published_at), desc: String(p.meta_description || p.excerpt || plain(p.body).slice(0, 110)),
   img: ((i) => (i ? (i.startsWith('/') ? CORP + i : i) : SITE + '/og.png'))(String(p.cover_image || p.og_image || '')),
@@ -435,7 +437,7 @@ ${crumbs(crumb)}
     <div class="art-d"><span>公開 <time datetime="${iso(n.date)}">${n.date}</time></span>${n.mod && n.mod !== n.date ? `<span>更新 <time datetime="${iso(n.mod)}">${n.mod}</time></span>` : ''}<span>${esc(n.read)}で読めます</span></div>
     <div class="by"><span class="by-i">${MARK(30)}</span><span><b>BIGLIGHT株式会社 編集部</b><small>監修：<a href="${CORP}/about/message/" style="font-size:inherit">グエン・タン・トゥン</a>（代表取締役）</small><small>登録支援機関 21登-006596 ／ 有料職業紹介事業 23-ユ-302414</small></span><a href="/about/#policy">編集方針</a></div>
   </header>
-  <div class="art-i"><img src="${esc(coverSrc(n.img))}" alt="${esc(n.title)}" width="1200" height="675" fetchpriority="high"></div>
+  <div class="art-i"><img src="${esc(coverSrc(n.img))}" alt="${esc(n.alt || n.title)}" width="1200" height="675" fetchpriority="high"></div>
   <div class="ab">${body}</div>
   ${rsForArticle(n.title)}
   ${n.faq && n.faq.length ? `<section class="afaq"><h2>よくある質問</h2>${n.faq.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}</section>` : ''}
@@ -1109,6 +1111,11 @@ PAGE('/download/', download());
 PAGE('/about/', about());
 add('/404.html', notFound());
 
+/* 2027-01-01 管理画面で 公開中の 記事の スラッグ・掲載先を 変えた とき: 古い URL → いまの URL を 301（nginx の include）。
+   いま ある 記事の URL は 触らない。データが 無ければ 空の ファイル。 */
+{ const red = readData('redirects.json').filter((x) => x && x.site === 'tokutei' && /^[a-z0-9-]+$/.test(x.from) && /^[a-z0-9-]+$/.test(x.to) && !NEWS.some((n) => n.slug === x.from));
+  fs.writeFileSync(path.join(__dirname, '..', 'deploy', 'biglight-tokutei', 'nginx', 'moved.inc'), '# TỰ SINH bởi tokutei/build.cjs — đừng sửa tay. Bài đổi slug / đổi 掲載先 ở admin.biglight.jp.\n' +
+    red.map((x) => 'location ~ "^/articles/' + x.from + '(?:/(?:index\\.html)?)?$" { return 301 ' + (x.to_site === 'corp' ? CORP + '/news/' + x.to + '/' : '/articles/' + x.to + '/') + '; }\n').join('')); }
 // bài chưa chuyển: không đưa vào sitemap (canonical đang ở biglight.jp)
 const NOIDX = new Set(NEWS.filter((n) => n.noidx).map((n) => `/articles/${n.slug}/`));
 const sm = urls.filter(([u]) => !NOIDX.has(u) && (MOVED || !u.startsWith('/articles/') || u === '/articles/' || OWN_SLUGS.has(u.split('/')[2])));
