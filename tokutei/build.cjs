@@ -23,6 +23,7 @@ const SRC = path.join(__dirname, 'src');
 const NEWS_CORP = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'redesign', 'news.json'), 'utf8')).filter((n) => n.cat === 'HR Magazine');
 // 2026-12-12: bài viết ở tokutei.biglight.jp/admin + 受入れ実績 (CRM) — tokutei/fetch-admin.cjs ghi vào tokutei/data/
 const readData = (f) => { try { const j = JSON.parse(fs.readFileSync(path.join(__dirname, 'data', f), 'utf8')); return Array.isArray(j) ? j : []; } catch (e) { return []; } };
+const jst = (v) => (v && !isNaN(new Date(v)) ? new Date(new Date(v).getTime() + 9 * 3600e3).toISOString().slice(0, 19) + '+09:00' : '');   // 2027-01-02 構造化データ・article:published_time は 時刻つき（日本時間）
 const jpd = (v) => (v ? new Date(new Date(v).getTime() + 9 * 3600e3).toISOString().slice(0, 10).replace(/-/g, '.') : '');
 const plain = (h) => String(h || '').replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
 const { cleanBody } = require('../redesign/fetch-news.cjs');
@@ -38,7 +39,8 @@ const OWN = readData('posts.json').filter((p) => p && p.slug && p.title).map((p)
   // 2027-01-01 管理画面の「Alt テキスト」= 記事の 先頭の 画像の alt（空なら タイトル）
   alt: String(p.cover_alt || '').replace(/\s+/g, ' ').trim(),
   // ngày sửa sớm hơn ngày đăng (bài hẹn giờ: sửa xong rồi mới tới giờ đăng) → coi như chưa sửa, không hiện 「更新」
-  date: jpd(p.published_at), mod: jpd(p.updated_at) > jpd(p.published_at) ? jpd(p.updated_at) : jpd(p.published_at), desc: String(p.meta_description || p.excerpt || plain(p.body).slice(0, 110)),
+  date: jpd(p.published_at), mod: jpd(p.updated_at) > jpd(p.published_at) ? jpd(p.updated_at) : jpd(p.published_at),
+  pubT: jst(p.published_at), modT: jpd(p.updated_at) > jpd(p.published_at) ? jst(p.updated_at) : jst(p.published_at), desc: String(p.meta_description || p.excerpt || plain(p.body).slice(0, 110)),
   img: ((i) => (i ? (i.startsWith('/') ? CORP + i : i) : SITE + '/og.png'))(String(p.cover_image || p.og_image || '')),
   read: `約${Math.max(1, Math.round(plain(p.body).length / 500))}分`, tags: String(p.tags || '').split(',').map((x) => x.trim()).filter(Boolean).slice(0, 8),
   faq: (Array.isArray(p.faq) ? p.faq : []).filter((x) => x && x.q && x.a).map((x) => [String(x.q), String(x.a)]), body: String(p.body || ''),
@@ -103,6 +105,13 @@ const FIELDS = [
 });
 const NAVF = [['kaigo', '介護'], ['inshoku', '飲食料品製造'], ['kogyo', '工業製品製造'], ['kensetsu', '建設'], ['gaishoku', '外食']];
 const fieldArticles = (f) => NEWS.filter((n) => f.re.test(n.title));
+// 2027-01-02 監査: 記事 → 分野ページ が 0/25。タイトル・タグに 分野名が ある 記事は その 分野へ（3つまで）、無ければ 全19分野へ
+const fieldsOf = (n) => { const t = FIELDS.filter((f) => f.re.test(n.title)); return t.concat(FIELDS.filter((f) => !t.includes(f) && f.re.test((n.tags || []).join(' ')))).slice(0, 3); };
+const fieldForArticle = (n) => { const fs_ = fieldsOf(n);
+  return `<p class="src">分野別の数字と条件：${fs_.length ? fs_.map((f) => `<a href="/field/${f.slug}/">特定技能「${esc(f.name)}」分野</a>`).join('、') + '。ほかの分野は' : ''}<a href="/field/">特定技能の全19分野</a>${fs_.length ? 'へ。' : '。'}</p>`; };
+// 近い 分野（分野ページ どうしを つなぐ。gyogyo・mokuzai・ringyo・shigen・shukuhaku・tetsudo は 一覧 からしか 入れなかった）
+const FGROUP = [['kogyo', 'inshoku', 'zosen', 'mokuzai', 'shigen'], ['kensetsu', 'seibi', 'koku', 'tetsudo', 'unso', 'soko'], ['kaigo', 'building-cleaning', 'linen', 'shukuhaku', 'gaishoku'], ['nogyo', 'gyogyo', 'ringyo', 'mokuzai', 'inshoku']];
+const nearFields = (f) => FGROUP.filter((g) => g.includes(f.slug)).flat().filter((s, i, a) => s !== f.slug && a.indexOf(s) === i).map((s) => FIELDS.find((x) => x.slug === s));
 const FRICH = require('./fields.cjs').F;
 
 // ---------- tài liệu (CRM materials/request: id phải có trong MATERIALS của CRM) ----------
@@ -171,8 +180,8 @@ function page({ url, title, desc, body, canonical, ld = [], og = '', noindex = f
 <meta name="msvalidate.01" content="A49F6269017CABED675010794976AABE">
 <link rel="canonical" href="${esc(can)}">
 <meta property="og:type" content="${(url.startsWith('/articles/') && url !== '/articles/') || pub ? 'article' : 'website'}">${pub ? `
-<meta property="article:published_time" content="${pub}T09:00:00+09:00">
-<meta property="article:modified_time" content="${mod || pub}T09:00:00+09:00">` : ''}
+<meta property="article:published_time" content="${/T/.test(pub) ? pub : pub + 'T09:00:00+09:00'}">
+<meta property="article:modified_time" content="${/T/.test(mod || pub) ? mod || pub : (mod || pub) + 'T09:00:00+09:00'}">` : ''}
 <meta property="og:site_name" content="特定技能ノート by BIGLIGHT">
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(desc)}">
@@ -213,7 +222,7 @@ const navGroup = (id, label, links) => `<div class="gn-g"><button class="gn-b" t
 function header() {
   return `<header class="hd">
   <div class="hd1 wrap">
-    <a class="logo" href="/" aria-label="特定技能ノート トップへ">${MARK(44)}<span><b>特定技能ノート</b><small>by BIGLIGHT</small></span></a>
+    <a class="logo" href="/" aria-label="特定技能ノート by BIGLIGHT トップへ">${MARK(44)}<span><b>特定技能ノート</b> <small>by BIGLIGHT</small></span></a>
     <div class="hd-r">
       <a class="hd-tel" href="${TELH}"><b>${ICON.tel}${TEL}</b><small>通話無料　平日 9:00–18:00</small></a>
       <a class="btn b-or" href="/download/">${ICON.dl}資料ダウンロード</a>
@@ -423,12 +432,13 @@ function article(n) {
   const url = `/articles/${n.slug}/`;
   const crumb = [[c.name, `/category/${c.id}/`], [n.title, '']];
   const can = MOVED || n.own ? SITE + url : `${CORP}/news/${n.slug}/`;
+  const pubT = n.pubT || iso(n.date) + 'T09:00:00+09:00', modT = n.modT || iso(n.mod || n.date) + 'T09:00:00+09:00';
   const ld = [crumbsLd([[c.name, `/category/${c.id}/`], [n.title, url]]), {
-    '@context': 'https://schema.org', '@type': 'Article', headline: n.title, description: n.desc, image: [n.img], datePublished: iso(n.date), dateModified: iso(n.mod || n.date),
+    '@context': 'https://schema.org', '@type': 'Article', headline: n.title, description: n.desc, image: [n.img], datePublished: pubT, dateModified: modT,
     author: [{ '@type': 'Person', '@id': CORP + '/about/message/#person', name: 'グエン・タン・トゥン', jobTitle: 'BIGLIGHT株式会社 代表取締役', url: CORP + '/about/message/', worksFor: { '@id': ORG_ID } }, { '@type': 'Organization', name: 'BIGLIGHT株式会社 編集部', url: SITE + '/about/' }], publisher: { '@id': ORG_ID }, mainEntityOfPage: can, inLanguage: 'ja', isPartOf: { '@id': SITE + '/#website' },
   }];
   if (n.faq && n.faq.length) ld.push({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: n.faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) });
-  return page({ url, title: `${n.seo || n.title}｜特定技能ノート`, desc: n.desc, canonical: can, og: n.img, ld, noindex: !(MOVED || n.own) || !!n.noidx, body: `
+  return page({ pub: pubT, mod: modT, url, title: `${n.seo || n.title}｜特定技能ノート`, desc: n.desc, canonical: can, og: n.img, ld, noindex: !(MOVED || n.own) || !!n.noidx, body: `
 ${crumbs(crumb)}
 <article class="art wrap">
   <header class="art-h">
@@ -440,6 +450,7 @@ ${crumbs(crumb)}
   <div class="art-i"><img src="${esc(coverSrc(n.img))}" alt="${esc(n.alt || n.title)}" width="1200" height="675" fetchpriority="high"></div>
   <div class="ab">${body}</div>
   ${rsForArticle(n.title)}
+  ${fieldForArticle(n)}
   ${n.faq && n.faq.length ? `<section class="afaq"><h2>よくある質問</h2>${n.faq.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}</section>` : ''}
   <section class="cons">
     <b>自社の分野で、いつまでに何人採れるか。<br>BIGLIGHT が無料で一緒に整理します。</b>
@@ -511,6 +522,7 @@ ${crumbs(crumb)}
   </tbody></table>
   ${notes.map((x) => `<p class="note">${x}</p>`).join('')}
   <p class="src">出典：<a href="${esc(S.url)}">${esc(S.src)}</a>、<a href="${esc(S.cap.url)}">${esc(S.cap.src)}</a>。充足率は編集部計算。</p>
+  <p class="src">近い分野：${nearFields(f).map((x) => `<a href="/field/${x.slug}/">${esc(x.name)}</a>`).join('、')}。${RS ? `BIGLIGHT の現場データ：<a href="${RS_PAGES[0].url}">${esc(RS_PAGES[0].h)}</a>（${esc(RS_PAGES[0].key)}）、` : 'BIGLIGHT の'}<a href="/jisseki/">受入れ実績</a>。</p>
   ${`<div class="more more-2">${f.corp ? `<a class="btn b-ln" href="${f.corp}">BIGLIGHT の「${esc(f.name)}」受入れ支援を見る${ICON.arrow}</a>` : `<a class="btn b-or" href="${CORP}/contact/">${ICON.chat}${esc(f.name)}分野の受入れを相談する</a>`}${GOVL.FIELD[f.slug] ? `<a class="btn b-ln" href="${GOVL.FIELD[f.slug]}" target="_blank" rel="noopener">${GOVL.OWNER[f.slug]}の公式ページ${EXT}</a>` : ''}</div>`}
 </div></section>
 ${rich}
@@ -565,13 +577,13 @@ const RS = (() => { try { const j = JSON.parse(fs.readFileSync(path.join(__dirna
 const rsDate = (d) => { const [y, m, dd] = String(d).split('-'); return `${y}年${Number(m)}月${dd ? Number(dd) + '日' : ''}`; };
 const rsPct = (n, t) => Math.round((n / t) * 1000) / 10;
 const rsBars = (rows, total, unit, tone = 'warm') => rsFig(`<div class="bars bars-1">${rows.map(([k, n, sub]) => `<div class="bar"><span class="bar-n">${esc(k)}</span><span class="bar-t"><i class="${tone}" style="width:${Math.min(100, rsPct(n, total))}%"></i></span><span class="bar-v"><b>${rsPct(n, total)}%</b><small>${num(n)}${unit}${sub != null ? ` ／ ${num(sub)}社` : ''}</small></span></div>`).join('')}</div>`);
-const rsCite = (title, url) => `<h2 class="h2l">引用について</h2><p>このページの数字は、出典を示せば自由に引用できます。</p><p class="note">出典：BIGLIGHT株式会社「${esc(title)}」（特定技能ノート、${rsDate(RS.asOf)}時点）${SITE}${url}</p>`;
+const rsCite = (title, url) => `<h2 class="h2l">引用について</h2><p>このページの数字は、出典を示せば自由に引用できます。</p><p class="note" id="cite">出典：BIGLIGHT株式会社「${esc(title)}」（特定技能ノート、${rsDate(RS.asOf)}時点）${SITE}${url}</p>`;
 // 2026-12-31 調査レポート（PDF・A4）と 共有用の 画像: tokutei/research-pdf.cjs が data/research-out/ に 作る。ある ときだけ リンク と og:image を 付ける（無くても ページは 出る）
 const RS_OUT = path.join(__dirname, 'data', 'research-out');
 const rsFile = (url, ext) => { const m = /^\/research\/([a-z0-9-]+)\/$/.exec(url || ''); const f = m && path.join(RS_OUT, m[1] + ext); return f && fs.existsSync(f) ? f : ''; };
 const rsMethod = (url, rows0) => { const rows = rsFile(url, '.pdf') ? rows0.concat([['調査レポート', `<a href="${url}report.pdf">PDF をダウンロード</a>（A4）`]]) : rows0; return `<h2 class="h2l">調査の方法</h2><div class="tbw"><table class="tb tb-m"><tbody>${rows.map(([k, v]) => `<tr><th>${k}</th><td>${v}</td></tr>`).join('')}</tbody></table></div>`; };
 const RS_DS = {};   // 各調査の Dataset。一覧（DataCatalog）は ここから 同じ 内容を 出す → 説明の 抜け・食い違いが 起きない
-const rsLd = (url, name, desc, vars, cover) => (RS_DS[url] = { '@context': 'https://schema.org', '@type': 'Dataset', '@id': SITE + url + '#dataset', name, description: desc, url: SITE + url, inLanguage: 'ja', creator: { '@id': ORG_ID }, publisher: { '@id': ORG_ID }, dateModified: RS.asOf, temporalCoverage: cover, spatialCoverage: { '@type': 'Country', name: '日本' }, isAccessibleForFree: true, variableMeasured: vars, distribution: [{ '@type': 'DataDownload', encodingFormat: 'text/csv', contentUrl: SITE + url + 'data.csv' }] });
+const rsLd = (url, name, desc, vars, cover) => (RS_DS[url] = { '@context': 'https://schema.org', '@type': 'Dataset', '@id': SITE + url + '#dataset', name, description: desc, url: SITE + url, inLanguage: 'ja', creator: { '@id': ORG_ID }, publisher: { '@id': ORG_ID }, dateModified: RS.asOf, temporalCoverage: cover, spatialCoverage: { '@type': 'Country', name: '日本' }, isAccessibleForFree: true, license: SITE + url + '#cite', variableMeasured: vars, distribution: [{ '@type': 'DataDownload', encodingFormat: 'text/csv', contentUrl: SITE + url + 'data.csv' }] });
 const rsCsv = (rows) => '\ufeff' + rows.map((r) => r.map((c) => (/[",\n]/.test(String(c)) ? '"' + String(c).replace(/"/g, '""') + '"' : c)).join(',')).join('\n') + '\n';
 // 推定を 含む 数字は「約◯割」で 出す（小数の ％ に すると、測った 数字に 見えて しまう）
 const rsWari = (n, t) => { const w = Math.round((n / t) * 10); return w < 1 ? '1割未満' : `約${w}割`; };
@@ -591,7 +603,7 @@ function rsWrap(html, keys) {
 const RS_CM = require('./research-comment.cjs');
 const rsSohyo = (text, url) => { const c = RS_CM.comments(RS)[(/^\/research\/([a-z0-9-]+)\/$/.exec(url || '') || [])[1]]; return `<h2 class="h2l">総評</h2>${text.map((t) => `<p>${t}</p>`).join('')}<p class="src">BIGLIGHT株式会社 編集部</p>${c ? `<h2 class="h2l">代表コメント</h2><blockquote class="rs-cm"><p>${esc(c)}</p><footer>${RS_CM.SIGN.split(' ').map((t) => `<span>${esc(t)}</span>`).join(' ')}</footer></blockquote>` : ''}`; };
 // 2026-12-31 SEO・GEO: 4 ページ とも「誰が まとめたか・いつの 数字か」「よくある質問（FAQPage）」「ページの 更新日（WebPage）」を 持つ
-const rsBy = () => `<div class="by"><span class="by-i">${MARK(30)}</span><span><b>BIGLIGHT株式会社 編集部</b><small>監修：<a href="${CORP}/about/message/" style="font-size:inherit">グエン・タン・トゥン</a>（代表取締役）</small><small>登録支援機関 21登-006596 ／ 有料職業紹介事業 23-ユ-302414 ・ 公開 <time datetime="${RS_PUB}">${rsDate(RS_PUB)}</time> ・ 集計日 <time datetime="${RS.asOf}">${rsDate(RS.asOf)}</time></small></span><a href="/about/#policy">編集方針</a></div>`;
+const rsBy = () => `<div class="by"><span class="by-i">${MARK(30)}</span><span><b>BIGLIGHT株式会社 編集部</b><small>監修：<a href="${CORP}/about/message/" style="font-size:inherit">グエン・タン・トゥン</a>（代表取締役）</small><small><span class="nw">登録支援機関 21登-006596</span><span class="nw-s"> ／ </span><span class="nw">有料職業紹介事業 23-ユ-302414</span></small><small><span class="nw">公開 <time datetime="${RS_PUB}">${rsDate(RS_PUB)}</time></span><span class="nw-s"> ・ </span><span class="nw">集計日 <time datetime="${RS.asOf}">${rsDate(RS.asOf)}</time></span></small></span><a href="/about/#policy">編集方針</a></div>`;   // 2027-01-02 CLS: 番号・日付の 途中で 折り返さない。スマホは 1 項目 1 行（幅が ぎりぎりで、字が 届いた とき 折り返す 位置が 変わっていた）
 const rsFaq = (list) => `<section class="afaq"><h2>よくある質問</h2>${list.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}</section>`;
 const rsFaqLd = (list) => ({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: list.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) });
 const rsPageLd = (url, name, desc) => ({ '@context': 'https://schema.org', '@type': 'WebPage', '@id': SITE + url + '#webpage', url: SITE + url, name, description: desc, inLanguage: 'ja', dateModified: RS.asOf, author: { '@id': ORG_ID }, publisher: { '@id': ORG_ID }, isPartOf: { '@type': 'WebSite', url: SITE + '/' } });
@@ -698,7 +710,7 @@ ${crumbs([['BIGLIGHT リサーチ', '/research/'], ['在留申請の日数', '']
   ${rsMethod(url, [['対象', `BIGLIGHT が申請を支援した在留申請（特定技能1号・2号、特定活動など）のうち、${span}に許可を受けた${X.n}件`], ['日数の数え方', '申請日から許可日までの暦日'], ['含まないもの', `${rsDate(RS.asOf)}時点で審査中の${X.pending}件。長くかかっている申請が含まれないため、実際の日数はこの集計より長くなる可能性があります`], ['公的な数字', '<a href="https://www.moj.go.jp/isa/applications/resources/nyuukokukanri07_00140.html">出入国在留管理庁「在留審査処理期間」</a>が全国の平均を公表しています'], ['データ', `<a href="${url}data.csv">CSV をダウンロード</a>`]])}
   ${rsFaq(faq)}
   ${rsCite('特定技能の在留申請 申請から許可までの日数', url)}
-  <p class="src">関連：<a href="/research/ukeire-data/">支援中の特定技能外国人のデータ</a>／<a href="/research/">BIGLIGHT リサーチの一覧</a></p>
+  <p class="src">関連：<a href="/research/ukeire-data/">支援中の特定技能外国人のデータ</a>／<a href="/research/">BIGLIGHT リサーチの一覧</a>／<a href="/field/">特定技能の全19分野</a></p>
   <div class="more"><a class="btn b-or big" href="${CORP}/contact/">${ICON.chat}在留申請について相談する</a></div>
 </div></section>
 ${dlBand(MATS[0])}` }), keys);
@@ -735,6 +747,7 @@ ${crumbs([['BIGLIGHT リサーチ', '/research/'], ['支援中の方のデータ
   <!--rs-top-->
   <h2 class="h2l">分野別</h2>
   ${rsBars(A.field, T, '名')}
+  <p class="src">分野ごとの制度の数字と条件：${A.field.map(([k]) => FIELDS.find((f) => f.name === k || f.name === k.replace(/業$/, '') || f.name + '業' === k)).filter(Boolean).map((f) => `<a href="/field/${f.slug}/">${esc(f.name)}</a>`).join('、')}、<a href="/field/">全19分野</a>。</p>
   <h2 class="h2l">都道府県別</h2>
   ${rsBars(A.pref, T, '名', 'cool')}
   <h2 class="h2l">国籍別（全国との比較）</h2>
@@ -830,6 +843,7 @@ ${crumbs([['BIGLIGHT リサーチ', '/research/'], ['退職の理由', '']])}
   ${rsMethod(url, [['対象', `BIGLIGHT が支援し、${span ? span + 'に' : ''}受入れ企業を退職した方のうち、理由が入っている${num(N)}件（会社とのひも付けがない記録は含みません）`], ['数字の性質', Q.est ? `${allEst ? 'すべて' : `${num(Q.est)}件は`}担当者の見立てによる推定です。会社ごとに「どの理由が多いか」を担当者が判断し、その割合を件数に当てはめています` : '退職時に担当者が記録した理由の集計です'], ['理由の区分', '1件につき、最も大きい理由を1つ。BIGLIGHT の社内の区分です'], ['まとめた区分', '10件未満の理由は「その他」にまとめています'], ['これから', '2026年12月から、退職の手続きのときに担当者が理由を記録しています。記録が増えるにつれて、推定を実際の記録に置き換えます']])}
   ${rsFaq(faq)}
   <h2 class="h2l">引用について</h2><p>出典を示せば引用できます。${Q.est ? '引用するときは、推定であることを合わせて示してください。' : ''}</p><p class="note">出典：BIGLIGHT株式会社「特定技能外国人が退職する理由（${kind}）」（特定技能ノート、${rsDate(RS.asOf)}時点）${SITE}${url}</p>
+  <p class="src">関連：<a href="/research/ukeire-data/">支援中の特定技能外国人のデータ</a>／<a href="/research/">BIGLIGHT リサーチの一覧</a>／<a href="/field/">特定技能の全19分野</a></p>
   <div class="more"><a class="btn b-or big" href="${CORP}/contact/">${ICON.chat}定着について相談する</a></div>
 </div></section>
 ${dlBand(MATS[0])}` }), keys);
