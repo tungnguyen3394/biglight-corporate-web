@@ -2,7 +2,13 @@
    CSP của site: script-src 'self' → không dùng được onload= hay script inline, nên làm trong file này. Tắt JS: <noscript> trong <head> lo. */
 /* 2027-01-01 ảnh chính (fetchpriority="high") tải xong mới gắn font, chậm nhất 2,5 giây: file chữ không tranh đường truyền với ảnh (LCP) */
 (function(){var l=document.getElementById('gf'),h=document.querySelector('img[fetchpriority="high"]');if(!l)return;
-  function on(){l.rel='stylesheet';}
+  /* 2027-01-02 CLS: 字が 1 本ずつ 入れ替わると 途中で 行が 折り返し直す → 全部 届くまで html.fw（代わりの 字の まま）、そろったら 1 回で 切り替える。遅くとも 4 秒 */
+  function on(){var d=document.documentElement,f=document.fonts,t;
+    if(f&&f.load&&window.Promise){d.classList.add('fw');t=function(){d.classList.remove('fw');};
+      l.addEventListener('load',function(){var x=document.body.innerText||'';
+        Promise.all([f.load('16px "Noto Sans JP"',x),f.load('500 16px Inter',x),f.load('700 16px Inter',x),f.load('800 16px Inter',x)]).then(t,t);});
+      l.addEventListener('error',t);setTimeout(t,4000);}
+    l.rel='stylesheet';}
   if(!h||h.complete)on();else{h.addEventListener('load',on);h.addEventListener('error',on);setTimeout(on,2500);}})();
 /* 2027-01-01 お取引企業 の ロゴ（img[data-ds]）: 最初の 写真を 読み終えて（遅くとも 4 秒）、帯が 近くに 来てから まとめて 読む。
    横に 流れる 帯なので 1 枚ずつの lazy は 使わない（右から 来る ロゴが 空に 見える） */
